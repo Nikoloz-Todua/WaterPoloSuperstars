@@ -96,6 +96,7 @@ namespace ToduStudios.WaterPolo
         private SwimmerMotor carrierMotor;
         private ShotCharge carrierCharge;
         private SwimmerStamina carrierStamina;
+        private SwimmerCombatActions carrierCombat;
         private WaterVisuals.RiggedSwimmerVisual carrierVisual;
         private float swimmingTime;
         private Vector3 lastCarrierPosition, lastVisualPosition;
@@ -240,6 +241,7 @@ namespace ToduStudios.WaterPolo
                 carrierMotor = claimant.GetComponent<SwimmerMotor>();
                 carrierCharge = claimant.GetComponent<ShotCharge>();
                 carrierStamina = claimant.GetComponent<SwimmerStamina>();
+                carrierCombat = claimant.GetComponent<SwimmerCombatActions>();
                 carrierVisual = claimant.GetComponentInChildren<WaterVisuals.RiggedSwimmerVisual>();
                 lastCarrierPosition = claimant.transform.position;
             }
@@ -471,6 +473,23 @@ namespace ToduStudios.WaterPolo
             if (Time.time - OwnershipStartedAt < protection) return StealResult.Protected;
             if (Vector3.Dot(Owner.transform.forward, -delta.normalized) < minimumExposure) return StealResult.Shielded;
             AssignOwner(claimant);
+            return StealResult.Success;
+        }
+
+        internal StealResult TryReachedSteal(SwimmerBallInteraction claimant, Vector3 palm, float protection, float exposure)
+        {
+            if (match == null || !match.IsPlaying || simulationPaused || AwaitingReplacement || Owner == null ||
+                !Eligible(claimant) || !Eligible(Owner) || claimant.Identity.Team == Owner.Identity.Team)
+                return StealResult.Unavailable;
+            var carrier = Owner.Identity;
+            if (!carrier.IsFieldPlayer && carrier.TryGetComponent<PrototypeGoalkeeper>(out var keeper) && keeper.PossessionProtected ||
+                Time.time - OwnershipStartedAt < protection) return StealResult.Protected;
+            Vector3 approach = PrototypeTeamTactics.Planar(claimant.Identity.Motor.Position - carrier.Motor.Position);
+            if (Vector3.Dot(carrier.Motor.Facing, approach.normalized) < exposure) return StealResult.Shielded;
+            Vector3 contact = transform.position;
+            if (!InPlay(contact) || (contact - palm).sqrMagnitude > (Radius + .035f) * (Radius + .035f))
+                return StealResult.OutOfRange;
+            AssignOwner(claimant, contact);
             return StealResult.Success;
         }
 
@@ -986,6 +1005,7 @@ namespace ToduStudios.WaterPolo
             }
 
             if (IsAirborne && TryReceivePass()) return;
+            if (IsAirborne && IsScoringShot && TryFieldBlock(previousAirPosition, body.position)) return;
             if(IsAirborne)
             {
                 if (ignoredOwnerCollider != null && !ignoredOwnerCollider.bounds.Intersects(ballCollider.bounds))
@@ -1089,10 +1109,27 @@ namespace ToduStudios.WaterPolo
             Vector3 motion = to-from;
             if (motion.sqrMagnitude < .000001f || (player.Motor.Position - to).sqrMagnitude > 2.5f) return;
             Vector3 arrival = Vector3.ProjectOnPlane(motion,Vector3.up).normalized;
-            bool evaluated = professionalThrows && player.Interaction.Visual != null && player.Interaction.Visual.SupportsEvaluatedGrip;
+            var visual = player.Interaction.Visual;
+            bool evaluated = professionalThrows && visual != null && visual.SupportsEvaluatedGrip;
             float faceDot = Vector3.Dot(player.Motor.Facing, -arrival);
             if ((evaluated || player.Interaction != IntendedReceiver) && faceDot < .24f) return;
             if ((Velocity-player.Motor.Velocity).magnitude > flight.maximumReceivingSpeed) return;
+            if (evaluated && player.Interaction != IntendedReceiver && player.IsFieldPlayer)
+            {
+                // A defender can meet the ball with the evaluated hand even away from the nominal catch station.
+                Vector3 palm = visual.EvaluatedPalm + player.Motor.Position - player.transform.position;
+                if (GoalkeeperPositioning.SweptContact(from, to, palm, palm, Radius + .035f, out float time) && time < first)
+                {
+                    Vector3 contact = Vector3.Lerp(from, to, time);
+                    if (contact.y >= SurfaceHeight + .10f && !TryGetFieldExit(from, contact, out _))
+                    {
+                        first = time;
+                        point = contact;
+                        catcher = player.Interaction;
+                        return;
+                    }
+                }
+            }
             Vector3 hand = RaisedHand(player.Interaction,from-arrival);
             if (evaluated && player.IsFieldPlayer)
             {
@@ -1191,6 +1228,11 @@ namespace ToduStudios.WaterPolo
 
         private void UpdateDribble()
         {
+            if (carrierCombat != null && carrierCombat.HoldingUp)
+            {
+                EndDribble();
+                return;
+            }
             if (HasPendingThrow || IsGathering)
                 return;
             if (match == null || !match.IsPlaying || carrierMotor == null || carrierVisual == null ||
@@ -1253,6 +1295,7 @@ namespace ToduStudios.WaterPolo
             carrierMotor = null;
             carrierCharge = null;
             carrierStamina = null;
+            carrierCombat = null;
             carrierVisual = null;
         }
 

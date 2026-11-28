@@ -16,6 +16,90 @@ namespace ToduStudios.WaterPolo.Editor
     {
         public const string Recovery="Assets/Scenes/Recovery/OlympicMatchArena_PreMatchUX.unity";
         static readonly Color Navy=new Color(.018f,.043f,.082f,.95f),Card=new Color(.045f,.1f,.17f,.96f),Cyan=new Color(.22f,.85f,1f),Muted=new Color(.65f,.76f,.85f),Blue=new Color(.035f,.36f,.57f,.96f),Gold=new Color(1f,.78f,.3f);
+
+        [MenuItem("Tools/Water Polo/Arena/Set Up Contextual Gameplay Controls")]
+        public static void SetUpContextualControls()
+        {
+            var scene = SceneManager.GetActiveScene();
+            if (EditorApplication.isPlayingOrWillChangePlaymode || scene.isDirty || scene.path != OlympicArenaSetup.ScenePath)
+                throw new InvalidOperationException("Open the saved OlympicMatchArena in Edit Mode first.");
+            var hud = UnityEngine.Object.FindAnyObjectByType<MatchHUD>();
+            var canvas = hud.GetComponentInParent<Canvas>();
+            var controls = canvas.GetComponent<MobileMatchControls>();
+            var roster = UnityEngine.Object.FindAnyObjectByType<PrototypeRoster>();
+            bool changed = false;
+            foreach (var athlete in roster.Members)
+            {
+                if (athlete.GetComponent<SwimmerCombatActions>() != null) continue;
+                athlete.gameObject.AddComponent<SwimmerCombatActions>();
+                changed = true;
+            }
+            if (!controls.Contextual)
+            {
+                var right = canvas.transform.Find("MatchSafeArea/MobileControls/RightThumb");
+                foreach (var button in right.GetComponentsInChildren<GameplayActionButton>(true))
+                    button.gameObject.SetActive(false);
+                var buttons = new UnityEngine.Object[]
+                {
+                    ContextButton(right, "Shoot", new Vector2(-116, 309), 154, new Color(.94f,.25f,.33f,.94f)),
+                    ContextButton(right, "Pass", new Vector2(-303, 263), 154, new Color(.12f,.70f,.43f,.94f)),
+                    ContextButton(right, "Lob", new Vector2(-303, 94), 146, new Color(.92f,.61f,.13f,.94f), "FAKE", MobileMatchAction.Fake),
+                    ContextButton(right, "Sprint", new Vector2(-116, 105), 166, new Color(.14f,.53f,.93f,.94f))
+                };
+                Array(controls, "buttons", buttons);
+                var power = Read<GameObject>(canvas.GetComponent<ShotPowerBar>(), "panel");
+                Move((RectTransform)power.transform, right, new Vector2(1,0), new Vector2(-116,421), new Vector2(152,9));
+                var touch = canvas.transform.Find("MenuOverlay/MenuSafeArea/ControlsPanel");
+                touch.Find("Touch").GetComponent<TMP_Text>().text =
+                    "Drag joystick   Swim / aim\nTap joystick centre   Switch\nHold SPRINT   Swim faster\nHold / release SHOOT   Charge / fire\nSwipe up from SHOOT   Lob pass\nTap PASS   Dry   |   Hold   Wet\nDrag PASS   Choose direction\nTap / hold FAKE   One / repeat\nSTEAL / FOUL   Challenge   |   BLOCK   Hold";
+                touch.Find("Keyboard").GetComponent<TMP_Text>().text =
+                    "WASD / arrows / left stick   Swim\nSHIFT   Sprint     C   Switch\nSPACE / South   Charge / fire\nB / North   Pass     L   Lob\nE / West   Collect     F   Steal\nJ   Fake     K   Block     H   Foul\nG   Hold     Z   Defense\nQ + SPACE   Skip     R + SPACE   High\nESC / Start   Pause / Back";
+                touch.Find("Tip").GetComponent<TMP_Text>().text = "Centre restart: wait for the whistle, then PASS.";
+                ((RectTransform)touch.Find("Tip")).anchoredPosition = new Vector2(0,-210);
+                Assign(controls, "defenseSetting", Button(touch,"DefenseSetting","DEFENSE: PRESS",new Vector2(-254,-264),
+                    new Vector2(360,54),controls.ToggleDefenseSetting,Card).Find("Label").GetComponent<TMP_Text>());
+                Assign(controls, "shotSetting", Button(touch,"ShotSetting","TOUCH SHOT: NORMAL",new Vector2(254,-264),
+                    new Vector2(360,54),controls.CycleShotMode,Card).Find("Label").GetComponent<TMP_Text>());
+                var version = new SerializedObject(controls);
+                version.FindProperty("interfaceVersion").intValue = 2;
+                version.ApplyModifiedPropertiesWithoutUndo();
+                changed = true;
+            }
+            if (!changed) return;
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        private static GameplayActionButton ContextButton(Transform right, string name, Vector2 position,
+            float diameter, Color color, string caption = null, MobileMatchAction? action = null)
+        {
+            var button = right.Find(name).GetComponent<GameplayActionButton>();
+            var rect = (RectTransform)button.transform;
+            Move(rect, right, new Vector2(1,0), position, Vector2.one * diameter);
+            var background = rect.GetComponent<RoundedPanelGraphic>();
+            background.color = color;
+            Float(background, "radius", diameter * .5f);
+            var face = Panel(rect, "Face", Vector2.one * .5f, Vector2.zero, Vector2.one * (diameter - 6),
+                new Color(.03f,.09f,.16f,.42f)).GetComponent<RoundedPanelGraphic>();
+            Float(face, "radius", (diameter - 6) * .5f);
+            Assign(button, "inset", face);
+            Bool(button, "contextual", true);
+            var label = Read<TMP_Text>(button, "label");
+            label.transform.SetAsLastSibling();
+            Move(label.rectTransform, rect, Vector2.one * .5f, Vector2.zero, Vector2.one * (diameter - 12));
+            Style(label, 28, Color.white);
+            label.fontStyle = FontStyles.Bold;
+            label.text = caption ?? name.ToUpperInvariant();
+            if (action.HasValue)
+            {
+                var data = new SerializedObject(button);
+                data.FindProperty("action").enumValueIndex = (int)action.Value;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                rect.name = caption;
+            }
+            button.gameObject.SetActive(true);
+            return button;
+        }
         [MenuItem("Tools/Water Polo/Recovery/Match UX/Set Up Milestone 16 Match Interface")]
         public static void SetUp()
         {

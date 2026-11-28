@@ -18,6 +18,7 @@ namespace ToduStudios.WaterPolo
         private SwimmerStamina stamina;
         private SwimmerBallInteraction interaction;
         private PrototypeMatch match;
+        private SwimmerCombatActions combat;
         [SerializeField] private MobileMatchControls mobileControls;
         private bool sprintTapArmed;
         private Keyboard movementKeyboard;
@@ -30,6 +31,7 @@ namespace ToduStudios.WaterPolo
             interaction = GetComponent<SwimmerBallInteraction>();
             match = interaction?.Ball?.Match;
             stamina = GetComponent<SwimmerStamina>();
+            combat = GetComponent<SwimmerCombatActions>();
             sprintAction = new InputAction("Sprint",InputActionType.Button,"<Keyboard>/leftShift");
             sprintAction.wantsInitialStateCheck=true;
             aimAction = new InputAction("Aim in place", InputActionType.Button, "<Keyboard>/leftAlt");
@@ -102,6 +104,8 @@ namespace ToduStudios.WaterPolo
                 motor.SetFacingDirection(motor.ControlAim);
             }
             else motor.ClearControlAim();
+            if (combat != null && combat.BlockPose(out Vector3 blockingAt) > .06f && direction.sqrMagnitude < .12f)
+                motor.SetFacingDirection(blockingAt - motor.Position);
             bool sprint=sprintAction.IsPressed() || mobileControls!=null && mobileControls.SprintFor(motor);
             if(!sprintAction.IsPressed())sprintTapArmed=true;
             if(match!=null&&match.IsSprintRace)

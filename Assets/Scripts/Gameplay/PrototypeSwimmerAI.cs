@@ -28,6 +28,7 @@ namespace ToduStudios.WaterPolo
         private float committedUntil;
         private BallReleaseKind awaitingRelease;
         private SwimmerStamina stamina;
+        private SwimmerCombatActions combat;
         public SwimmerAIBehaviour Behaviour { get; private set; }
         public Vector3 Target => decision.Target;
         public PrototypeTeamTactics TacticalTeam => tacticalTeam;
@@ -39,6 +40,7 @@ namespace ToduStudios.WaterPolo
             identity = GetComponent<SwimmerIdentity>(); passing = GetComponent<SwimmerPassing>();
             stamina = GetComponent<SwimmerStamina>();
             stealing = GetComponent<SwimmerSteal>();
+            combat = GetComponent<SwimmerCombatActions>();
             if (roster == null || selection == null || ball == null || pool == null || match == null || tacticalTeam == null || tacticalTeam.Team != identity.Team)
             { Debug.LogError("PrototypeSwimmerAI requires the matching tactical team and gameplay references.", this); enabled = false; }
         }
@@ -77,6 +79,7 @@ namespace ToduStudios.WaterPolo
             }
             if (!identity.EligibleForPlay || !match.IsPlaying || selection.InputLocked || !identity.Motor.enabled)
             { Behaviour = SwimmerAIBehaviour.Stopped; nextDecision = 0f; return; }
+            bool intercepting = tacticalTeam.TryIntercept(identity, out Vector3 interception);
             if (ball.TryReadReception(identity, out _))
             {
                 Behaviour = SwimmerAIBehaviour.AwaitPass;
@@ -84,6 +87,15 @@ namespace ToduStudios.WaterPolo
                 stamina?.RequestSprint(false);
                 identity.Motor.SetMoveInput(Vector2.zero);
                 identity.Motor.ClearFacingDirection();
+                return;
+            }
+            if (intercepting)
+            {
+                Vector3 lane = PrototypeTeamTactics.Planar(interception - identity.Motor.Position);
+                identity.Motor.SetMoveInput(Vector2.ClampMagnitude(new Vector2(lane.x, lane.z) * 2f, .77f));
+                identity.Motor.SetFacingDirection(-ball.Velocity);
+                stamina?.RequestSprint(false);
+                Behaviour = SwimmerAIBehaviour.Defend;
                 return;
             }
             if (identity.Team == selection.HumanTeam && identity.Interaction.HasBall)
@@ -149,7 +161,8 @@ namespace ToduStudios.WaterPolo
                 // Close pressure intentionally enters steal reach; ordinary spacing must not repel it forever.
                 if (Behaviour == SwimmerAIBehaviour.Press && other == tacticalTeam.Carrier) continue;
                 Vector3 away = PrototypeTeamTactics.Planar(identity.Motor.Position - other.Motor.Position); float gap = away.magnitude;
-                if (gap > 0.01f && gap < spacing) steering += away / gap * (1f - gap / spacing);
+                float separation = Behaviour == SwimmerAIBehaviour.Defend && other.Team != identity.Team ? .85f : spacing;
+                if (gap > 0.01f && gap < separation) steering += away / gap * (1f - gap / separation);
             }
             float blockMobility = tacticalTeam.BlockMobility(identity);
             identity.Motor.SetMoveInput(Vector2.ClampMagnitude(new Vector2(steering.x, steering.z), 1f) *
@@ -162,7 +175,12 @@ namespace ToduStudios.WaterPolo
             {
                 Vector3 toCarrier = PrototypeTeamTactics.Planar(tacticalTeam.Carrier.Motor.Position - identity.Motor.Position);
                 identity.Motor.SetFacingDirection(toCarrier);
-                if (toCarrier.sqrMagnitude <= stealing.Reach * stealing.Reach && stealing.CanAttempt) stealing.TrySteal();
+                if (blockMobility > .85f && toCarrier.sqrMagnitude <= stealing.Reach * stealing.Reach && stealing.CanAttempt)
+                {
+                    if (combat == null) stealing.TrySteal();
+                    else if (toCarrier.sqrMagnitude < 1.21f && ball.IsDribbling)
+                        combat.BeginChallenge(false, true);
+                }
             }
         }
 

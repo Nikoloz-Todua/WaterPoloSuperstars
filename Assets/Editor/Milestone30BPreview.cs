@@ -26,8 +26,11 @@ namespace ToduStudios.WaterPolo.Editor
             MovingReceiver, LateralReceiving, HighReceiving, MissedPass,
             FreestyleSide, FreestyleRear, Eggbeater, RefereeWalk, KeeperNeutral, KeeperCatch, KeeperMiss,
             SidelineFreedom, MouthFreedom, KeeperBehind, PartialLine, WideMiss, HighMiss, KeeperExit,
-            PostRebound, GoalFlow, LateGoal, KeeperConceding, SidelineExit, DefenderExit
+            PostRebound, GoalFlow, LateGoal, KeeperConceding, SidelineExit, DefenderExit,
+            Pump, PumpKeeper, LeanShot, CatchShoot, ManualSteal, ProtectedSteal, ManualBlock, ContactChallenge,
+            CentreDefense, Interception, DefenderPump, ContextualControls
         }
+        public static string Active30KFixture { get; private set; }
 
         static Milestone30BPreview() => EditorApplication.playModeStateChanged += PlayChanged;
 
@@ -146,6 +149,41 @@ namespace ToduStudios.WaterPolo.Editor
         [MenuItem(Lab + "Match Continuity/Goalkeeper Conceding Reaction")]
         private static void KeeperConceding() => Launch(Scenario.KeeperConceding);
 
+        [MenuItem(Lab + "Shooting and Passing/Professional Pump Fake")]
+        private static void ProfessionalPumpFake() => Launch(Scenario.Pump);
+        [MenuItem(Lab + "Shooting and Passing/Repeated Pump Fake")]
+        private static void RepeatedPumpFake() => Launch(Scenario.Pump);
+        [MenuItem(Lab + "Shooting and Passing/Fake Into Powerful Shot")]
+        private static void FakeIntoPowerfulShot() => Launch(Scenario.Pump);
+        [MenuItem(Lab + "Shooting and Passing/Fake Into Pass")]
+        private static void FakeIntoPass() => Launch(Scenario.Pump);
+        [MenuItem(Lab + "Shooting and Passing/Fake Against Goalkeeper")]
+        private static void FakeAgainstGoalkeeper() => Launch(Scenario.PumpKeeper);
+        [MenuItem(Lab + "Shooting and Passing/Lateral Lean Shot")]
+        private static void LateralLeanShot() => Launch(Scenario.LeanShot);
+        [MenuItem(Lab + "Shooting and Passing/Quick Catch and Shoot")]
+        private static void QuickCatchandShoot() => Launch(Scenario.CatchShoot);
+        [MenuItem(Lab + "Player Contact and Defense/Manual Steal")]
+        private static void ManualSteal() => Launch(Scenario.ManualSteal);
+        [MenuItem(Lab + "Player Contact and Defense/Protected Ball Steal Attempt")]
+        private static void ProtectedBallStealAttempt() => Launch(Scenario.ProtectedSteal);
+        [MenuItem(Lab + "Player Contact and Defense/Manual Shot Block")]
+        private static void ManualShotBlock() => Launch(Scenario.ManualBlock);
+        [MenuItem(Lab + "Player Contact and Defense/Mistimed Block")]
+        private static void MistimedBlock() => Launch(Scenario.ManualBlock);
+        [MenuItem(Lab + "Player Contact and Defense/Contextual Foul Challenge")]
+        private static void ContextualFoulChallenge() => Launch(Scenario.ContactChallenge);
+        [MenuItem(Lab + "Player Contact and Defense/Center Forward and Center Defender")]
+        private static void CenterForwardandCenterDefender() => Launch(Scenario.CentreDefense);
+        [MenuItem(Lab + "Player Contact and Defense/Defensive Pass Interception")]
+        private static void DefensivePassInterception() => Launch(Scenario.Interception);
+        [MenuItem(Lab + "Player Contact and Defense/Defender Reaction to Pump Fake")]
+        private static void DefenderReactiontoPumpFake() => Launch(Scenario.DefenderPump);
+        [MenuItem(Lab + "Controls/Contextual Attack and Defense Controls")]
+        private static void ContextualAttackandDefenseControls() => Launch(Scenario.ContextualControls);
+        [MenuItem(Lab + "Controls/Possession Change During Held Input")]
+        private static void PossessionChangeDuringHeldInput() => Launch(Scenario.ContextualControls);
+
         private static void Launch(Scenario scenario)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
@@ -173,6 +211,7 @@ namespace ToduStudios.WaterPolo.Editor
             if (state == PlayModeStateChange.EnteredPlayMode) _ = SetUpLogged((Scenario)scenario);
             if (state != PlayModeStateChange.EnteredEditMode) return;
             SessionState.EraseInt(Pending);
+            Active30KFixture = null;
             Milestone12HubSetup.SetBootEntry();
         }
 
@@ -205,6 +244,11 @@ namespace ToduStudios.WaterPolo.Editor
             await Awaitable.NextFrameAsync();
             if (intro != null && intro.Active) intro.SkipAll();
             await WaitFor(() => match != null && match.IsPlaying && !match.AwaitingOpeningPossession, 25f);
+            if (scenario >= Scenario.Pump)
+            {
+                await Stage30K(scenario, match, roster, ball, selection, camera);
+                return;
+            }
 
             var shooter = roster.FieldPlayers.First(player => player.Team == selection.HumanTeam);
             var receiver = roster.FieldPlayers.First(player => player.Team == shooter.Team && player != shooter);
@@ -626,6 +670,126 @@ namespace ToduStudios.WaterPolo.Editor
                 white.Motor.SetMoveInput(started && ball.Owner == null ? counter : Vector2.zero);
             }
             EditorApplication.update += DriveOpponent;
+        }
+
+        private static async Task Stage30K(Scenario scenario, PrototypeMatch match, PrototypeRoster roster,
+            BallController ball, PlayerSelection selection, ArenaDeveloperCamera camera)
+        {
+            var human = roster.FieldPlayers.First(p => p.Team == selection.HumanTeam);
+            var opponent = roster.FieldPlayers.First(p => p.Team != human.Team && p.FieldPosition == FieldPositionRole.CentreForward);
+            var outlet = roster.FieldPlayers.First(p => p.Team == human.Team && p != human);
+            var awayOutlet = roster.FieldPlayers.First(p => p.Team != human.Team && p != opponent);
+            var centreBack = roster.FieldPlayers.First(p => p.Team == human.Team && p.FieldPosition == FieldPositionRole.CentreBack);
+            var opposingBack = roster.FieldPlayers.First(p => p.Team != human.Team && p.FieldPosition == FieldPositionRole.CentreBack);
+            var keeper = Object.FindObjectsByType<PrototypeGoalkeeper>().Single(p => p.DefendedGoal.ScoringTeam == human.Team);
+            Vector3 forward = keeper.DefendedGoal.transform.forward;
+            Vector3 right = Vector3.Cross(Vector3.up, forward);
+            Vector3 atGoal = keeper.DefendedGoal.transform.position;
+            Vector3 origin = scenario is Scenario.PumpKeeper or Scenario.DefenderPump or Scenario.LeanShot
+                ? atGoal - forward * (scenario == Scenario.PumpKeeper ? 3.7f : 5.1f) : Vector3.zero;
+            origin.y = human.Motor.Position.y;
+            var facing = Quaternion.LookRotation(forward);
+            var reverse = Quaternion.LookRotation(-forward);
+            foreach (var athlete in roster.Members)
+            {
+                if (athlete.TryGetComponent<PrototypeSwimmerAI>(out var ai))
+                    ai.enabled = scenario == Scenario.CentreDefense && athlete == centreBack ||
+                        scenario == Scenario.DefenderPump && athlete == opposingBack ||
+                        scenario == Scenario.Interception && athlete == centreBack;
+                if (athlete.TryGetComponent<PrototypeGoalkeeper>(out var controller))
+                    controller.enabled = scenario == Scenario.PumpKeeper && controller == keeper;
+                athlete.Motor.ResetPose(origin + right * (athlete.Team == human.Team ? -6.7f : 6.7f) -
+                    forward * (athlete.CapNumber - 2) * 1.24f, facing);
+            }
+            human.Motor.ResetPose(origin, facing);
+            outlet.Motor.ResetPose(origin + forward * 4.7f, reverse);
+            opponent.Motor.ResetPose(origin + forward * 3.4f, reverse);
+            awayOutlet.Motor.ResetPose(origin - forward * 4.5f, facing);
+            if (scenario == Scenario.PumpKeeper)
+            {
+                Vector3 station = atGoal - forward * 1.4f;
+                station.y = origin.y;
+                keeper.Identity.Motor.ResetPose(station, reverse);
+                outlet.Motor.ResetPose(origin + right * 3.8f, reverse);
+                opponent.Motor.ResetPose(origin + right * 6f, reverse);
+            }
+            if (scenario == Scenario.DefenderPump)
+                opposingBack.Motor.ResetPose(origin + forward * 1.52f + right * .24f, reverse);
+            if (scenario is Scenario.ManualSteal or Scenario.ProtectedSteal or Scenario.ContactChallenge)
+                opponent.Motor.ResetPose(origin + forward * .81f + right * .18f,
+                    scenario == Scenario.ProtectedSteal ? facing : reverse);
+            if (scenario == Scenario.ContactChallenge)
+                opponent.Motor.ResetPose(origin + forward * .73f + right * .20f, reverse);
+            if (scenario == Scenario.CentreDefense)
+            {
+                opponent.Motor.ResetPose(origin - forward * 5.5f, reverse);
+                centreBack.Motor.ResetPose(opponent.Motor.Position - forward * 1.15f + right * .5f, facing);
+                awayOutlet.Motor.ResetPose(opponent.Motor.Position + right * 4.7f + forward * 1.85f, reverse);
+            }
+            if (scenario == Scenario.Interception)
+            {
+                centreBack.Motor.ResetPose(origin - right * .18f + forward * .80f, facing);
+                human.Motor.ResetPose(origin - right * 3.3f, facing);
+                awayOutlet.Motor.ResetPose(origin - forward * 2.9f, facing);
+            }
+
+            var initial = scenario == Scenario.CentreDefense ? awayOutlet :
+                scenario == Scenario.CatchShoot ? outlet :
+                scenario >= Scenario.ManualSteal && scenario <= Scenario.Interception ? opponent : human;
+            StageOwner(ball, initial);
+            selection.Select(human);
+            if (scenario is Scenario.ContextualControls or Scenario.CentreDefense or Scenario.Interception)
+            {
+                camera.SetView(-1);
+                match.GameplayView.SnapToTarget();
+            }
+            else if (scenario == Scenario.PumpKeeper)
+            {
+                var point = camera.viewpoints[2];
+                Vector3 focus = Vector3.Lerp(origin, atGoal, .53f) + Vector3.up * .43f;
+                point.position = focus + right * 5.3f - forward * 1.1f + Vector3.up * 1.63f;
+                point.LookAt(focus);
+                camera.GetComponent<Camera>().fieldOfView = 42f;
+                camera.SetView(2);
+            }
+            else if (scenario == Scenario.ManualBlock)
+                Frame(camera, origin + forward * .48f, forward, right, false);
+            else
+                Frame(camera, origin + Vector3.up * .26f, forward, right, false);
+            if (scenario == Scenario.Pump)
+                FollowInspection(camera, () => human != null ? human.Motor.Position : (Vector3?)null);
+            Active30KFixture = scenario.ToString();
+            if (scenario is not (Scenario.ContextualControls or Scenario.ManualBlock or Scenario.CatchShoot or Scenario.Interception or Scenario.CentreDefense))
+                return;
+
+            var passer = scenario == Scenario.CatchShoot ? outlet : opponent;
+            var target = scenario == Scenario.CatchShoot ? human : awayOutlet;
+            while (EditorApplication.isPlaying && match != null)
+            {
+                if (Keyboard.current?.tKey.wasPressedThisFrame == true && match.IsPlaying)
+                {
+                    if (scenario == Scenario.ContextualControls)
+                        StageOwner(ball, ball.Owner == human.Interaction ? opponent : human);
+                    else if (scenario == Scenario.CentreDefense)
+                    {
+                        Vector3 position = awayOutlet.Motor.Position;
+                        position -= right * Vector3.Dot(position - origin, right) * 2f;
+                        awayOutlet.Motor.ResetPose(position, reverse);
+                    }
+                    else if (scenario == Scenario.ManualBlock && ball.Owner == opponent.Interaction)
+                        opponent.Interaction.TryShoot(14f, ShotType.Normal, BallActionSource.Verification);
+                    else if (ball.Owner == passer.Interaction)
+                        passer.GetComponent<SwimmerPassing>().TryPassTo(target, BallActionSource.Verification);
+                }
+                await Awaitable.NextFrameAsync();
+            }
+        }
+
+        private static void StageOwner(BallController ball, SwimmerIdentity player)
+        {
+            ball.ResetForRestart(player.Motor.Position + player.Motor.Facing * .57f);
+            if (!player.Interaction.TryCollect())
+                throw new InvalidOperationException("The fixture could not establish staged possession.");
         }
 
         private static void Frame(ArenaDeveloperCamera camera, Vector3 focus, Vector3 forward, Vector3 right, bool underwater)

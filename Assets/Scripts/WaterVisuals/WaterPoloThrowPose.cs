@@ -58,6 +58,12 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         private static readonly ArmPose Load = new ArmPose(
             new Vector3(.32f, .38f, -.43f), new Vector3(.46f, .16f, -.30f),
             new Vector3(.14f, 1f, .24f), new Vector3(.14f, .30f, -.91f));
+        private static readonly ArmPose FakeInward = new ArmPose(
+            new Vector3(.18f, .35f, -.34f), new Vector3(.41f, .19f, -.18f),
+            new Vector3(.14f, 1f, .19f), new Vector3(.16f, .20f, -.97f));
+        private static readonly ArmPose FakeOutward = new ArmPose(
+            new Vector3(.63f, .39f, -.50f), new Vector3(.57f, .15f, -.30f),
+            new Vector3(.12f, 1f, .11f), new Vector3(.55f, .27f, -.79f));
         private static readonly ArmPose CompactLoad = new ArmPose(
             new Vector3(.34f, .24f, -.20f), new Vector3(.45f, .12f, -.16f),
             new Vector3(.07f, 1f, .37f), new Vector3(.16f, .49f, -.69f));
@@ -124,6 +130,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         }
 
         public Vector3 PalmPosition => wrist.TransformPoint(palmLocal);
+        public Vector3 UpperTorso => chest.position;
         public Vector3 PalmDirection => wrist.TransformDirection(palmNormalLocal);
         public Vector3 Grip(float radius) =>
             PalmPosition + PalmDirection * radius;
@@ -167,7 +174,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         public void Apply(float radius, float surfaceHeight, Vector3 facing, Vector3 aim, float loadWeight, float gather,
             Vector3 gatherPoint, ThrowMotion motion, float phase, float follow, float readyCarry = 0f,
-            Vector3 gatherArrival = default, float lateralLean = 0f)
+            Vector3 gatherArrival = default, float lateralLean = 0f, PumpPose pump = default)
         {
             Quaternion facingFrame = Quaternion.LookRotation(facing, Up);
             float yaw = Mathf.Clamp(Vector3.SignedAngle(facing, aim, Up), -45f, 45f);
@@ -183,7 +190,17 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             float departure = Mathf.Lerp(readyCarry, 1f, loadWeight);
             float shoulderTurn = -16f * loadWeight;
             float shoulderRoll = 0f;
+            float shoulderLean = 0f;
             float weight = 1f;
+            bool fromPump = pump.Load > .01f;
+            if (fromPump)
+            {
+                pose = ArmPose.Blend(pose, ArmPose.Blend(FakeInward, FakeOutward, pump.Lateral), pump.Load);
+                departure = Mathf.Lerp(departure, 1f, pump.Load);
+                shoulderTurn = Mathf.Lerp(shoulderTurn, Mathf.Lerp(-16f, -9f, pump.Lateral), pump.Load);
+                shoulderRoll = -2f * pump.Lateral * pump.Load;
+                shoulderLean = 4f * pump.Lateral * pump.Load;
+            }
             if (motion != ThrowMotion.None)
             {
                 if (follow > 0f)
@@ -193,6 +210,19 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     shoulderTurn = Mathf.Lerp(13f, 29f, follow);
                     shoulderRoll = 6f * follow;
                     weight = 1f - Ease(Mathf.InverseLerp(.37f, 1f, follow));
+                }
+                else if (fromPump)
+                {
+                    // Follow the evaluated fake, with a short reload only for a rear-loaded shot.
+                    float reload = motion == ThrowMotion.Shot ? .26f : .10f;
+                    ArmPose driveFrom = ArmPose.Blend(pose, load, reload);
+                    if (phase < .29f) pose = ArmPose.Blend(pose, driveFrom, Ease(phase / .29f));
+                    else pose = ArmPose.Blend(driveFrom, release, Ease(Mathf.InverseLerp(.29f, 1f, phase)));
+                    float acceleration = Ease(Mathf.InverseLerp(.22f, 1f, phase));
+                    shoulderTurn = Mathf.Lerp(shoulderTurn, 13f, acceleration);
+                    shoulderRoll = Mathf.Lerp(shoulderRoll, 5f, acceleration);
+                    shoulderLean *= 1f - acceleration;
+                    departure = Mathf.Lerp(departure, 1f, Ease(phase * 3f));
                 }
                 else
                 {
@@ -209,12 +239,23 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 }
             }
 
-            float lateral = motion == ThrowMotion.QuickShot || motion == ThrowMotion.Shot
-                ? lateralLean * 13f * weight * (follow > 0f ? 1f - follow : Ease(phase)) : 0f;
-            chest.rotation = Quaternion.AngleAxis(lateral, facing) *
-                Quaternion.AngleAxis((yaw * .42f + shoulderTurn) * weight, Up) *
+            bool shooting = motion == ThrowMotion.QuickShot || motion == ThrowMotion.Shot;
+            float leanWeight = shooting ? weight * (follow > 0f ? 1f - follow : Ease(phase)) : 0f;
+            float lateral = lateralLean * 13f * leanWeight;
+            // A lateral release works around the shoulder line and starts flight at the same hand.
+            if (leanWeight > 0f)
+            {
+                float reachAcross = lateralLean * .13f * leanWeight;
+                pose = new ArmPose(pose.Ball + Vector3.right * reachAcross,
+                    pose.Pole + Vector3.right * Mathf.Abs(reachAcross) * .34f, pose.Fingers, pose.Palm);
+            }
+            // A held fake follows the rendered body. Reintroduce aiming yaw only during the throw.
+            float bodyRelative = fromPump ? pump.Load * (1f - Ease(phase)) : 0f;
+            float armYaw = yaw * (1f - bodyRelative);
+            chest.rotation = Quaternion.AngleAxis(lateral + shoulderLean, facing) *
+                Quaternion.AngleAxis((armYaw * .42f + shoulderTurn) * weight, Up) *
                 Quaternion.AngleAxis(shoulderRoll * weight, facingFrame * Vector3.right) * chest.rotation;
-            Quaternion throwFrame = Quaternion.AngleAxis(yaw * .83f, Up) * facingFrame;
+            Quaternion throwFrame = Quaternion.AngleAxis(armYaw * .83f, Up) * facingFrame;
             Vector3 shoulder = upper.position;
             float scale = Mathf.Abs(wrist.lossyScale.y);
             Vector3 target = shoulder + throwFrame * pose.Ball * scale;
@@ -244,9 +285,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 wrist.rotation = hand;
             }
             PoseFingers(follow > 0f ? 1f - weight : .70f, weight);
-            Vector3 gaze = aim;
-            gaze.y += Mathf.Lerp(-.09f, .10f, motion != ThrowMotion.None ? .85f : loadWeight);
-            Look(facing, gaze, Mathf.Lerp(.45f, .97f, motion != ThrowMotion.None ? weight : loadWeight), 45f);
+            Vector3 gaze = Vector3.Slerp(aim, facing, bodyRelative * .85f);
+            float attention = Mathf.Max(loadWeight, pump.Load);
+            gaze.y += Mathf.Lerp(-.09f, .10f, motion != ThrowMotion.None ? .85f : attention);
+            Look(facing, gaze, Mathf.Lerp(.45f, .97f, motion != ThrowMotion.None ? weight : attention), 45f);
         }
 
         public void Receive(float radius, Vector3 facing, Vector3 incoming, Vector3 ballTarget,
@@ -275,20 +317,41 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             return (horizontal.normalized + Up * (rise + .12f)).normalized;
         }
 
-        public void Guard(Vector3 facing, Vector3 target, float amount)
+        public Vector3 Guard(Vector3 facing, Vector3 target, float amount, out bool left)
         {
             Vector3 right = Vector3.Cross(Up, facing);
             Vector3 lane = Vector3.ProjectOnPlane(target - chest.position, Up).normalized;
-            bool left = Vector3.Dot(lane, right) < -.12f && leftUpper != null && leftForearm != null && leftWrist != null;
+            left = Vector3.Dot(lane, right) < -.22f && leftUpper != null && leftForearm != null && leftWrist != null;
             Vector3 side = left ? -right : right;
             Transform shoulder = left ? leftUpper : upper;
-            Vector3 end = shoulder.position + Up * .53f + lane * .25f + side * .15f;
+            float height = Mathf.Clamp(target.y - shoulder.position.y, .38f, .61f);
+            Vector3 end = shoulder.position + Up * height + lane * .25f + side * .15f;
             Vector3 pole = shoulder.position + side * .28f + lane * .18f - Up * .12f;
             Transform elbow = left ? leftForearm : forearm;
             Transform hand = left ? leftWrist : wrist;
             Reach(shoulder, elbow, hand, end, pole, amount);
             OpenHand(hand, elbow, left ? leftHandFrame : handFrame, lane, amount);
             Look(facing, target - head.position, amount, 58f);
+            return left ? hand.TransformPoint(leftPalmLocal) : PalmPosition;
+        }
+
+        public void Challenge(Vector3 facing, Vector3 point, float amount)
+        {
+            Vector3 across = Vector3.Cross(Up, facing);
+            Vector3 toward = (point - upper.position).normalized;
+            Vector3 pole = upper.position + across * .42f - Up * .23f;
+            Vector3 rest = upper.position + facing * .23f + across * .13f - Up * .17f;
+            Vector3 target = Vector3.Lerp(rest, point - toward * .075f, amount);
+            Reach(upper, forearm, wrist, target, pole, Mathf.Lerp(.55f, 1f, amount) * amount);
+            OpenHand(wrist, forearm, handFrame, toward + Up * .26f, amount);
+            if (amount > .55f)
+            {
+                Quaternion handRotation = wrist.rotation;
+                Vector3 adjustment = point - toward * .05f - PalmPosition;
+                Reach(upper, forearm, wrist, wrist.position + adjustment, pole, Ease((amount - .55f) / .45f));
+                wrist.rotation = handRotation;
+            }
+            Look(facing, point - head.position, amount * .6f, 45f);
         }
 
         public bool TryKeeperPalms(out Vector3 left, out Vector3 right)

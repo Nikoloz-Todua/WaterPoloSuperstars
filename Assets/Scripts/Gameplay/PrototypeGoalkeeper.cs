@@ -41,6 +41,11 @@ namespace ToduStudios.WaterPolo
         private int attemptedShot = -1;
         private bool presentedShot;
         private bool pursuingLooseBall;
+        private SwimmerIdentity lastPumpShooter;
+        private int lastPump = -1;
+        private float pumpReactAt, pumpCommitUntil, pumpShade;
+        private float nextPumpReaction;
+        public bool ReactingToPreparation => ball.Owner != null && Time.time >= pumpReactAt && Time.time < pumpCommitUntil;
         internal bool PursuingLooseBall => pursuingLooseBall;
         public float SaveReach => saveReach;
         public bool Recovering => Time.time < recoverUntil;
@@ -81,7 +86,7 @@ namespace ToduStudios.WaterPolo
                 if (owner == null || owner.Team == Identity.Team || Stopped) return 0f;
                 Vector3 local = defendedGoal.transform.InverseTransformPoint(owner.Motor.Position);
                 if (local.z >= 0f || local.z < -8f || Mathf.Abs(local.x) > -local.z * .8f + .6f) return 0f;
-                return Mathf.InverseLerp(8f, 2.6f, -local.z);
+                return Mathf.Clamp01(Mathf.InverseLerp(8f, 2.6f, -local.z) + (ReactingToPreparation ? .37f : 0f));
             }
         }
 
@@ -189,6 +194,9 @@ namespace ToduStudios.WaterPolo
             targetX = targetVelocity = 0f; sawThreat = false; reactAt = Time.time + reactionDelay;
             handLift=0f;
             presentedSaveUntil = 0f;
+            pumpCommitUntil = nextPumpReaction = 0f;
+            lastPump = -1;
+            lastPumpShooter = null;
             pursuingLooseBall = false;
             attemptedShot = -1;
             ApplyArmLift();
@@ -231,6 +239,7 @@ namespace ToduStudios.WaterPolo
                 return;
             }
             bool animated = UsesAnimatedHands;
+            if (animated && !PenaltyPosition && !Recovering) ObserveThrowPreparation();
             Vector3 predicted = default;
             bool incoming = animated ? TryReadApproach(out predicted, out _, out _) :
                 ball.Owner == null && defendedGoal.transform.InverseTransformDirection(velocity).z > 0.1f && local.z < 0f && local.z > -trackingRange;
@@ -252,6 +261,8 @@ namespace ToduStudios.WaterPolo
                 desired = Mathf.Lerp(targetX, defendedGoal.transform.InverseTransformPoint(predicted).x, .78f);
             else if (Ready && !Recovering && (incoming || (carrier != null && carrier.Team != Identity.Team && local.z > -trackingRange && local.z < 0f)))
                 desired = GoalkeeperPositioning.TrackingX(defendedGoal, ballPoint, velocity, ActiveStationDepth, 2f);
+            if (ReactingToPreparation && !incoming)
+                desired = Mathf.Lerp(desired, pumpShade, .63f);
             if (PenaltyPosition && Identity.Team == selection.HumanTeam)
                 desired = Mathf.Lerp(desired, penaltyLean * LateralLimit, Mathf.Abs(penaltyLean) * .85f);
             targetX = Mathf.SmoothDamp(targetX, Mathf.Clamp(desired, -LateralLimit, LateralLimit), ref targetVelocity, trackingSmoothTime);
@@ -263,6 +274,28 @@ namespace ToduStudios.WaterPolo
             Vector3 towardPlay = PrototypeTeamTactics.Planar(ballPoint - Identity.Motor.Position).normalized;
             Identity.Motor.SetFacingDirection(animated && Vector3.Dot(towardPlay, poolFacing) > .35f
                 ? Vector3.RotateTowards(poolFacing, towardPlay, .50f, 0f) : poolFacing);
+        }
+
+        private void ObserveThrowPreparation()
+        {
+            if (Time.time < nextPumpReaction || !ball.TryReadVisiblePump(out var shooter, out Vector3 hand,
+                out Vector3 aim, out int sequence, out float quality) || shooter.Team == Identity.Team ||
+                shooter == lastPumpShooter && sequence == lastPump) return;
+            Vector3 local = defendedGoal.transform.InverseTransformPoint(hand);
+            Vector3 direction = defendedGoal.transform.InverseTransformDirection(aim);
+            float depth = -local.z;
+            if (depth < 1.6f || depth > 8f || direction.z < .55f) return;
+            float crossing = local.x + direction.x * depth / direction.z;
+            if (Mathf.Abs(crossing) > defendedGoal.Width * .5f + .65f) return;
+            float threat = quality * Mathf.Lerp(.66f, 1f, Mathf.InverseLerp(8f, 2.4f, depth));
+            // The same keeper tuning that governs save quality also controls patience.
+            if (threat < Mathf.Lerp(.50f, .98f, saveChance)) return;
+            lastPumpShooter = shooter;
+            lastPump = sequence;
+            pumpReactAt = Time.time + reactionDelay * .64f;
+            pumpCommitUntil = pumpReactAt + .32f;
+            nextPumpReaction = pumpCommitUntil + .72f;
+            pumpShade = Mathf.Clamp(crossing, targetX - .52f, targetX + .52f);
         }
         public bool ResolveContact(Vector3 contact, Vector3 handAtContact, Vector3 incomingVelocity)
         {

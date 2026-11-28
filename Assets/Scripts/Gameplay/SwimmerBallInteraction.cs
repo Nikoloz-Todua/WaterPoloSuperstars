@@ -15,6 +15,8 @@ namespace ToduStudios.WaterPolo
 
         [SerializeField] private Vector3 raisedGrip = new Vector3(.24f,.44f,.34f);
         internal WaterVisuals.RiggedSwimmerVisual Visual { get; private set; }
+        private SwimmerIdentity identity;
+        internal SwimmerIdentity Identity => identity != null ? identity : identity = GetComponent<SwimmerIdentity>();
         private void Start() => Visual = GetComponentInChildren<WaterVisuals.RiggedSwimmerVisual>();
         public Vector3 HeldBallPoint => ball != null && ball.TryReadEvaluatedGrip(this, out Vector3 grip)
             ? grip

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 namespace ToduStudios.WaterPolo
 {
@@ -17,6 +18,10 @@ namespace ToduStudios.WaterPolo
         private SwimmerSteal stealing;
         private ShotCharge charge;
         private bool blockShootUntilRelease;
+        private InputAction fake, block, foul;
+        private bool fakeWasHeld;
+        private SwimmerCombatActions combat;
+        private SwimmerIdentity identity;
         private int enabledFrame;
         private InputAction lob;
         private LobPassing lobPassing;
@@ -27,6 +32,11 @@ namespace ToduStudios.WaterPolo
             passing = GetComponent<SwimmerPassing>();
             stealing = GetComponent<SwimmerSteal>();
             charge = GetComponent<ShotCharge>();
+            combat = GetComponent<SwimmerCombatActions>();
+            identity = GetComponent<SwimmerIdentity>();
+            fake = new InputAction("PumpFake", InputActionType.Button, "<Keyboard>/j");
+            block = new InputAction("ManualBlock", InputActionType.Button, "<Keyboard>/k");
+            foul = new InputAction("ContactChallenge", InputActionType.Button, "<Keyboard>/h");
             lobPassing=GetComponent<LobPassing>();lob=new InputAction("LobPass",InputActionType.Button,"<Keyboard>/l");
             collect = new InputAction("CollectBall", InputActionType.Button, "<Keyboard>/e");
             collect.AddBinding("<Gamepad>/buttonWest");
@@ -51,6 +61,10 @@ namespace ToduStudios.WaterPolo
             hold.Enable();
             skipModifier.Enable();highModifier.Enable();wetModifier.Enable();
             lob.Enable();
+            fake.Enable(); block.Enable(); foul.Enable();
+            fakeWasHeld = false;
+            foreach (var control in fake.controls)
+                if (control is ButtonControl button && button.isPressed) fakeWasHeld = true;
             enabledFrame = Time.frameCount;
             blockShootUntilRelease = false;
             foreach (var control in shoot.controls)
@@ -61,8 +75,22 @@ namespace ToduStudios.WaterPolo
         private void Update()
         {
             // A control handoff must not replay another athlete's button press/held charge.
-            if (interaction.Ball.Match != null && interaction.Ball.Match.IsPaused) return;
+            if (interaction.Ball.Match != null && interaction.Ball.Match.IsPaused)
+            {
+                fakeWasHeld = fake.IsPressed();
+                return;
+            }
             if (Time.frameCount == enabledFrame) return;
+            if (combat != null)
+            {
+                bool held = fake.IsPressed();
+                if (!fakeWasHeld && (held || fake.WasPressedThisFrame())) combat.BeginFake(this);
+                if (!held && (fakeWasHeld || fake.WasReleasedThisFrame())) combat.EndFake(this);
+                fakeWasHeld = held;
+                if (block.WasPressedThisFrame()) combat.BeginBlock(this);
+                if (block.WasReleasedThisFrame()) combat.EndBlock(this);
+                if (foul.WasPressedThisFrame()) combat.BeginChallenge(true);
+            }
             if (blockShootUntilRelease)
             {
                 if (!shoot.IsPressed()) blockShootUntilRelease = false;
@@ -76,9 +104,12 @@ namespace ToduStudios.WaterPolo
             else if(lob.WasPressedThisFrame())
             {charge?.CancelCharge();lobPassing?.TryPass();}
             else if (steal.WasPressedThisFrame())
-                stealing?.TrySteal();
+            {
+                if (combat != null) combat.BeginChallenge(false);
+                else stealing?.TrySteal();
+            }
             else if (hold.WasPressedThisFrame())
-                GetComponent<SwimmerIdentity>().Rules?.TryHold(GetComponent<SwimmerIdentity>());
+                identity.Rules?.TryHold(identity);
             else if (collect.WasPressedThisFrame())
                 interaction.TryCollect();
         }
@@ -87,11 +118,18 @@ namespace ToduStudios.WaterPolo
         {
             charge?.CancelCharge(); enabledFrame = Time.frameCount;
             blockShootUntilRelease = shoot != null && shoot.IsPressed();
+            fakeWasHeld = fake != null && fake.IsPressed();
+            combat?.EndFake(this, true);
         }
+
+        private void OnApplicationFocus(bool focused) { if (!focused && isActiveAndEnabled) ResetAfterMenu(); }
+        private void OnApplicationPause(bool paused) { if (paused && isActiveAndEnabled) ResetAfterMenu(); }
 
         private void OnDisable()
         {
             charge?.CancelCharge();
+            combat?.EndFake(this,true); combat?.EndBlock(this,true);
+            fake?.Disable(); block?.Disable(); foul?.Disable();
             collect?.Disable();
             shoot?.Disable();
             pass?.Disable();
@@ -103,6 +141,7 @@ namespace ToduStudios.WaterPolo
 
         private void OnDestroy()
         {
+            fake?.Dispose(); block?.Dispose(); foul?.Dispose();
             collect?.Dispose();
             shoot?.Dispose();
             pass?.Dispose();

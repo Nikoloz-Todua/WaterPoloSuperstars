@@ -16,6 +16,8 @@ namespace ToduStudios.WaterPolo
         private Vector3 gatherArrival;
         private float throwStart, throwDuration, gatherUntil;
         private float shotLean, passFacingDeadline;
+        private PumpPose throwPump;
+        internal PumpPose ThrowPump => HasPendingThrow ? throwPump : default;
         private SwimmerMotor facingMotor;
         private bool AligningHumanPass => preparation.Kind == BallReleaseKind.Pass &&
             preparation.Source == BallActionSource.HumanInput && match != null && match.IsPlaying;
@@ -136,6 +138,8 @@ namespace ToduStudios.WaterPolo
 
         private void QueueThrow(PendingThrow action)
         {
+            throwPump = Owner.TryGetComponent<SwimmerCombatActions>(out var combat) ? combat.TakeThrowSeed() : default;
+            bool fromPump = throwPump.Load > .01f;
             bool compact = IsDribbling || IsGathering ||
                 action.Kind == BallReleaseKind.Pass && action.Power < 7.5f ||
                 action.Kind == BallReleaseKind.Shot && action.Source == BallActionSource.HumanInput && action.Power < 13f;
@@ -163,7 +167,7 @@ namespace ToduStudios.WaterPolo
             {
                 case BallReleaseKind.Shot:
                     throwMotion = compact ? ThrowMotion.QuickShot : ThrowMotion.Shot;
-                    throwDuration = compact ? .14f : .23f;
+                    throwDuration = compact ? .14f : fromPump ? .19f : .23f;
                     break;
                 case BallReleaseKind.Lob:
                     throwMotion = ThrowMotion.Lob;
@@ -171,7 +175,7 @@ namespace ToduStudios.WaterPolo
                     break;
                 default:
                     throwMotion = compact ? ThrowMotion.CompactPass : ThrowMotion.LongPass;
-                    throwDuration = compact ? .12f : .18f;
+                    throwDuration = compact ? .12f : fromPump ? .15f : .18f;
                     break;
             }
         }
@@ -220,6 +224,61 @@ namespace ToduStudios.WaterPolo
             sequence = ShotSequence;
             return Owner == null && shooter != null && IsScoringShot && ReleaseKind == BallReleaseKind.Shot &&
                 Time.time <= ReleaseStartedAt + .22f && direction.sqrMagnitude > 16f;
+        }
+
+        internal bool TryReadVisiblePump(out SwimmerIdentity shooter, out Vector3 hand, out Vector3 aim,
+            out int sequence, out float quality)
+        {
+            shooter = Owner != null ? Owner.Identity : null;
+            hand = transform.position;
+            aim = shooter != null ? shooter.Motor.RenderedFacing : Vector3.zero;
+            sequence = 0;
+            quality = 0f;
+            return shooter != null && carrierCombat != null && !HasPendingThrow && !IsDribbling &&
+                hand.y > SurfaceHeight + .29f && carrierCombat.ReadThrowPreparation(out sequence, out quality);
+        }
+
+        private SwimmerIdentity previousFieldBlocker;
+        private int fieldBlockShot = -1;
+        private bool TryFieldBlock(Vector3 from, Vector3 current)
+        {
+            if (match == null || !match.IsPlaying || roster == null || LastReleaser == null ||
+                (current - from).sqrMagnitude < .00001f || Velocity.sqrMagnitude < 4f) return false;
+            SwimmerIdentity blocker = null;
+            Vector3 palm = default;
+            float first = 1f;
+            var shootingTeam = LastReleaser.Identity.Team;
+            foreach (var player in roster.FieldPlayers)
+            {
+                if (player.Team == shootingTeam || !player.EligibleForPlay ||
+                    player == previousFieldBlocker && fieldBlockShot == ShotSequence ||
+                    (player.Motor.Position - current).sqrMagnitude > 3f) continue;
+                var visual = player.Interaction.Visual;
+                if (visual == null || !visual.TryReadFieldPalm(out Vector3 at, out _) ||
+                    !GoalkeeperPositioning.SweptContact(from, current, at, at, Radius + .04f, out float fraction) ||
+                    fraction >= first) continue;
+                blocker = player;
+                palm = at;
+                first = fraction;
+            }
+            if (blocker == null) return false;
+            Vector3 contact = Vector3.Lerp(from, current, first);
+            if (!InPlay(contact) || TryGetFieldExit(from, contact, out _)) return false;
+            foreach (var goal in goalMouths)
+                if (goal != null && goal.TryGetCrossing(from, contact, Radius, out _)) return false;
+            Vector3 incoming = Velocity;
+            Vector3 normal = (contact - palm).normalized;
+            if (Vector3.Dot(normal, incoming) >= -.1f) return false;
+            Vector3 outgoing = Vector3.Reflect(incoming, normal) * .56f;
+            NotePlayerContact(blocker, true);
+            RestoreOwnerCollision();
+            BeginFlight(contact, outgoing);
+            NoteMotionOrigin(contact);
+            collectAfter = Time.time + .15f;
+            fieldBlockShot = ShotSequence;
+            previousFieldBlocker = blocker;
+            Contact?.Invoke(new BallImpactEvent(BallImpactKind.Save, contact, incoming, outgoing));
+            return true;
         }
 
         internal float GetGatherProgress(out Vector3 point, out Vector3 incoming)

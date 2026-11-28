@@ -159,6 +159,13 @@ namespace ToduStudios.WaterPolo
                 (desired.sqrMagnitude > .001f ? desired.normalized : Team(player.Team).AttackDirection) * standOff;
         }
 
+        internal bool TryContactChallenge(SwimmerIdentity offender, SwimmerIdentity carrier, Vector3 contact)
+        {
+            if (ball.Owner != carrier.Interaction || !pool.ContainsPartOfBall(contact, 0f) ||
+                !pool.ContainsPartOfBall(offender.Motor.Position, 0f)) return false;
+            return ReportContact(offender, carrier, IllegalContact.Push);
+        }
+
         /// <summary>A real close-contact command is required. Failed/out-of-range steals alone never award fouls.</summary>
         public bool ReportContact(SwimmerIdentity offender, SwimmerIdentity victim, IllegalContact contact)
         {

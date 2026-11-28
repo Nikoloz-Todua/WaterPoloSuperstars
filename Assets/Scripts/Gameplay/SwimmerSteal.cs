@@ -34,6 +34,14 @@ namespace ToduStudios.WaterPolo
         private void OnDisable() { if (match != null) match.Changed -= ResetAttempt; }
         private void ResetAttempt() { NextAttemptAt = 0f; LastResult = StealResult.Unavailable; }
 
+        internal StealResult ResolveReachedBall(Vector3 palm)
+        {
+            if (!CanAttempt) return LastResult = StealResult.Cooldown;
+            NextAttemptAt = Time.time + cooldown;
+            return LastResult = identity.Interaction.Ball.TryReachedSteal(identity.Interaction, palm,
+                acquisitionProtection, minimumExposure);
+        }
+
         public StealResult TrySteal()
         {
             if (!isActiveAndEnabled || identity == null || !identity.EligibleForPlay || !identity.Motor.enabled || !match.IsPlaying || selection.InputLocked)

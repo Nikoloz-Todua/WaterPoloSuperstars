@@ -12,6 +12,7 @@ namespace ToduStudios.WaterPolo
         [SerializeField, Min(0.1f)] private float maximumShotSpeed = 22f;
         private SwimmerBallInteraction interaction;
         private SwimmerIdentity identity;
+        private SwimmerCombatActions combat;
         private float startedAt;
         private ShotType selectedShot;
         private object chargeSource;
@@ -25,6 +26,7 @@ namespace ToduStudios.WaterPolo
         {
             interaction = GetComponent<SwimmerBallInteraction>();
             identity = GetComponent<SwimmerIdentity>();
+            combat = GetComponent<SwimmerCombatActions>();
         }
         private void OnEnable() { if (interaction.Ball != null) interaction.Ball.PossessionChanged += OnPossessionChanged; }
         public bool BeginCharge() => BeginCharge(ShotType.Normal);
@@ -35,6 +37,7 @@ namespace ToduStudios.WaterPolo
             startedAt = Time.time;chargeSource=source;
             selectedShot=shot;
             IsCharging = true;
+            combat?.BeginShotCharge();
             return true;
         }
         public bool ReleaseCharge()=>ReleaseCharge(null);

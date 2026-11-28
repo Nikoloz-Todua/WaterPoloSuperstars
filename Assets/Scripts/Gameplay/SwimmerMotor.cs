@@ -43,6 +43,7 @@ namespace ToduStudios.WaterPolo
         private SwimmerStamina stamina;
         private SwimmerIdentity identity;
         private SwimmerBallInteraction interaction;
+        private SwimmerCombatActions combat;
         private PrototypeRoster contactRoster;
         private bool directionalInput;
         private float angularSpeed;
@@ -163,6 +164,7 @@ namespace ToduStudios.WaterPolo
             stamina = GetComponent<SwimmerStamina>();
             identity = GetComponent<SwimmerIdentity>();
             interaction = GetComponent<SwimmerBallInteraction>();
+            combat = GetComponent<SwimmerCombatActions>();
             body.isKinematic = true;
             body.useGravity = false;
             body.interpolation = RigidbodyInterpolation.Interpolate;
@@ -199,6 +201,8 @@ namespace ToduStudios.WaterPolo
                 moveInput = Vector2.zero; velocity = Vector3.zero; if(stamina!=null)stamina.StopSprint();
             }
             float step = Time.fixedDeltaTime;
+            bool fakeCarry = combat != null && combat.HoldingUp;
+            if (fakeCarry) stamina?.RequestSprint(false);
             if(stamina!=null)stamina.Simulate(moveInput.sqrMagnitude>0.01f,step);
             Vector3 input = new Vector3(moveInput.x, 0f, moveInput.y);
             bool live = interaction != null && interaction.Ball != null && interaction.Ball.Match != null &&
@@ -229,13 +233,13 @@ namespace ToduStudios.WaterPolo
             bool protectedCarry = live && UsesProtectedCarry;
             bool moving = input.sqrMagnitude > .035f;
             float alignment = moving ? Vector3.Dot(input.normalized, forward) : 1f;
-            CanLeadBall = live && !IsRetreating && !explicitFacing && !throwing && moving && alignment >= .86f;
+            CanLeadBall = live && !fakeCarry && !IsRetreating && !explicitFacing && !throwing && moving && alignment >= .86f;
             BreaksBallLeading = explicitFacing || moving && alignment < .72f;
             float speed = MaxSpeed * (IsRetreating ? (sprinting ? .80f : retreatSpeedFraction) : 1f);
             if (protectedCarry)
             {
                 bool turning = aimDirection.sqrMagnitude > .5f && Vector3.Dot(forward, aimDirection) < .9986f;
-                if (moving || turning || throwing) keepRaisedUntil = Time.time + .13f;
+                if (moving || turning || throwing || fakeCarry) keepRaisedUntil = Time.time + .13f;
                 bool raised = Time.time < keepRaisedUntil || velocity.sqrMagnitude > .09f;
                 ProtectedCarry = Mathf.MoveTowards(ProtectedCarry, raised ? 1f : 0f, step * (raised ? 7f : 4.5f));
                 if (!interaction.Ball.IsDribbling)

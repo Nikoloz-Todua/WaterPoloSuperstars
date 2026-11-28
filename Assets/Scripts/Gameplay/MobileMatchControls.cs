@@ -17,6 +17,7 @@ namespace ToduStudios.WaterPolo
         [SerializeField] private VirtualSwimJoystick joystick;
         [SerializeField] private GameplayActionButton[] buttons;
         [SerializeField] private TMP_Text restartInstruction;
+        [SerializeField] private TMP_Text defenseSetting, shotSetting;
         [SerializeField] private bool refinedLayout;
         private SwimmerIdentity observed;
         private ShotCharge charge,heldCharge;
@@ -24,9 +25,12 @@ namespace ToduStudios.WaterPolo
         private LobPassing lob;
         private SwimmerSteal steal;
         private SwimmerStamina stamina;
+        private SwimmerCombatActions combat;
         private bool passAim;
         public ShotType ShotMode {get;private set;}
         public bool SprintHeld {get;private set;}
+        public bool Contextual => interfaceVersion >= 2;
+        public bool Attacking => (ball.Owner != null ? ball.Owner.Identity.Team : match.ShotClock.PossessionTeam) == selection.HumanTeam;
         private bool Usable=>!match.IsPaused && !menus.Visible && !selection.InputLocked && observed!=null && observed==selection.ActivePlayer && observed.EligibleForPlay;
         public bool CanMove => Usable && (match.CanSwim || match.Phase == MatchPhase.PenaltyReady ||
             match.Rules.OrdinaryFreeThrow && match.Rules.CanMove(observed));
@@ -59,11 +63,30 @@ namespace ToduStudios.WaterPolo
             if(observed!=selection.ActivePlayer)
             {
                 ResetInputs();observed=selection.ActivePlayer;
-                if(observed!=null){charge=observed.GetComponent<ShotCharge>();passing=observed.GetComponent<SwimmerPassing>();lob=observed.GetComponent<LobPassing>();steal=observed.GetComponent<SwimmerSteal>();stamina=observed.GetComponent<SwimmerStamina>();}
+                if(observed!=null){charge=observed.GetComponent<ShotCharge>();passing=observed.GetComponent<SwimmerPassing>();lob=observed.GetComponent<LobPassing>();steal=observed.GetComponent<SwimmerSteal>();stamina=observed.GetComponent<SwimmerStamina>();combat=observed.GetComponent<SwimmerCombatActions>();}
             }
             bool visible=!match.IsPreMatchPresentation && !match.GoalPresentationActive && !menus.Visible && !match.IsPaused && match.Phase!=MatchPhase.PreMatch && match.Phase!=MatchPhase.FullTime;
             if(gameplayRoot.activeSelf!=visible)gameplayRoot.SetActive(visible);
             if(!CanMove)joystick.ResetInput();
+            if (Contextual)
+            {
+                if (menus.Page == MatchMenuPage.Controls)
+                {
+                    defenseSetting.text = humanTeam.DefenseMode == DefenseStrategy.Press ? "DEFENSE: PRESS" : "DEFENSE: ZONE";
+                    shotSetting.text = ShotMode == ShotType.Normal ? "TOUCH SHOT: NORMAL" :
+                        ShotMode == ShotType.Skip ? "TOUCH SHOT: SKIP" : "TOUCH SHOT: HIGH";
+                }
+                bool attackingContext = Attacking;
+                bool penalty = match.Rules.IsPenalty;
+                bool sprint = match.IsPeriodSprint;
+                UpdateSlot(0, attackingContext ? MobileMatchAction.Shoot : MobileMatchAction.Foul,
+                    !sprint && (!penalty || match.Rules.Taker?.Team == selection.HumanTeam));
+                UpdateSlot(1, attackingContext ? MobileMatchAction.Pass : MobileMatchAction.Steal, !sprint && !penalty);
+                UpdateSlot(2, attackingContext ? MobileMatchAction.Fake : MobileMatchAction.Block, !sprint && !penalty);
+                UpdateSlot(3, MobileMatchAction.Sprint, !penalty);
+                if (restartInstruction.text.Length != 0) restartInstruction.text = "";
+                return;
+            }
             bool centre=match.IsCentreRestart;
             bool hasBall=observed!=null && observed.Interaction.HasBall;
             bool attacking=hasBall || match.ShotClock.PossessionTeam==selection.HumanTeam;
@@ -89,6 +112,24 @@ namespace ToduStudios.WaterPolo
             if(refinedLayout)instruction=""; // The unified event banner owns all set-piece instructions.
             if(restartInstruction.text!=instruction)restartInstruction.text=instruction;
         }
+        private void UpdateSlot(int index, MobileMatchAction action, bool visible)
+        {
+            var button = buttons[index];
+            if (button.gameObject.activeSelf != visible) button.gameObject.SetActive(visible);
+            button.SetAction(action);
+            button.SetAvailable(visible && CanUse(action));
+        }
+
+        public void ToggleDefenseSetting() => humanTeam.SetDefense(humanTeam.DefenseMode == DefenseStrategy.Press
+            ? DefenseStrategy.Zone : DefenseStrategy.Press);
+        public void CycleShotMode() => ShotMode = ShotMode == ShotType.Normal ? ShotType.Skip :
+            ShotMode == ShotType.Skip ? ShotType.High : ShotType.Normal;
+
+        internal void TapJoystick()
+        {
+            if (Contextual && CanUse(MobileMatchAction.Switch)) selection.SelectNext();
+        }
+
         public bool CanUse(MobileMatchAction action)
         {
             if(!Usable)return false;
@@ -100,7 +141,14 @@ namespace ToduStudios.WaterPolo
             if(match.IsSprintRace)return action==MobileMatchAction.Sprint&&stamina!=null&&stamina.SprintAllowed || action==MobileMatchAction.Collect&&ball.CanCollect;
             if(!match.IsPlaying)return false;
             if(action==MobileMatchAction.Sprint)return stamina!=null && stamina.SprintAllowed;
-            if(action==MobileMatchAction.Steal)return !hasBall && ball.Owner!=null && ball.Owner.GetComponent<SwimmerIdentity>().Team!=selection.HumanTeam;
+            if (Contextual)
+            {
+                if (action == MobileMatchAction.Fake) return combat != null && combat.CanFake;
+                if (action == MobileMatchAction.Block) return !Attacking && combat != null && combat.CanBlock;
+                if (action == MobileMatchAction.Foul || action == MobileMatchAction.Steal)
+                    return !Attacking && combat != null && combat.CanChallenge;
+            }
+            if(action==MobileMatchAction.Steal)return !hasBall && ball.Owner!=null && ball.Owner.Identity.Team!=selection.HumanTeam;
             if(action==MobileMatchAction.Collect)return ball.CanCollect;
             return true;
         }
@@ -120,16 +168,21 @@ namespace ToduStudios.WaterPolo
                 case MobileMatchAction.Pass:return ReleasePass(false);
                 case MobileMatchAction.Lob:charge.CancelCharge();return lob.TryPass();
                 case MobileMatchAction.Switch:selection.SelectNext();return true;
-                case MobileMatchAction.Steal:steal.TrySteal();return true;
+                case MobileMatchAction.Steal:if (Contextual) return combat.BeginChallenge(false);steal.TrySteal();return true;
+                case MobileMatchAction.Foul:return combat.BeginChallenge(true);
+                case MobileMatchAction.Fake:return combat.BeginFake(this);
+                case MobileMatchAction.Block:return combat.BeginBlock(this);
                 case MobileMatchAction.Collect:return observed.Interaction.TryCollect();
                 case MobileMatchAction.Strategy:humanTeam.ToggleDefense();return true;
-                case MobileMatchAction.ShotMode:ShotMode=ShotMode==ShotType.Normal?ShotType.Skip:ShotMode==ShotType.Skip?ShotType.High:ShotType.Normal;return true;
+                case MobileMatchAction.ShotMode:CycleShotMode();return true;
                 default:return false;
             }
         }
         public void End(MobileMatchAction action,bool cancel)
         {
             if(action==MobileMatchAction.Sprint)SprintHeld=false;
+            if(action==MobileMatchAction.Fake)combat?.EndFake(this,cancel);
+            if(action==MobileMatchAction.Block)combat?.EndBlock(this,cancel);
             if(action!=MobileMatchAction.Shoot || heldCharge==null)return;
             var pending=heldCharge;heldCharge=null;
             if(cancel || !CanUse(action))pending.CancelCharge();else pending.ReleaseCharge(this);

@@ -39,6 +39,11 @@ namespace ToduStudios.WaterPolo
         private Vector3 blockLook;
         private float blockStarts, blockEnds, blockRecovers;
         private int blockChecked = -1, lastBlockShot = -1;
+        private int lastPump = -1;
+        private SwimmerIdentity lastPumpShooter, interceptingPlayer;
+        private Vector3 interceptPosition;
+        private float nextInterceptSample;
+        private int interceptionMotion = -1;
         private float nextDefenseChoice;
         private SwimmerIdentity[] marks, previousMarks;
         private bool[] usedThreats;
@@ -112,7 +117,8 @@ namespace ToduStudios.WaterPolo
         }
         public void ResetDecisions() { nextAssignment = nextPass = nextDefenseChoice = 0f; carryLane=0; presser = loosePursuer = null; assignedOwner = null;
             supportOwner = null; nextSupportSample = 0f;
-            blockingPlayer = null; blockChecked = lastBlockShot = -1; }
+            blockingPlayer = null; blockChecked = lastBlockShot = -1;
+            lastPumpShooter = interceptingPlayer = null; lastPump = interceptionMotion = -1; nextInterceptSample = 0f; }
         public void SetGoals(GoalMouth attack,GoalMouth defend)
         { attackingGoal=attack;defendedGoal=defend;ResetDecisions(); }
         private void OnEnable() { if (match != null) { match.Changed += ResetDecisions; match.NewMatch += ClearHistory; } if(ball!=null)ball.PossessionChanged+=ObserveRecovery; }
@@ -320,20 +326,31 @@ namespace ToduStudios.WaterPolo
             {
                 Vector3 center = mark.Motor.Position;
                 Vector3 towardGoal = Planar(defendedGoal.transform.position - center).normalized;
-                Vector3 towardBall = Planar(carrier.Motor.Position - center).normalized;
-                Vector3 shade = Vector3.ProjectOnPlane(towardBall, towardGoal);
-                return Clamp(center + towardGoal * .98f + shade * (defenseStrategy == DefenseStrategy.Zone ? .44f : .26f));
+                if (carrier == mark)
+                    return Clamp(center + towardGoal * pressureDistance);
+                Vector3 entry = Planar(carrier.Motor.Position - center);
+                Vector3 towardBall = entry.normalized;
+                Vector3 across = Vector3.Cross(Vector3.up, towardGoal);
+                float side = Vector3.Dot(towardBall, across);
+                float front = defenseStrategy == DefenseStrategy.Press
+                    ? Mathf.InverseLerp(.28f, .88f, Mathf.Abs(side)) * Mathf.InverseLerp(1.8f, 4.8f, entry.magnitude)
+                    : 0f;
+                Vector3 leverage = towardGoal * Mathf.Lerp(1.02f, .27f, front) + across * side * Mathf.Lerp(.47f, 1.12f, front);
+                Vector3 lead = Vector3.ClampMagnitude(Planar(mark.Motor.Velocity) * .23f, .42f);
+                return Clamp(center + lead + leverage);
             }
             if (carrier.IsFieldPlayer && Presser == player) return Clamp(SwimmerTactics.Defend(carrier.Motor.Position, defendedGoal.transform.position, pressureDistance));
             if(defenseStrategy==DefenseStrategy.Zone)
             {
                 Vector3 station=TeamPoint(Layout(player.FieldPosition).zone+ExtraRoleOffset(player));
-                Vector3 lane=mark!=null?Vector3.Lerp(mark.Motor.Position,carrier.Motor.Position,0.25f):carrier.Motor.Position;
+                Vector3 lane=mark!=null?Vector3.Lerp(mark.Motor.Position,carrier.Motor.Position,0.30f):carrier.Motor.Position;
                 if(FieldAdvantage<0)station=Vector3.Lerp(station,defendedGoal.transform.position,0.15f);
                 return Clamp(station+Vector3.ClampMagnitude(Planar(lane-station),3f)*0.4f);
             }
             Vector3 threat = mark != null ? mark.Motor.Position : carrier.Motor.Position + Vector3.Cross(Vector3.up, AttackDirection) * (Slot(player) % 2 == 0 ? -3f : 3f);
             Vector3 goalSide=SwimmerTactics.Defend(threat,defendedGoal.transform.position,1.2f);
+            if (mark != null)
+                goalSide += Vector3.ClampMagnitude(Planar(carrier.Motor.Position - threat) * .12f, .65f);
             float shapeWeight=FieldAdvantage<0?0.5f:0.12f;
             return Clamp(Vector3.Lerp(goalSide,TeamPoint(Layout(player.FieldPosition).zone+ExtraRoleOffset(player)),shapeWeight));
         }
@@ -356,19 +373,29 @@ namespace ToduStudios.WaterPolo
         {
             if (blockChecked == Time.frameCount) return;
             blockChecked = Time.frameCount;
-            if (!match.IsPlaying || (blockingPlayer != null && Time.time < blockRecovers) ||
-                !ball.TryReadShotThreat(out var source, out Vector3 origin, out Vector3 direction, out int shot) ||
-                shot == lastBlockShot)
-                return;
-
-            var shooter = source.GetComponent<SwimmerIdentity>();
+            if (!match.IsPlaying || (blockingPlayer != null && Time.time < blockRecovers)) return;
+            bool releasedOrPreparing = ball.TryReadShotThreat(out var source, out Vector3 origin, out Vector3 direction, out int shot);
+            SwimmerIdentity shooter;
+            float quality = 1f;
+            int pump = -1;
+            if (releasedOrPreparing)
+            {
+                if (shot == lastBlockShot) return;
+                shooter = source.Identity;
+            }
+            else
+            {
+                if (!ball.TryReadVisiblePump(out shooter, out origin, out direction, out pump, out quality) ||
+                    shooter == lastPumpShooter && pump == lastPump) return;
+                if (quality < .53f) return;
+            }
             Vector3 lane = Planar(direction).normalized;
             if (shooter == null || shooter.Team == team ||
                 Vector3.Dot(lane, Planar(defendedGoal.transform.position - origin).normalized) < .74f) return;
             float best = float.PositiveInfinity;
             foreach (var player in roster.FieldPlayers)
             {
-                if (!Eligible(player) || player.Team != team ||
+                if (!Eligible(player) || player.Team != team || match.Selection.ActivePlayer == player ||
                     (player != Presser && MarkFor(player) != shooter && ball.Owner != null)) continue;
                 Vector3 delta = Planar(player.Motor.Position - origin);
                 float distance = delta.magnitude;
@@ -377,16 +404,53 @@ namespace ToduStudios.WaterPolo
                     Vector3.Dot(player.Motor.Facing, -delta.normalized) < .25f) continue;
                 float offset = (delta - lane * forward).magnitude;
                 float cost = offset + distance * .15f;
-                if (offset > .67f || cost >= best) continue;
+                if (offset > .67f || cost >= best || !releasedOrPreparing &&
+                    quality * Mathf.InverseLerp(5.2f, 1.15f, distance) < (automaticDefense ? .64f : .53f)) continue;
                 best = cost;
                 blockingPlayer = player;
-                blockLook = origin + lane * Mathf.Max(0f, forward - .48f) + Vector3.up * .25f;
+                blockLook = origin + direction.normalized * Mathf.Max(0f, forward - .48f);
             }
             if (float.IsPositiveInfinity(best)) return;
-            lastBlockShot = shot;
-            blockStarts = Time.time + blockReaction;
-            blockEnds = blockStarts + blockCommitment;
+            if (releasedOrPreparing) lastBlockShot = shot;
+            else { lastPumpShooter = shooter; lastPump = pump; }
+            blockStarts = Time.time + blockReaction * (releasedOrPreparing ? 1f : 1.35f);
+            blockEnds = blockStarts + blockCommitment * (releasedOrPreparing ? 1f : .78f);
             blockRecovers = blockEnds + blockRecovery;
+        }
+
+        internal bool TryIntercept(SwimmerIdentity player, out Vector3 position)
+        {
+            position = default;
+            if (ball.Owner != null || !ball.IsAirborne || ball.Delivery == PassDelivery.Wet ||
+                (ball.ReleaseKind != BallReleaseKind.Pass && ball.ReleaseKind != BallReleaseKind.Lob) ||
+                ball.LastReleaser == null || ball.LastReleaser.Identity.Team == team) return false;
+            if (Time.time >= nextInterceptSample || interceptionMotion != ball.MotionRevision)
+            {
+                interceptionMotion = ball.MotionRevision;
+                nextInterceptSample = Time.time + .095f;
+                interceptingPlayer = null;
+                float best = float.PositiveInfinity;
+                Vector3 incoming = Planar(ball.Velocity).normalized;
+                for (int step = 1; step <= 3; step++)
+                {
+                    float seconds = .13f * step;
+                    Vector3 lane = ball.PredictPosition(seconds);
+                    if (lane.y < ball.SurfaceHeight + .12f || lane.y > ball.SurfaceHeight + .90f) continue;
+                    Vector3 station = lane + incoming * .44f - Vector3.Cross(incoming, Vector3.up) * .19f;
+                    foreach (var defender in roster.FieldPlayers)
+                    {
+                        if (defender.Team != team || !Eligible(defender) || defender == match.Selection.ActivePlayer) continue;
+                        float gap = Planar(station - defender.Motor.Position).magnitude;
+                        float arrival = gap / Mathf.Max(.1f, defender.Motor.MaxSpeed * .62f);
+                        if (arrival > seconds - .055f || arrival + seconds * .35f >= best) continue;
+                        best = arrival + seconds * .35f;
+                        interceptingPlayer = defender;
+                        interceptPosition = Clamp(station);
+                    }
+                }
+            }
+            position = interceptPosition;
+            return interceptingPlayer == player;
         }
         public float Pressure(Vector3 position)
         {

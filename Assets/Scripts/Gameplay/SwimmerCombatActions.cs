@@ -1,0 +1,300 @@
+using UnityEngine;
+
+namespace ToduStudios.WaterPolo
+{
+    internal readonly struct PumpPose
+    {
+        internal readonly float Load, Lateral;
+        internal PumpPose(float load, float lateral) { Load = load; Lateral = lateral; }
+        internal float Lift => Load * (.086f + .064f * Lateral);
+    }
+
+    /// <summary>Bounded human actions. BallController and MatchRules resolve contacts.</summary>
+    [DisallowMultipleComponent, RequireComponent(typeof(SwimmerIdentity))]
+    public sealed class SwimmerCombatActions : MonoBehaviour
+    {
+        private SwimmerIdentity athlete;
+        private BallController ball;
+        private PrototypeMatch match;
+        private PlayerSelection selection;
+        private SwimmerStamina stamina;
+        private SwimmerSteal steal;
+        private object fakeInput, blockInput;
+        private float fakeAt = -1f, settleAt = -1f, chargeBlendUntil;
+        private float lastCycleAt = -100f, settleLateral;
+        private float blockAt, blockUntil, nextBlock, challengeAt = -100f, nextChallenge;
+        private bool pushing, challengeResolved;
+        private int pumpSequence, repeatCount, currentCycle;
+        private PumpPose chargeSeed, entryPose;
+        private SwimmerIdentity challenged;
+        private Vector3 blockPoint;
+        private const float LiftSeconds = .20f;
+        private const float CycleSeconds = .62f;
+        private const float SettleSeconds = .24f;
+        private const float ChargeBlend = .22f;
+        private const float BlockRecovery = .23f;
+        private float Now => match.PresentationTime;
+        private bool Live => match != null && match.IsPlaying && !match.AwaitingOpeningPossession &&
+            athlete.EligibleForPlay && athlete.Motor.isActiveAndEnabled;
+        private bool Human => Live && !selection.InputLocked && selection.ActivePlayer == athlete;
+        private bool Defending => !athlete.Interaction.HasBall && match.ShotClock.PossessionTeam != athlete.Team &&
+            (ball.Owner == null || ball.Owner.Identity.Team != athlete.Team);
+        public bool CanFake => Human && athlete.Interaction.HasBall && ball.ProfessionalThrows &&
+            athlete.Interaction.Visual != null && athlete.Interaction.Visual.SupportsEvaluatedGrip && !ball.HasPendingThrow;
+        public bool CanBlock => Human && athlete.IsFieldPlayer && Defending;
+        public bool CanChallenge => Human && athlete.IsFieldPlayer && Opponent != null && Defending;
+        private SwimmerIdentity Opponent => ball.Owner != null && ball.Owner.Identity.Team != athlete.Team
+            ? ball.Owner.Identity : null;
+        internal bool HoldingUp => CanFake && fakeAt >= 0f && (settleAt < 0f || Now < settleAt + SettleSeconds);
+        private bool Charging => chargeBlendUntil > 0f;
+        private ShotCharge charge;
+
+        private void Awake()
+        {
+            athlete = GetComponent<SwimmerIdentity>();
+            ball = athlete.Interaction.Ball;
+            match = ball.Match;
+            selection = match.Selection;
+            stamina = GetComponent<SwimmerStamina>();
+            steal = GetComponent<SwimmerSteal>();
+            charge = GetComponent<ShotCharge>();
+        }
+
+        private void OnEnable()
+        {
+            match.Changed += ResetActions;
+            match.PauseChanged += Pause;
+            ball.PossessionChanged += OnPossessionChanged;
+        }
+        private void OnDisable()
+        {
+            match.Changed -= ResetActions;
+            match.PauseChanged -= Pause;
+            ball.PossessionChanged -= OnPossessionChanged;
+            ResetActions();
+        }
+        private void OnPossessionChanged(SwimmerBallInteraction previous, SwimmerBallInteraction next)
+        {
+            if (previous == athlete.Interaction && next != previous) ClearFake();
+        }
+        private void Pause(bool paused) { if (paused) ResetActions(); }
+        private void OnApplicationFocus(bool focused) { if (!focused) ResetActions(); }
+        private void OnApplicationPause(bool paused) { if (paused) ResetActions(); }
+        private void ResetActions()
+        {
+            ClearFake();
+            blockInput = null;
+            blockUntil = nextBlock = 0f;
+            challenged = null;
+            nextChallenge = 0f;
+        }
+
+        public bool BeginFake(object source)
+        {
+            if (!CanFake || charge.IsCharging || fakeInput != null) return false;
+            entryPose = Pump;
+            fakeInput = source;
+            fakeAt = Now;
+            settleAt = -1f;
+            currentCycle = 0;
+            AdvanceFakeCue();
+            return true;
+        }
+
+        public void EndFake(object source, bool cancel = false)
+        {
+            if (!ReferenceEquals(fakeInput, source)) return;
+            fakeInput = null;
+            if (cancel) ClearFake();
+            else if (Now - fakeAt < LiftSeconds)
+            {
+                // A tap finishes one outward-inward gesture, including the initial lift.
+                settleAt = fakeAt + LiftSeconds + CycleSeconds;
+                settleLateral = 0f;
+            }
+            else
+            {
+                settleLateral = Pump.Lateral;
+                settleAt = Now;
+            }
+        }
+
+        private void AdvanceFakeCue()
+        {
+            repeatCount = Now - lastCycleAt < 2.4f ? Mathf.Min(4, repeatCount + 1) : 0;
+            lastCycleAt = Now;
+            pumpSequence++;
+        }
+
+        private void ClearFake()
+        {
+            fakeInput = null;
+            fakeAt = settleAt = -1f;
+            chargeBlendUntil = 0f;
+        }
+
+        internal PumpPose Pump
+        {
+            get
+            {
+                if (!CanFake) return default;
+                if (Charging) return charge.IsCharging ? ChargePose() : default;
+                if (!HoldingUp) return default;
+                float age = Now - fakeAt;
+                if (settleAt >= 0f && Now >= settleAt)
+                {
+                    float settle = Ease((Now - settleAt) / SettleSeconds);
+                    return new PumpPose(1f - settle, settleLateral * (1f - settle));
+                }
+                if (age < LiftSeconds)
+                {
+                    float lift = Ease(age / LiftSeconds);
+                    return new PumpPose(Mathf.Lerp(entryPose.Load, 1f, lift), entryPose.Lateral * (1f - lift));
+                }
+                float phase = (age - LiftSeconds) / CycleSeconds;
+                return new PumpPose(1f, .5f - .5f * Mathf.Cos(Mathf.Repeat(phase, 1f) * 2f * Mathf.PI));
+            }
+        }
+
+        internal void BeginShotCharge()
+        {
+            chargeSeed = Pump;
+            if (chargeSeed.Load <= .01f) return;
+            fakeInput = null;
+            fakeAt = settleAt = -1f;
+            chargeBlendUntil = Now + ChargeBlend;
+        }
+
+        internal PumpPose TakeThrowSeed()
+        {
+            // ReleaseCharge clears its input lifetime before requesting the throw.
+            PumpPose pose = Charging ? ChargePose() : Pump;
+            ClearFake();
+            return pose;
+        }
+
+        private PumpPose ChargePose()
+        {
+            float blend = Ease(1f - (chargeBlendUntil - Now) / ChargeBlend);
+            return new PumpPose(Mathf.Lerp(chargeSeed.Load, 1f, blend), chargeSeed.Lateral * (1f - blend));
+        }
+
+        internal bool ReadThrowPreparation(out int sequence, out float strength)
+        {
+            sequence = pumpSequence;
+            strength = 0f;
+            if (!HoldingUp || settleAt >= 0f && Now >= settleAt) return false;
+            PumpPose pose = Pump;
+            strength = pose.Load * pose.Lateral * Mathf.Lerp(.70f, 1f, stamina != null ? stamina.Value : 1f) /
+                (1f + repeatCount * .40f);
+            return strength > .15f;
+        }
+
+        public bool BeginBlock(object source)
+        {
+            if (!CanBlock || blockInput != null || Now < nextBlock || (stamina != null && stamina.Value < .12f)) return false;
+            blockInput = source;
+            challenged = null;
+            blockAt = Now;
+            blockUntil = Now + 1.45f;
+            nextBlock = blockUntil + BlockRecovery;
+            blockPoint = ball.PlayPosition;
+            return true;
+        }
+
+        public void EndBlock(object source, bool cancel = false)
+        {
+            if (!ReferenceEquals(blockInput, source)) return;
+            blockInput = null;
+            blockUntil = cancel ? 0f : Mathf.Min(blockUntil, Now);
+            nextBlock = Now + BlockRecovery;
+        }
+
+        internal float BlockPose(out Vector3 point)
+        {
+            point = blockPoint;
+            if (!CanBlock || Now >= blockUntil + BlockRecovery || blockUntil <= 0f) return 0f;
+            return Ease((Now - blockAt) / .17f) * (1f - Ease((Now - blockUntil) / BlockRecovery));
+        }
+
+        public bool BeginChallenge(bool push) => BeginChallenge(push, false);
+
+        internal bool BeginChallenge(bool push, bool tactical)
+        {
+            if (tactical ? !Live || selection.ActivePlayer == athlete || Opponent == null : !CanChallenge) return false;
+            if (Now < nextChallenge || steal == null || !athlete.IsFieldPlayer) return false;
+            challenged = Opponent;
+            challengeAt = Now;
+            nextChallenge = Now + steal.Cooldown;
+            challengeResolved = false;
+            pushing = push;
+            return true;
+        }
+
+        internal float ReachPose(out Vector3 point)
+        {
+            point = default;
+            float t = Now - challengeAt;
+            if (!Live || challenged == null || t >= .38f) return 0f;
+            if (pushing)
+            {
+                Vector3 nearSide = PrototypeTeamTactics.Planar(athlete.Motor.Position - challenged.Motor.Position).normalized;
+                point = (challenged.Interaction.Visual != null ? challenged.Interaction.Visual.UpperTorso :
+                    challenged.Motor.Position + Vector3.up * .17f) + nearSide * .19f;
+            }
+            else point = ball.transform.position;
+            return Ease(t / .13f) * (1f - Ease(Mathf.InverseLerp(.24f, .38f, t)));
+        }
+
+        internal void ResolveReach(Vector3 palm, Vector3 point)
+        {
+            float elapsed = Now - challengeAt;
+            if (challengeResolved || challenged == null || ball.Owner != challenged.Interaction ||
+                elapsed < .09f || elapsed > .27f) return;
+            Vector3 delta = PrototypeTeamTactics.Planar(challenged.Motor.Position - athlete.Motor.Position);
+            if (delta.sqrMagnitude < .04f || Vector3.Dot(athlete.Motor.Facing, delta.normalized) < .34f) return;
+            if (pushing)
+            {
+                if (delta.sqrMagnitude > 1.18f * 1.18f || (palm - point).sqrMagnitude > .12f * .12f) return;
+                challengeResolved = true;
+                match.Rules.TryContactChallenge(athlete, challenged, palm);
+            }
+            else if ((palm - ball.transform.position).sqrMagnitude <= (ball.Radius + .035f) * (ball.Radius + .035f))
+            {
+                challengeResolved = true;
+                steal.ResolveReachedBall(palm);
+            }
+        }
+
+        private void Update()
+        {
+            if (!CanFake || Charging && !charge.IsCharging || fakeAt >= 0f && !HoldingUp)
+                ClearFake();
+            else if (fakeInput != null)
+            {
+                int cycle = Mathf.Max(0, Mathf.FloorToInt((Now - fakeAt - LiftSeconds) / CycleSeconds));
+                if (cycle > currentCycle)
+                {
+                    currentCycle = cycle;
+                    AdvanceFakeCue();
+                }
+            }
+
+            if (!Live || challenged != null && ball.Owner != challenged.Interaction || Now > challengeAt + .38f)
+                challenged = null;
+            if (!CanBlock)
+            {
+                blockInput = null;
+                blockUntil = 0f;
+            }
+            else if (Now < blockUntil)
+            {
+                Vector3 target = ball.Owner == null && ball.IsAirborne ? ball.PredictPosition(.08f) : ball.PlayPosition;
+                blockPoint = Vector3.Lerp(blockPoint, target, 1f - Mathf.Exp(-18f * Time.deltaTime));
+                stamina?.SpendBlockEffort(Time.deltaTime);
+            }
+        }
+
+        private static float Ease(float t) => Mathf.SmoothStep(0f, 1f, t);
+    }
+}
