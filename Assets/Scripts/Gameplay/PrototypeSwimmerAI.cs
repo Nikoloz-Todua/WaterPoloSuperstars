@@ -79,6 +79,16 @@ namespace ToduStudios.WaterPolo
             }
             if (!identity.EligibleForPlay || !match.IsPlaying || selection.InputLocked || !identity.Motor.enabled)
             { Behaviour = SwimmerAIBehaviour.Stopped; nextDecision = 0f; return; }
+            if (ball.TryCenterEntryApproach(identity, out Vector3 wetEntry))
+            {
+                Vector3 toEntry = PrototypeTeamTactics.Planar(wetEntry - identity.Motor.Position);
+                Vector3 push = Vector3.ClampMagnitude(toEntry * 2.15f, .95f);
+                identity.Motor.SetMoveInput(new Vector2(push.x, push.z));
+                identity.Motor.SetFacingDirection(toEntry);
+                stamina?.RequestSprint(toEntry.sqrMagnitude > .55f);
+                Behaviour = SwimmerAIBehaviour.PursueLooseBall;
+                return;
+            }
             bool intercepting = tacticalTeam.TryIntercept(identity, out Vector3 interception);
             if (ball.TryReadReception(identity, out _))
             {
@@ -109,6 +119,21 @@ namespace ToduStudios.WaterPolo
                 return;
             }
             if (identity.Interaction.HasBall && ball.HasPendingThrow) return;
+            if (!identity.Interaction.HasBall && ball.Owner != null && tacticalTeam.TryCenterMovement(identity, out Vector3 centerTarget, out Vector3 centerLook))
+            {
+                bool attack = tacticalTeam.Carrier.Team == identity.Team;
+                Behaviour = attack ? SwimmerAIBehaviour.Support : SwimmerAIBehaviour.Defend;
+                Vector3 toCenter = PrototypeTeamTactics.Planar(centerTarget - identity.Motor.Position);
+                bool driving = identity == tacticalTeam.CenterDriver && identity != tacticalTeam.SecondaryCenter;
+                float intent = driving ? .93f : .69f;
+                if (toCenter.sqrMagnitude < .026f) toCenter = Vector3.zero;
+                toCenter = Vector3.ClampMagnitude(toCenter * 1.8f, intent);
+                identity.Motor.SetFacingDirection(centerLook - identity.Motor.Position);
+                identity.Motor.SetMoveInput(new Vector2(toCenter.x,toCenter.z));
+                stamina?.RequestSprint(driving && toCenter.sqrMagnitude > .4f);
+                nextDecision = 0f;
+                return;
+            }
             awaitingRelease = BallReleaseKind.None;
             if (Time.time >= nextDecision || previousOwner != ball.Owner)
             {
@@ -127,7 +152,8 @@ namespace ToduStudios.WaterPolo
             if(stamina!=null)stamina.RequestSprint(false);
             if (Behaviour == SwimmerAIBehaviour.Pass || Behaviour == SwimmerAIBehaviour.Shoot)
             {
-                Vector3 point = decision.Receiver != null ? passing.AimPoint(decision.Receiver) : decision.Target;
+                Vector3 point = decision.Receiver != null && decision.Delivery != PassDelivery.Wet
+                    ? passing.AimPoint(decision.Receiver) : decision.Target;
                 Vector3 aim = PrototypeTeamTactics.Planar(point - identity.Motor.Position).normalized;
                 identity.Motor.SetMoveInput(Vector2.zero); identity.Motor.SetFacingDirection(aim);
                 if (Vector3.Dot(identity.Motor.Facing, aim) > 0.9995f && identity.Motor.Velocity.sqrMagnitude < 0.04f && identity.Interaction.HasBall)
@@ -139,7 +165,7 @@ namespace ToduStudios.WaterPolo
                     bool shooting = Behaviour == SwimmerAIBehaviour.Shoot;
                     awaitingRelease = shooting ? BallReleaseKind.Shot : BallReleaseKind.Pass;
                     bool accepted = shooting ? identity.Interaction.TryShoot(tacticalTeam.AIShotSpeed, shot, BallActionSource.TacticalAI) :
-                        passing.TryPassTo(decision.Receiver, BallActionSource.TacticalAI);
+                        passing.TryPassTo(decision.Receiver, decision.Delivery, BallActionSource.TacticalAI);
                     if (!accepted) awaitingRelease = BallReleaseKind.None;
                 }
                 return;

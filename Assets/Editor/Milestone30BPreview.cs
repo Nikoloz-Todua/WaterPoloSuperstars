@@ -13,7 +13,7 @@ using Object = UnityEngine.Object;
 namespace ToduStudios.WaterPolo.Editor
 {
     [InitializeOnLoad]
-    public static class Milestone30BPreview
+    public static partial class Milestone30BPreview
     {
         private const string Lab = "Tools/Water Polo/Test Lab/";
         private const string Pending = "WaterPolo.M30B.Preview";
@@ -28,7 +28,11 @@ namespace ToduStudios.WaterPolo.Editor
             SidelineFreedom, MouthFreedom, KeeperBehind, PartialLine, WideMiss, HighMiss, KeeperExit,
             PostRebound, GoalFlow, LateGoal, KeeperConceding, SidelineExit, DefenderExit,
             Pump, PumpKeeper, LeanShot, CatchShoot, ManualSteal, ProtectedSteal, ManualBlock, ContactChallenge,
-            CentreDefense, Interception, DefenderPump, ContextualControls
+            CentreDefense, Interception, DefenderPump, ContextualControls,
+            CenterPosition, CenterRear, CenterShade, CenterFront, CenterRegain, CenterWet, CenterStep, CenterBackhand,
+            CenterTurn, CenterDefWin, CenterOffensive, CenterExclusion, CenterPenalty, CenterLegal, CenterDisengage,
+            CenterPerimeter, CenterCirculate, CenterTarget, CenterOutlet, CenterDrive, CenterDouble, CenterSwitch,
+            CenterHelp, CenterRecovery
         }
         public static string Active30KFixture { get; private set; }
 
@@ -212,6 +216,7 @@ namespace ToduStudios.WaterPolo.Editor
             if (state != PlayModeStateChange.EnteredEditMode) return;
             SessionState.EraseInt(Pending);
             Active30KFixture = null;
+            Active30K2Fixture = null;
             Milestone12HubSetup.SetBootEntry();
         }
 
@@ -244,6 +249,11 @@ namespace ToduStudios.WaterPolo.Editor
             await Awaitable.NextFrameAsync();
             if (intro != null && intro.Active) intro.SkipAll();
             await WaitFor(() => match != null && match.IsPlaying && !match.AwaitingOpeningPossession, 25f);
+            if (scenario >= Scenario.CenterPosition)
+            {
+                await StageCenterLab(scenario, match, roster, ball, selection, camera);
+                return;
+            }
             if (scenario >= Scenario.Pump)
             {
                 await Stage30K(scenario, match, roster, ball, selection, camera);

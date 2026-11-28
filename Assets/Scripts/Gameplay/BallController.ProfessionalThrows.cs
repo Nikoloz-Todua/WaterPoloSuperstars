@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace ToduStudios.WaterPolo
 {
-    internal enum ThrowMotion { None, QuickShot, Shot, CompactPass, LongPass, Lob }
+    internal enum ThrowMotion { None, QuickShot, Shot, CompactPass, LongPass, Lob, CenterStepOut, CenterBackhand, CenterTurn }
 
     public sealed partial class BallController
     {
@@ -17,6 +17,10 @@ namespace ToduStudios.WaterPolo
         private float throwStart, throwDuration, gatherUntil;
         private float shotLean, passFacingDeadline;
         private PumpPose throwPump;
+        private SwimmerBallInteraction centerEntryReceiver, centerEntryAcquirer;
+        private float centerEntryAcquiredAt;
+        public Vector3? CenterEntryTarget { get; private set; }
+        public string LastCenterFinish { get; private set; }
         internal PumpPose ThrowPump => HasPendingThrow ? throwPump : default;
         private SwimmerMotor facingMotor;
         private bool AligningHumanPass => preparation.Kind == BallReleaseKind.Pass &&
@@ -34,10 +38,13 @@ namespace ToduStudios.WaterPolo
             public readonly float Power, FlightParameter, ReceiveWindow;
             public readonly SwimmerPassing Receiver;
             public readonly PassDelivery Delivery;
+            public readonly Vector3? CenterEntry;
+            public readonly ThrowMotion CenterFinish;
 
             public PendingThrow(BallReleaseKind kind, BallActionSource source, Vector3 direction, float power,
                 SwimmerPassing receiver = null, float flightParameter = 0f, float receiveWindow = 0f,
-                PassDelivery delivery = PassDelivery.Dry, ShotType shot = ShotType.Normal)
+                PassDelivery delivery = PassDelivery.Dry, ShotType shot = ShotType.Normal,
+                Vector3? centerEntry = null, ThrowMotion centerFinish = ThrowMotion.None)
             {
                 Kind = kind;
                 Source = source;
@@ -48,6 +55,8 @@ namespace ToduStudios.WaterPolo
                 ReceiveWindow = receiveWindow;
                 Delivery = delivery;
                 Shot = shot;
+                CenterEntry = centerEntry;
+                CenterFinish = centerFinish;
             }
         }
 
@@ -160,14 +169,18 @@ namespace ToduStudios.WaterPolo
             float yaw = Mathf.Abs(signedYaw);
             shotLean = Mathf.Clamp(signedYaw / 46f + Vector3.Dot(motor.Velocity,
                 Vector3.Cross(Vector3.up, motor.Facing)) * .18f, -1f, 1f);
-            if (action.Source == BallActionSource.HumanInput && !AligningHumanPass && yaw > 55f)
+            if (action.Source == BallActionSource.HumanInput && !AligningHumanPass && yaw > 55f && action.CenterFinish != ThrowMotion.CenterBackhand)
                 throwStart = Mathf.Max(throwStart, Time.time + (yaw - 48f) / 560f);
 
             switch (action.Kind)
             {
                 case BallReleaseKind.Shot:
-                    throwMotion = compact ? ThrowMotion.QuickShot : ThrowMotion.Shot;
-                    throwDuration = compact ? .14f : fromPump ? .19f : .23f;
+                    throwMotion = action.CenterFinish != ThrowMotion.None ? action.CenterFinish : compact ? ThrowMotion.QuickShot : ThrowMotion.Shot;
+                    throwDuration = action.CenterFinish switch
+                    {
+                        ThrowMotion.CenterStepOut => .145f, ThrowMotion.CenterBackhand => .18f,
+                        ThrowMotion.CenterTurn => .22f, _ => compact ? .14f : fromPump ? .19f : .23f
+                    };
                     break;
                 case BallReleaseKind.Lob:
                     throwMotion = ThrowMotion.Lob;
@@ -183,7 +196,8 @@ namespace ToduStudios.WaterPolo
         internal bool TryGetThrowFacing(SwimmerBallInteraction player, out Vector3 facing)
         {
             facing = poseDirection;
-            return HasPendingThrow && Owner == player && preparation.Source == BallActionSource.HumanInput;
+            return HasPendingThrow && Owner == player && preparation.Source == BallActionSource.HumanInput &&
+                throwMotion != ThrowMotion.CenterBackhand;
         }
 
         internal float ShotRise(SwimmerBallInteraction player, out float lean, out float phase)
@@ -193,9 +207,50 @@ namespace ToduStudios.WaterPolo
             phase = Mathf.Clamp01((Time.time - throwStart) / throwDuration);
             lean = shotLean;
             float effort = Mathf.InverseLerp(10f, 22f, preparation.Power);
-            float peak = throwMotion == ThrowMotion.QuickShot ? Mathf.Lerp(.19f, .32f, effort)
+            float peak = throwMotion is ThrowMotion.QuickShot or ThrowMotion.CenterStepOut or ThrowMotion.CenterBackhand ? Mathf.Lerp(.19f, .32f, effort)
                 : Mathf.Lerp(.32f, .60f, effort);
             return peak * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.08f, .87f, phase));
+        }
+
+        internal bool CenterShootingAction(SwimmerBallInteraction player) =>
+            Owner == player && preparation.Kind == BallReleaseKind.Shot &&
+            Time.time >= throwStart && Time.time < throwStart + throwDuration;
+
+        private ThrowMotion DecideCenterFinish(SwimmerBallInteraction player, ShotType shot, BallActionSource source, ref Vector3 aim)
+        {
+            if (shot != ShotType.Normal || match == null || !match.IsPlaying || !ProfessionalThrows) return ThrowMotion.None;
+            var actor = player.Identity;
+            var side = match.Team(actor.Team);
+            if (side == null || (actor.FieldPosition != FieldPositionRole.CentreForward &&
+                actor != side.SecondaryCenter && player != centerEntryAcquirer)) return ThrowMotion.None;
+            var frame = side.AttackingGoal.transform;
+            Vector3 from = actor.Motor.Position;
+            Vector3 local = frame.InverseTransformPoint(from);
+            if (local.z > -1.5f || local.z < -5.1f || Mathf.Abs(local.x) > 3.35f) return ThrowMotion.None;
+            Vector3 goalAim = PrototypeTeamTactics.Planar(frame.position - from).normalized;
+            float faced = Vector3.Dot(actor.Motor.RenderedFacing, goalAim);
+            bool aimed = Vector3.Dot(aim, goalAim) > .65f;
+            if (faced < -.59f && (aimed || source == BallActionSource.HumanInput && !actor.Motor.ExplicitControlAim &&
+                Vector3.Dot(aim, actor.Motor.RenderedFacing) > .93f))
+            {
+                if (!aimed) aim = goalAim;
+                return ThrowMotion.CenterBackhand;
+            }
+            if (!aimed) return ThrowMotion.None;
+            if (faced < .84f) return ThrowMotion.CenterTurn;
+            return player == centerEntryAcquirer && Time.time - centerEntryAcquiredAt < 2.2f
+                ? ThrowMotion.CenterStepOut : ThrowMotion.None;
+        }
+
+        internal bool TryCenterEntryApproach(SwimmerIdentity athlete, out Vector3 point)
+        {
+            point = default;
+            if (centerEntryReceiver == null || !CenterEntryTarget.HasValue || Owner != null || !Live ||
+                !Eligible(athlete.Interaction) || Time.time > receiveUntil) return false;
+            var receiver = centerEntryReceiver.Identity;
+            if (athlete != receiver && match.Team(athlete.Team)?.IsCenterMarker(athlete, receiver) != true) return false;
+            point = IsAirborne ? CenterEntryTarget.Value : PredictPosition(.10f);
+            return PrototypeTeamTactics.Planar(point - athlete.Motor.Position).sqrMagnitude < 7.8f;
         }
 
         internal ThrowMotion GetThrowMotion(out float phase, out Vector3 aim)
@@ -343,6 +398,7 @@ namespace ToduStudios.WaterPolo
                 switch (action.Kind)
                 {
                     case BallReleaseKind.Shot:
+                        LastCenterFinish = action.CenterFinish == ThrowMotion.None ? null : action.CenterFinish.ToString();
                         LaunchShot(player, action.Direction, action.Power, action.Shot, release, action.Source);
                         break;
                     case BallReleaseKind.Lob:
@@ -350,7 +406,7 @@ namespace ToduStudios.WaterPolo
                         break;
                     default:
                         LaunchDirectedPass(player, action.Direction, action.Power, action.Receiver, action.FlightParameter,
-                            action.ReceiveWindow, action.Delivery, release, action.Source);
+                            action.ReceiveWindow, action.Delivery, release, action.Source, action.CenterEntry);
                         break;
                 }
             }

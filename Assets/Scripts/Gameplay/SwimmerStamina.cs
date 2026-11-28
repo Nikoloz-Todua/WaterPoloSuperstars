@@ -22,6 +22,7 @@ namespace ToduStudios.WaterPolo
         public float AccelerationMultiplier => IsSprinting?sprintAccelerationMultiplier:1f;
         public void RequestSprint(bool value)=>requested=value;
         internal void SpendBlockEffort(float seconds) => Value = Mathf.Max(0f, Value - .24f * seconds);
+        internal void SpendCenterEffort(float seconds) => Value = Mathf.Max(0f, Value - .115f * seconds);
         public void StopSprint(){requested=false;IsSprinting=false;}
         public void ResetStamina(){Value=1f;exhausted=false;StopSprint();}
         private void OnEnable(){if(match!=null)match.NewMatch+=ResetStamina;}

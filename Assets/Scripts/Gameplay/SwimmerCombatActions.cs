@@ -24,6 +24,7 @@ namespace ToduStudios.WaterPolo
         private float lastCycleAt = -100f, settleLateral;
         private float blockAt, blockUntil, nextBlock, challengeAt = -100f, nextChallenge;
         private bool pushing, challengeResolved;
+        private IllegalContact? centerContactIntent;
         private int pumpSequence, repeatCount, currentCycle;
         private PumpPose chargeSeed, entryPose;
         private SwimmerIdentity challenged;
@@ -228,6 +229,19 @@ namespace ToduStudios.WaterPolo
             nextChallenge = Now + steal.Cooldown;
             challengeResolved = false;
             pushing = push;
+            centerContactIntent = null;
+            return true;
+        }
+
+        internal bool BeginCenterContact(SwimmerIdentity opponent, IllegalContact contact)
+        {
+            if (!Human || opponent == null || athlete.Interaction.HasBall || Now < nextChallenge) return false;
+            challenged = opponent;
+            challengeAt = Now;
+            nextChallenge = Now + 1.6f;
+            challengeResolved = false;
+            pushing = true;
+            centerContactIntent = contact;
             return true;
         }
 
@@ -239,8 +253,9 @@ namespace ToduStudios.WaterPolo
             if (pushing)
             {
                 Vector3 nearSide = PrototypeTeamTactics.Planar(athlete.Motor.Position - challenged.Motor.Position).normalized;
+                float surface = athlete.Motor.CenterContact.Opponent == challenged ? .24f : .19f;
                 point = (challenged.Interaction.Visual != null ? challenged.Interaction.Visual.UpperTorso :
-                    challenged.Motor.Position + Vector3.up * .17f) + nearSide * .19f;
+                    challenged.Motor.Position + Vector3.up * .17f) + nearSide * surface;
             }
             else point = ball.transform.position;
             return Ease(t / .13f) * (1f - Ease(Mathf.InverseLerp(.24f, .38f, t)));
@@ -249,15 +264,19 @@ namespace ToduStudios.WaterPolo
         internal void ResolveReach(Vector3 palm, Vector3 point)
         {
             float elapsed = Now - challengeAt;
-            if (challengeResolved || challenged == null || ball.Owner != challenged.Interaction ||
+            if (challengeResolved || challenged == null || (centerContactIntent.HasValue ?
+                !Human || athlete.Motor.CenterContact.Opponent != challenged : ball.Owner != challenged.Interaction) ||
                 elapsed < .09f || elapsed > .27f) return;
             Vector3 delta = PrototypeTeamTactics.Planar(challenged.Motor.Position - athlete.Motor.Position);
             if (delta.sqrMagnitude < .04f || Vector3.Dot(athlete.Motor.Facing, delta.normalized) < .34f) return;
             if (pushing)
             {
-                if (delta.sqrMagnitude > 1.18f * 1.18f || (palm - point).sqrMagnitude > .12f * .12f) return;
+                float pad = athlete.Motor.CenterContact.Opponent == challenged ? .145f : .12f;
+                if (delta.sqrMagnitude > 1.18f * 1.18f || (palm - point).sqrMagnitude > pad * pad) return;
                 challengeResolved = true;
-                match.Rules.TryContactChallenge(athlete, challenged, palm);
+                if (centerContactIntent.HasValue)
+                    match.Rules.ReportCenterContact(athlete, challenged, centerContactIntent.Value, palm);
+                else match.Rules.TryContactChallenge(athlete, challenged, palm);
             }
             else if ((palm - ball.transform.position).sqrMagnitude <= (ball.Radius + .035f) * (ball.Radius + .035f))
             {
@@ -280,7 +299,9 @@ namespace ToduStudios.WaterPolo
                 }
             }
 
-            if (!Live || challenged != null && ball.Owner != challenged.Interaction || Now > challengeAt + .38f)
+            if (!Live || challenged != null && (centerContactIntent.HasValue ?
+                    !Human || athlete.Motor.CenterContact.Opponent != challenged : ball.Owner != challenged.Interaction) ||
+                Now > challengeAt + .38f)
                 challenged = null;
             if (!CanBlock)
             {

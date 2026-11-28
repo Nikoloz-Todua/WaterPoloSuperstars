@@ -400,8 +400,32 @@ namespace ToduStudios.WaterPolo
             Changed?.Invoke();
         }
 
-        private PrototypeTeamTactics Team(PrototypeTeam team)
+        internal PrototypeTeamTactics Team(PrototypeTeam team)
         {foreach(var t in teams)if(t.Team==team)return t;return null;}
+
+        internal void UpdateCenterPlay(BallController playBall)
+        {
+            var active = playBall.Owner != null ? playBall.Owner.Identity : playBall.IntendedReceiver?.Identity;
+            var attack = IsPlaying && !AwaitingOpeningPossession && active != null ? Team(active.Team) : null;
+            foreach (var side in teams)
+            {
+                if (side == attack) side.UpdateCenterAttack();
+                else side.ClearCenterAttack();
+            }
+            foreach (var side in teams)
+            {
+                if (attack != null && side != attack) side.UpdateCenterDefense(attack);
+                else side.ClearCenterDefense();
+            }
+        }
+
+        internal CenterContact CenterContactFor(SwimmerIdentity player)
+        {
+            if (!IsPlaying) return default;
+            foreach (var side in teams)
+                if (side.ReadCenterContact(player, out CenterContact contact)) return contact;
+            return default;
+        }
 
         private void DriveGoalRecovery()
         {

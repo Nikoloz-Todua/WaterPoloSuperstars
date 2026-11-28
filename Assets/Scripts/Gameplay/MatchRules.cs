@@ -73,12 +73,15 @@ namespace ToduStudios.WaterPolo
         private SwimmerIdentity advantageOffender, advantageShooter;
         private float advantageDeadline;
         private int advantageShot;
+        private IllegalContact? advantageContact;
+        private SwimmerIdentity goalAreaCandidate;
+        private float goalAreaEnteredAt;
         internal bool ResolvePendingPenalty()
         {
             if (advantageShooter == null) return false;
             var shooter = advantageShooter;
             advantageShooter = null;
-            return Award(advantageOffender, shooter, shooter, true, false);
+            return Award(advantageOffender, shooter, shooter, true, false, contact: advantageContact);
         }
         public int PersonalFoulLimit => personalFoulLimit;
         public bool IsPenalty => penalty && IsRulePhase;
@@ -163,6 +166,8 @@ namespace ToduStudios.WaterPolo
         {
             if (ball.Owner != carrier.Interaction || !pool.ContainsPartOfBall(contact, 0f) ||
                 !pool.ContainsPartOfBall(offender.Motor.Position, 0f)) return false;
+            if (offender.Motor.CenterContact.Opponent == carrier)
+                return ReportCenterContact(offender, carrier, IllegalContact.Push, contact);
             return ReportContact(offender, carrier, IllegalContact.Push);
         }
 
@@ -185,6 +190,7 @@ namespace ToduStudios.WaterPolo
                 advantageShooter = victim;
                 advantageShot = ball.ShotSequence;
                 advantageDeadline = match.PresentationTime + 1.25f;
+                advantageContact = contact;
                 return true;
             }
             bool exclusion = misconduct || (contact == IllegalContact.Hold && carrier != victim);
@@ -284,12 +290,52 @@ namespace ToduStudios.WaterPolo
         public bool TryHold(SwimmerIdentity offender)
         {
             if (!match.IsPlaying || Time.time < nextHold || offender == null || !offender.EligibleForPlay) return false;
+            SwimmerIdentity paired = offender.Motor.CenterContact.Opponent;
+            if (paired != null && offender.TryGetComponent<SwimmerCombatActions>(out var combat))
+                return combat.BeginCenterContact(paired, match.ShotClock.PossessionTeam == offender.Team ? IllegalContact.Push : IllegalContact.Hold);
             SwimmerIdentity nearest = null; float distance = 1.96f;
             foreach (var p in roster.Members)
             { if (p.Team == offender.Team || !p.EligibleForPlay) continue; float d = (p.Motor.Position - offender.Motor.Position).sqrMagnitude; if (d < distance) { nearest = p; distance = d; } }
             if (nearest == null) return false;
             nextHold = Time.time + 1.6f;
             return ReportContact(offender, nearest, IllegalContact.Hold);
+        }
+
+        internal bool ReportCenterContact(SwimmerIdentity offender, SwimmerIdentity victim, IllegalContact kind, Vector3 palm)
+        {
+            if (!match.IsPlaying || advantageShooter != null || !offender.EligibleForPlay || !victim.EligibleForPlay ||
+                offender.Team == victim.Team || !pool.ContainsPartOfBall(palm, 0f) ||
+                PrototypeTeamTactics.Planar(victim.Motor.Position - offender.Motor.Position).sqrMagnitude > 1.43f) return false;
+            var possession = ball.Owner != null ? ball.Owner.Identity.Team : match.ShotClock.PossessionTeam;
+            if (!possession.HasValue) return false;
+            bool attacking = possession == offender.Team;
+            bool victimHolding = ball.Owner == victim.Interaction && !ball.IsDribbling;
+            var attackingGoal = Team(victim.Team).AttackingGoal;
+            var frame = attackingGoal.transform;
+            Vector3 towardGoal = PrototypeTeamTactics.Planar(frame.position - victim.Motor.Position).normalized;
+            Vector3 attackerHead = victim.Interaction.Visual != null ? victim.Interaction.Visual.HeadPosition : victim.Motor.Position;
+            Vector3 defenderHead = offender.Interaction.Visual != null ? offender.Interaction.Visual.HeadPosition : offender.Motor.Position;
+            Vector3 defenseLocal = frame.InverseTransformPoint(defenderHead);
+            Vector3 attackLocal = frame.InverseTransformPoint(attackerHead);
+            bool insidePenalty = defenseLocal.z <= 0f && defenseLocal.z > -6f &&
+                Mathf.Abs(defenseLocal.x) < attackingGoal.Width * .5f + 2f;
+            bool shooting = ball.CenterShootingAction(victim.Interaction);
+            bool rearShot = !attacking && insidePenalty && shooting && defenseLocal.z < attackLocal.z - .04f &&
+                Vector3.Dot(victim.Motor.RenderedFacing, towardGoal) > .72f;
+            if (rearShot)
+            {
+                advantageOffender = offender;
+                advantageShooter = victim;
+                advantageShot = ball.ShotSequence;
+                advantageDeadline = match.PresentationTime + 1.25f;
+                advantageContact = kind;
+                return true;
+            }
+            bool probable = !attacking && insidePenalty && victimHolding && ProbableGoal(victim, offender, shooting);
+            if (victimHolding && !probable) return false;
+            var owner = ball.Owner != null && ball.Owner.Identity.Team == victim.Team ? ball.Owner.Identity : victim;
+            bool exclusion = !attacking && kind == IllegalContact.Hold;
+            return (probable || exclusion || ordinaryFouls) && Award(offender, victim, owner, probable, exclusion, contact: kind);
         }
         private void ArrangeRestart()
         {
@@ -354,6 +400,7 @@ namespace ToduStudios.WaterPolo
                     return;
                 }
             }
+            if (!IsRulePhase && match.IsPlaying && CheckCenterGoalArea()) return;
             if (!IsRulePhase) return;
             if (match.Phase == MatchPhase.FreeThrowSetup || match.Phase == MatchPhase.PenaltySetup)
             {
@@ -406,6 +453,42 @@ namespace ToduStudios.WaterPolo
             if (penalty) taker.Interaction.TryShoot(team.AIShotSpeed, BallActionSource.RuleRestart);
             else if (receiver == null || !taker.GetComponent<SwimmerPassing>().TryPassTo(receiver, BallActionSource.RuleRestart))
                 ball.TryPass(taker.Interaction, aim, 8f, null, 0.08f, 2.5f, source: BallActionSource.RuleRestart);
+        }
+
+        private bool CheckCenterGoalArea()
+        {
+            if (!ball.ProfessionalThrows || !ordinaryFouls || match.AwaitingOpeningPossession ||
+                advantageShooter != null || !match.ShotClock.PossessionTeam.HasValue) return false;
+            var offense = Team(match.ShotClock.PossessionTeam.Value);
+            var goal = offense.AttackingGoal;
+            var frame = goal.transform;
+            Vector3 ballLocal = frame.InverseTransformPoint(ball.PhysicsPosition);
+            SwimmerIdentity candidate = null;
+            foreach (var p in roster.FieldPlayers)
+            {
+                if (!p.EligibleForPlay || p.Team != offense.Team ||
+                    (p != offense.PrimaryCenter && p != offense.SecondaryCenter) || p.Interaction == ball.Owner) continue;
+                Vector3 local = frame.InverseTransformPoint(p.Motor.Position);
+                if (local.z >= -1.95f && local.z <= .08f)
+                {
+                    if (Mathf.Abs(local.x) >= goal.Width * .5f + goal.PostThickness ||
+                        local.z <= ballLocal.z + .13f) continue;
+                    if (ball.LastReleaser == p.Interaction && Time.time - ball.ReleaseStartedAt < .48f) continue;
+                    candidate = p;
+                    break;
+                }
+            }
+            if (goalAreaCandidate != candidate)
+            {
+                goalAreaCandidate = candidate;
+                goalAreaEnteredAt = match.PresentationTime;
+            }
+            if (candidate == null || match.PresentationTime < goalAreaEnteredAt + .20f) return false;
+            PrototypeTeam defense = offense.Team == PrototypeTeam.Blue ? PrototypeTeam.White : PrototypeTeam.Blue;
+            var receiver = FindTaker(defense, ball.PhysicsPosition);
+            if (receiver == null) return false;
+            goalAreaCandidate = null;
+            return Award(candidate, receiver, receiver, false, false);
         }
         private SwimmerIdentity FindOutlet()
         {
@@ -554,6 +637,7 @@ namespace ToduStudios.WaterPolo
         { for (int i = 0; i < colliders.Length; i++) if (roster.Members[i] == player && colliders[i] != null) colliders[i].enabled = colliderEnabled[i]; }
         private void PhaseChanged()
         {
+            goalAreaCandidate = null;
             if (!IsRulePhase) BoundaryRestart = null;
             if (!useCompetitionReentryArea) foreach (var p in roster.Members) if (!p.EligibleForPlay) Park(p);
         }

@@ -1,0 +1,39 @@
+# Milestone 30K.2 exact changed-file inventory
+# Pre-existing untracked and unchanged: old-plan.md, tatus.
+
+[Modified tracked files]
+Assets/Editor/Milestone30BPreview.cs
+Assets/Scripts/Gameplay/BallController.cs
+Assets/Scripts/Gameplay/BallController.ProfessionalThrows.cs
+Assets/Scripts/Gameplay/MatchRules.cs
+Assets/Scripts/Gameplay/PrototypeMatch.cs
+Assets/Scripts/Gameplay/PrototypeRoster.cs
+Assets/Scripts/Gameplay/PrototypeSwimmerAI.cs
+Assets/Scripts/Gameplay/PrototypeTeamTactics.cs
+Assets/Scripts/Gameplay/SwimmerCombatActions.cs
+Assets/Scripts/Gameplay/SwimmerMotor.cs
+Assets/Scripts/Gameplay/SwimmerPassing.cs
+Assets/Scripts/Gameplay/SwimmerStamina.cs
+Assets/Scripts/Gameplay/WaterPoloDecision.cs
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs
+Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs
+plan.md
+
+[New files]
+Assets/Editor/Milestone30BPreview.CenterPlay.cs
+Assets/Editor/Milestone30BPreview.CenterPlay.cs.meta
+Assets/Scripts/Gameplay/PrototypeTeamTactics.CenterPlay.cs
+Assets/Scripts/Gameplay/PrototypeTeamTactics.CenterPlay.cs.meta
+docs/Evidence/Milestone30K2/Center-Contact-and-Fronting.jpg
+docs/Evidence/Milestone30K2/Center-Finishes.jpg
+docs/Evidence/Milestone30K2/Defender-Wins-Entry.jpg
+docs/Evidence/Milestone30K2/Drive-and-Double-Center.jpg
+docs/Evidence/Milestone30K2/Offensive-Contact.jpg
+docs/Evidence/Milestone30K2/Wet-Entry-and-Step-Out.jpg
+docs/MILESTONE_30K2_DIAGNOSTIC_REPORT.md
+docs/MILESTONE_30K2_FILES.txt
+docs/MILESTONE_30K2_FINAL_REPORT.md
+docs/MILESTONE_30K2_LIVE_HANDOFF.md
+docs/MILESTONE_30K2_MANUAL_TEST_GUIDE.md
+docs/PROFESSIONAL_CENTER_PLAY_AND_TACTICS.md
+Tools/Verification/Milestone30K2Verification.cs

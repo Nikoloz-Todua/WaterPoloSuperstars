@@ -1,6 +1,16 @@
 # Water Polo Superstars — Project Plan and Handoff
 
-Last updated: 2026-11-28.
+Last updated: 2026-11-29.
+
+## Current handoff — Milestone 30K.2 center play
+
+Continues the developer-approved 30K and lateral fake checkpoint at `59a17b2`. A bounded primary and secondary center context lives in the existing team tactics. Roster fixed processing refreshes it immediately before the original contact solver. The same motor limits propulsion toward the opponent while preserving lateral movement, turning and human escape input. Center marking can shade or swim around the opponent to front. The procedural rig adds upright bracing and asymmetric sculls over eggbeater. Wet placement and each of the three right-hand center finishes still run through the authoritative ball and command queue. MatchRules receives observed center contact and owns the decision. [Technical architecture](docs/PROFESSIONAL_CENTER_PLAY_AND_TACTICS.md)
+
+The tactics sample reachable wet sides, preserve perimeter room and can kick out to an outlet. A viable wide-ball opening can reserve a far-post drive, shift the primary center and form a temporary second contest with a distinct defender. The verified production-arena probes passed rear contact, a physical move into fronting, wet pickup by the center and by the defender, compact step-out, backhand and turning releases, the ordinary offensive push-off, double-center assignment and post-shot exit, plus the existing continuous lateral-fake regression. The exclusion and delayed-penalty fixtures remain open after targeted attempts. Standalone Press/Zone help, reverse-end and eligibility cases, comprehensive replay and mobile work remain open. [Final report](docs/MILESTONE_30K2_FINAL_REPORT.md) · [Diagnostics](docs/MILESTONE_30K2_DIAGNOSTIC_REPORT.md) · [Rendered evidence](docs/Evidence/Milestone30K2/)
+
+Use **Tools > Water Polo > Test Lab > Center Play** and **Tools > Water Polo > Test Lab > Advanced Team Tactics**. Start developer inspection with rear-to-fronting, wet entry into the step-out, backhand release and the standard-camera double center. Next resolve the two failed rule outcomes using observed contact. Unity compiled and was left in saved Edit Mode with zero current Console errors or warnings and Boot as the normal Play entry. Production arena, profile and the previously approved four-button HUD are preserved. Git remains human-only. [Exact menus and controls](docs/MILESTONE_30K2_MANUAL_TEST_GUIDE.md) · [Live handoff](docs/MILESTONE_30K2_LIVE_HANDOFF.md) · [Exact files](docs/MILESTONE_30K2_FILES.txt)
+
+Retain the deferred backlog. Walking, standing, foot planting, deck clearance, swimwear fit and deformation, fake motion and palm contact, neutral possession and rotation, independent left catches, hand transfers, receiving polish, keeper and penalty balancing, contact high-five, net clipping, water effects, deck rebound and physical boundary ropes remain open. Ordinary swimmers should eventually be physically restricted by the ropes. Authorized pool transitions need underwater rope crossings. Gameplay integration, comprehensive replay, Android hardware tests and optimization remain for 30L when authorized. Later work retains stadium crowds, audio, goal and net geometry, pool markings and lighting, benches, coaches, exclusions, substitutions, pool transitions, customization, career, training, transfers, competition modes and progression. Do not begin 30L in this handoff.
 
 ## Current handoff — Milestone 30K lateral fake polish
 

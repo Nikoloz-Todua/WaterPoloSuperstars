@@ -155,6 +155,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 evaluatedHold = ball.ControlsEvaluatedGrip(identity.Interaction);
                 if (evaluatedHold || followMotion != ThrowMotion.None || motor.IsRetreating)
                     Locomotion = Mathf.Min(Locomotion, .08f);
+                if (motor.CenterContact.Weight > .02f)
+                    Locomotion = Mathf.Lerp(Locomotion, .08f, motor.CenterContact.Weight);
                 if (blockWeight > .08f)
                     Locomotion = Mathf.Min(Locomotion, Mathf.Lerp(.7f, .13f, blockWeight));
                 if (ball.ProfessionalThrows && keeper != null && !keeper.PursuingLooseBall && (keeper.AtStation || keeper.Recovering))
@@ -201,7 +203,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     support = Mathf.Max(support, Mathf.Max(loadedWeight * .66f, ball.HasPendingThrow ? .9f : 0f));
                 elevation = Mathf.Lerp(.15f, professional ? .087f : .12f, moving) + (professional ? .048f : .038f) * support +
                     Mathf.Sin(now * 5.4f) * Mathf.Lerp(.009f, .003f, moving);
-                elevation += keeperRise + blockWeight * .095f + reaction.Lift;
+                elevation += keeperRise + blockWeight * .095f + reaction.Lift + motor.CenterContact.Weight * .042f;
                 float high = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(surface + .55f, surface + .79f, reception.Point.y));
                 float receiveTarget = professional ? receiveWeight * Mathf.Lerp(.055f, .41f, high) : 0f;
                 receiveRise = Mathf.MoveTowards(receiveRise, receiveTarget, (receiveTarget > receiveRise ? 2.3f : 1.65f) * Time.deltaTime);
@@ -343,6 +345,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 evaluatedPose.Challenge(forward, reachPoint, reaching);
                 combat.ResolveReach(evaluatedPose.PalmPosition, reachPoint);
             }
+            else if (motor.CenterContact.Weight > .02f)
+                evaluatedPose.BraceCenter(forward, motor.CenterContact, Time.time + identity.CapNumber * .17f);
             else if (swimmerAI != null && swimmerAI.TryObservePlay(out Vector3 tracking, out bool support))
             {
                 Vector3 gaze = tracking - head.position;

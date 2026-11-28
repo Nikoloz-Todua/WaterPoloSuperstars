@@ -59,6 +59,9 @@ namespace ToduStudios.WaterPolo
         }
 
         public bool TryPassTo(SwimmerIdentity teammate, BallActionSource source = BallActionSource.HumanInput)
+            => TryPassTo(teammate, PassDelivery.Dry, source);
+
+        internal bool TryPassTo(SwimmerIdentity teammate, PassDelivery delivery, BallActionSource source)
         {
             if (!Interaction.HasBall || roster == null || teammate == null || !teammate.IsFieldPlayer || !roster.AreTeammates(Identity, teammate)) return false;
             Vector3 delta = Vector3.ProjectOnPlane(teammate.Motor.Position - Identity.Motor.Position, Vector3.up);
@@ -66,7 +69,7 @@ namespace ToduStudios.WaterPolo
             var receiver = teammate.GetComponent<SwimmerPassing>();
             Vector3 forward = Vector3.ProjectOnPlane(Identity.Motor.Facing, Vector3.up).normalized;
             if (distance < 2.5f || distance > maximumTargetDistance || Vector3.Dot(forward, delta / distance) < Mathf.Cos(assistCone * Mathf.Deg2Rad) || receiver == null || !receiver.CanReceiveFrom(Interaction)) return false;
-            return Launch(forward, receiver, PassDelivery.Dry, source);
+            return Launch(forward, receiver, delivery, source);
         }
 
         private bool Launch(Vector3 forward, SwimmerPassing receiver, PassDelivery delivery, BallActionSource source)
@@ -85,7 +88,11 @@ namespace ToduStudios.WaterPolo
             }
             float distance=receiver!=null?Vector3.Distance(origin,receiver.Identity.Motor.Position):6f;
             float speed=Mathf.Clamp(distance*0.9f,passSpeed*0.85f,passSpeed*1.35f);
-            return Interaction.Ball.TryPass(Interaction, direction, speed, receiver, minimumFlightTime, receivingWindow, delivery, source);
+            Vector3? centerTarget = null;
+            var team = Interaction.Ball.Match?.Team(Identity.Team);
+            if (delivery == PassDelivery.Wet && receiver != null && team != null &&
+                team.TryCenterEntry(Identity, receiver.Identity, forward, out Vector3 placement)) centerTarget = placement;
+            return Interaction.Ball.TryPass(Interaction, direction, speed, receiver, minimumFlightTime, receivingWindow, delivery, source, centerTarget);
         }
         public Vector3 AimPoint(SwimmerIdentity receiver)
         {

@@ -16,6 +16,7 @@ namespace ToduStudios.WaterPolo
         private bool[] restoreMotors;
         private bool paused;
         private SwimmerContactSolver contactSolver;
+        private BallController matchBall;
         private SwimmerIdentity[] fieldPlayers;
         public IReadOnlyList<SwimmerIdentity> Members => members;
         public IReadOnlyList<SwimmerIdentity> FieldPlayers
@@ -49,13 +50,19 @@ namespace ToduStudios.WaterPolo
                 }
             }
             if (resolvePlayerContact)
+            {
+                if (members.Length > 0) matchBall = members[0].Interaction.Ball;
                 contactSolver = new SwimmerContactSolver(this, members);
+            }
         }
 
         private void FixedUpdate()
         {
             if (contactSolver != null && !paused)
+            {
+                if (matchBall != null && matchBall.ProfessionalThrows) matchBall.Match?.UpdateCenterPlay(matchBall);
                 contactSolver.Step();
+            }
         }
 
         private void CaptureStarts()

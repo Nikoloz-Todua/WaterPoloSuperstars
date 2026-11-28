@@ -6,7 +6,7 @@ namespace ToduStudios.WaterPolo
     public enum DefenseStrategy { Press, Zone }
     /// <summary>Explicit team geometry and shared roster context; never owns the ball.</summary>
     [DisallowMultipleComponent]
-    public sealed class PrototypeTeamTactics : MonoBehaviour
+    public sealed partial class PrototypeTeamTactics : MonoBehaviour
     {
         [SerializeField] private PrototypeTeam team;
         [SerializeField] private PrototypeRoster roster;
@@ -190,8 +190,8 @@ namespace ToduStudios.WaterPolo
                 selected != supportSelection || Time.time >= nextSupportSample)
                 SampleSupport(carrier, selected);
             for (int i = 0; i < roster.Members.Count; i++)
-                if (roster.Members[i] == player && supportAssigned[i]) return supportTargets[i];
-            return Support(player, carrier);
+                if (roster.Members[i] == player && supportAssigned[i]) return ReserveCenterSpace(player, supportTargets[i]);
+            return ReserveCenterSpace(player, Support(player, carrier));
         }
 
         private void SampleSupport(SwimmerIdentity carrier, SwimmerIdentity selected)
@@ -546,6 +546,9 @@ namespace ToduStudios.WaterPolo
             bool changed = assignedOwner != ball.Owner; assignedOwner = ball.Owner;
             nextAssignment = Time.time + assignmentInterval;
             Vector3 point = Carrier != null ? Carrier.Motor.Position : ball.IsAirborne?ball.LandingPoint:ball.PhysicsPosition;
+            var opposingCenter = Carrier != null && Carrier.Team != team ? match.Team(Carrier.Team)?.primaryCenter : null;
+            bool protectCenterPair = Eligible(opposingCenter) && opposingCenter != Carrier &&
+                Planar(opposingCenter.Motor.Position - defendedGoal.transform.position).sqrMagnitude < 38f;
             var previous = ball.Owner != null ? presser : loosePursuer;
             SwimmerIdentity nearest = null; float best = float.PositiveInfinity;
             for (int i = 0; i < roster.Members.Count; i++)
@@ -556,7 +559,7 @@ namespace ToduStudios.WaterPolo
                 {
                     distance+=Mathf.Clamp(Vector3.Dot(p.Motor.Position-point,AttackDirection),0f,5f)*0.35f;
                     if (p.FieldPosition == FieldPositionRole.CentreBack && Carrier.FieldPosition != FieldPositionRole.CentreForward)
-                        distance += 2.25f;
+                        distance += protectCenterPair ? 12f : 2.25f;
                 }
                 if (!changed && p == previous) distance -= reassignmentAdvantage;
                 if (distance < best) { nearest = p; best = distance; }
@@ -571,7 +574,7 @@ namespace ToduStudios.WaterPolo
             if(marks==null || marks.Length!=roster.Members.Count)
             {marks=new SwimmerIdentity[roster.Members.Count];previousMarks=new SwimmerIdentity[marks.Length];usedThreats=new bool[marks.Length];}
             System.Array.Copy(marks,previousMarks,marks.Length);System.Array.Clear(marks,0,marks.Length);System.Array.Clear(usedThreats,0,usedThreats.Length);
-            var carrier = Carrier;
+            var carrier = Carrier ?? ball.IntendedReceiver?.Identity;
             if (carrier != null && carrier.Team != team)
             {
                 int centerAttack = -1, centerDefense = -1;
@@ -590,6 +593,27 @@ namespace ToduStudios.WaterPolo
                     {
                         marks[centerDefense] = threat;
                         usedThreats[centerAttack] = true;
+                    }
+                }
+                var opponent = match.Team(carrier.Team);
+                var second = opponent != null ? opponent.secondaryCenter : null;
+                if (Eligible(second))
+                {
+                    int threatIndex = -1, defenderIndex = -1;
+                    float score = float.PositiveInfinity;
+                    for (int i = 0; i < roster.Members.Count; i++)
+                    {
+                        var p = roster.Members[i];
+                        if (p == second) threatIndex = i;
+                        if (!Eligible(p) || p.Team != team || p == presser || marks[i] != null) continue;
+                        float cost = Planar(second.Motor.Position - p.Motor.Position).magnitude;
+                        if (previousMarks[i] == second) cost -= reassignmentAdvantage;
+                        if (cost < score) { score = cost; defenderIndex = i; }
+                    }
+                    if (defenderIndex >= 0 && threatIndex >= 0)
+                    {
+                        marks[defenderIndex] = second;
+                        usedThreats[threatIndex] = true;
                     }
                 }
             }

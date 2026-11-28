@@ -7,8 +7,10 @@ namespace ToduStudios.WaterPolo
         public readonly SwimmerAIBehaviour Behaviour;
         public readonly Vector3 Target;
         public readonly SwimmerIdentity Receiver;
-        public SwimmerDecision(SwimmerAIBehaviour behaviour, Vector3 target, SwimmerIdentity receiver = null)
-        { Behaviour = behaviour; Target = target; Receiver = receiver; }
+        public readonly PassDelivery Delivery;
+        public SwimmerDecision(SwimmerAIBehaviour behaviour, Vector3 target, SwimmerIdentity receiver = null,
+            PassDelivery delivery = PassDelivery.Dry)
+        { Behaviour = behaviour; Target = target; Receiver = receiver; Delivery = delivery; }
     }
 
     /// <summary>Shared tactical reasoning for either team. Returns intent; never moves bodies or assigns ownership.</summary>
@@ -28,7 +30,9 @@ namespace ToduStudios.WaterPolo
                     bool reachable=range<=Mathf.Min(team.ShootingRange+1f,ball.EstimateFlatTravelRange(team.AIShotSpeed)*0.85f);
                     if (team.ShotQuality(player.Motor.Position) >= team.ShotQualityThreshold || (team.ShotUrgent && reachable))
                         return new SwimmerDecision(SwimmerAIBehaviour.Shoot, goal);
-                    var receiver = team.CanPass ? team.BetterPass(player) : null;
+                    if (team.CanPass && team.ChooseCenterEntry(player, out var center, out Vector3 entry))
+                        return new SwimmerDecision(SwimmerAIBehaviour.Pass, entry, center, PassDelivery.Wet);
+                    var receiver = team.CanPass ? team.CenterOutlet(player) ?? team.BetterPass(player) : null;
                     if (receiver != null) return new SwimmerDecision(SwimmerAIBehaviour.Pass, receiver.Motor.Position, receiver);
                     if (held >= team.MaximumHoldTime && reachable) return new SwimmerDecision(SwimmerAIBehaviour.Shoot, goal);
                 }

@@ -209,6 +209,10 @@ namespace ToduStudios.WaterPolo
 
         private void AssignOwner(SwimmerBallInteraction claimant, Vector3? contact = null, bool dryPassCatch = false)
         {
+            centerEntryAcquirer = claimant == centerEntryReceiver && CenterEntryTarget.HasValue ? claimant : null;
+            centerEntryAcquiredAt = Time.time;
+            centerEntryReceiver = null;
+            CenterEntryTarget = null;
             if (IsPassFlight && LastReleaser != null && LastReleaser != claimant && roster != null &&
                 roster.AreTeammates(LastReleaser.GetComponent<SwimmerIdentity>(), claimant.GetComponent<SwimmerIdentity>()))
             {
@@ -278,7 +282,8 @@ namespace ToduStudios.WaterPolo
                 ? motor.ControlAim : motor.Facing;
             if (CanScheduleThrow)
             {
-                QueueThrow(new PendingThrow(BallReleaseKind.Shot, source, direction, speed, shot: shot));
+                ThrowMotion centerFinish = DecideCenterFinish(claimant, shot, source, ref direction);
+                QueueThrow(new PendingThrow(BallReleaseKind.Shot, source, direction, speed, shot: shot, centerFinish: centerFinish));
                 return true;
             }
             return LaunchShot(claimant, direction, speed, shot, ThrowOrigin(claimant, direction), source);
@@ -381,6 +386,17 @@ namespace ToduStudios.WaterPolo
         internal bool TryReadReception(SwimmerIdentity athlete, out PassReception reception, bool includeInterception = false)
         {
             reception = default;
+            if (TryCenterEntryApproach(athlete, out Vector3 entry))
+            {
+                Vector3 gap = PrototypeTeamTactics.Planar((IsAirborne ? PhysicsPosition : entry) - athlete.Motor.Position);
+                if (gap.sqrMagnitude > 3f) return false;
+                float seconds = IsAirborne ? Mathf.Clamp(BallTrajectory.TimeToHeight(
+                    PhysicsPosition.y - SurfaceHeight, Velocity.y, -Physics.gravity.y), .06f, .58f) : .06f;
+                Vector3 entryPoint = IsAirborne ? entry : PhysicsPosition;
+                reception = new PassReception(gap.normalized, athlete.Motor.Position, entryPoint, Velocity, PhysicsPosition,
+                    seconds, true, false);
+                return true;
+            }
             var player = athlete.Interaction;
             bool pending = Owner != null && preparation.Receiver != null && preparation.Receiver.Interaction == player &&
                 preparation.Delivery != PassDelivery.Wet && preparation.Receiver.isActiveAndEnabled;
@@ -495,7 +511,7 @@ namespace ToduStudios.WaterPolo
 
         public bool TryPass(SwimmerBallInteraction claimant, Vector3 direction, float speed,
             SwimmerPassing receiver, float minimumFlightTime, float receivingWindow, PassDelivery delivery = PassDelivery.Dry,
-            BallActionSource source = BallActionSource.HumanInput)
+            BallActionSource source = BallActionSource.HumanInput, Vector3? centerEntry = null)
         {
             if (!CanRequestThrow(claimant, BallReleaseKind.Pass, source))
                 return false;
@@ -505,16 +521,17 @@ namespace ToduStudios.WaterPolo
             if (CanScheduleThrow)
             {
                 QueueThrow(new PendingThrow(BallReleaseKind.Pass, source, direction, speed, receiver,
-                    minimumFlightTime, receivingWindow, delivery));
+                    minimumFlightTime, receivingWindow, delivery, centerEntry: centerEntry));
                 return true;
             }
             LaunchDirectedPass(claimant, direction, speed, receiver, minimumFlightTime, receivingWindow,
-                delivery, ThrowOrigin(claimant, direction), source);
+                delivery, ThrowOrigin(claimant, direction), source, centerEntry);
             return true;
         }
 
         private void LaunchDirectedPass(SwimmerBallInteraction claimant, Vector3 direction, float speed,
-            SwimmerPassing receiver, float minimumFlightTime, float receivingWindow, PassDelivery delivery, Vector3 origin, BallActionSource source)
+            SwimmerPassing receiver, float minimumFlightTime, float receivingWindow, PassDelivery delivery, Vector3 origin,
+            BallActionSource source, Vector3? centerEntry = null)
         {
             bool liveDirectional = source == BallActionSource.HumanInput && match != null && match.IsPlaying;
             if (liveDirectional && receiver != null && !receiver.CanReceiveFrom(claimant))
@@ -550,6 +567,12 @@ namespace ToduStudios.WaterPolo
                 if (delivery == PassDelivery.Wet)
                     target += movement.sqrMagnitude > .25f ? movement.normalized * .64f : -direction * .38f;
             }
+            if (centerEntry.HasValue && receiver != null && delivery == PassDelivery.Wet && match != null && match.IsPlaying)
+            {
+                target = centerEntry.Value;
+                time = Mathf.Clamp(PrototypeTeamTactics.Planar(target - origin).magnitude / Mathf.Max(speed, 8.4f), .32f, 1.1f);
+            }
+            else centerEntry = null;
             target = poolBounds.ClampPosition(target, Radius);
             if (liveDirectional)
             {
@@ -559,6 +582,7 @@ namespace ToduStudios.WaterPolo
                 if (receiver == null || passing != null && !passing.InAssistCone(direction, approached))
                 {
                     receiver = null;
+                    centerEntry = null;
                     target = origin + direction * 5f;
                     time = Mathf.Clamp(5f / Mathf.Max(speed, 10.5f), .30f, 1.12f);
                 }
@@ -566,6 +590,8 @@ namespace ToduStudios.WaterPolo
             // The receiving hand keeps its established height even when the throw leaves a lower real palm.
             target.y = delivery == PassDelivery.Wet ? SurfaceHeight : receiver == null ? origin.y : ReceivingHandHeight;
             LaunchPass(claimant,origin,target,time,receiver,delivery,minimumFlightTime,receivingWindow,source);
+            centerEntryReceiver = centerEntry.HasValue ? receiver?.Interaction : null;
+            CenterEntryTarget = centerEntry.HasValue ? target : null;
         }
 
         public bool TryLob(SwimmerBallInteraction claimant, Vector3 direction, float distance, float flightDuration, SwimmerPassing receiver,
@@ -685,6 +711,8 @@ namespace ToduStudios.WaterPolo
 
         private void Release(SwimmerBallInteraction claimant, float speed, Vector3 launchDirection, BallReleaseKind kind, Vector3? actualOrigin = null)
         {
+            centerEntryReceiver = centerEntryAcquirer = null;
+            CenterEntryTarget = null;
             RestoreSurfacePhysics();
             WaterBounces=0;nettedGoal=null;
             intendedReceiver = null;
@@ -1349,6 +1377,9 @@ namespace ToduStudios.WaterPolo
 
         private void ResetFree()
         {
+            centerEntryReceiver = centerEntryAcquirer = null;
+            CenterEntryTarget = null;
+            LastCenterFinish = null;
             passProvider = passRecipient = null;
             periodSupported=periodDropping=false;
             RestoreSurfacePhysics();

@@ -38,12 +38,18 @@ namespace ToduStudios.WaterPolo
         internal bool UsesProtectedCarry => identity != null && interaction != null && identity.IsFieldPlayer && interaction.HasBall &&
             interaction.Ball.ProfessionalThrows && interaction.Visual != null && interaction.Visual.SupportsEvaluatedGrip;
         public Vector3 ControlAim => controlAim.sqrMagnitude > .5f ? controlAim : Facing;
+        internal bool ExplicitControlAim => explicitFacing;
         private ISwimmerMovementBounds movementBounds;
         private float speedOverride = -1f;
         private SwimmerStamina stamina;
         private SwimmerIdentity identity;
         private SwimmerBallInteraction interaction;
         private SwimmerCombatActions combat;
+        internal CenterContact CenterContact { get; private set; }
+        internal float CenterCapability => Mathf.Clamp01(.32f +
+            (stamina != null ? stamina.Value : 1f) * .48f +
+            Mathf.InverseLerp(6f, 18f, acceleration) * .12f +
+            (identity != null && (identity.FieldPosition is FieldPositionRole.CentreForward or FieldPositionRole.CentreBack) ? .08f : 0f));
         private PrototypeRoster contactRoster;
         private bool directionalInput;
         private float angularSpeed;
@@ -180,7 +186,7 @@ namespace ToduStudios.WaterPolo
 
         internal void UseRosterContact(PrototypeRoster owner) => contactRoster = owner;
         internal Vector3 ClampContactPosition(Vector3 position) => ClampMovement(position);
-        internal bool UsesProneContact => identity.IsFieldPlayer && !IsRetreating && moveInput.sqrMagnitude > .20f &&
+        internal bool UsesProneContact => identity.IsFieldPlayer && !IsRetreating && CenterContact.Weight < .32f && moveInput.sqrMagnitude > .20f &&
             (!interaction.HasBall || interaction.Ball.IsDribbling);
 
         private void FixedUpdate()
@@ -192,6 +198,7 @@ namespace ToduStudios.WaterPolo
         internal bool PlanMovement(out Vector3 next)
         {
             next = body.position;
+            CenterContact = interaction.Ball.Match != null ? interaction.Ball.Match.CenterContactFor(identity) : default;
             if (identity != null && !identity.EligibleForPlay) { StopMotion(); return false; }
             if (identity != null && identity.Rules != null && identity.Rules.HoldOutsideAtHorn(identity)) { StopMotion(); return false; }
             if (identity != null && identity.Rules != null && !identity.Rules.CanMove(identity))
@@ -208,7 +215,7 @@ namespace ToduStudios.WaterPolo
             bool live = interaction != null && interaction.Ball != null && interaction.Ball.Match != null &&
                 interaction.Ball.Match.IsPlaying;
             BallController.PassReception reception = default;
-            bool receiving = live && identity.IsFieldPlayer && !HasManualSwim &&
+            bool receiving = live && identity.IsFieldPlayer && !HasManualSwim && !interaction.Ball.CenterEntryTarget.HasValue &&
                 interaction.Ball.TryReadReception(identity, out reception);
             if (receiving)
             {
@@ -253,6 +260,14 @@ namespace ToduStudios.WaterPolo
             else ProtectedCarry = keepRaisedUntil = 0f;
 
             Vector3 targetVelocity = input * speed;
+            if (CenterContact.Weight > .02f)
+            {
+                Vector3 normal = CenterContact.TowardOpponent;
+                float into = Mathf.Max(0f, Vector3.Dot(targetVelocity, normal));
+                targetVelocity -= normal * into * CenterContact.Resistance * CenterContact.Weight;
+                targetVelocity = Vector3.ClampMagnitude(targetVelocity, Mathf.Lerp(speed, 2.15f, CenterContact.Weight));
+                if (into > .25f) stamina?.SpendCenterEffort(step * CenterContact.Weight);
+            }
             bool accelerating = protectedCarry || receiving ? targetVelocity.sqrMagnitude > .0001f : moveInput.sqrMagnitude > 0f;
             float changeRate = accelerating ? acceleration : deceleration;
             if(stamina!=null)changeRate*=stamina.AccelerationMultiplier;
