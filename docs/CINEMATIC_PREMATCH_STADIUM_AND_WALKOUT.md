@@ -1,4 +1,9 @@
-﻿# Cinematic pre-match stadium and walkout
+# Cinematic pre-match stadium and walkout
+
+## 30K.3B final polish
+
+The formal lineup now opens with a 0.85-second view of both teams, then spends 0.79 seconds on each occupied starting slot of the human-controlled team. Runtime framing follows the evaluated head and upper chest with one regular match camera. Existing standing motion continues through each cut. The older timing table documents the 30K.3A baseline. The current default is about 65.4 seconds across the stadium, walkout, seven portraits, exchange, greetings, edited facility approaches, pool entry, swimming and the handoff. [Current timing and evidence](MILESTONE_30K3B_FINAL_POLISH_REPORT.md)
+
 
 The saved OlympicMatchArena retains the single GameplayCamera, current PreMatchPresentation director, existing safe-area overlay and PrototypeMatch's stopped match state. Run **Tools > Water Polo > Match UX > Set Up Cinematic Pre-Match** from a saved arena in Edit Mode if the setup needs to be reapplied. The setup preserves an assigned shot list, elapsed-time tuning, team data and the installed tunnel and lights.
 

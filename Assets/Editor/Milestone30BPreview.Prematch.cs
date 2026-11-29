@@ -22,6 +22,8 @@ namespace ToduStudios.WaterPolo.Editor
         static void FullTeamGreetings()=>LaunchPrematch("Exchange");
         [MenuItem(AquaticLab+"Facility-Side Entry and Warm-Up")]
         static void FacilityEntry()=>LaunchPrematch("PoolEntry");
+        [MenuItem(AquaticLab+"Competition Field Long-Side Entry")]
+        static void CompetitionEntry()=>LaunchPrematch("PoolEntry");
 
         [MenuItem(InteractionsLab+"Simultaneous Team Walkout")]
         static void SimultaneousWalkout()=>LaunchPrematch("Walkout");
@@ -86,6 +88,10 @@ namespace ToduStudios.WaterPolo.Editor
         static void TestFeatured() => LaunchPrematch("Walkout");
         [MenuItem(PrematchLab + "Natural Formal Lineup")]
         static void TestLineup() => LaunchPrematch("Lineup");
+        [MenuItem(PrematchLab + "Individual Starting Athlete Showcase")]
+        static void TestIndividualAthletes() => LaunchPrematch("Lineup");
+        [MenuItem(PrematchLab + "Independent Team Progression")]
+        static void TestIndependentProgress() => LaunchPrematch("Exchange");
         [MenuItem(PrematchLab + "Animated Team Matchup Graphic")]
         static void TestGraphic() => LaunchPrematch("Matchup");
         [MenuItem(PrematchLab + "Dynamic Cinematic Casting")]

@@ -1,5 +1,8 @@
 # Dynamic roster-based cinematic casting
 
+The 30K.3B final polish samples the current human side through `PrematchCast.StartingLine` during the formal lineup. Every occupied cast slot receives its own head- and chest-relative shot once. The repeated shots depend on the resolved starting identities, including the goalkeeper and captain under the existing captain selection policy. Future portraits or formation shots can reuse the same cast accessors. [Current evidence](Evidence/Milestone30K3BFinalPolish/Starting-Seven.jpg)
+
+
 `PrematchCast` samples the current eligible occupied positions from `PrototypeRoster.Members` once at the beginning of the introduction. It resolves the goalkeeper and six field players for each team. Current captain selection uses the centre-forward role with the first eligible field player as fallback. Cap number and scene player ID provide stable ordering. No camera or mark serializes a particular player object. `PlayerSelection.HumanTeam` controls who gets the featured cameras.
 
 The first two eligible noncaptain field candidates drive the featured entrance alternate. Official sessions seed the choice from their match ID. Direct launches use seed zero. The selected featured field player leads the route with the keeper and supporting athletes following across existing marks. Captain and keeper identities stay separately accessible. Test Lab's **Dynamic Cinematic Casting** uses seed one on the same saved arena and restores normal behavior when Play Mode stops. The existing Hub bridge assigns collection identity to occupied slots before the introduction runs. The presentation reads the assigned definition and keeps it distinct from the stable scene player ID.

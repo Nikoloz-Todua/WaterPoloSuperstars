@@ -1,4 +1,11 @@
-﻿# Authentic pool entry and aquatic transitions
+# Authentic pool entry and aquatic transitions
+
+## Current competition-field route
+
+The 30K.3B final polish uses both defended goal mouths and `PoolBounds` for the marked field frame. Bench ownership and the water-side face of the existing officials' decking determine the launch side. Seven strips per team launch beside their facility's half of that same long edge. The first sole crossing is in the narrow water margin, followed by continuous submerged travel underneath the side marker and into the field before resurfacing. The existing Action, air and wet trajectory, splash and effect pool are reused.
+
+After the high-fives, one editorial cut skips the long route to the facilities. Each team consumes its own final dry segment and entry clock. The later clock only bounds the end of the shared ceremony. Post-entry destinations are spread longitudinally and across each team's marked half. Some swimmers turn back or tread, and each keeper approaches its own goal from the field side. The historical south-coping setup below remains as source context for the original Action. [Current geometry, measurements and evidence](MILESTONE_30K3B_FINAL_POLISH_REPORT.md)
+
 
 The OlympicMatchArena has a 50 × 25 m architectural basin, water at Y 0 and 2.05 m depth. The current dry lineup sits at Z −28.60. The south coping is at Z −25 with a 0.70 m deck. Entry positions keep each athlete's lineup X and stop about 0.315 m before the coping. They are between the side advertising and well south of the competition end rope. The existing facility routes at Z ±13 remain available for later legal re-entry work. The setup reads the actual renderer's water bounds and validates the saved venue and waterline before enabling the stage. Fourteen lanes use a stagger and the team's current cast. The staff and referees remain dry.
 

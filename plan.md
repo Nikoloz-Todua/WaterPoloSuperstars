@@ -1,6 +1,20 @@
 # Water Polo Superstars — Project Plan and Handoff
 
-Last updated: 2026-11-29.
+Last updated: 2026-11-30.
+
+## Current handoff — 30K.3B final presentation polish
+
+The developer accepted the existing stadium, simultaneous walkout, physical captain exchange, full-team greetings and aquatic Actions for now. The formal lineup now features every starting athlete on the human side for 0.79 seconds after a short group view. Head and upper-chest bones drive the medium-close camera while the original pose sampler keeps moving. One establishing cut removes the long walk. Both teams continue independently from their own facility approach, so neither team waits for its opponent before preparing and jumping.
+
+The existing water-side officials' walkway supplies the actual launch edge inside the outer rail. Defended goal mouths and PoolBounds restrict entry lanes to the marked field's longitudinal extent. The original jump touches the narrow strip beside the sideline, then travels underwater into the field before resurfacing. Swimmers spread across their two competition-field halves and keepers move toward their own goals. The old behind-goal warm-up was rejected and superseded. The new default is about 65.4 seconds, down from 95.2 seconds. [Final report](docs/MILESTONE_30K3B_FINAL_POLISH_REPORT.md) · [Editor review](docs/MILESTONE_30K3B_FINAL_POLISH_MANUAL_TEST_GUIDE.md) · [Game View evidence](docs/Evidence/Milestone30K3BFinalPolish/)
+
+With separate 30K.3C authorization, extend the current independent field-half swimming with actual roster roles, physical warm-up passes and shots, goalkeeper practice and coach coverage. Follow with in-water speeches, huddles, synchronized thrust and chants, formation cards and the existing authoritative Q1 handoff. Keep the deck huddle suppressed. All previous unresolved animation, coaching, arena, gameplay, replay and Android work remains open.
+
+### Future reserve and bench roadmap
+
+For 30K.4 and the remaining presentation work in 32, plan configurable equal rosters for the human and AI teams. The requested baseline is seven active athletes and eight reserves per team, including one reserve goalkeeper, for thirty rostered athletes plus one coach per team and the officials. Keep shared meshes and materials, animation LOD, seated breathing, pose variation and teammate attention on a lightweight bench path. Let scoring and conceding drive differentiated, event-based reactions on both benches. Seated reserves need no active ball processing or swimmer collision simulation.
+
+Before implementation, verify the current rules for roster counts, on-the-fly substitutions, exclusions, legal entry locations and exit order. Let authoritative roster and match systems move eligibility when the outgoing athlete leaves and the incoming reserve can legally enter. Reuse the appropriate aquatic Actions where compatible. The outgoing athlete should return to the correct bench and sit. The cinematic long-side jump remains a presentation route. Reserve prefabs, bench animation, reactions and substitution UI are deferred.
 
 ## Current handoff — 30K.3B targeted procession and facility-side warm-up
 
@@ -8,7 +22,7 @@ The developer accepted the earlier 30K.3B foundation and requested a complete mo
 
 The final geometry clarification governs this handoff. Both teams follow the dry apron to the sections of the long poolside edge beside their currently assigned facilities. The production facilities share this edge and occupy different halves. Both groups launch inward off the long side. The existing jump, water effects, underwater travel and resurfacing lead into nine additional seconds of varied freestyle or eggbeater. The presentation uses the physical basin within each defended half. Live boundaries, possession, clocks and sprint-off still belong to the existing match systems.
 
-Use **Tools > Water Polo > Test Lab > Ceremonial Interactions > Full Team Moving Greetings** and **Tools > Water Polo > Test Lab > Aquatic Transitions > Facility-Side Entry and Warm-Up**. The report contains the measured contact counts, rendering results, Boot state and known limits. [Polish report](docs/MILESTONE_30K3B_POLISH_REPORT.md) · [Live handoff](docs/MILESTONE_30K3B_POLISH_LIVE_HANDOFF.md) · [Manual guide](docs/MILESTONE_30K3B_MANUAL_TEST_GUIDE.md)
+Use **Tools > Water Polo > Test Lab > Ceremonial Interactions > Full Team Moving Greetings** and **Tools > Water Polo > Test Lab > Aquatic Transitions > Facility-Side Entry and Warm-Up**. The report contains the measured contact counts, rendering results, Boot state and known limits. [Live handoff](docs/MILESTONE_30K3B_POLISH_LIVE_HANDOFF.md) · [Manual guide](docs/MILESTONE_30K3B_MANUAL_TEST_GUIDE.md)
 
 The facility walk is continuous and lengthens the default presentation. Further hand/contact polish, coach travel to the bench, Android verification and the prior gameplay backlog remain open. Shooting and passing warm-ups, goalkeeper practice, coach coverage, huddles, chants and formation cards remain 30K.3C work pending separate authorization.
 

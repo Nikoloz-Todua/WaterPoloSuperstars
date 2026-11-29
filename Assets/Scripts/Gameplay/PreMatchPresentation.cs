@@ -66,6 +66,9 @@ namespace ToduStudios.WaterPolo
         private PrematchCast.Athlete humanEntrance, opponentEntrance;
         private PrematchDeckShadows deckShadows;
         private BroadcastCameraSnapshot opening;
+        private const float LineupWideSeconds=.85f, AthleteShotSeconds=.79f;
+        private int lineupFocus=-1;
+        private bool HasLineupShowcase => shotList!=null && cast!=null;
 
         public PreMatchStage Stage { get; private set; }=PreMatchStage.Complete;
         public bool Active => Stage!=PreMatchStage.Complete;
@@ -80,6 +83,8 @@ namespace ToduStudios.WaterPolo
         public string AquaticPhase => cast?.Aquatic?.FocusPhase.ToString();
         public string CurrentShot => currentShot?.name;
         public SwimmerIdentity FeaturedEntrancePlayer => humanEntrance?.Identity;
+        public SwimmerIdentity FeaturedLineupPlayer => lineupFocus>=0 && cast!=null
+            ? cast.StartingLine(human)[lineupFocus].Identity : null;
         public SwimmerIdentity Captain(PrototypeTeam side) => cast?.Captain(side).Identity;
         public SwimmerIdentity Goalkeeper(PrototypeTeam side) => cast?.Goalkeeper(side).Identity;
         public float StageElapsed => Active ? match.PresentationTime-stageStarted : 0;
@@ -217,6 +222,7 @@ namespace ToduStudios.WaterPolo
             if (ceremonyLights != null) ceremonyLights.SetActive(false);
             matchup?.ResetPlate();
             currentShot=null;
+            lineupFocus=-1;
             Stage=PreMatchStage.Complete;
             if(overlay!=null)overlay.SetActive(false);
             if(hidden)
@@ -288,6 +294,7 @@ namespace ToduStudios.WaterPolo
             fromFov=lens.fieldOfView;
             overlay.SetActive(true);
             currentShot=null;
+            lineupFocus=-1;
             lineups.SetActive(value==PreMatchStage.TeamRoster);
             if (shotList != null)
                 title.transform.parent.gameObject.SetActive(value == PreMatchStage.TeamRoster || value == PreMatchStage.CaptainExchange);
@@ -346,7 +353,8 @@ namespace ToduStudios.WaterPolo
         {
             PreMatchStage.ArenaIntro=>arenaSeconds,
             PreMatchStage.TeamWalkout=>walkoutSeconds,
-            PreMatchStage.FormalLineup=>lineupSeconds,
+            PreMatchStage.FormalLineup=>HasLineupShowcase
+                ? LineupWideSeconds+cast.StartingLine(human).Count*AthleteShotSeconds : lineupSeconds,
             PreMatchStage.CaptainExchange=>exchangeSeconds,
             PreMatchStage.CaptainGreetings=>greetingsSeconds,
             PreMatchStage.PoolEntry=>entrySeconds+9f+(cast?.Aquatic?.TransitSeconds ?? 0f),
@@ -400,6 +408,11 @@ namespace ToduStudios.WaterPolo
 
         private bool FrameShot(float stageProgress)
         {
+            if(Stage==PreMatchStage.FormalLineup && HasLineupShowcase)
+            {
+                FrameStartingLine();
+                return true;
+            }
             if(Stage==PreMatchStage.CaptainGreetings)
             {
                 Vector3 pair=(cast.Captain(human).Root.position+cast.Captain(opponent).Root.position)*.5f;
@@ -474,12 +487,51 @@ namespace ToduStudios.WaterPolo
             return true;
         }
 
+        private void FrameStartingLine()
+        {
+            var lineup=cast.StartingLine(human);
+            if(StageElapsed<LineupWideSeconds)
+            {
+                Vector3 eye=stageCentre+new Vector3(.35f,2.87f,10.1f);
+                Vector3 target=stageCentre+Vector3.up*.98f;
+                lens.transform.SetPositionAndRotation(eye,Quaternion.LookRotation(target-eye));
+                lens.fieldOfView=52f;
+                return;
+            }
+
+            float faces=StageElapsed-LineupWideSeconds;
+            lineupFocus=Mathf.Min(Mathf.FloorToInt(faces/AthleteShotSeconds),lineup.Count-1);
+            var athlete=lineup[lineupFocus];
+            float phase=Mathf.Clamp01(faces/AthleteShotSeconds-lineupFocus);
+            Vector3 torso=athlete.Chest.position;
+            Vector3 head=athlete.Head.position;
+            float headHeight=Vector3.Dot(head-torso,Vector3.up);
+            Vector3 face=head+Vector3.up*headHeight*.22f+athlete.Root.forward*.07f;
+            Vector3 look=Vector3.Lerp(face,torso,.47f);
+            Vector3 eyePosition=look+athlete.Root.forward*1.77f+
+                athlete.Root.right*Mathf.Lerp(.37f,.24f,phase)+Vector3.up*headHeight*.38f;
+            athlete.LookAt(eyePosition,.20f);
+            lens.transform.SetPositionAndRotation(eyePosition,Quaternion.LookRotation(look-eyePosition));
+            lens.fieldOfView=32f;
+        }
+
         private void FrameFacilityEntry()
         {
             var aquatic=cast.Aquatic;
             var venue=aquatic.Venue;
-            float t=aquatic.EntryElapsed(StageElapsed);
-            if(t>=-.65f && t<1.12f || t>=4.3f && t<5.35f || t>=9.4f)
+            float homeTime=aquatic.EntryElapsed(StageElapsed,(int)human);
+            float awayTime=aquatic.EntryElapsed(StageElapsed,(int)opponent);
+            float later=Mathf.Min(homeTime,awayTime);
+            if(aquatic.TransitSeconds>0f && StageElapsed<PrematchAquatic.TravelCut)
+            {
+                var departing=aquatic.Focus;
+                var look=departing.position+Vector3.up*.92f;
+                var departureEye=look+departing.forward*2.25f+venue.Along*4.25f+Vector3.up*1.45f;
+                lens.transform.SetPositionAndRotation(departureEye,Quaternion.LookRotation(look-departureEye));
+                lens.fieldOfView=51f;
+                return;
+            }
+            if(later>=4.40f && later<5.25f || later>=11.7f && later<14.2f)
             {
                 Vector3 water=venue.Water.center;
                 // Frame the full basin from below the suspended centre display.
@@ -488,14 +540,17 @@ namespace ToduStudios.WaterPolo
                 lens.fieldOfView=73f;
                 return;
             }
-            bool rival=t>=3.62f && t<4.3f || t>=5.35f && t<6.55f;
+            bool rival=awayTime>=3.28f && awayTime<4.52f && (homeTime<2.50f || homeTime>=3.99f);
+            float t=rival?awayTime:homeTime;
             var actor=rival?aquatic.OpponentFocus:aquatic.Focus;
-            var inward=aquatic.Heading((int)(rival?opponent:human));
+            int side=(int)(rival?opponent:human);
+            var inward=aquatic.Heading(side);
+            var midfield=-venue.Along*venue.Half[side];
             Vector3 focus=actor.position;
             focus.y=entryPool.Waterline;
             Vector3 eye=t<0f
-                ? focus+inward*3.4f+venue.Along*3.1f+Vector3.up*3.35f
-                : focus+inward*2.65f+venue.Along*2.75f+Vector3.up*Mathf.Lerp(1.85f,1.05f,Mathf.InverseLerp(3.4f,6.3f,t));
+                ? focus+inward*3.7f+midfield*3.85f+Vector3.up*3.35f
+                : focus+inward*2.95f+midfield*2.75f+Vector3.up*Mathf.Lerp(1.88f,1.05f,Mathf.InverseLerp(3.4f,6.3f,t));
             Vector3 target=focus+Vector3.up*(t<3.7f?1.29f:Mathf.Lerp(.72f,.08f,Mathf.InverseLerp(3.7f,5.7f,t)));
             lens.transform.SetPositionAndRotation(eye,Quaternion.LookRotation(target-eye));
             lens.fieldOfView=t<0f?54f:47f;

@@ -350,6 +350,7 @@ namespace ToduStudios.WaterPolo
         private readonly Vector3 centre;
         public IReadOnlyList<Athlete> Blue=>teams[0];
         public IReadOnlyList<Athlete> White=>teams[1];
+        public IReadOnlyList<Athlete> StartingLine(PrototypeTeam side)=>teams[(int)side];
         public Athlete BlueCaptain=>teams[0][6];
         public Athlete WhiteCaptain=>teams[1][6];
         public Athlete Captain(PrototypeTeam team) => teams[(int)team][6];
@@ -369,9 +370,10 @@ namespace ToduStudios.WaterPolo
             var surface=Object.FindAnyObjectByType<ArenaQualityController>()?.water?.waterSurface;
             var facilities=Object.FindObjectsByType<VenueTeamFacility>();
             if(PrematchAquatic.Ready && pool!=null && crawl!=null && tread!=null && surface!=null &&
-                facilities.Length==2 && facilities.All(f=>f.bench!=null) && facilities[0].CurrentTeam!=facilities[1].CurrentTeam)
+                facilities.Length==2 && facilities.All(f=>f.bench!=null && PrematchFacilityRoute.DefendedGoal(f)!=null) &&
+                facilities[0].CurrentTeam!=facilities[1].CurrentTeam)
                 aquatic=new PrematchAquatic(teams,human,pool,effects,crawl,tread,deck,depth,
-                    new PrematchFacilityRoute(surface,facilities,centre),interactions);
+                    new PrematchFacilityRoute(surface,pool,facilities,centre),interactions);
         }
 
         public static bool Ready(PrototypeRoster roster,VenueIntroductionAnchors anchors)

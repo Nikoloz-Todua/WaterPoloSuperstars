@@ -8,68 +8,108 @@ namespace ToduStudios.WaterPolo
     {
         public readonly Bounds Water;
         public readonly Vector3 Along, Across;
-        public readonly float Length, Width;
-        public readonly Vector3[] Facilities = new Vector3[2];
+        public readonly Vector3 FieldCenter;
+        public readonly float Length, Width, FieldHalfLength, FieldHalfWidth;
+        readonly Vector3[] access = new Vector3[2];
+        readonly float[] coping = new float[2];
+        readonly float[] deckStep = {1.03f,1.03f};
         public readonly Vector3[] Inward = new Vector3[2];
         public readonly float[] Half = new float[2];
 
-        public PrematchFacilityRoute(Renderer surface, VenueTeamFacility[] facilities, Vector3 ceremony)
+        public PrematchFacilityRoute(Renderer surface, PoolBounds field, VenueTeamFacility[] facilities, Vector3 ceremony)
         {
             Water=surface.bounds;
-            Along=Water.size.z>=Water.size.x ? Vector3.forward : Vector3.right;
-            if(Vector3.Dot(ceremony-Water.center,Along)>0f) Along=-Along;
+            var first=DefendedGoal(facilities[0]).transform.position;
+            var second=DefendedGoal(facilities[1]).transform.position;
+            var axis=Vector3.ProjectOnPlane(second-first,Vector3.up);
+            FieldCenter=(first+second)*.5f;
+            FieldCenter.y=field.Waterline;
+            Along=axis.normalized;
+            if(Vector3.Dot(ceremony-FieldCenter,Along)>0f) Along=-Along;
             Across=Vector3.Cross(Vector3.up,Along);
-            Length=Mathf.Abs(Vector3.Dot(Water.extents,Along));
-            Width=Mathf.Abs(Vector3.Dot(Water.extents,Across));
+            Length=HalfExtent(surface,Along);
+            Width=HalfExtent(surface,Across);
+            FieldHalfLength=Mathf.Min(field.Length*.5f,axis.magnitude*.5f);
+            FieldHalfWidth=field.Width*.5f;
+            // Read the existing walkable deck surface independently of its rail and colour strips.
+            var platforms=GameObject.Find("Elevated Referee Platforms");
+            var decks=platforms!=null ? platforms.GetComponentsInChildren<MeshRenderer>() : System.Array.Empty<MeshRenderer>();
             foreach(var facility in facilities)
             {
                 int side=(int)facility.CurrentTeam;
                 var bench=facility.bench.position;
-                var tactics=side==0 ? facility.blue : facility.white;
-                Vector3 defended=tactics!=null && tactics.DefendedGoal!=null ? tactics.DefendedGoal.transform.position : bench;
-                Facilities[side]=bench;
-                Half[side]=Mathf.Sign(Vector3.Dot(defended-Water.center,Along));
+                Vector3 defended=DefendedGoal(facility).transform.position;
+                access[side]=facility.waterEntry!=null?facility.waterEntry.position:bench;
+                Half[side]=Mathf.Sign(Vector3.Dot(defended-FieldCenter,Along));
                 Inward[side]=-Across*Mathf.Sign(Vector3.Dot(bench-Water.center,Across));
+                float sign=-Vector3.Dot(Inward[side],Across);
+                coping[side]=Vector3.Dot(Water.center-FieldCenter,Across)+sign*Width;
+                foreach(var deck in decks)
+                {
+                    if(!deck.name.EndsWith("Non Slip Walking Deck",System.StringComparison.Ordinal)) continue;
+                    float centre=Vector3.Dot(deck.bounds.center-FieldCenter,Across);
+                    if(centre*sign<=0f) continue;
+                    float extent=HalfExtent(deck,Across);
+                    coping[side]=centre-sign*extent;
+                    deckStep[side]=extent*1.20f;
+                    break;
+                }
             }
+        }
+
+        public static GoalMouth DefendedGoal(VenueTeamFacility facility) =>
+            (facility.CurrentTeam==PrototypeTeam.Blue?facility.blue:facility.white)?.DefendedGoal;
+
+        static float HalfExtent(Renderer surface,Vector3 direction)
+        {
+            var extents=surface.localBounds.extents;
+            var world=surface.localToWorldMatrix;
+            return Mathf.Abs(Vector3.Dot(direction,world.MultiplyVector(Vector3.right*extents.x)))+
+                Mathf.Abs(Vector3.Dot(direction,world.MultiplyVector(Vector3.forward*extents.z)))+
+                Mathf.Abs(Vector3.Dot(direction,world.MultiplyVector(Vector3.up*extents.y)));
         }
 
         public Vector3 Lip(int side,int index,int count,float deck)
         {
-            float centre=Mathf.Abs(Vector3.Dot(Facilities[side]-Water.center,Along));
-            float spread=(count-1)*.55f;
-            centre=Mathf.Clamp(centre,spread+4f,Length-spread-1.2f);
-            float lane=Half[side]*centre+spread-index*1.10f;
-            return At(-Inward[side]*Width+Along*lane,deck);
+            float accessDepth=FieldLocal(access[side],side).y;
+            float furthest=Mathf.Min(FieldHalfLength-1.10f,accessDepth-.65f);
+            float closest=Mathf.Max(1.6f,furthest-1.55f*(count-1));
+            float distance=Mathf.Lerp(closest,furthest,index/(float)Mathf.Max(1,count-1));
+            return FieldPoint(side,coping[side],distance,deck);
         }
 
         public bool Contains(Vector3 point, int side)
         {
-            Vector3 local=point-Water.center;
-            return Mathf.Abs(Vector3.Dot(local,Across))<Width &&
-                Mathf.Abs(Vector3.Dot(local,Along))<Length &&
-                Vector3.Dot(local,Along)*Half[side]>0f;
+            var local=FieldLocal(point,side);
+            return Mathf.Abs(local.x)<=FieldHalfWidth && local.y>0f && local.y<=FieldHalfLength;
         }
 
-        public Vector3[] Transit(Vector3 from,Vector3 lead,Vector3 lip,int side,Vector3 outward)
+        public bool ContainsWater(Vector3 point) => Mathf.Abs(Vector3.Dot(point-Water.center,Across))<Width &&
+            Mathf.Abs(Vector3.Dot(point-Water.center,Along))<Length;
+
+        public Vector2 FieldLocal(Vector3 point,int side)
         {
-            var outside=-Inward[side];
-            float deck=from.y;
-            bool away=Vector3.Dot(outward,outside)<0f;
-            // The turn onto the uninterrupted inner deck is made beyond the end of the boards.
-            float apron=Length+(away?2.35f:1.70f);
-            float aisle=Width+(away?.61f:1.22f);
-            var turn=lead+outward*.68f;
-            var apronTurn=At(outside*Vector3.Dot(turn-Water.center,outside)-Along*apron,deck);
-            var corner=At(outside*aisle-Along*apron,deck);
-            var site=lip+outside*(aisle-Width);
-            return new[]{from,turn,apronTurn,corner,site};
+            Vector3 offset=point-FieldCenter;
+            return new Vector2(Vector3.Dot(offset,Across),Vector3.Dot(offset,Along)*Half[side]);
         }
 
-        Vector3 At(Vector3 offset,float y)
+        public Vector3 FieldPoint(int side,float lateral,float halfDistance,float y)
         {
-            var point=Water.center+offset;
+            var point=FieldCenter+Across*lateral+Along*(halfDistance*Half[side]);
             point.y=y;
             return point;
         }
+
+        public Vector3 DeckMark(Vector3 lip,int side) => lip-Inward[side]*deckStep[side];
+
+        public Vector3 ApproachStart(Vector3 deckMark,int side,Vector3 processionDirection)
+        {
+            Vector3 outside=-Inward[side];
+            // After the establishing cut, reveal each group in its own facility's inside deck aisle.
+            bool takesLongerRoute=Vector3.Dot(processionDirection,outside)<0f;
+            float remaining=takesLongerRoute?5.10f:2.65f;
+            return deckMark+Along*Half[side]*remaining;
+        }
+
     }
 }

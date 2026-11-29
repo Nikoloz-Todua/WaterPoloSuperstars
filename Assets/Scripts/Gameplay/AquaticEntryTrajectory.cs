@@ -23,6 +23,7 @@ namespace ToduStudios.WaterPolo
         }
 
         public Vector3 Forward => heading;
+        public float SwimStart => Approach+Prepare+flight+1.82f;
 
         public AquaticTransitionPhase Sample(float time,out Vector3 point,out float pose,out float swimBlend)
         {
