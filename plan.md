@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-29.
 
+## Current handoff — 30K.3B targeted procession and facility-side warm-up
+
+The developer accepted the earlier 30K.3B foundation and requested a complete moving procession. After the original captain exchange and high-five, both starting sevens walk along adjacent lanes in opposite directions. In-range pairs use the existing authored high-five and evaluated palm checks. Each received pennant stays in the captain's right hand through the procession. The registry counts the expected, attempted and validated unique pairs separately.
+
+The final geometry clarification governs this handoff. Both teams follow the dry apron to the sections of the long poolside edge beside their currently assigned facilities. The production facilities share this edge and occupy different halves. Both groups launch inward off the long side. The existing jump, water effects, underwater travel and resurfacing lead into nine additional seconds of varied freestyle or eggbeater. The presentation uses the physical basin within each defended half. Live boundaries, possession, clocks and sprint-off still belong to the existing match systems.
+
+Use **Tools > Water Polo > Test Lab > Ceremonial Interactions > Full Team Moving Greetings** and **Tools > Water Polo > Test Lab > Aquatic Transitions > Facility-Side Entry and Warm-Up**. The report contains the measured contact counts, rendering results, Boot state and known limits. [Polish report](docs/MILESTONE_30K3B_POLISH_REPORT.md) · [Live handoff](docs/MILESTONE_30K3B_POLISH_LIVE_HANDOFF.md) · [Manual guide](docs/MILESTONE_30K3B_MANUAL_TEST_GUIDE.md)
+
+The facility walk is continuous and lengthens the default presentation. Further hand/contact polish, coach travel to the bench, Android verification and the prior gameplay backlog remain open. Shooting and passing warm-ups, goalkeeper practice, coach coverage, huddles, chants and formation cards remain 30K.3C work pending separate authorization.
+
 ## Current handoff — Milestone 30K.3B ceremonial contact and aquatic transitions
 
 The developer accepts the previous 30K.3A foundation for now. This milestone corrects early opponent visibility with a two-lane opening angle while both teams continue on the existing shared walkout clock. Both coaches remain in their roles and two referee copies walk to their marks. The roster-cast captains now use evaluated grip pairs for two pennant transfers, followed by a free-hand high-five and reciprocal greetings. Styles can omit the crossover. [Paired interaction design](docs/PROFESSIONAL_CAPTAIN_EXCHANGE_AND_PAIRED_INTERACTIONS.md)

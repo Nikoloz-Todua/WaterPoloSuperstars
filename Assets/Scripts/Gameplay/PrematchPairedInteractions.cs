@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using Athlete = ToduStudios.WaterPolo.PrematchCast.Athlete;
 
 namespace ToduStudios.WaterPolo
@@ -53,7 +53,7 @@ namespace ToduStudios.WaterPolo
         readonly Pennant[] pennants;
         readonly Vector3 centre;
         readonly Vector3[] exchangeSpots=new Vector3[2];
-        readonly bool[,] greeted=new bool[2,6];
+        readonly bool[,] greeted;
         readonly CeremonyGreetingStyle style;
 
         static readonly AnimationClip exchange=DeckMotion.LoadClip("CeremonialMotion/WPS_Ceremony_Pennants");
@@ -69,9 +69,14 @@ namespace ToduStudios.WaterPolo
         public PrematchPairedInteractions(Athlete[][] teams,Transform[] props,Vector3 centralMark,CeremonyGreetingStyle style)
         {
             this.teams=teams;
+            greeted=new bool[teams[0].Length,teams[1].Length];
+            attempted=new bool[teams[0].Length,teams[1].Length];
             this.style=style;
-            captains=new[] {teams[0][6],teams[1][6]};
-            centre=centralMark+Vector3.forward*1.04f;
+            captains=new[] {teams[0][teams[0].Length-1],teams[1][teams[1].Length-1]};
+            axis=Vector3.ProjectOnPlane(captains[1].Mark-captains[0].Mark,Vector3.up).normalized;
+            forward=Vector3.Cross(axis,Vector3.up);
+            spacing=teams[0].Length>1 ? Vector3.Distance(teams[0][0].Mark,teams[0][1].Mark) : 1.08f;
+            centre=centralMark+forward*1.04f;
             float gap=Mathf.Clamp((captains[0].LeftPalm.Reach+captains[1].RightPalm.Reach)*.70f,.69f,.90f);
             exchangeSpots[0]=centre-Vector3.right*(gap*.5f);
             exchangeSpots[1]=centre+Vector3.right*(gap*.5f);
@@ -143,74 +148,78 @@ namespace ToduStudios.WaterPolo
             }
         }
 
+        public int Expected => greeted.Length;
+        public int Attempted { get; private set; }
+        public int ProcessionContacts => greetingCount;
+        public bool ProcessionStarted { get; private set; }
+        public Vector3 ProcessionDirection(int side) => axis*(side==0?1f:-1f);
+        public Vector3 ProcessionEnd(int side,int rank) => Mark(side,rank,Distance);
+        readonly Vector3 axis, forward;
+        readonly bool[,] attempted;
+        readonly float spacing;
+        float Distance => spacing*(Mathf.Max(teams[0].Length,teams[1].Length)-1)+1.9f;
+
+        Vector3 Mark(int side,int rank,float distance)
+        {
+            var heading=ProcessionDirection(side);
+            return centre+heading*(distance-.95f-rank*spacing) + forward*(side==0?-.93f:-.23f);
+        }
+
         void SampleCrossover(float p,float time)
         {
-            const float crossing=.13f, first=.17f,last=.64f;
-            for (int side=0;side<2;side++)
+            ProcessionStarted=true;
+            const float formation=.18f;
+            float travel=Mathf.InverseLerp(formation,1f,p);
+            // Ease only at the ends. A constant relative cadence separates successive contacts.
+            float walk=travel<.045f ? travel*travel/.09f :
+                travel>.955f ? .955f-(1f-travel)*(1f-travel)/.09f : travel-.0225f;
+            float distance=Distance*walk/.955f;
+            float gather=Ease(p/formation);
+            int round=Mathf.RoundToInt((2f*distance-1.9f)/spacing);
+            float delta=2f*distance-1.9f-round*spacing;
+            float reach=1f-Ease(Mathf.InverseLerp(.20f,.46f,Mathf.Abs(delta)));
+            float ready=Ease(travel/.045f)*(1f-Ease((travel-.92f)/.08f));
+            for(int side=0;side<2;side++)
             {
-                var captain=captains[side];
-                var opponents=teams[1-side];
-                float direction=side==0?1f:-1f;
-                int slot=Mathf.Min(5,Mathf.FloorToInt(Mathf.Clamp01((p-first)/(last-first))*6f));
-                float local=Mathf.Clamp01((p-first)/(last-first)*6f-slot);
-                var peer=opponents[5-slot];
-                var next=opponents[Mathf.Max(0,4-slot)];
-                Vector3 pathOffset=Vector3.forward*.81f;
-                Vector3 end=opponents[5].Mark+pathOffset-Vector3.right*direction*.40f;
-                float step=Ease(p/crossing);
-                float roll=Ease((local-.51f)/.49f);
-                Vector3 route=Vector3.Lerp(peer.Mark-Vector3.right*direction*.19f,
-                    next.Mark-Vector3.right*direction*.19f,roll)+pathOffset;
-                Vector3 feet=p<crossing?Vector3.Lerp(exchangeSpots[side],end,step):route;
-                if (p<crossing) feet+=Vector3.forward*(direction*.39f*Mathf.Sin(step*Mathf.PI));
-                else if(p<first) feet=Vector3.Lerp(end,route,Ease((p-crossing)/(first-crossing)));
-                float greet=p<first || p>=last ? 0f : Envelope(local,.04f,.29f,.52f,.77f);
-                float returning=Ease((p-last)/(1f-last));
-                if(p>=last)
+                var row=teams[side];
+                Vector3 heading=ProcessionDirection(side);
+                for(int rank=0;rank<row.Length;rank++)
                 {
-                    Vector3 start=opponents[0].Mark+pathOffset-Vector3.right*direction*.19f;
-                    feet=Vector3.Lerp(start,captain.Mark,returning);
-                    // Keep the reciprocal routes on opposite sides as the two captains pass.
-                    feet.z+=.78f*Mathf.Sin(returning*Mathf.PI)+direction*.44f*Mathf.Sin(returning*Mathf.PI);
+                    var actor=row[row.Length-1-rank];
+                    var from=actor.Captain?exchangeSpots[side]:actor.Mark;
+                    var feet=Vector3.Lerp(from,Mark(side,rank,distance),gather);
+                    int partner=round-rank;
+                    bool hasPeer=partner>=0 && partner<teams[1-side].Length;
+                    actor.Action(leftFive,hasPeer ? Mathf.Lerp(.42f,.60f,Mathf.InverseLerp(-.44f,.44f,delta)):.42f,
+                        ready*(hasPeer?Mathf.Lerp(.59f,.89f,reach):.59f));
+                    actor.Pose(feet,Vector3.Slerp(forward,heading,gather),time,1f,0f,true);
+                    if(actor.Captain)
+                    {
+                        if(!pennants[side].Transferred) Hold(actor,true,.86f);
+                        if(pennants[1-side].Transferred) Hold(actor,false,.86f);
+                    }
                 }
-
-                Vector3 ahead=(p>=last?-1f:1f)*direction*Vector3.right;
-                Vector3 facing=Vector3.Slerp(ahead,-Vector3.forward,greet*.91f);
-                if(p>=last)
+            }
+            if(reach<=.01f || ready<=.01f) return;
+            for(int a=0;a<teams[0].Length;a++)
+            {
+                int b=round-a;
+                if(b<0 || b>=teams[1].Length) continue;
+                var first=teams[0][teams[0].Length-1-a];
+                var second=teams[1][teams[1].Length-1-b];
+                if(first.Captain && !pennants[0].Transferred || second.Captain && !pennants[1].Transferred) continue;
+                if(!attempted[a,b]) {attempted[a,b]=true; Attempted++;}
+                var point=(first.Root.position+second.Root.position)*.5f;
+                point.y=Mathf.Min(first.Chest.position.y,second.Chest.position.y)+.13f;
+                first.LookAt(second.Root.position,reach*.42f);
+                second.LookAt(first.Root.position,reach*.42f);
+                if(Contact(first,first.LeftPalm,second,second.LeftPalm,point,forward,reach) && !greeted[a,b])
                 {
-                    float turn=Ease((p-last)/.086f);
-                    facing=Quaternion.AngleAxis(-direction*180f*turn,Vector3.up)*(direction*Vector3.right);
-                    facing=Vector3.Slerp(facing,Vector3.forward,Ease((returning-.76f)/.24f));
-                }
-                var free=Free(side);
-                bool leftFree=free==captain.LeftPalm;
-                if(greet>.001f && free!=null)
-                {
-                    captain.Action(leftFree?leftFive:rightFive,local,.87f);
-                    peer.Action(leftFree?rightFive:leftFive,local,.90f);
-                    peer.Pose(peer.Mark,Vector3.forward,time,0f,0f,true);
-                    peer.LookAt(feet,.66f*greet);
-                }
-                captain.Pose(feet,facing,time,1f,0f,true);
-                if (!pennants[side].Transferred) Hold(captain,true,.84f);
-                if(pennants[1-side].Transferred) Hold(captain,false,.84f);
-                if(greet <= .001f || free==null) continue;
-
-                var receiving=leftFree?peer.RightPalm:peer.LeftPalm;
-                if(!receiving.Ready) continue;
-                Vector3 target=Vector3.Lerp(feet,peer.Mark,.52f);
-                target+=Vector3.right*(leftFree?.13f:-.13f);
-                target.y=Mathf.Min(captain.Chest.position.y,peer.Chest.position.y)+.16f;
-                captain.LookAt(peer.Root.position,.47f*greet);
-                Vector3 axis=Vector3.ProjectOnPlane(peer.Mark-feet,Vector3.up).normalized;
-                if(Contact(captain,free,peer,receiving,target,axis,greet) && !greeted[side,slot])
-                {
-                    greeted[side,slot]=true;
+                    greeted[a,b]=true;
                     greetingCount++;
                 }
             }
         }
-
         CeremonyPalm Free(int side)
         {
             if(!pennants[side].Transferred && pennants[1-side].Transferred) return null;

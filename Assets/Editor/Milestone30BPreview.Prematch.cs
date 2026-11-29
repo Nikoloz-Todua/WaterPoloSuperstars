@@ -18,6 +18,11 @@ namespace ToduStudios.WaterPolo.Editor
         const string InteractionsLab = Lab + "Ceremonial Interactions/";
         const string AquaticLab = Lab + "Aquatic Transitions/";
 
+        [MenuItem(InteractionsLab+"Full Team Moving Greetings")]
+        static void FullTeamGreetings()=>LaunchPrematch("Exchange");
+        [MenuItem(AquaticLab+"Facility-Side Entry and Warm-Up")]
+        static void FacilityEntry()=>LaunchPrematch("PoolEntry");
+
         [MenuItem(InteractionsLab+"Simultaneous Team Walkout")]
         static void SimultaneousWalkout()=>LaunchPrematch("Walkout");
         [MenuItem(InteractionsLab+"Human and Opponent Camera Focus")]

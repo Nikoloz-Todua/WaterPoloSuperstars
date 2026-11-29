@@ -358,13 +358,20 @@ namespace ToduStudios.WaterPolo
         public int Count=>teams[0].Length+teams[1].Length;
         public int PennantTransfers => interactions?.Transfers ?? 0;
         public int Greetings => interactions?.Greetings ?? 0;
+        public int ExpectedGreetings => interactions?.Expected ?? 0;
+        public int AttemptedGreetings => interactions?.Attempted ?? 0;
+        public int MovingGreetings => interactions?.ProcessionContacts ?? 0;
         public PrematchAquatic Aquatic => aquatic;
 
         public void SetUpAquatic(PrototypeTeam human,PoolBounds pool,WaterInteractionEffects effects,
-            AnimationClip crawl,AnimationClip tread,float edge,float deck,float depth)
+            AnimationClip crawl,AnimationClip tread,float deck,float depth)
         {
-            if(PrematchAquatic.Ready && pool!=null && crawl!=null && tread!=null)
-                aquatic=new PrematchAquatic(teams,human,pool,effects,crawl,tread,edge,deck,depth);
+            var surface=Object.FindAnyObjectByType<ArenaQualityController>()?.water?.waterSurface;
+            var facilities=Object.FindObjectsByType<VenueTeamFacility>();
+            if(PrematchAquatic.Ready && pool!=null && crawl!=null && tread!=null && surface!=null &&
+                facilities.Length==2 && facilities.All(f=>f.bench!=null) && facilities[0].CurrentTeam!=facilities[1].CurrentTeam)
+                aquatic=new PrematchAquatic(teams,human,pool,effects,crawl,tread,deck,depth,
+                    new PrematchFacilityRoute(surface,facilities,centre),interactions);
         }
 
         public static bool Ready(PrototypeRoster roster,VenueIntroductionAnchors anchors)
@@ -567,7 +574,7 @@ namespace ToduStudios.WaterPolo
             for(int i=0;i<7;i++)
             {
                 var athlete=teams[side][i];
-                if(pairedPhase && athlete.Captain) continue;
+                if(pairedPhase && (athlete.Captain || phase==PreMatchStage.CaptainGreetings)) continue;
                 Vector3 feet=athlete.Mark, facing=Vector3.forward;
                 float gait=0, offer=0;
                 if (phase==PreMatchStage.TeamWalkout)

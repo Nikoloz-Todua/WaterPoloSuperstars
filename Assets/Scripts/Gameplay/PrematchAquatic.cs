@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+using UnityEngine;
+using ToduStudios.WaterPolo.WaterVisuals;
 using Athlete = ToduStudios.WaterPolo.PrematchCast.Athlete;
 
 namespace ToduStudios.WaterPolo
@@ -10,6 +11,9 @@ namespace ToduStudios.WaterPolo
             public Athlete Athlete;
             public AquaticEntryTrajectory Route;
             public float Delay;
+            public Vector3 Lip;
+            public Vector3[] Dry;
+            public float DryLength;
             public Vector3 PreviousSole;
             public bool HadSole, Splashed, Bubbles, Surfaced;
         }
@@ -18,7 +22,20 @@ namespace ToduStudios.WaterPolo
         readonly PoolBounds pool;
         readonly WaterInteractionEffects effects;
         readonly AnimationClip freestyle, eggbeater;
-        readonly float edge;
+        public PrematchFacilityRoute Venue {get;}
+        readonly PrematchPairedInteractions procession;
+        readonly int human;
+        readonly float transit;
+        public float TransitSeconds => procession?.ProcessionStarted==true ? transit : 0f;
+        public float EntryElapsed(float elapsed) => elapsed-TransitSeconds;
+        public Transform OpponentFocus => lanes[1-human][0].Athlete.Root;
+        public Vector3 Heading(int side) => Venue.Inward[side];
+        public int SideContacts(int side)
+        {
+            int count=0;
+            foreach(var lane in lanes[side]) if(lane.Splashed) count++;
+            return count;
+        }
         readonly Athlete feature;
         bool boostSent, settleSent;
         static readonly AnimationClip entry=DeckMotion.LoadClip("CeremonialMotion/WPS_Aquatic_Entry");
@@ -31,50 +48,119 @@ namespace ToduStudios.WaterPolo
         public bool FocusEntryContact {get;private set;}
 
         public PrematchAquatic(Athlete[][] teams,PrototypeTeam human,PoolBounds pool,WaterInteractionEffects effects,
-            AnimationClip freestyle,AnimationClip eggbeater,float edge,float deck,float depth)
+            AnimationClip freestyle,AnimationClip eggbeater,float deck,float depth,
+            PrematchFacilityRoute venue,PrematchPairedInteractions procession)
         {
             this.pool=pool; this.effects=effects; this.freestyle=freestyle; this.eggbeater=eggbeater;
-            this.edge=edge;
-            feature=teams[(int)human][0];
+            this.procession=procession;
+            this.human=(int)human;
+            Venue=venue;
+            feature=teams[(int)human][teams[(int)human].Length-1];
+            float longest=0f;
             for(int side=0;side<2;side++)
             {
-                lanes[side]=new Lane[7];
-                for(int i=0;i<7;i++)
+                int count=teams[side].Length;
+                lanes[side]=new Lane[count];
+                for(int i=0;i<count;i++)
                 {
-                    var athlete=teams[side][i];
-                    var launch=new Vector3(athlete.Mark.x,deck,edge-.315f);
+                    var athlete=teams[side][count-1-i];
+                    var lip=Venue.Lip(side,i,count,deck);
+                    var inward=Venue.Inward[side];
+                    var dry=procession!=null ? Venue.Transit(procession.ProcessionEnd(side,i),
+                        procession.ProcessionEnd(side,0),lip,side,procession.ProcessionDirection(side)) : null;
+                    float length=0f;
+                    if(dry!=null) for(int j=1;j<dry.Length;j++) length+=Vector3.Distance(dry[j-1],dry[j]);
+                    longest=Mathf.Max(longest,length);
+                    var start=dry!=null ? dry[dry.Length-1] : lip-inward*1.1f;
                     lanes[side][i]=new Lane
                     {
-                        Athlete=athlete, Route=new AquaticEntryTrajectory(athlete.Mark,launch,Vector3.forward,pool.Waterline,depth),
-                        Delay=(side==(int)human?0f:.28f)+i*.175f+(i%2)*.07f
+                        Athlete=athlete, Route=new AquaticEntryTrajectory(start,lip-inward*.315f,inward,pool.Waterline,depth),
+                        Dry=dry, DryLength=length, Lip=lip,
+                        Delay=(side==(int)human?0f:.14f)+i*.175f+(i%2)*.07f
                     };
                 }
             }
+            transit=longest/1.92f+.45f;
         }
 
+        static Vector3 DryPoint(Lane lane,float distance)
+        {
+            for(int i=1;i<lane.Dry.Length;i++)
+            {
+                float span=Vector3.Distance(lane.Dry[i-1],lane.Dry[i]);
+                if(distance<span) return Vector3.Lerp(lane.Dry[i-1],lane.Dry[i],distance/span);
+                distance-=span;
+            }
+            return lane.Dry[lane.Dry.Length-1];
+        }
         public void SampleEntry(float elapsed,float timeline,float delta)
         {
-            foreach(var team in lanes)
-            foreach(var lane in team)
+            for(int side=0;side<lanes.Length;side++)
+            foreach(var lane in lanes[side])
             {
                 var actor=lane.Athlete;
-                float t=elapsed-lane.Delay;
+                if(elapsed<TransitSeconds)
+                {
+                    float step=elapsed*1.92f;
+                    if(lane.DryLength-step<.70f)
+                    {
+                        float blend=Mathf.Clamp01((step-lane.DryLength+.70f)/1.4f);
+                        step=lane.DryLength-.70f*(1f-blend)*(1f-blend);
+                    }
+                    var feet=DryPoint(lane,step);
+                    var ahead=DryPoint(lane,step+.42f)-DryPoint(lane,step-.22f);
+                    var facing=Vector3.ProjectOnPlane(ahead,Vector3.up);
+                    if(facing.sqrMagnitude<.001f) facing=lane.Route.Forward;
+                    float stride=Mathf.SmoothStep(0f,1f,(lane.DryLength-step)/.66f);
+                    actor.Pose(feet,facing,timeline,stride,0f,true);
+                    continue;
+                }
+                float t=EntryElapsed(elapsed)-lane.Delay;
                 var phase=lane.Route.Sample(t,out var point,out float pose,out float swim);
                 if(actor==feature) FocusPhase=phase;
+                Vector3 heading=lane.Route.Forward;
+                float stroke=Mathf.Repeat((t-4.68f)/1.39f,1f);
+                if(phase==AquaticTransitionPhase.Swimming)
+                {
+                    // Phase offsets and speed changes stay within each actor's spaced strip.
+                    float swimTime=Mathf.Max(0f,t-5.62f);
+                    float seed=Mathf.Repeat(actor.Identity.CapNumber*.618f,1f);
+                    lane.Route.Sample(5.62f,out var start,out _,out _);
+                    float easeOut=5.8f+seed;
+                    float tread=seed>.57f ? Ease((swimTime-easeOut)/1.25f) : 0f;
+                    float slow=seed>.57f?Mathf.Clamp(swimTime-easeOut,0f,1.25f):0f;
+                    float travelTime=seed>.57f?Mathf.Min(swimTime,easeOut)+slow-slow*slow/2.5f:swimTime;
+                    float speed=1.02f+seed*.45f;
+                    float distance=speed*travelTime;
+                    float signed=(seed>.5f?1f:-1f);
+                    Vector3 across=Venue.Along*signed;
+                    float bend=.25f*Mathf.Sin(travelTime*.69f)*Ease(travelTime);
+                    point=start+heading*distance+across*bend;
+                    var facing=heading+across*(.1725f*Mathf.Cos(travelTime*.69f)/speed);
+                    heading=Vector3.Slerp(facing,across,tread*.68f);
+                    stroke=Mathf.Repeat((5.62f-4.68f)/1.39f+swimTime/(1.20f+seed*.42f),1f);
+                    if(tread>.01f)
+                    {
+                        point-=Vector3.up*(.37f*tread);
+                        actor.Action(freestyle,stroke,1f,true,
+                            eggbeater,Mathf.Repeat(t*.91f,1f),tread);
+                        actor.Pose(point,heading,timeline,0f,0f,true);
+                        continue;
+                    }
+                }
                 bool grounded=phase==AquaticTransitionPhase.Approach || phase==AquaticTransitionPhase.Preparation;
                 if(phase!=AquaticTransitionPhase.Approach)
                 {
-                    float stroke=Mathf.Repeat((t-4.68f)/1.39f,1f);
                     actor.Action(entry,pose,Mathf.SmoothStep(0f,1f,(t-AquaticEntryTrajectory.Approach)/.14f),
                         true,freestyle,stroke,swim);
-                    actor.Pose(point,lane.Route.Forward,timeline,0f,0f,true);
+                    actor.Pose(point,heading,timeline,0f,0f,true);
                     if(swim>0f) actor.ApplyFreestyle(swim,stroke);
                 }
-                else actor.Pose(point,lane.Route.Forward,timeline,t>0f?1f:0f,0f,true);
+                else actor.Pose(point,heading,timeline,t>0f?1f:0f,0f,true);
 
                 Vector3 sole=Sole(actor);
                 if (!grounded && !lane.Splashed && lane.HadSole &&
-                    lane.PreviousSole.y>pool.Waterline && sole.y<=pool.Waterline && sole.z>edge+.025f)
+                    lane.PreviousSole.y>pool.Waterline && sole.y<=pool.Waterline && Vector3.Dot(sole-lane.Lip,lane.Route.Forward)>.025f && Venue.Contains(sole,side))
                 {
                     float crossing=Mathf.InverseLerp(lane.PreviousSole.y,sole.y,pool.Waterline);
                     Vector3 contact=Vector3.Lerp(lane.PreviousSole,sole,crossing);
@@ -111,9 +197,10 @@ namespace ToduStudios.WaterPolo
             float amplitude=Mathf.Clamp((feature.LeftPalm.Reach+feature.RightPalm.Reach)*.43f,.34f,.49f);
             float rise=-.066f*load*(1f-release)+amplitude*release*(1f-settle);
             float strength=Ease((time-.32f)/.22f)*(1f-Ease((time-1.42f)/.43f));
-            Vector3 point=new Vector3(feature.Mark.x*.49f,pool.Waterline-1.39f+rise,edge+3.6f);
+            Vector3 point=lanes[human][0].Lip+Heading(human)*3.6f;
+            point.y=pool.Waterline-1.39f+rise;
             feature.Action(eggbeater,Mathf.Repeat(time*.82f,1f),1f,true,thrust,Mathf.Clamp01((time-.38f)/1.48f),strength);
-            feature.Pose(point,Vector3.forward,timeline,0f,0f,true);
+            feature.Pose(point,Heading(human),timeline,0f,0f,true);
             if(!boostSent && time>=.88f)
             {
                 boostSent=true;
