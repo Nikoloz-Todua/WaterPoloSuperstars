@@ -111,6 +111,26 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             }
         }
 
+        internal void PresentWarmup(float elapsed,Vector3 blueFocus,Vector3 whiteFocus)
+        {
+            float time=match.PresentationTime;
+            float delta=Mathf.Clamp(time-previousTime,0f,.075f);
+            previousTime=time;
+            for(int side=0;side<coaches.Length;side++)
+            {
+                var coach=coaches[side];
+                var facility=coach?.Facility;
+                if(facility==null || facility.bench==null) continue;
+                Vector3 point=facility.bench.position+new Vector3(-2.42f,-.02f,-facility.defendedEnd*1.6f);
+                Vector3 look=side==0?blueFocus:whiteFocus;
+                Vector3 forward=Vector3.ProjectOnPlane(look-point,Vector3.up).normalized;
+                float beat=elapsed-10.55f-side*.42f;
+                float gesture=Mathf.SmoothStep(0f,1f,Mathf.Min(Mathf.InverseLerp(0f,.30f,beat),Mathf.InverseLerp(1.25f,.80f,beat)));
+                coach.Root.gameObject.SetActive(true);
+                coach.Pose.Sample(point,Vector3.zero,forward,look,time,delta,gesture);
+            }
+        }
+
         public void PlacePoolside()
         {
             presenting = false;

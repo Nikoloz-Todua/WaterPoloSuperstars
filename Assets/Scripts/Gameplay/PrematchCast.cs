@@ -47,6 +47,12 @@ namespace ToduStudios.WaterPolo
             float actionTime, actionWeight, nextTime, nextWeight;
             bool waterPose, previousMaskWasFull;
             readonly ProneFlutterPose flutter;
+            WaterPoloThrowPose practicePose;
+            public WaterPoloThrowPose PracticePose => practicePose ??= new WaterPoloThrowPose(deckAnimator,Root.forward);
+            public void ResetPracticeFingers()
+            {
+                if(Root!=null) practicePose?.ResetFingers();
+            }
             Vector3 previousFeet;
             float previousTime, routeDistance, walkWeight;
 
@@ -363,6 +369,7 @@ namespace ToduStudios.WaterPolo
         public int AttemptedGreetings => interactions?.Attempted ?? 0;
         public int MovingGreetings => interactions?.ProcessionContacts ?? 0;
         public PrematchAquatic Aquatic => aquatic;
+        public Transform PresentationRoot => stage.transform;
 
         public void SetUpAquatic(PrototypeTeam human,PoolBounds pool,WaterInteractionEffects effects,
             AnimationClip crawl,AnimationClip tread,float deck,float depth)
@@ -558,9 +565,15 @@ namespace ToduStudios.WaterPolo
         internal void Show(PreMatchStage phase,float progress,float timeline,bool cinematicRoute,float elapsed,float delta)
         {
             if(stage==null)return;
-            stage.SetActive(phase!=PreMatchStage.ArenaIntro && phase!=PreMatchStage.MatchStartTransition);
+            stage.SetActive(phase!=PreMatchStage.ArenaIntro && phase!=PreMatchStage.MatchStartTransition &&
+                phase!=PreMatchStage.HumanFormation && phase!=PreMatchStage.OpponentFormation);
             if (!stage.activeSelf) return;
             SampleOfficials(phase,progress);
+            if(phase==PreMatchStage.Warmup || phase==PreMatchStage.WaterHuddle)
+            {
+                interactions?.PlaceProps(false,timeline);
+                return;
+            }
             if(aquatic!=null && (phase==PreMatchStage.PoolEntry || phase==PreMatchStage.VerticalThrust))
             {
                 interactions?.PlaceProps(false,timeline);

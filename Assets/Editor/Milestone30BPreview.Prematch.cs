@@ -17,6 +17,21 @@ namespace ToduStudios.WaterPolo.Editor
         const string PrematchSeed = "WaterPolo.30K3A.CastingSeed";
         const string InteractionsLab = Lab + "Ceremonial Interactions/";
         const string AquaticLab = Lab + "Aquatic Transitions/";
+        const string WarmupLab = Lab + "Professional Warmup/";
+        const string FormationLab = Lab + "Team Huddles and Formation/";
+
+        [MenuItem(WarmupLab+"Multi-Ball Warmup Overview")]
+        static void MultiBallWarmup()=>LaunchPrematch("PoolEntry");
+        [MenuItem(WarmupLab+"Passing Shooting and Goalkeeper Practice")]
+        static void PracticeDrills()=>LaunchPrematch("PoolEntry");
+        [MenuItem(FormationLab+"In-Water Team Gathering and Aquatic Cheer")]
+        static void AquaticGather()=>LaunchPrematch("Huddles");
+        [MenuItem(FormationLab+"Human Starting-Seven Formation")]
+        static void HumanCards()=>LaunchPrematch("HumanCards");
+        [MenuItem(FormationLab+"Opponent Starting-Seven Formation")]
+        static void OpponentCards()=>LaunchPrematch("OpponentCards");
+        [MenuItem(FormationLab+"Complete Professional Prematch")]
+        static void CompleteProfessionalPrematch()=>LaunchPrematch("Full");
 
         [MenuItem(InteractionsLab+"Full Team Moving Greetings")]
         static void FullTeamGreetings()=>LaunchPrematch("Exchange");
@@ -167,9 +182,18 @@ namespace ToduStudios.WaterPolo.Editor
                 "CoachCue" => PreMatchStage.PresentationHold,
                 "Exchange" => PreMatchStage.CaptainExchange,
                 "PoolEntry" => PreMatchStage.PoolEntry,
+                "HumanCards" => PreMatchStage.HumanFormation,
+                "OpponentCards" => PreMatchStage.OpponentFormation,
+                "Huddles" => PreMatchStage.WaterHuddle,
                 "Thrust" => PreMatchStage.VerticalThrust,
                 _ => PreMatchStage.TeamWalkout
             };
+            if(fixture=="Huddles")
+            {
+                var cast=typeof(PreMatchPresentation).GetField("cast",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(intro);
+                var aquatic=cast.GetType().GetProperty("Aquatic").GetValue(cast);
+                aquatic.GetType().GetMethod("SampleEntry").Invoke(aquatic,new object[]{12f,match.PresentationTime,0f});
+            }
             enter.Invoke(intro,new object[] { stage });
             if (fixture == "Threshold" || fixture == "Matchup")
             {

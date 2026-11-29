@@ -8,6 +8,7 @@ namespace ToduStudios.WaterPolo.Hub
     [Serializable] public sealed class AthleteDefinition
     {
         public string id, name, rarity, role; public bool goalkeeper; public int swim, stamina, shot, pass, defense, handling, keeping;
+        public Sprite portrait;
         public int Overall(int level) => Mathf.RoundToInt((swim+stamina+shot+pass+defense+handling+(goalkeeper?keeping:0))/(goalkeeper?7f:6f))+2*(level-1);
     }
     [Serializable] public sealed class RewardDefinition { public int coins, gems, shards; public string playerId; }

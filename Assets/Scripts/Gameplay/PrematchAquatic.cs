@@ -37,6 +37,24 @@ namespace ToduStudios.WaterPolo
         public float EntryElapsed(float elapsed,int side) => elapsed-EntryStart(side);
         public Transform OpponentFocus => lanes[1-human][0].Athlete.Root;
         public Vector3 Heading(int side) => Venue.Inward[side];
+        public float Waterline => pool.Waterline;
+        public WaterInteractionEffects Effects => effects;
+
+        public void SwimPose(Athlete actor,Vector3 position,Vector3 facing,float time,float tread)
+        {
+            float phase=Mathf.Repeat(time*(.69f+.04f*(actor.Identity.CapNumber%4)),1f);
+            position.y=pool.Waterline-Mathf.Lerp(1.02f,1.39f,tread);
+            actor.Action(freestyle,phase,1f,true,eggbeater,Mathf.Repeat(time*.82f+actor.Identity.CapNumber*.119f,1f),tread);
+            actor.Pose(position,facing,time,0,0,true);
+            if(tread<.12f) actor.ApplyFreestyle(1f,phase);
+        }
+
+        public void TreadPose(Athlete actor,Vector3 position,Vector3 facing,float time,float rise)
+        {
+            position.y=pool.Waterline-1.39f+rise;
+            actor.Action(eggbeater,Mathf.Repeat(time*.82f+actor.Identity.CapNumber*.119f,1f),1f,true);
+            actor.Pose(position,facing,time,0,0,true);
+        }
         public int SideContacts(int side)
         {
             int count=0;
@@ -220,14 +238,8 @@ namespace ToduStudios.WaterPolo
             foreach(var lane in team)
                 if(lane.Athlete!=feature) lane.Athlete.Pose(lane.Athlete.Mark,Vector3.forward,timeline,0f,0f,true);
 
-            float load=Ease((time-.38f)/.36f), release=Ease((time-.73f)/.31f), settle=Ease((time-1.04f)/.75f);
-            float amplitude=Mathf.Clamp((feature.LeftPalm.Reach+feature.RightPalm.Reach)*.43f,.34f,.49f);
-            float rise=-.066f*load*(1f-release)+amplitude*release*(1f-settle);
-            float strength=Ease((time-.32f)/.22f)*(1f-Ease((time-1.42f)/.43f));
             Vector3 point=lanes[human][0].Lip+Heading(human)*3.6f;
-            point.y=pool.Waterline-1.39f+rise;
-            feature.Action(eggbeater,Mathf.Repeat(time*.82f,1f),1f,true,thrust,Mathf.Clamp01((time-.38f)/1.48f),strength);
-            feature.Pose(point,Heading(human),timeline,0f,0f,true);
+            ThrustPose(feature,point,Heading(human),timeline,time,Mathf.Repeat(time*.82f,1f));
             if(!boostSent && time>=.88f)
             {
                 boostSent=true;
@@ -238,6 +250,17 @@ namespace ToduStudios.WaterPolo
                 settleSent=true;
                 effects?.EmitAthleteSurface(feature.Hips.position,.38f,false);
             }
+        }
+
+        public void ThrustPose(Athlete actor,Vector3 point,Vector3 facing,float timeline,float time,float treadPhase)
+        {
+            float load=Ease((time-.38f)/.36f), release=Ease((time-.73f)/.31f), settle=Ease((time-1.04f)/.75f);
+            float amplitude=Mathf.Clamp((actor.LeftPalm.Reach+actor.RightPalm.Reach)*.43f,.34f,.49f);
+            float rise=-.066f*load*(1f-release)+amplitude*release*(1f-settle);
+            float strength=Ease((time-.32f)/.22f)*(1f-Ease((time-1.42f)/.43f));
+            point.y=pool.Waterline-1.39f+rise;
+            actor.Action(eggbeater,treadPhase,1f,true,thrust,Mathf.Clamp01((time-.38f)/1.48f),strength);
+            actor.Pose(point,facing,timeline,0f,0f,true);
         }
 
         static Vector3 Sole(Athlete actor)

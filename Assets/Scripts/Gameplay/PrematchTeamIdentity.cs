@@ -11,6 +11,7 @@ namespace ToduStudios.WaterPolo
         public Sprite crest;
         public Color accent;
         public string emblem;
+        public AudioClip chantClip;
 
         public PrematchTeamIdentity(string displayName, Color accent, string emblem)
         {

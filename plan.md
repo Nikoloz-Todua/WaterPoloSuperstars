@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30.
 
+## Current handoff — Milestone 30K.3C complete pre-match presentation
+
+The developer accepted the earlier walkout, greetings, entry and independent field-half positioning for now. The new montage replaces 7.45 seconds of empty post-entry swimming with a 19-second practice sequence. Five render-only branded balls per side share the original geometry. Swept hand contact, bounded reservations, independent marked-half drills, actual goal geometry and the existing athletic poses produce physical collections, passes, catches, keeper practice and presentation-only goals. PrototypeMatch and BallController retain all live authority.
+
+Both teams gather in the water and listen to their roster-selected captain. The shared neutral thrust Action supplies coordinated low-hand group cheers. The team identity supplies the chant cue and optional recording. Spoken team-name clips are deferred. Both starting sevens appear in reusable animated cards over the real field, showing authentic catalog names and ratings where available. The natural run cleans up the props and UI before one official Q1 sprint and pickup. The observed normal timing is approximately 90.4 seconds. [Final report](docs/MILESTONE_30K3C_FINAL_REPORT.md) · [Architecture](docs/COMPLETE_PREMATCH_CINEMATIC_ARCHITECTURE.md) · [Test Lab](docs/MILESTONE_30K3C_MANUAL_TEST_GUIDE.md)
+
+The next authorized request, if issued, is 30K.4. Keep the configurable seven active and eight reserve athletes per side, including a reserve goalkeeper, on the existing reserve and bench roadmap. Research current competition rules before adding physical substitutes, exclusions, legal re-entry and pool exit. No reserve actors or in-match eligibility changed here.
+
+Preserve the dedicated pre-release animation and graphics review. Cover walking, standing, foot planting, deformation and hands, all swimming and eggbeater, vertical thrust, water entry and resurfacing, shooting, passing and receiving, center contests, keeper and coach action, bench reactions, celebrations and huddles. Include character appearance, framing, stadium lighting, water and device presentation. Existing camera, pose, replay, Android and gameplay defects remain in the older handoffs. Git writes remain human-only.
+
 ## Current handoff — 30K.3B final presentation polish
 
 The developer accepted the existing stadium, simultaneous walkout, physical captain exchange, full-team greetings and aquatic Actions for now. The formal lineup now features every starting athlete on the human side for 0.79 seconds after a short group view. Head and upper-chest bones drive the medium-close camera while the original pose sampler keeps moving. One establishing cut removes the long walk. Both teams continue independently from their own facility approach, so neither team waits for its opponent before preparing and jumping.

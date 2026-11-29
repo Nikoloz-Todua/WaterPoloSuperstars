@@ -151,6 +151,7 @@ namespace ToduStudios.WaterPolo
             return TeamPoint(Layout(player.FieldPosition).periodStart+ExtraRoleOffset(player));
         }
         public Vector3 TeamPoint(Vector2 coordinates) => Clamp(pool.transform.position+Vector3.Cross(Vector3.up,AttackDirection)*coordinates.x+AttackDirection*coordinates.y);
+        internal Vector2 PresentationFormation(FieldPositionRole role) => Layout(role).attack;
         private FieldFormation Layout(FieldPositionRole role)
         {
             for(int i=0;i<formation.Length;i++)if(formation[i].role==role)return formation[i];
