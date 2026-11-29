@@ -46,50 +46,6 @@ MonoBehaviour:
     fieldOfView: 52
     dissolveSeconds: 0
     matchup: 1
-  - name: Human team arrival
-    stage: 1
-    start: 0
-    subject: 2
-    eye: {x: 1.04, y: 1.36, z: 3.35}
-    eyeEnd: {x: 0.71, y: 1.3, z: 2.95}
-    target: {x: 0.3, y: 1.25, z: -0.23}
-    targetEnd: {x: 0.29, y: 1.25, z: -0.24}
-    fieldOfView: 43
-    dissolveSeconds: 0
-    matchup: 1
-  - name: From the side of the lane
-    stage: 1
-    start: 0.34
-    subject: 2
-    eye: {x: 2.5, y: 1.34, z: 2.7}
-    eyeEnd: {x: 2.85, y: 1.42, z: 2.6}
-    target: {x: 0, y: 1.15, z: -0.2}
-    targetEnd: {x: 0.03, y: 1.17, z: -0.2}
-    fieldOfView: 41
-    dissolveSeconds: 0
-    matchup: 0
-  - name: Opposing arrival
-    stage: 1
-    start: 0.62
-    subject: 3
-    eye: {x: 2.3, y: 1.52, z: 2.95}
-    eyeEnd: {x: 2.15, y: 1.43, z: 2.65}
-    target: {x: 0, y: 1.14, z: -0.25}
-    targetEnd: {x: 0, y: 1.23, z: -0.2}
-    fieldOfView: 44
-    dissolveSeconds: 0
-    matchup: 0
-  - name: Captains and officials at the mark
-    stage: 1
-    start: 0.84
-    subject: 6
-    eye: {x: 0.55, y: 1.8, z: 5.85}
-    eyeEnd: {x: 0.16, y: 1.73, z: 6}
-    target: {x: 0, y: 1.16, z: -0.85}
-    targetEnd: {x: 0, y: 1.17, z: -0.6}
-    fieldOfView: 54
-    dissolveSeconds: 0
-    matchup: 0
   - name: The captain and starting seven
     stage: 2
     start: 0
@@ -121,5 +77,192 @@ MonoBehaviour:
     target: {x: 0.16, y: 1.32, z: 0}
     targetEnd: {x: 0.18, y: 1.34, z: 0}
     fieldOfView: 36
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Both teams emerge
+    stage: 1
+    start: 0
+    subject: 7
+    eye: {x: -1.08, y: 1.58, z: 7.65}
+    eyeEnd: {x: -0.68, y: 1.49, z: 7.3}
+    target: {x: 0, y: 1.15, z: -0.42}
+    targetEnd: {x: 0, y: 1.15, z: -0.4}
+    fieldOfView: 48
+    dissolveSeconds: 0
+    matchup: 1
+  - name: Human lane and opposing team
+    stage: 1
+    start: 0.23
+    subject: 7
+    eye: {x: -2.48, y: 1.45, z: 6.25}
+    eyeEnd: {x: -2.21, y: 1.41, z: 6.22}
+    target: {x: -0.89, y: 1.22, z: -0.37}
+    targetEnd: {x: -0.66, y: 1.23, z: -0.38}
+    fieldOfView: 54
+    dissolveSeconds: 0
+    matchup: 1
+  - name: Opposing arrival
+    stage: 1
+    start: 0.6
+    subject: 3
+    eye: {x: 2.26, y: 1.52, z: 2.98}
+    eyeEnd: {x: 1.96, y: 1.43, z: 2.67}
+    target: {x: 0, y: 1.14, z: -0.25}
+    targetEnd: {x: 0, y: 1.23, z: -0.2}
+    fieldOfView: 44
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Captains and officials at the mark
+    stage: 1
+    start: 0.81
+    subject: 6
+    eye: {x: 0.55, y: 1.85, z: 7.25}
+    eyeEnd: {x: 0.16, y: 1.79, z: 7.37}
+    target: {x: 0, y: 1.16, z: -0.62}
+    targetEnd: {x: 0, y: 1.17, z: -0.54}
+    fieldOfView: 56
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Captains approach
+    stage: 3
+    start: 0
+    subject: 8
+    eye: {x: -0.5, y: 1.33, z: 3.98}
+    eyeEnd: {x: -0.27, y: 1.33, z: 3.64}
+    target: {x: 0, y: 1.08, z: 0}
+    targetEnd: {x: 0, y: 1.13, z: 0}
+    fieldOfView: 41
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Pennants at the grip
+    stage: 3
+    start: 0.277
+    subject: 8
+    eye: {x: 0.11, y: 1.42, z: 2.35}
+    eyeEnd: {x: -0.14, y: 1.46, z: 2.2}
+    target: {x: 0, y: 1.25, z: 0}
+    targetEnd: {x: 0, y: 1.21, z: 0}
+    fieldOfView: 40
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Captains greet
+    stage: 3
+    start: 0.65
+    subject: 8
+    eye: {x: -0.46, y: 1.43, z: 2.62}
+    eyeEnd: {x: -0.55, y: 1.49, z: 2.62}
+    target: {x: 0, y: 1.26, z: 0}
+    targetEnd: {x: 0, y: 1.29, z: 0}
+    fieldOfView: 43
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Captains cross
+    stage: 9
+    start: 0
+    subject: 8
+    eye: {x: 0.12, y: 1.88, z: 5.08}
+    eyeEnd: {x: 0.4, y: 1.93, z: 4.84}
+    target: {x: 0, y: 1.09, z: -0.22}
+    targetEnd: {x: 0, y: 1.12, z: -0.22}
+    fieldOfView: 50
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Visiting captain
+    stage: 9
+    start: 0.17
+    subject: 4
+    eye: {x: 2.52, y: 1.53, z: 1.01}
+    eyeEnd: {x: 2.33, y: 1.49, z: 0.88}
+    target: {x: 0.05, y: 1.25, z: -0.4}
+    targetEnd: {x: 0.05, y: 1.28, z: -0.41}
+    fieldOfView: 46
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Reciprocal greetings
+    stage: 9
+    start: 0.41
+    subject: 10
+    eye: {x: 2.52, y: 1.57, z: 1.03}
+    eyeEnd: {x: 2.32, y: 1.49, z: 0.88}
+    target: {x: 0.05, y: 1.25, z: -0.4}
+    targetEnd: {x: 0.05, y: 1.28, z: -0.41}
+    fieldOfView: 46
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Teams reform
+    stage: 9
+    start: 0.65
+    subject: 6
+    eye: {x: 2, y: 2.15, z: 8.65}
+    eyeEnd: {x: 0.7, y: 1.95, z: 8.3}
+    target: {x: 0, y: 1.11, z: 0.19}
+    targetEnd: {x: 0, y: 1.11, z: 0.13}
+    fieldOfView: 56
+    dissolveSeconds: 0
+    matchup: 0
+  - name: The teams approach the coping
+    stage: 10
+    start: 0
+    subject: 6
+    eye: {x: -1.64, y: 3.25, z: 11.95}
+    eyeEnd: {x: -2.01, y: 3.13, z: 11}
+    target: {x: 0, y: 0.86, z: 1.11}
+    targetEnd: {x: 0, y: 0.93, z: 2.38}
+    fieldOfView: 54
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Prepare and leave the deck
+    stage: 10
+    start: 0.256
+    subject: 9
+    eye: {x: 3.34, y: 1.78, z: 1.95}
+    eyeEnd: {x: 3.39, y: 1.62, z: 1.75}
+    target: {x: 0.12, y: 1.69, z: 0.28}
+    targetEnd: {x: 0.19, y: 1.05, z: 0.15}
+    fieldOfView: 47
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Moving below the surface
+    stage: 10
+    start: 0.493
+    subject: 9
+    eye: {x: 2.1, y: 0.73, z: 0.93}
+    eyeEnd: {x: 1.95, y: 0.54, z: 1.08}
+    target: {x: 0.06, y: -0.3, z: 0.43}
+    targetEnd: {x: 0.04, y: -0.29, z: 0.4}
+    fieldOfView: 44
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Head-up freestyle
+    stage: 10
+    start: 0.639
+    subject: 9
+    eye: {x: 2, y: 0.63, z: 2.26}
+    eyeEnd: {x: 2.35, y: 0.68, z: 2.57}
+    target: {x: 0.1, y: 0.12, z: 0.48}
+    targetEnd: {x: 0.1, y: 0.12, z: 0.48}
+    fieldOfView: 46
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Both teams in the basin
+    stage: 10
+    start: 0.81
+    subject: 6
+    eye: {x: -9.4, y: 4.75, z: 11.83}
+    eyeEnd: {x: -8.9, y: 4.51, z: 12.55}
+    target: {x: 0, y: 0.06, z: 8.04}
+    targetEnd: {x: 0, y: 0.06, z: 9.22}
+    fieldOfView: 54
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Neutral aquatic thrust
+    stage: 11
+    start: 0
+    subject: 9
+    eye: {x: 1.83, y: 0.7, z: 2.14}
+    eyeEnd: {x: 1.79, y: 0.66, z: 2.12}
+    target: {x: 0.02, y: 0.13, z: 0}
+    targetEnd: {x: 0.02, y: 0.15, z: 0}
+    fieldOfView: 43
     dissolveSeconds: 0
     matchup: 0

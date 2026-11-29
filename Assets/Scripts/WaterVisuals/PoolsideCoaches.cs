@@ -85,6 +85,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 Vector3 entry = lane[1].position + new Vector3(sign * 1.18f, .02f, -2.6f - side * .22f);
                 Vector3 point = stage == PreMatchStage.TeamWalkout ? Vector3.Lerp(entry, doorway, route) :
                     stage == PreMatchStage.FormalLineup ? Vector3.Lerp(doorway, mark, route) : mark;
+                if(stage==PreMatchStage.PoolEntry)
+                    point=mark+new Vector3(sign*.43f,0f,1.42f)*Mathf.SmoothStep(0f,1f,Mathf.Clamp01(progress*2.3f));
                 Vector3 travel = coach.Root.gameObject.activeSelf ? point - coach.Previous : Vector3.zero;
                 if (travel.sqrMagnitude > .12f) travel = Vector3.zero;
                 coach.Root.gameObject.SetActive(true);

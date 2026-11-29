@@ -95,7 +95,8 @@ namespace ToduStudios.WaterPolo
             bool low = quality == WaterEffectsQuality.Low;
             if (low && (stamp.Kind == WaterContactKind.Pull || stamp.Kind == WaterContactKind.Kick || stamp.Kind == WaterContactKind.Exit ||
                         stamp.Kind == WaterContactKind.Release || (stamp.Kind == WaterContactKind.Wake && (seed & 1) != 0))) return;
-            bool impact = stamp.Kind == WaterContactKind.Impact || stamp.Kind == WaterContactKind.SkipImpact;
+            bool ballImpact = stamp.Kind == WaterContactKind.Impact || stamp.Kind == WaterContactKind.SkipImpact;
+            bool impact = ballImpact || stamp.Kind == WaterContactKind.CeremonyImpact;
             bool wake = stamp.Kind == WaterContactKind.Wake || stamp.Kind == WaterContactKind.Bow ||
                 stamp.Kind == WaterContactKind.Turn || stamp.Kind == WaterContactKind.SkipImpact;
             float variation = Random01(seed + 23);
@@ -124,7 +125,7 @@ namespace ToduStudios.WaterPolo
                 Quad(center, across * (wake ? size * .63f : size), axis * (wake ? size * 1.24f : size),
                     Tint(wake ? new Color32(191, 236, 245, 255) : new Color32(202, 243, 253, 255), opacity), mode, progress);
                 SurfaceCount++;
-                if (impact) ImpactSurfaceCount++;
+                if (ballImpact) ImpactSurfaceCount++;
             }
 
             if (ParticleCount >= particleBudget) return;

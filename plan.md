@@ -2,6 +2,17 @@
 
 Last updated: 2026-11-29.
 
+## Current handoff — Milestone 30K.3B ceremonial contact and aquatic transitions
+
+The developer accepts the previous 30K.3A foundation for now. This milestone corrects early opponent visibility with a two-lane opening angle while both teams continue on the existing shared walkout clock. Both coaches remain in their roles and two referee copies walk to their marks. The roster-cast captains now use evaluated grip pairs for two pennant transfers, followed by a free-hand high-five and reciprocal greetings. Styles can omit the crossover. [Paired interaction design](docs/PROFESSIONAL_CAPTAIN_EXCHANGE_AND_PAIRED_INTERACTIONS.md)
+
+Both teams enter from the measured south coping on a presentation-only route. An evaluated sole crossing triggers a bounded impact, then momentum continues underwater, the head resurfaces, and the actor blends into the existing freestyle. The separate neutral thrust drives both legs while the hands stay low before returning to eggbeater. Five editable Blender Actions live in WPS_CeremonyTransitions_001.blend, with animation-only FBXs using the same production Humanoid. [Pool entry](docs/AUTHENTIC_POOL_ENTRY_AND_AQUATIC_TRANSITIONS.md) · [Neutral thrust](docs/PROFESSIONAL_AQUATIC_VERTICAL_THRUST.md)
+
+The default ceremony is 55.8 seconds with Full Sportsmanship and group entry. The full Windows run confirmed 2 transfers, 13 greetings, 14 entries and one physical opening pickup. Pointer and keyboard skip, pause, wet restart, isolated official Exit and targeted goalkeeper, power shot and swim regressions passed. The saved production arena retains its GUID and Boot remains normal Play entry. The real profile fingerprint matches the start. [Final report](docs/MILESTONE_30K3B_FINAL_REPORT.md) · [Live handoff](docs/MILESTONE_30K3B_LIVE_HANDOFF.md) · [Test Lab paths](docs/MILESTONE_30K3B_MANUAL_TEST_GUIDE.md)
+
+Hand deformation, full coach transfer and broader mobile, replay and geometry coverage remain open. The prior reports retain all older deferred gameplay defects. Stop after 30K.3B. With separate authorization, 30K.3C retains the cast after entry for swimming, physical passes and keeper work, the in-water huddle, synchronized thrust, chant and animated formation cards. 30K.4 and 30L retain their exclusions, substitutions, integration and device scopes. Git writes remain human-only.
+
+
 ## Current handoff — Milestone 30K.3A coaches and cinematics
 
 The saved production OlympicMatchArena uses two independently posed poolside coaches and a 31.4-second skippable introduction. The coach uses its own valid 1.820 m, 10,396-triangle Humanoid rig, a shared texture set with polo-only recoloring, and the existing deck walk and stand poses. Both travel through the entrance and take outboard marks during lineup. A camera cut places the same actors at the currently assigned bench-side facilities. Continuous bench transfer, hand articulation and further close-up cloth and contact polish remain open. [Coach assets and rigging](docs/PROFESSIONAL_COACHES_AND_TEAM_PRESENTATION.md)

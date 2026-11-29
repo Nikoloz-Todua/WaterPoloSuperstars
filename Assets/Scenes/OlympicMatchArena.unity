@@ -85383,6 +85383,18 @@ MonoBehaviour:
   matchup: {fileID: 143841712}
   ceremonyLights: {fileID: 1819664587}
   deckContactMaterial: {fileID: 2100000, guid: 20087242c74272c4c946c418c17f190c, type: 2}
+  physicalCeremony: 1
+  greetingStyle: 2
+  greetingsSeconds: 13
+  poolEntryEnabled: 1
+  entryPool: {fileID: 174644617}
+  entryEffects: {fileID: 649703363}
+  entryFreestyle: {fileID: -623603649343465320, guid: 46f2e2e11b0fc5b44b08195034983f21, type: 3}
+  entryEggbeater: {fileID: -623603649343465320, guid: 1e597fb383c21d74489775352d53c414, type: 3}
+  entryEdge: -25
+  entryDeck: 0.7
+  entryDepth: 2.05
+  entrySeconds: 8.2
   blueTeam:
     displayName: BLUE
     crest: {fileID: 0}
@@ -85406,7 +85418,7 @@ MonoBehaviour:
   arenaSeconds: 6.75
   walkoutSeconds: 10.8
   lineupSeconds: 3.6
-  exchangeSeconds: 2.6
+  exchangeSeconds: 5.8
   holdSeconds: 2.65
   rosterSeconds: 3.8
   huddleSeconds: 3.3

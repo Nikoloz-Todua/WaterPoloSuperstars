@@ -38,7 +38,7 @@ namespace ToduStudios.WaterPolo
             return data != null && data.stride > 0f && data.samples != null && data.samples.Length > 1 ? data : null;
         }
 
-        private static AnimationClip LoadClip(string path)
+        internal static AnimationClip LoadClip(string path)
         {
             foreach (var clip in Resources.LoadAll<AnimationClip>(path))
                 if (clip.humanMotion && !clip.name.StartsWith("__preview__", StringComparison.Ordinal)) return clip;

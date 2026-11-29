@@ -3,7 +3,8 @@ using UnityEngine;
 
 namespace ToduStudios.WaterPolo
 {
-    public enum PrematchSubject { Venue, HumanTunnel, HumanEntrance, OpponentEntrance, HumanCaptain, HumanCoach, Lineup }
+    public enum PrematchSubject { Venue, HumanTunnel, HumanEntrance, OpponentEntrance, HumanCaptain, HumanCoach, Lineup,
+        BothEntrances, CaptainPair, PoolEntryAthlete, OpponentCaptain }
 
     [Serializable]
     public sealed class PrematchShot
@@ -75,6 +76,48 @@ namespace ToduStudios.WaterPolo
                 new Vector3(2.1f,1.83f,8.55f), new Vector3(1.3f,1.8f,9.15f), new Vector3(0,1.13f,0), new Vector3(0,1.13f,0), 53),
             new PrematchShot("Coach instructions", PreMatchStage.PresentationHold, 0f, PrematchSubject.HumanCoach,
                 new Vector3(-1.4f,1.48f,2.48f), new Vector3(-.94f,1.46f,2.38f), new Vector3(.16f,1.32f,0), new Vector3(.18f,1.34f,0), 36),
+        };
+
+        public static PrematchShot[] CeremonialInteractions() => new[]
+        {
+            new PrematchShot("Both teams emerge",PreMatchStage.TeamWalkout,0f,PrematchSubject.BothEntrances,
+                new Vector3(-1.08f,1.58f,7.65f),new Vector3(-.68f,1.49f,7.30f),new Vector3(0f,1.15f,-.42f),new Vector3(0f,1.15f,-.4f),48f,true),
+            new PrematchShot("Human lane and opposing team",PreMatchStage.TeamWalkout,.23f,PrematchSubject.BothEntrances,
+                new Vector3(-2.48f,1.45f,6.25f),new Vector3(-2.21f,1.41f,6.22f),new Vector3(-.89f,1.22f,-.37f),new Vector3(-.66f,1.23f,-.38f),54f,true),
+            new PrematchShot("Opposing arrival",PreMatchStage.TeamWalkout,.60f,PrematchSubject.OpponentEntrance,
+                new Vector3(2.26f,1.52f,2.98f),new Vector3(1.96f,1.43f,2.67f),new Vector3(0,1.14f,-.25f),new Vector3(0,1.23f,-.20f),44f),
+            new PrematchShot("Captains and officials at the mark",PreMatchStage.TeamWalkout,.81f,PrematchSubject.Lineup,
+                new Vector3(.55f,1.85f,7.25f),new Vector3(.16f,1.79f,7.37f),new Vector3(0,1.16f,-.62f),new Vector3(0,1.17f,-.54f),56f),
+            new PrematchShot("Captains approach",PreMatchStage.CaptainExchange,0f,PrematchSubject.CaptainPair,
+                new Vector3(-.5f,1.33f,3.98f),new Vector3(-.27f,1.33f,3.64f),new Vector3(0,1.08f,0),new Vector3(0,1.13f,0),41f),
+            new PrematchShot("Pennants at the grip",PreMatchStage.CaptainExchange,.277f,PrematchSubject.CaptainPair,
+                new Vector3(.11f,1.42f,2.35f),new Vector3(-.14f,1.46f,2.20f),new Vector3(0,1.25f,0),new Vector3(0,1.21f,0),40f),
+            new PrematchShot("Captains greet",PreMatchStage.CaptainExchange,.65f,PrematchSubject.CaptainPair,
+                new Vector3(-.46f,1.43f,2.62f),new Vector3(-.55f,1.49f,2.62f),new Vector3(0,1.26f,0),new Vector3(0,1.29f,0),43f),
+            new PrematchShot("Captains cross",PreMatchStage.CaptainGreetings,0f,PrematchSubject.CaptainPair,
+                new Vector3(.12f,1.88f,5.08f),new Vector3(.4f,1.93f,4.84f),new Vector3(0,1.09f,-.22f),new Vector3(0,1.12f,-.22f),50f),
+            new PrematchShot("Visiting captain",PreMatchStage.CaptainGreetings,.17f,PrematchSubject.HumanCaptain,
+                new Vector3(2.52f,1.53f,1.01f),new Vector3(2.33f,1.49f,.88f),new Vector3(.05f,1.25f,-.40f),new Vector3(.05f,1.28f,-.41f),46f),
+            new PrematchShot("Reciprocal greetings",PreMatchStage.CaptainGreetings,.41f,PrematchSubject.OpponentCaptain,
+                new Vector3(2.52f,1.57f,1.03f),new Vector3(2.32f,1.49f,.88f),new Vector3(.05f,1.25f,-.40f),new Vector3(.05f,1.28f,-.41f),46f),
+            new PrematchShot("Teams reform",PreMatchStage.CaptainGreetings,.65f,PrematchSubject.Lineup,
+                new Vector3(2.0f,2.15f,8.65f),new Vector3(.7f,1.95f,8.30f),new Vector3(0,1.11f,.19f),new Vector3(0,1.11f,.13f),56f),
+        };
+
+        public static PrematchShot[] AquaticTransitions() => new[]
+        {
+            new PrematchShot("The teams approach the coping",PreMatchStage.PoolEntry,0f,PrematchSubject.Lineup,
+                new Vector3(-1.64f,3.25f,11.95f),new Vector3(-2.01f,3.13f,11.0f),new Vector3(0,.86f,1.11f),new Vector3(0,.93f,2.38f),54f),
+            new PrematchShot("Prepare and leave the deck",PreMatchStage.PoolEntry,.256f,PrematchSubject.PoolEntryAthlete,
+                new Vector3(3.34f,1.78f,1.95f),new Vector3(3.39f,1.62f,1.75f),new Vector3(.12f,1.69f,.28f),new Vector3(.19f,1.05f,.15f),47f),
+            new PrematchShot("Moving below the surface",PreMatchStage.PoolEntry,.493f,PrematchSubject.PoolEntryAthlete,
+                new Vector3(2.10f,.73f,.93f),new Vector3(1.95f,.54f,1.08f),new Vector3(.06f,-.30f,.43f),new Vector3(.04f,-.29f,.40f),44f),
+            new PrematchShot("Head-up freestyle",PreMatchStage.PoolEntry,.639f,PrematchSubject.PoolEntryAthlete,
+                new Vector3(2.0f,.63f,2.26f),new Vector3(2.35f,.68f,2.57f),new Vector3(.10f,.12f,.48f),new Vector3(.10f,.12f,.48f),46f),
+            new PrematchShot("Both teams in the basin",PreMatchStage.PoolEntry,.81f,PrematchSubject.Lineup,
+                new Vector3(-9.4f,4.75f,11.83f),new Vector3(-8.9f,4.51f,12.55f),new Vector3(0,.06f,8.04f),new Vector3(0,.06f,9.22f),54f),
+            new PrematchShot("Neutral aquatic thrust",PreMatchStage.VerticalThrust,0f,PrematchSubject.PoolEntryAthlete,
+                new Vector3(1.83f,.70f,2.14f),new Vector3(1.79f,.66f,2.12f),new Vector3(.02f,.13f,0),new Vector3(.02f,.15f,0),43f),
         };
     }
 }

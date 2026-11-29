@@ -511,7 +511,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             hand.rotation = Quaternion.Slerp(hand.rotation, open, weight);
         }
 
-        private static void Reach(Transform shoulder, Transform elbow, Transform hand, Vector3 target, Vector3 pole, float weight)
+        internal static void Reach(Transform shoulder, Transform elbow, Transform hand, Vector3 target, Vector3 pole, float weight)
         {
             Vector3 first = elbow.position - shoulder.position;
             Vector3 second = hand.position - elbow.position;

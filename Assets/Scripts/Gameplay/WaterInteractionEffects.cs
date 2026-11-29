@@ -169,6 +169,25 @@ namespace ToduStudios.WaterPolo
             var e=new ParticleSystem.EmitParams{position=point,velocity=Vector3.up*.2f,startSize=.018f+Mathf.Min(speed,6)*.003f,startLifetime=.4f};
             if(!bubbles.isPlaying)bubbles.Play();bubbles.Emit(e,2);BubbleEmissions+=2;
         }
+
+        internal void EmitCeremonyEntry(Vector3 point,Vector3 velocity,float strength)
+        {
+            if(quality==WaterEffectsQuality.Off || !match.IsPreMatchPresentation) return;
+            if(contacts!=null) contacts.CeremonySurface(point,velocity,strength,false);
+            else EmitAthleteSurface(point,strength,true);
+        }
+
+        internal void EmitCeremonyBubbles(Vector3 point,Vector3 forward)
+        {
+            if(quality<WaterEffectsQuality.Standard || !match.IsPreMatchPresentation) return;
+            if(contacts!=null) contacts.CeremonySurface(point,forward,.45f,true);
+            else EmitAthleteBubbles(point,1.5f);
+        }
+
+        internal void EndCeremonyEffects()
+        {
+            if(match!=null && match.IsPreMatchPresentation) Clear();
+        }
         private void LateUpdate()
         {
             if (contacts != null)

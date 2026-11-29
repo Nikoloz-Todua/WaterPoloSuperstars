@@ -1,0 +1,10 @@
+﻿# Professional aquatic vertical thrust
+
+The isolated **Tools > Water Polo > Test Lab > Aquatic Transitions > Explosive Vertical Thrust** uses a current cast athlete, the actual pool and the existing water contact renderer. The action is also a distinct stage in the current presentation interface. Full default ceremonies go from group entry through the current match-start transition.
+
+The 2.85-second preview starts with the existing Humanoid eggbeater. It loads the hips, spreads the legs underwater, drives a fast coordinated kick, and returns to the alternating eggbeater. The new `WPS_Aquatic_VerticalThrust` Blender Action animates the legs and sculling arms. The movement envelope briefly dips the body, rises by a bounded amount derived from the current rig's arm lengths and settles to the starting waterline. The hands stay low. A short water disturbance appears at propulsion and a smaller ring marks descent. The distinct action neither prepares a shot nor calls any live swimmer, scoring, AI or goalkeeper action.
+
+The design follows aquatic thrust research describing knees and hips in flexion, outward positioning and quick coordinated extension, along with the distinction between steady eggbeater and a single rise. The current game action applies these observations to its specific rig and camera. [Vertical thrust biomechanics](https://www.mdpi.com/1660-4601/18/5/2587) · [Eggbeater and vertical-jump testing](https://pmc.ncbi.nlm.nih.gov/articles/PMC4120455/) · [USA Water Polo fitness](https://usawaterpolo.org/news/2013/8/21/Water_Polo_Fitness)
+
+The editable asset is `SourceAssets/Athletes/WPS_Animations_001/Blender/WPS_CeremonyTransitions_001.blend`. The animation-only export is `Assets/Resources/CeremonialMotion/WPS_Aquatic_VerticalThrust.fbx`. It crossfades with the existing `Assets/ProductionAthletes/AuthenticMotion/WaterPoloEggbeater.fbx`. The production camera tracks the performer close to the waterline so the kick, torso rise and descent can all be inspected. The action awaits the later in-water huddle integration. [Advancing render evidence](Evidence/Milestone30K3B/Vertical-Thrust-Sequence.jpg)
+

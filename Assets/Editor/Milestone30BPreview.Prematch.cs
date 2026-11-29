@@ -15,6 +15,48 @@ namespace ToduStudios.WaterPolo.Editor
         const string PrematchLab = Lab + "Prematch Presentation/";
         const string PrematchCase = "WaterPolo.30K3A.Fixture";
         const string PrematchSeed = "WaterPolo.30K3A.CastingSeed";
+        const string InteractionsLab = Lab + "Ceremonial Interactions/";
+        const string AquaticLab = Lab + "Aquatic Transitions/";
+
+        [MenuItem(InteractionsLab+"Simultaneous Team Walkout")]
+        static void SimultaneousWalkout()=>LaunchPrematch("Walkout");
+        [MenuItem(InteractionsLab+"Human and Opponent Camera Focus")]
+        static void BothFocus()=>LaunchPrematch("Walkout");
+        [MenuItem(InteractionsLab+"Captain Approach")]
+        static void CaptainApproach()=>LaunchPrematch("Exchange");
+        [MenuItem(InteractionsLab+"Physical Pennant Exchange")]
+        static void PhysicalPennants()=>LaunchPrematch("Exchange");
+        [MenuItem(InteractionsLab+"Captain Greeting (High-Five)")]
+        static void CaptainHandshake()=>LaunchPrematch("Exchange");
+        [MenuItem(InteractionsLab+"Standing High-Five")]
+        static void StandingFive()=>LaunchPrematch("Exchange");
+        [MenuItem(InteractionsLab+"Walking High-Five")]
+        static void WalkingFive()=>LaunchPrematch("Exchange");
+        [MenuItem(InteractionsLab+"Complete Captain Crossover and Greetings")]
+        static void Crossover()=>LaunchPrematch("Exchange");
+        [MenuItem(InteractionsLab+"Ceremony Interaction Skip")]
+        static void SkipContact()=>LaunchPrematch("Exchange");
+
+        [MenuItem(AquaticLab+"Pool Edge Preparation")]
+        static void EdgePrep()=>LaunchPrematch("PoolEntry");
+        [MenuItem(AquaticLab+"Deck-to-Water Entry")]
+        static void WaterEntry()=>LaunchPrematch("PoolEntry");
+        [MenuItem(AquaticLab+"Water Entry Splash")]
+        static void EntrySplash()=>LaunchPrematch("PoolEntry");
+        [MenuItem(AquaticLab+"Underwater Entry Momentum")]
+        static void EntryMomentum()=>LaunchPrematch("PoolEntry");
+        [MenuItem(AquaticLab+"Natural Resurfacing")]
+        static void EntrySurface()=>LaunchPrematch("PoolEntry");
+        [MenuItem(AquaticLab+"Entry-to-Freestyle Transition")]
+        static void EntryCrawl()=>LaunchPrematch("PoolEntry");
+        [MenuItem(AquaticLab+"Multiple Athlete Pool Entry")]
+        static void EntryGroup()=>LaunchPrematch("PoolEntry");
+        [MenuItem(AquaticLab+"Explosive Vertical Thrust")]
+        static void WaterThrust()=>LaunchPrematch("Thrust");
+        [MenuItem(AquaticLab+"Vertical Thrust Recovery")]
+        static void ThrustRecovery()=>LaunchPrematch("Thrust");
+        [MenuItem(AquaticLab+"Aquatic Transition Skip")]
+        static void EntrySkip()=>LaunchPrematch("PoolEntry");
 
         [MenuItem(CoachesLab + "Coach Model and Materials")]
         static void CoachModel() => LaunchPrematch("CoachOrbit");
@@ -112,6 +154,9 @@ namespace ToduStudios.WaterPolo.Editor
                 "Threshold" or "Matchup" => PreMatchStage.ArenaIntro,
                 "Lineup" => PreMatchStage.FormalLineup,
                 "CoachCue" => PreMatchStage.PresentationHold,
+                "Exchange" => PreMatchStage.CaptainExchange,
+                "PoolEntry" => PreMatchStage.PoolEntry,
+                "Thrust" => PreMatchStage.VerticalThrust,
                 _ => PreMatchStage.TeamWalkout
             };
             enter.Invoke(intro,new object[] { stage });

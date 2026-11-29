@@ -4,7 +4,7 @@ using ToduStudios.WaterPolo.WaterVisuals;
 
 namespace ToduStudios.WaterPolo
 {
-    internal enum WaterContactKind { Entry, Exit, Pull, Kick, Wake, Tread, Bow, Impact, SkipImpact, Turn, Keeper, Gather, Release, Celebration, Float }
+    internal enum WaterContactKind { Entry, Exit, Pull, Kick, Wake, Tread, Bow, Impact, SkipImpact, Turn, Keeper, Gather, Release, Celebration, Float, CeremonyImpact }
 
     internal readonly struct WaterContactStamp
     {
@@ -52,7 +52,7 @@ namespace ToduStudios.WaterPolo
         }
 
         private readonly WaterContactStamp[] history = new WaterContactStamp[HistoryCapacity];
-        private readonly int[] totals = new int[(int)WaterContactKind.Float + 1];
+        private readonly int[] totals = new int[(int)WaterContactKind.CeremonyImpact + 1];
         private readonly BallController ball;
         private readonly PrototypeMatch match;
         private readonly PoolBounds pool;
@@ -324,6 +324,13 @@ namespace ToduStudios.WaterPolo
                     point, Vector3.zero, strength, .6f);
         }
 
+        internal void CeremonySurface(Vector3 point,Vector3 motion,float strength,bool bubble)
+        {
+            if(match.IsPaused || !match.IsPreMatchPresentation || playback) return;
+            Add(match.PresentationTime,bubble?WaterContactKind.Kick:WaterContactKind.CeremonyImpact,point,motion,strength,
+                bubble?.36f:Mathf.Lerp(.47f,.84f,strength));
+        }
+
         internal void SetPlayback(float time)
         {
             playback = true;
@@ -384,7 +391,7 @@ namespace ToduStudios.WaterPolo
                 var stamp = history[i % HistoryCapacity];
                 if (stamp.Time < start) break;
                 bool priority = stamp.Kind == WaterContactKind.Impact || stamp.Kind == WaterContactKind.SkipImpact ||
-                    stamp.Kind == WaterContactKind.Keeper || stamp.Kind == WaterContactKind.Entry;
+                    stamp.Kind == WaterContactKind.Keeper || stamp.Kind == WaterContactKind.Entry || stamp.Kind == WaterContactKind.CeremonyImpact;
                 if (priority == (pass == 0)) mesh.Append(stamp, i, now - stamp.Time);
             }
             mesh.Flush();

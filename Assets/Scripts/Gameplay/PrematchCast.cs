@@ -25,6 +25,11 @@ namespace ToduStudios.WaterPolo
             public Transform Hand => Joint(HumanBodyBones.RightHand);
             public Transform LeftFoot => Joint(HumanBodyBones.LeftFoot);
             public Transform RightFoot => Joint(HumanBodyBones.RightFoot);
+            public Transform Head => Joint(HumanBodyBones.Head);
+            public Transform Hips => Joint(HumanBodyBones.Hips);
+            public Transform Chest => Joint(HumanBodyBones.UpperChest) ?? Joint(HumanBodyBones.Chest);
+            public CeremonyPalm LeftPalm { get; }
+            public CeremonyPalm RightPalm { get; }
             public bool UsesDeckWalk => deckWalk != null;
             readonly Animator deckAnimator;
             readonly AnimationClip deckWalk, deckStand;
@@ -34,6 +39,14 @@ namespace ToduStudios.WaterPolo
             PlayableGraph walkGraph;
             AnimationClipPlayable walkPlayable, standPlayable;
             AnimationMixerPlayable deckBlend;
+            AnimationLayerMixerPlayable actionBlend;
+            AnimationMixerPlayable actionMixer;
+            AnimationClipPlayable actionPlayable, nextPlayable;
+            AnimationClip requestedAction, connectedAction, nextAction, connectedNext;
+            AvatarMask upperMask, wholeMask;
+            float actionTime, actionWeight, nextTime, nextWeight;
+            bool waterPose, previousMaskWasFull;
+            readonly ProneFlutterPose flutter;
             Vector3 previousFeet;
             float previousTime, routeDistance, walkWeight;
 
@@ -58,6 +71,8 @@ namespace ToduStudios.WaterPolo
                         rest[i]=joint.localRotation;
                     }
                 }
+                LeftPalm=new CeremonyPalm(Joint(HumanBodyBones.LeftUpperArm), Joint(HumanBodyBones.LeftLowerArm), Joint(HumanBodyBones.LeftHand),true);
+                RightPalm=new CeremonyPalm(Joint(HumanBodyBones.RightUpperArm), Joint(HumanBodyBones.RightLowerArm), Joint(HumanBodyBones.RightHand),false);
                 var authored = refinedWalking && DeckMotion.Walk != null && DeckMotion.Stand != null;
                 var walk = authored ? DeckMotion.Walk : visual.deckWalk;
                 if (walk != null && walk.humanMotion &&
@@ -71,9 +86,33 @@ namespace ToduStudios.WaterPolo
                     deckAnimator.avatar = visual.Animator.avatar;
                     deckAnimator.applyRootMotion = false;
                     deckAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    flutter = new ProneFlutterPose(deckAnimator,modelRoot);
                     if (authored) footPlacement = new DeckFootPlacement(Joint, modelRoot, .065f, .016f);
                     routeDistance = authored ? characterPhase * DeckMotion.Stride : 0f;
                 }
+            }
+
+            public void Action(AnimationClip clip,float progress,float weight=1f,bool fullBody=false,
+                AnimationClip next=null,float nextProgress=0f,float crossfade=0f)
+            {
+                requestedAction=clip;
+                actionTime=Mathf.Clamp01(progress);
+                actionWeight=Mathf.Clamp01(weight);
+                waterPose=fullBody;
+                nextAction=next;
+                nextTime=nextProgress;
+                nextWeight=crossfade;
+            }
+
+            public void ApplyFreestyle(float blend,float phase) => flutter?.Apply(Root.forward,.48f+blend*.47f,phase);
+
+            public void LookAt(Vector3 point, float weight)
+            {
+                if(Head==null) return;
+                var dir=Vector3.ProjectOnPlane(point-Head.position,Vector3.up);
+                if(dir.sqrMagnitude<.001f) return;
+                var amount=Mathf.Clamp(Vector3.SignedAngle(Root.forward,dir,Vector3.up),-51f,51f)*weight;
+                Head.rotation=Quaternion.AngleAxis(amount,Vector3.up)*Head.rotation;
             }
 
             Transform Joint(HumanBodyBones bone)=>joints[(int)bone];
@@ -157,7 +196,12 @@ namespace ToduStudios.WaterPolo
                         deckBlend = AnimationMixerPlayable.Create(walkGraph, 2);
                         walkGraph.Connect(standPlayable, 0, deckBlend, 0);
                         walkGraph.Connect(walkPlayable, 0, deckBlend, 1);
-                        output.SetSourcePlayable(deckBlend);
+                        actionBlend=AnimationLayerMixerPlayable.Create(walkGraph,2);
+                        walkGraph.Connect(deckBlend,0,actionBlend,0);
+                        actionBlend.SetInputWeight(0,1f);
+                        actionMixer=AnimationMixerPlayable.Create(walkGraph,2);
+                        walkGraph.Connect(actionMixer,0,actionBlend,1);
+                        output.SetSourcePlayable(actionBlend);
                     }
                     else output.SetSourcePlayable(walkPlayable);
                     walkGraph.Play();
@@ -174,7 +218,14 @@ namespace ToduStudios.WaterPolo
                     deckBlend.SetInputWeight(0, 1f - movement);
                     deckBlend.SetInputWeight(1, movement);
                 }
+                EvaluateAction();
                 walkGraph.Evaluate(0f);
+                requestedAction=null;
+                if (waterPose)
+                {
+                    waterPose=false;
+                    return;
+                }
                 if (footPlacement != null)
                 {
                     footPlacement.Apply(Root, feet, travel, phase, cycleDistance, movement);
@@ -207,6 +258,59 @@ namespace ToduStudios.WaterPolo
                 if (!float.IsPositiveInfinity(floor)) Root.position += Vector3.up * Mathf.Clamp(feet.y - floor, -.13f, .13f);
             }
 
+            void EvaluateAction()
+            {
+                if(!actionBlend.IsValid()) return;
+                if(requestedAction==null)
+                {
+                    actionBlend.SetInputWeight(1,0f);
+                    return;
+                }
+                if(connectedAction!=requestedAction)
+                {
+                    if(actionPlayable.IsValid())
+                    {
+                        walkGraph.Disconnect(actionMixer,0);
+                        walkGraph.DestroyPlayable(actionPlayable);
+                    }
+                    connectedAction=requestedAction;
+                    actionPlayable=AnimationClipPlayable.Create(walkGraph,connectedAction);
+                    actionPlayable.SetApplyFootIK(false);
+                    walkGraph.Connect(actionPlayable,0,actionMixer,0);
+                }
+                if(nextAction!=null && nextAction!=connectedNext)
+                {
+                    if(nextPlayable.IsValid())
+                    {
+                        walkGraph.Disconnect(actionMixer,1);
+                        walkGraph.DestroyPlayable(nextPlayable);
+                    }
+                    connectedNext=nextAction;
+                    nextPlayable=AnimationClipPlayable.Create(walkGraph,connectedNext);
+                    nextPlayable.SetApplyFootIK(false);
+                    walkGraph.Connect(nextPlayable,0,actionMixer,1);
+                }
+                if(upperMask==null)
+                {
+                    upperMask=new AvatarMask();
+                    wholeMask=new AvatarMask();
+                    upperMask.SetHumanoidBodyPartActive(AvatarMaskBodyPart.Root,false);
+                    upperMask.SetHumanoidBodyPartActive(AvatarMaskBodyPart.LeftLeg,false);
+                    upperMask.SetHumanoidBodyPartActive(AvatarMaskBodyPart.RightLeg,false);
+                    actionBlend.SetLayerMaskFromAvatarMask(1,upperMask);
+                }
+                if(previousMaskWasFull!=waterPose)
+                {
+                    previousMaskWasFull=waterPose;
+                    actionBlend.SetLayerMaskFromAvatarMask(1,waterPose?wholeMask:upperMask);
+                }
+                actionPlayable.SetTime(Mathf.Min(actionTime,.9998f)*connectedAction.length);
+                if(nextAction!=null) nextPlayable.SetTime(Mathf.Min(nextTime,.9998f)*connectedNext.length);
+                actionMixer.SetInputWeight(0,nextAction!=null?1f-nextWeight:1f);
+                actionMixer.SetInputWeight(1,nextAction!=null?nextWeight:0f);
+                actionBlend.SetInputWeight(1,actionWeight);
+            }
+
             float EstimateSole(HumanBodyBones ankleBone, HumanBodyBones toeBone)
             {
                 var ankle = Joint(ankleBone);
@@ -218,6 +322,8 @@ namespace ToduStudios.WaterPolo
             public void Dispose()
             {
                 if (walkGraph.IsValid()) walkGraph.Destroy();
+                if(upperMask!=null) Object.Destroy(upperMask);
+                if(wholeMask!=null) Object.Destroy(wholeMask);
             }
 
             private static readonly HumanBodyBones[] PoseJoints=
@@ -234,6 +340,10 @@ namespace ToduStudios.WaterPolo
         private readonly Mesh pennantMesh;
         private readonly Transform[] pennants;
         private readonly Transform[] officials;
+        private readonly ProfessionalRefereePose[] officialMotion;
+        private readonly Vector3[] officialMarks, previousOfficialFeet;
+        private readonly PrematchPairedInteractions interactions;
+        private PrematchAquatic aquatic;
         private readonly Athlete[][] teams;
         private readonly Athlete[][] featured;
         private readonly Dictionary<Material, Material> castMaterials = new();
@@ -246,6 +356,16 @@ namespace ToduStudios.WaterPolo
         public Athlete Goalkeeper(PrototypeTeam team) => teams[(int)team].First(a => !a.Identity.IsFieldPlayer);
         public Athlete Featured(PrototypeTeam side, int seed) => featured[(int)side][seed % 2];
         public int Count=>teams[0].Length+teams[1].Length;
+        public int PennantTransfers => interactions?.Transfers ?? 0;
+        public int Greetings => interactions?.Greetings ?? 0;
+        public PrematchAquatic Aquatic => aquatic;
+
+        public void SetUpAquatic(PrototypeTeam human,PoolBounds pool,WaterInteractionEffects effects,
+            AnimationClip crawl,AnimationClip tread,float edge,float deck,float depth)
+        {
+            if(PrematchAquatic.Ready && pool!=null && crawl!=null && tread!=null)
+                aquatic=new PrematchAquatic(teams,human,pool,effects,crawl,tread,edge,deck,depth);
+        }
 
         public static bool Ready(PrototypeRoster roster,VenueIntroductionAnchors anchors)
         {
@@ -283,7 +403,8 @@ namespace ToduStudios.WaterPolo
         }
 
         public PrematchCast(PrototypeRoster roster,VenueIntroductionAnchors anchors,RefereeVisual[] referees,
-            Material blue,Material white,bool useRefinedWalking, int seed, PrototypeTeam human, bool leadWithFeatured)
+            Material blue,Material white,bool useRefinedWalking, int seed, PrototypeTeam human, bool leadWithFeatured,
+            bool paired, CeremonyGreetingStyle greetingStyle)
         {
             refinedWalking = useRefinedWalking;
             stage=new GameObject("Prematch visual cast");
@@ -322,15 +443,30 @@ namespace ToduStudios.WaterPolo
                     SetCastExposure();
 
                 officials=new Transform[Mathf.Min(2,referees.Length)];
+                officialMotion=new ProfessionalRefereePose[officials.Length];
+                officialMarks=new Vector3[officials.Length];
+                previousOfficialFeet=new Vector3[officials.Length];
                 for(int i=0;i<officials.Length;i++)
                 {
                     referees[i].StandForCeremony();
-                    officials[i]=PresentationVisualCopy.Create(referees[i].transform,stage.transform,new Dictionary<Transform,Transform>());
-                    officials[i].SetPositionAndRotation(centre+new Vector3(i==0?-.35f:.35f,0,-.66f),Quaternion.identity);
+                    var map=new Dictionary<Transform,Transform>();
+                    officials[i]=PresentationVisualCopy.Create(referees[i].transform,stage.transform,map);
+                    officialMarks[i]=centre+new Vector3(i==0?-.35f:.35f,0,-.66f);
+                    officials[i].SetPositionAndRotation(officialMarks[i],Quaternion.identity);
+                    if(paired && referees[i].GetComponentInChildren<ProfessionalRefereePose>() is { } actor &&
+                        map.TryGetValue(actor.transform,out var rig))
+                    {
+                        var animator=rig.gameObject.AddComponent<Animator>();
+                        animator.avatar=actor.GetComponent<Animator>().avatar;
+                        animator.applyRootMotion=false;
+                        officialMotion[i]=rig.gameObject.AddComponent<ProfessionalRefereePose>();
+                    }
                     if (referees[i].UsesProfessional) SetCastExposure(officials[i]);
                 }
-                pennantMesh=CreatePennant();
+                pennantMesh=CreatePennant(paired);
                 pennants=new[]{AddPennant("Blue pennant",blue),AddPennant("White pennant",white)};
+                if(paired && PrematchPairedInteractions.Ready)
+                    interactions=new PrematchPairedInteractions(teams,pennants,centre,greetingStyle);
             }
             catch
             {
@@ -395,29 +531,43 @@ namespace ToduStudios.WaterPolo
             return prop.transform;
         }
 
-        static Mesh CreatePennant()
+        static Mesh CreatePennant(bool hanging)
         {
             // Two-sided cloth silhouette and stem. Team colours come from the existing kit materials.
             var mesh=new Mesh{name="Ceremonial pennant"};
-            var face=new[]{new Vector3(-.015f,-.10f,0),new Vector3(.012f,-.10f,0),new Vector3(.012f,.28f,0),
-                new Vector3(-.015f,.28f,0),new Vector3(.012f,.25f,0),new Vector3(.27f,.25f,0),new Vector3(.20f,.065f,0)};
+            var face=hanging
+                ? new[]{new Vector3(-.015f,-.22f,0),new Vector3(.014f,-.22f,0),new Vector3(.014f,.046f,0),
+                    new Vector3(-.015f,.046f,0),new Vector3(.012f,-.042f,0),new Vector3(.218f,-.047f,0),new Vector3(.12f,-.241f,.012f)}
+                : new[]{new Vector3(-.015f,-.10f,0),new Vector3(.012f,-.10f,0),new Vector3(.012f,.28f,0),
+                    new Vector3(-.015f,.28f,0),new Vector3(.012f,.25f,0),new Vector3(.27f,.25f,0),new Vector3(.20f,.065f,0)};
             mesh.vertices=face.Concat(face).ToArray();
             mesh.triangles=new[]{0,1,2,0,2,3,7,9,8,7,10,9,4,5,6,11,13,12};
             mesh.RecalculateNormals();
             return mesh;
         }
 
-        internal void Show(PreMatchStage phase,float progress,float timeline, bool cinematicRoute)
+        internal void Show(PreMatchStage phase,float progress,float timeline,bool cinematicRoute,float elapsed,float delta)
         {
             if(stage==null)return;
             stage.SetActive(phase!=PreMatchStage.ArenaIntro && phase!=PreMatchStage.MatchStartTransition);
             if (!stage.activeSelf) return;
+            SampleOfficials(phase,progress);
+            if(aquatic!=null && (phase==PreMatchStage.PoolEntry || phase==PreMatchStage.VerticalThrust))
+            {
+                interactions?.PlaceProps(false,timeline);
+                if(phase==PreMatchStage.PoolEntry) aquatic.SampleEntry(elapsed,timeline,delta);
+                else aquatic.SampleThrust(elapsed,timeline);
+                return;
+            }
+            bool pairedPhase=interactions!=null &&
+                (phase==PreMatchStage.CaptainExchange || phase==PreMatchStage.CaptainGreetings);
             float step=phase==PreMatchStage.CaptainExchange
                 ? Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.24f,progress))*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.74f,1,progress))) : 0;
             for(int side=0;side<2;side++)
             for(int i=0;i<7;i++)
             {
                 var athlete=teams[side][i];
+                if(pairedPhase && athlete.Captain) continue;
                 Vector3 feet=athlete.Mark, facing=Vector3.forward;
                 float gait=0, offer=0;
                 if (phase==PreMatchStage.TeamWalkout)
@@ -487,7 +637,12 @@ namespace ToduStudios.WaterPolo
                 athlete.Pose(feet,facing,timeline+i*.11f,gait,offer,phase==PreMatchStage.TeamWalkout);
             }
 
-            foreach(var official in officials) official.gameObject.SetActive(phase!=PreMatchStage.TeamHuddle);
+            if(interactions!=null)
+            {
+                if(pairedPhase) interactions.Sample(phase,progress,timeline);
+                interactions.PlaceProps(pairedPhase,timeline);
+                return;
+            }
             float exchange=phase>PreMatchStage.CaptainExchange ? 1f : phase==PreMatchStage.CaptainExchange
                 ? Mathf.SmoothStep(0,1,Mathf.InverseLerp(.44f,.61f,progress)) : 0f;
             bool props=phase>=PreMatchStage.CaptainExchange && phase<PreMatchStage.TeamHuddle;
@@ -502,6 +657,24 @@ namespace ToduStudios.WaterPolo
                 var handoff=Vector3.Lerp(sender.position,recipient.position,exchange);
                 handoff.y+=.075f+Mathf.Sin(exchange*Mathf.PI)*(team==0?.13f:0f);
                 prop.SetPositionAndRotation(handoff,Quaternion.Euler(0f,team==0?16f:-16f,team==0?-8f:8f));
+            }
+        }
+
+        void SampleOfficials(PreMatchStage phase,float progress)
+        {
+            for(int i=0;i<officials.Length;i++)
+            {
+                var official=officials[i];
+                official.gameObject.SetActive(phase!=PreMatchStage.TeamHuddle);
+                var motion=officialMotion[i];
+                if(motion==null || phase==PreMatchStage.TeamHuddle) continue;
+                var point=officialMarks[i];
+                if(phase==PreMatchStage.TeamWalkout)
+                    point-=Vector3.forward*(2.03f*(1f-Mathf.SmoothStep(0f,1f,Mathf.Clamp01((progress-i*.047f)/.50f))));
+                float travel=Vector3.Distance(previousOfficialFeet[i],point);
+                previousOfficialFeet[i]=point;
+                official.position=point;
+                motion.AnimateMatchOfficial(travel<.35f?travel:0f,1f,point.y,point+Vector3.forward,default);
             }
         }
 
