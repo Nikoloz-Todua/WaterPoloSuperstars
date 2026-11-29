@@ -1,0 +1,114 @@
+﻿# Milestone 30K.3A changed files
+
+# Existing coach downloads and all thirteen reference images predate this work.
+# This list includes only the milestone changes and evidence.
+
+Assets/Arena/CinematicPrematch.meta
+Assets/Arena/CinematicPrematch/Championship Sequence.asset
+Assets/Arena/CinematicPrematch/Championship Sequence.asset.meta
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Acoustic Midnight Panels.asset
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Acoustic Midnight Panels.asset.meta
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Brushed Marine Alloy.asset
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Brushed Marine Alloy.asset.meta
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Cobalt Architectural Enamel.asset
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Cobalt Architectural Enamel.asset.meta
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Competition Polymer.asset
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Competition Polymer.asset.meta
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Frosted Architectural LEDs.asset
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Frosted Architectural LEDs.asset.meta
+Assets/Arena/CinematicPrematch/Deck Contact.mat
+Assets/Arena/CinematicPrematch/Deck Contact.mat.meta
+Assets/Arena/CinematicPrematch/DeckContact.shader
+Assets/Arena/CinematicPrematch/DeckContact.shader.meta
+Assets/Editor/CinematicPrematchSetup.cs
+Assets/Editor/CinematicPrematchSetup.cs.meta
+Assets/Editor/Milestone30BPreview.cs
+Assets/Editor/Milestone30BPreview.Prematch.cs
+Assets/Editor/Milestone30BPreview.Prematch.cs.meta
+Assets/Editor/ProfessionalCoachSetup.cs
+Assets/Editor/ProfessionalCoachSetup.cs.meta
+Assets/Equipment/ProfessionalCoach.meta
+Assets/Equipment/ProfessionalCoach/Alternate Coach Polo.mat
+Assets/Equipment/ProfessionalCoach/Alternate Coach Polo.mat.meta
+Assets/Equipment/ProfessionalCoach/Alternate Coach.asset
+Assets/Equipment/ProfessionalCoach/Alternate Coach.asset.meta
+Assets/Equipment/ProfessionalCoach/CoachColor.png
+Assets/Equipment/ProfessionalCoach/CoachColor.png.meta
+Assets/Equipment/ProfessionalCoach/CoachMetalSmooth.png
+Assets/Equipment/ProfessionalCoach/CoachMetalSmooth.png.meta
+Assets/Equipment/ProfessionalCoach/CoachNormal.png
+Assets/Equipment/ProfessionalCoach/CoachNormal.png.meta
+Assets/Equipment/ProfessionalCoach/CoachPolo.shader
+Assets/Equipment/ProfessionalCoach/CoachPolo.shader.meta
+Assets/Equipment/ProfessionalCoach/Primary Coach Polo.mat
+Assets/Equipment/ProfessionalCoach/Primary Coach Polo.mat.meta
+Assets/Equipment/ProfessionalCoach/Primary Coach.asset
+Assets/Equipment/ProfessionalCoach/Primary Coach.asset.meta
+Assets/Equipment/ProfessionalCoach/WPS_Coach_001.fbx
+Assets/Equipment/ProfessionalCoach/WPS_Coach_001.fbx.meta
+Assets/Scenes/OlympicMatchArena.unity
+Assets/Scripts/Gameplay/PrematchCast.cs
+Assets/Scripts/Gameplay/PrematchDeckShadows.cs
+Assets/Scripts/Gameplay/PrematchDeckShadows.cs.meta
+Assets/Scripts/Gameplay/PrematchMatchup.cs
+Assets/Scripts/Gameplay/PrematchMatchup.cs.meta
+Assets/Scripts/Gameplay/PreMatchPresentation.cs
+Assets/Scripts/Gameplay/PrematchShotList.cs
+Assets/Scripts/Gameplay/PrematchShotList.cs.meta
+Assets/Scripts/Gameplay/PrematchTeamIdentity.cs
+Assets/Scripts/Gameplay/PrematchTeamIdentity.cs.meta
+Assets/Scripts/WaterVisuals/CoachAppearance.cs
+Assets/Scripts/WaterVisuals/CoachAppearance.cs.meta
+Assets/Scripts/WaterVisuals/PoolsideCoaches.cs
+Assets/Scripts/WaterVisuals/PoolsideCoaches.cs.meta
+Assets/Scripts/WaterVisuals/PoolsideCoachPose.cs
+Assets/Scripts/WaterVisuals/PoolsideCoachPose.cs.meta
+docs/CINEMATIC_PREMATCH_STADIUM_AND_WALKOUT.md
+docs/DYNAMIC_ROSTER_BASED_CINEMATIC_CASTING.md
+docs/Evidence/Milestone30K3A/01-Stadium.png
+docs/Evidence/Milestone30K3A/02-Pool-Level.png
+docs/Evidence/Milestone30K3A/03-Tunnel.png
+docs/Evidence/Milestone30K3A/04-Entrance-A.png
+docs/Evidence/Milestone30K3A/05-Entrance-B.png
+docs/Evidence/Milestone30K3A/06-Entrance-C.png
+docs/Evidence/Milestone30K3A/07-Three-Quarter-A.png
+docs/Evidence/Milestone30K3A/08-Three-Quarter-B.png
+docs/Evidence/Milestone30K3A/09-Three-Quarter-C.png
+docs/Evidence/Milestone30K3A/10-Opponent.png
+docs/Evidence/Milestone30K3A/11-Both-Teams.png
+docs/Evidence/Milestone30K3A/12-Captain-And-Lineup.png
+docs/Evidence/Milestone30K3A/13-Lineup-And-Officials.png
+docs/Evidence/Milestone30K3A/14-Captain-Exchange.png
+docs/Evidence/Milestone30K3A/15-Coach-Cue.png
+docs/Evidence/Milestone30K3A/16-Starting-Sevens.png
+docs/Evidence/Milestone30K3A/17-Transition.png
+docs/Evidence/Milestone30K3A/18-Q1-Sprint.png
+docs/Evidence/Milestone30K3A/19-Live-Gameplay.png
+docs/Evidence/Milestone30K3A/20-Official-Matchup.png
+docs/Evidence/Milestone30K3A/Athlete-Walkout-Sequence.jpg
+docs/Evidence/Milestone30K3A/Blender-Source-Coach.jpg
+docs/Evidence/Milestone30K3A/Coach-Alternate-Poolside.png
+docs/Evidence/Milestone30K3A/Coach-Front-Poolside.png
+docs/Evidence/Milestone30K3A/Coach-Instruction.png
+docs/Evidence/Milestone30K3A/Coach-Rear.png
+docs/Evidence/Milestone30K3A/Coach-Side.png
+docs/Evidence/Milestone30K3A/Coach-Uniform-Comparison.png
+docs/Evidence/Milestone30K3A/Coach-Walk-1.png
+docs/Evidence/Milestone30K3A/Coach-Walk-2.png
+docs/Evidence/Milestone30K3A/Coach-Walk-3.png
+docs/Evidence/Milestone30K3A/Coach-Walk-4.png
+docs/Evidence/Milestone30K3A/Coach-Walk-5.png
+docs/Evidence/Milestone30K3A/Coach-Walk-6.png
+docs/Evidence/Milestone30K3A/Coach-Walking-Sequence.jpg
+docs/Evidence/Milestone30K3A/Matchup-1280x960.png
+docs/Evidence/Milestone30K3A/Matchup-1560x720.png
+docs/MILESTONE_30K3A_DIAGNOSTIC_REPORT.md
+docs/MILESTONE_30K3A_FILES.txt
+docs/MILESTONE_30K3A_FINAL_REPORT.md
+docs/MILESTONE_30K3A_LIVE_HANDOFF.md
+docs/MILESTONE_30K3A_MANUAL_TEST_GUIDE.md
+docs/PROFESSIONAL_COACHES_AND_TEAM_PRESENTATION.md
+plan.md
+SourceAssets/Coaches/WPS_Coach_001/Blender/WPS_Coach_001.blend
+Tools/Art/PrepareProfessionalCoach.py
+Tools/Verification/Milestone30K3APresentationVerification.cs

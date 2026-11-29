@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f44836a70b4b0164582cc0d04013d5c5, type: 3}
+  m_Name: Championship Sequence
+  m_EditorClassIdentifier: Assembly-CSharp::ToduStudios.WaterPolo.PrematchShotList
+  shots:
+  - name: Championship bowl
+    stage: 0
+    start: 0
+    subject: 0
+    eye: {x: 28, y: 20, z: 37}
+    eyeEnd: {x: 24, y: 18, z: 35}
+    target: {x: 0, y: 1, z: -2}
+    targetEnd: {x: 0, y: 1, z: -4}
+    fieldOfView: 57
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Across the competition pool
+    stage: 0
+    start: 0.36
+    subject: 0
+    eye: {x: -9.1, y: 1.72, z: -17.5}
+    eyeEnd: {x: -5.6, y: 1.32, z: -17}
+    target: {x: 1.1, y: 0.92, z: 4}
+    targetEnd: {x: 1.2, y: 1.25, z: 7}
+    fieldOfView: 52
+    dissolveSeconds: 0
+    matchup: 1
+  - name: Tunnel threshold
+    stage: 0
+    start: 0.72
+    subject: 1
+    eye: {x: 1.75, y: 1.78, z: 7}
+    eyeEnd: {x: 1.3, y: 1.69, z: 5.95}
+    target: {x: -0.45, y: 1.94, z: -1.15}
+    targetEnd: {x: -0.38, y: 1.86, z: -1.35}
+    fieldOfView: 52
+    dissolveSeconds: 0
+    matchup: 1
+  - name: Human team arrival
+    stage: 1
+    start: 0
+    subject: 2
+    eye: {x: 1.04, y: 1.36, z: 3.35}
+    eyeEnd: {x: 0.71, y: 1.3, z: 2.95}
+    target: {x: 0.3, y: 1.25, z: -0.23}
+    targetEnd: {x: 0.29, y: 1.25, z: -0.24}
+    fieldOfView: 43
+    dissolveSeconds: 0
+    matchup: 1
+  - name: From the side of the lane
+    stage: 1
+    start: 0.34
+    subject: 2
+    eye: {x: 2.5, y: 1.34, z: 2.7}
+    eyeEnd: {x: 2.85, y: 1.42, z: 2.6}
+    target: {x: 0, y: 1.15, z: -0.2}
+    targetEnd: {x: 0.03, y: 1.17, z: -0.2}
+    fieldOfView: 41
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Opposing arrival
+    stage: 1
+    start: 0.62
+    subject: 3
+    eye: {x: 2.3, y: 1.52, z: 2.95}
+    eyeEnd: {x: 2.15, y: 1.43, z: 2.65}
+    target: {x: 0, y: 1.14, z: -0.25}
+    targetEnd: {x: 0, y: 1.23, z: -0.2}
+    fieldOfView: 44
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Captains and officials at the mark
+    stage: 1
+    start: 0.84
+    subject: 6
+    eye: {x: 0.55, y: 1.8, z: 5.85}
+    eyeEnd: {x: 0.16, y: 1.73, z: 6}
+    target: {x: 0, y: 1.16, z: -0.85}
+    targetEnd: {x: 0, y: 1.17, z: -0.6}
+    fieldOfView: 54
+    dissolveSeconds: 0
+    matchup: 0
+  - name: The captain and starting seven
+    stage: 2
+    start: 0
+    subject: 4
+    eye: {x: 0.25, y: 1.54, z: 3.05}
+    eyeEnd: {x: -1.1, y: 1.51, z: 3.65}
+    target: {x: -0.48, y: 1.27, z: 0}
+    targetEnd: {x: -1.04, y: 1.27, z: 0}
+    fieldOfView: 41
+    dissolveSeconds: 0
+    matchup: 0
+  - name: The teams at the pool
+    stage: 2
+    start: 0.63
+    subject: 6
+    eye: {x: 2.1, y: 1.83, z: 8.55}
+    eyeEnd: {x: 1.3, y: 1.8, z: 9.15}
+    target: {x: 0, y: 1.13, z: 0}
+    targetEnd: {x: 0, y: 1.13, z: 0}
+    fieldOfView: 53
+    dissolveSeconds: 0
+    matchup: 0
+  - name: Coach instructions
+    stage: 4
+    start: 0
+    subject: 5
+    eye: {x: -1.4, y: 1.48, z: 2.48}
+    eyeEnd: {x: -0.94, y: 1.46, z: 2.38}
+    target: {x: 0.16, y: 1.32, z: 0}
+    targetEnd: {x: 0.18, y: 1.34, z: 0}
+    fieldOfView: 36
+    dissolveSeconds: 0
+    matchup: 0

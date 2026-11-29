@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25186b3a3af76834893606490497698c, type: 3}
+  m_Name: Alternate Coach
+  m_EditorClassIdentifier: Assembly-CSharp::ToduStudios.WaterPolo.WaterVisuals.CoachAppearance
+  coachName: 
+  model: {fileID: 919132149155446097, guid: b997493533515a743ac255f3e4c7ca5e, type: 3}
+  uniform: {fileID: 2100000, guid: af4b35a97fd34d040968b2f5ed232543, type: 2}

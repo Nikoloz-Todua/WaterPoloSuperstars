@@ -2,6 +2,17 @@
 
 Last updated: 2026-11-29.
 
+## Current handoff — Milestone 30K.3A coaches and cinematics
+
+The saved production OlympicMatchArena uses two independently posed poolside coaches and a 31.4-second skippable introduction. The coach uses its own valid 1.820 m, 10,396-triangle Humanoid rig, a shared texture set with polo-only recoloring, and the existing deck walk and stand poses. Both travel through the entrance and take outboard marks during lineup. A camera cut places the same actors at the currently assigned bench-side facilities. Continuous bench transfer, hand articulation and further close-up cloth and contact polish remain open. [Coach assets and rigging](docs/PROFESSIONAL_COACHES_AND_TEAM_PRESENTATION.md)
+
+The same PreMatchPresentation and GameplayCamera handle the stadium cuts, refined tunnel, featured lead arrival, opposing arrival, formal lineup, existing pennants, coach cue and starting sevens. The pause clock still controls the sequence. The current roster supplies the captain, keeper and eligible field candidates. The human team and seed select the featured role. The lower matchup plate uses team names, crest or fallback emblems and actual competition metadata. The rejected deck huddle is bypassed. [Cinematic architecture](docs/CINEMATIC_PREMATCH_STADIUM_AND_WALKOUT.md) · [Casting](docs/DYNAMIC_ROSTER_BASED_CINEMATIC_CASTING.md)
+
+Use **Tools > Water Polo > Test Lab > Prematch Presentation > Full Current Prematch Presentation** and **Tools > Water Polo > Test Lab > Coaches > Coach Professional Walking**. Tests verified the full introduction, pointer/keyboard skip, pause, restart, memory-profile official Exit, alternate featured athlete and a short double-center regression. The advancing Windows evidence and setup paths are in the reports. Personal visual approval, Android hardware and wider integration are pending. [Final report](docs/MILESTONE_30K3A_FINAL_REPORT.md) · [Live handoff](docs/MILESTONE_30K3A_LIVE_HANDOFF.md) · [Manual guide](docs/MILESTONE_30K3A_MANUAL_TEST_GUIDE.md)
+
+The production arena GUID and real profile fingerprint are preserved. The default entry is Boot. Git writes are human-only. Stop at 30K.3A. After separate authorization, 30K.3B starts with physical captain pennants, greetings and real pool entry, water contact, underwater motion, resurfacing and vertical elevation. 30K.3C supplies water-based warm-up, goalkeeper practice, coach coverage, authentic aquatic huddle and formation cards. 30K.4 covers exclusions, substitutes, team facilities in use and physical ropes. 30L remains integration, replay, Android and optimization. The 30K.2 handoff and prior backlog follow.
+
+
 ## Current handoff — Milestone 30K.2 center play
 
 Continues the developer-approved 30K and lateral fake checkpoint at `59a17b2`. A bounded primary and secondary center context lives in the existing team tactics. Roster fixed processing refreshes it immediately before the original contact solver. The same motor limits propulsion toward the opponent while preserving lateral movement, turning and human escape input. Center marking can shade or swim around the opponent to front. The procedural rig adds upright bracing and asymmetric sculls over eggbeater. Wet placement and each of the three right-hand center finishes still run through the authoritative ball and command queue. MatchRules receives observed center contact and owns the decision. [Technical architecture](docs/PROFESSIONAL_CENTER_PLAY_AND_TACTICS.md)

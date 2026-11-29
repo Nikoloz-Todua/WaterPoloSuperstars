@@ -215,6 +215,7 @@ namespace ToduStudios.WaterPolo.Editor
             if (state == PlayModeStateChange.EnteredPlayMode) _ = SetUpLogged((Scenario)scenario);
             if (state != PlayModeStateChange.EnteredEditMode) return;
             SessionState.EraseInt(Pending);
+            ClearPrematchFixture();
             Active30KFixture = null;
             Active30K2Fixture = null;
             Milestone12HubSetup.SetBootEntry();
@@ -236,7 +237,11 @@ namespace ToduStudios.WaterPolo.Editor
 
         private static async Task SetUp(Scenario scenario)
         {
-            if (scenario == Scenario.Match) return;
+            if (scenario == Scenario.Match)
+            {
+                await StagePrematchFixture();
+                return;
+            }
             var match = Object.FindAnyObjectByType<PrototypeMatch>();
             var roster = Object.FindAnyObjectByType<PrototypeRoster>();
             var ball = Object.FindAnyObjectByType<BallController>();

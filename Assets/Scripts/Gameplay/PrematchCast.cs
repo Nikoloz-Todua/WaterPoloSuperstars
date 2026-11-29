@@ -23,11 +23,14 @@ namespace ToduStudios.WaterPolo
             public readonly bool Captain;
             public readonly string DisplayName;
             public Transform Hand => Joint(HumanBodyBones.RightHand);
+            public Transform LeftFoot => Joint(HumanBodyBones.LeftFoot);
+            public Transform RightFoot => Joint(HumanBodyBones.RightFoot);
             public bool UsesDeckWalk => deckWalk != null;
             readonly Animator deckAnimator;
             readonly AnimationClip deckWalk, deckStand;
             readonly (Transform Joint, Vector3 Position, Quaternion Rotation)[] deckRest;
             readonly DeckFootPlacement footPlacement;
+            readonly float characterPhase;
             PlayableGraph walkGraph;
             AnimationClipPlayable walkPlayable, standPlayable;
             AnimationMixerPlayable deckBlend;
@@ -41,6 +44,7 @@ namespace ToduStudios.WaterPolo
                 Mark=mark.position;
                 Entry=entry;
                 Captain=captain;
+                characterPhase = Mathf.Repeat(player.CapNumber * .618034f + (int)player.Team * .327f, 1f);
                 DisplayName=catalog?.Player(player.CollectionDefinitionId)?.name;
                 var visual=player.GetComponentInChildren<RiggedSwimmerVisual>();
                 var bones=new Dictionary<Transform,Transform>();
@@ -68,7 +72,7 @@ namespace ToduStudios.WaterPolo
                     deckAnimator.applyRootMotion = false;
                     deckAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                     if (authored) footPlacement = new DeckFootPlacement(Joint, modelRoot, .065f, .016f);
-                    routeDistance = authored ? (Identity.CapNumber % 5) * .10f : 0f;
+                    routeDistance = authored ? characterPhase * DeckMotion.Stride : 0f;
                 }
             }
 
@@ -165,7 +169,8 @@ namespace ToduStudios.WaterPolo
                 walkPlayable.SetTime(Mathf.Repeat(phase, 1f) * deckWalk.length);
                 if (deckStand != null)
                 {
-                    standPlayable.SetTime(Mathf.Repeat(time + Identity.CapNumber * .173f, deckStand.length));
+                    standPlayable.SetTime(Mathf.Repeat(time * Mathf.Lerp(.82f, 1.04f, characterPhase) +
+                        characterPhase * deckStand.length, deckStand.length));
                     deckBlend.SetInputWeight(0, 1f - movement);
                     deckBlend.SetInputWeight(1, movement);
                 }
@@ -173,6 +178,15 @@ namespace ToduStudios.WaterPolo
                 if (footPlacement != null)
                 {
                     footPlacement.Apply(Root, feet, travel, phase, cycleDistance, movement);
+                    if (offer <= .01f)
+                    {
+                        float gaze = Mathf.Sin(time * 1.02f + characterPhase * 11f) *
+                            Mathf.Lerp(6.8f, 4.6f, movement) * Mathf.Lerp(.4f, 1f, characterPhase);
+                        var neck = Joint(HumanBodyBones.Neck);
+                        var head = Joint(HumanBodyBones.Head);
+                        if (neck != null) neck.rotation = Quaternion.AngleAxis(gaze * .31f, Root.up) * neck.rotation;
+                        if (head != null) head.rotation = Quaternion.AngleAxis(gaze * .69f, Root.up) * head.rotation;
+                    }
                     if (offer > 0f)
                     {
                         Transform arm = Joint(HumanBodyBones.RightUpperArm);
@@ -221,27 +235,44 @@ namespace ToduStudios.WaterPolo
         private readonly Transform[] pennants;
         private readonly Transform[] officials;
         private readonly Athlete[][] teams;
+        private readonly Athlete[][] featured;
         private readonly Dictionary<Material, Material> castMaterials = new();
         private readonly Vector3 centre;
         public IReadOnlyList<Athlete> Blue=>teams[0];
         public IReadOnlyList<Athlete> White=>teams[1];
         public Athlete BlueCaptain=>teams[0][6];
         public Athlete WhiteCaptain=>teams[1][6];
+        public Athlete Captain(PrototypeTeam team) => teams[(int)team][6];
+        public Athlete Goalkeeper(PrototypeTeam team) => teams[(int)team].First(a => !a.Identity.IsFieldPlayer);
+        public Athlete Featured(PrototypeTeam side, int seed) => featured[(int)side][seed % 2];
         public int Count=>teams[0].Length+teams[1].Length;
 
         public static bool Ready(PrototypeRoster roster,VenueIntroductionAnchors anchors)
         {
-            if (roster==null || roster.Members.Count!=14 || anchors==null || !HasMarks(anchors.blueLineup,7) || !HasMarks(anchors.whiteLineup,7) ||
+            if (roster==null || anchors==null || !HasMarks(anchors.blueLineup,7) || !HasMarks(anchors.whiteLineup,7) ||
                 !HasMarks(anchors.blueEntranceRoute,3) || !HasMarks(anchors.whiteEntranceRoute,3)) return false;
-            int blue=0, white=0;
-            foreach(var p in roster.Members)
+            return Starters(roster, PrototypeTeam.Blue).Count == 7 && Starters(roster, PrototypeTeam.White).Count == 7;
+        }
+
+        // The current roster exposes occupied field slots. Future roster selection can supply
+        // those eligible starters here without requiring any camera or mark changes.
+        static List<SwimmerIdentity> Starters(PrototypeRoster roster, PrototypeTeam team)
+        {
+            var valid = roster.Members.Where(player =>
             {
-                if (p==null) continue;
-                var visual=p.GetComponentInChildren<RiggedSwimmerVisual>();
-                if (visual==null || visual.Animator==null || !visual.Animator.isHuman || visual.alignmentRoot==null) continue;
-                if(p.Team==PrototypeTeam.Blue) blue++; else white++;
-            }
-            return blue==7 && white==7;
+                if (player == null || player.Team != team || !player.isActiveAndEnabled || !player.EligibleForPlay ||
+                    player.StartPosition == null) return false;
+                var visual = player.GetComponentInChildren<RiggedSwimmerVisual>();
+                return visual != null && visual.Animator != null && visual.Animator.isHuman && visual.alignmentRoot != null;
+            }).OrderBy(p => p.CapNumber).ThenBy(p => p.PlayerId, StringComparer.Ordinal).ToList();
+            var keeper = valid.FirstOrDefault(p => !p.IsFieldPlayer);
+            var field = valid.Where(p => p.IsFieldPlayer).Take(6).ToList();
+            if (keeper == null || field.Count != 6) return new List<SwimmerIdentity>();
+            var captain = field.FirstOrDefault(p => p.FieldPosition == FieldPositionRole.CentreForward) ?? field[0];
+            field.Remove(captain);
+            field.Insert(0, keeper);
+            field.Add(captain);
+            return field;
         }
 
         private static bool HasMarks(Transform[] anchors,int count)
@@ -252,7 +283,7 @@ namespace ToduStudios.WaterPolo
         }
 
         public PrematchCast(PrototypeRoster roster,VenueIntroductionAnchors anchors,RefereeVisual[] referees,
-            Material blue,Material white,bool useRefinedWalking)
+            Material blue,Material white,bool useRefinedWalking, int seed, PrototypeTeam human, bool leadWithFeatured)
         {
             refinedWalking = useRefinedWalking;
             stage=new GameObject("Prematch visual cast");
@@ -262,21 +293,30 @@ namespace ToduStudios.WaterPolo
                 centre=(anchors.blueLineup[6].position+anchors.whiteLineup[6].position)*.5f;
                 var catalog=HubApplication.Instance?.Progression?.Catalog;
                 teams=new Athlete[2][];
+                featured=new Athlete[2][];
                 for(int side=0;side<2;side++)
                 {
-                    var players=roster.Members.Where(p=>(int)p.Team==side).OrderBy(p=>p.IsFieldPlayer).ThenBy(p=>p.CapNumber).ToList();
-                    var captain=players.FirstOrDefault(p=>p.IsFieldPlayer && p.FieldPosition==FieldPositionRole.CentreForward) ?? players.First(p=>p.IsFieldPlayer);
-                    players.Remove(captain);
-                    players.Add(captain);
+                    var players=Starters(roster, (PrototypeTeam)side);
+                    var primary = players[1];
+                    var alternate = players[2];
+                    if (leadWithFeatured)
+                    {
+                        int focusSeed = side == (int)human ? seed : seed ^ 1;
+                        var lead = focusSeed % 2 == 0 ? primary : alternate;
+                        players.Remove(lead);
+                        players.Insert(0, lead);
+                    }
                     var marks=side==0?anchors.blueLineup:anchors.whiteLineup;
                     var lane=side==0?anchors.blueEntranceRoute:anchors.whiteEntranceRoute;
                     var direction=(lane[2].position-lane[1].position).normalized;
                     teams[side]=new Athlete[7];
                     for(int i=0;i<7;i++)
                     {
-                        var entry=lane[1].position-direction*(i*.77f);
+                        var entry=lane[1].position-direction*(i*.86f);
                         teams[side][i]=new Athlete(players[i],stage.transform,marks[i],entry,i==6,catalog,refinedWalking);
                     }
+                    featured[side] = new[] { teams[side].First(a => a.Identity == primary),
+                        teams[side].First(a => a.Identity == alternate) };
                 }
                 if (teams.Any(team => team.Any(athlete => athlete.UsesDeckWalk)))
                     SetCastExposure();
@@ -297,6 +337,16 @@ namespace ToduStudios.WaterPolo
                 Dispose();
                 throw;
             }
+        }
+
+        public void AddFootContacts(PrematchDeckShadows shadows)
+        {
+            foreach (var team in teams)
+                foreach (var athlete in team)
+                {
+                    shadows.Place(athlete.LeftFoot, athlete.Root.forward, athlete.Mark.y, .069f);
+                    shadows.Place(athlete.RightFoot, athlete.Root.forward, athlete.Mark.y, .069f);
+                }
         }
 
         void SetCastExposure()
@@ -357,7 +407,7 @@ namespace ToduStudios.WaterPolo
             return mesh;
         }
 
-        internal void Show(PreMatchStage phase,float progress,float timeline)
+        internal void Show(PreMatchStage phase,float progress,float timeline, bool cinematicRoute)
         {
             if(stage==null)return;
             stage.SetActive(phase!=PreMatchStage.ArenaIntro && phase!=PreMatchStage.MatchStartTransition);
@@ -377,7 +427,23 @@ namespace ToduStudios.WaterPolo
                     Vector3 doorway=new Vector3(athlete.Entry.x,athlete.Mark.y,athlete.Mark.z-.95f-i*.09f);
                     feet=p<bend?Vector3.Lerp(athlete.Entry,doorway,p/bend):Vector3.Lerp(doorway,athlete.Mark,(p-bend)/(1-bend));
                     var movement=p<bend?doorway-athlete.Entry:athlete.Mark-doorway;
-                    if (refinedWalking)
+                    if (cinematicRoute)
+                    {
+                        p = Mathf.Clamp01(progress * Mathf.Lerp(1.41f, 1.06f, i / 6f) - .010f * i);
+                        const float accelerate = .10f, brake = .86f;
+                        float start = Mathf.InverseLerp(0f, accelerate, p);
+                        float end = Mathf.InverseLerp(brake, 1f, p);
+                        float route = p < accelerate ? accelerate * start * start * (2f - start) :
+                            p < brake ? p : Mathf.Lerp(brake, 1f, end + end * end - end * end * end);
+                        doorway = new Vector3(athlete.Entry.x, athlete.Mark.y, athlete.Mark.z - 2.10f - i * .10f);
+                        float pivot = Vector3.Distance(athlete.Entry, doorway) /
+                            (Vector3.Distance(athlete.Entry, doorway) + Vector3.Distance(doorway, athlete.Mark));
+                        pivot = Mathf.Clamp(pivot, .32f, .84f);
+                        feet = WalkoutPoint(athlete.Entry, doorway, athlete.Mark, route, pivot);
+                        movement = WalkoutPoint(athlete.Entry, doorway, athlete.Mark, Mathf.Min(1f, route + .006f), pivot) -
+                            WalkoutPoint(athlete.Entry, doorway, athlete.Mark, Mathf.Max(0f, route - .006f), pivot);
+                    }
+                    else if (refinedWalking)
                     {
                         const float startAt = .088f, brakeAt = .84f;
                         float start = Mathf.InverseLerp(0f, startAt, p);
@@ -439,9 +505,9 @@ namespace ToduStudios.WaterPolo
             }
         }
 
-        private static Vector3 WalkoutPoint(Vector3 entry, Vector3 corner, Vector3 mark, float route)
+        private static Vector3 WalkoutPoint(Vector3 entry, Vector3 corner, Vector3 mark, float route, float bend = .58f)
         {
-            const float bend = .58f, before = bend - .06f, after = bend + .06f;
+            float before = bend - .06f, after = bend + .06f;
             if (route < before) return Vector3.Lerp(entry, corner, route / bend);
             if (route > after) return Vector3.Lerp(corner, mark, (route - bend) / (1f - bend));
             Vector3 a = Vector3.Lerp(entry, corner, before / bend);
