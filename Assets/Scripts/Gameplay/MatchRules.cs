@@ -104,11 +104,14 @@ namespace ToduStudios.WaterPolo
         private void OnEnable()
         {
             match.NewMatch += ResetMatch; match.Changed += PhaseChanged; ball.PossessionChanged += PossessionChanged;
+            match.GoalConfirmed += RecordMatchGoal;
             ball.Released += Released;
         }
         private void OnDisable()
         {
             match.NewMatch -= ResetMatch; match.Changed -= PhaseChanged; ball.PossessionChanged -= PossessionChanged;
+            match.GoalConfirmed -= RecordMatchGoal;
+            ResetPhysicalExchanges();
             ball.Released -= Released;
         }
         private PrototypeTeamTactics Team(PrototypeTeam team)
@@ -413,6 +416,7 @@ namespace ToduStudios.WaterPolo
         private void Update()
         {
             if (match.IsPaused) return;
+            UpdateSubstitutionCoach();
             if (advantageShooter != null)
             {
                 if (!match.IsPlaying) advantageShooter = null;
@@ -671,9 +675,11 @@ namespace ToduStudios.WaterPolo
             ApplyQueuedExclusions();
             if (!useCompetitionReentryArea || match.IsPaused || match.GoalPresentationActive ||
                 match.Phase is MatchPhase.PreMatch or MatchPhase.FullTime) return;
+            AdvancePhysicalExchanges();
             foreach (var player in roster.Members)
             {
                 if (player.EligibleForPlay) continue;
+                if (player.Exchanging) continue;
                 if (player.ActiveExclusion is MatchExclusion record)
                 {
                     AdvanceProfessionalExclusion(player, record);
@@ -718,7 +724,8 @@ namespace ToduStudios.WaterPolo
             ResetExclusions();
             ResetExclusionDecisions();
             advantageShooter = null; taker = null; penaltyKeeper = null; penalty = false; nextHold = 0f; DecisionCount = 0;
-            foreach (var p in roster.Members) { p.ActiveExclusion = null; p.EnteringField = false; p.AwaitingExit = false; p.PersonalFouls = 0; p.ExclusionRemaining = 0f; p.PermanentlyRemoved = false; p.Motor.ClearExclusionMotion(); RestoreCollider(p); }
+            ResetSubstitutionCoach();
+            foreach (var p in roster.Members) { p.ActiveExclusion = null; p.Exchanging = false; p.EnteringField = false; p.AwaitingExit = false; p.PersonalFouls = 0; p.ExclusionRemaining = 0f; p.PermanentlyRemoved = false; p.Motor.ClearExclusionMotion(); RestoreCollider(p); }
         }
         private void Emit(RefereeDecision decision, SwimmerIdentity player, PrototypeTeam team,
             Vector3? incident = null, Vector3? restart = null, IllegalContact? contact = null)

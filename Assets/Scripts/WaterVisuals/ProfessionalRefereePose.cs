@@ -20,6 +20,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         Transform leftArm, leftElbow, leftHand, rightArm, rightElbow, rightHand, head, chest, neck, leftFoot, rightFoot;
         Quaternion modelFacing, bodyHeading;
         DeckFootPlacement footPlacement;
+        CeremonyPalm leftPalm, rightPalm;
         float stride, gazeYaw, gazePitch, walkWeight, turnWeight, idleTime;
         Vector3 headLocalForward;
         RefereeSignal lastSignal;
@@ -48,6 +49,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             rightArm = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
             rightElbow = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
             rightHand = animator.GetBoneTransform(HumanBodyBones.RightHand);
+            leftPalm = new CeremonyPalm(leftArm, leftElbow, leftHand, true);
+            rightPalm = new CeremonyPalm(rightArm, rightElbow, rightHand, false);
             head = animator.GetBoneTransform(HumanBodyBones.Head);
             if (head != null) headLocalForward = head.InverseTransformDirection(transform.forward);
             chest = animator.GetBoneTransform(HumanBodyBones.UpperChest) ??
@@ -161,9 +164,14 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     float sweep = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.27f, .56f, age));
                     float hold = cue.Contact == IllegalContact.Hold ? Mathf.SmoothStep(0f, 1f,
                         Mathf.InverseLerp(.72f, .92f, age)) * (1f - Mathf.InverseLerp(1.10f, 1.25f, age)) : 0f;
+                    if (age >= 1.25f && cue.CapNumber is > 0 and <= 15 && age < 1.88f)
+                    {
+                        ShowCapNumber(cue.CapNumber, weight * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.25f, 1.43f, age)));
+                        break;
+                    }
                     if (age >= 1.25f)
                     {
-                        SignalDirection(cue, weight * Mathf.InverseLerp(1.25f, 1.45f, age));
+                        SignalDirection(cue, weight * Mathf.InverseLerp(1.85f, 2.02f, age));
                         break;
                     }
                     SignalArm(rightArm, rightElbow, rightHand, Vector3.Slerp(rightAtMark.normalized,
@@ -183,7 +191,12 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                         (infield + Vector3.up * .38f).normalized, beckon), weight);
                     break;
                 case RefereeSignal.Penalty:
-                    SignalArm(leftArm, leftElbow, leftHand, Vector3.up + transform.forward * .08f, weight);
+                    if (age < .43f || cue.CapNumber is <= 0 or > 15)
+                    {
+                        SignalArm(leftArm, leftElbow, leftHand, Vector3.up + transform.forward * .08f, weight);
+                        leftPalm.ShowDigits(5, weight);
+                    }
+                    else ShowCapNumber(cue.CapNumber, weight * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.43f, .58f, age)));
                     break;
                 case RefereeSignal.Foul:
                     if (cue.Contact == IllegalContact.Push && age < .43f)
@@ -200,6 +213,20 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     SignalDirection(cue, weight);
                     break;
             }
+        }
+
+        void ShowCapNumber(int cap, float weight)
+        {
+            int first = cap >= 10 ? 0 : Mathf.Min(cap, 5);
+            Vector3 pose = transform.forward * .26f + transform.up * .13f;
+            var rightTarget = rightArm.position + pose + transform.right * .11f;
+            rightPalm.Align(rightTarget, transform.forward, transform.up, transform.right - transform.up, weight, .54f);
+            rightPalm.ShowDigits(first, weight);
+            if (cap <= 5 || cap == 10) return;
+            int second = cap > 10 ? cap - 10 : cap - 5;
+            var leftTarget = leftArm.position + pose - transform.right * .11f;
+            leftPalm.Align(leftTarget, transform.forward, transform.up, -transform.right - transform.up, weight, .54f);
+            leftPalm.ShowDigits(second, weight);
         }
 
         void SignalDirection(RefereePoseCue cue, float weight)

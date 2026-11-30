@@ -57,7 +57,7 @@ namespace ToduStudios.WaterPolo
             float previousTime, routeDistance, walkWeight;
 
             public Athlete(SwimmerIdentity player, Transform parent, Transform mark, Vector3 entry, bool captain,
-                HubCatalog catalog, bool refinedWalking)
+                HubCatalog catalog, bool refinedWalking, int capOverride = 0)
             {
                 Identity=player;
                 Mark=mark.position;
@@ -68,6 +68,10 @@ namespace ToduStudios.WaterPolo
                 var visual=player.GetComponentInChildren<RiggedSwimmerVisual>();
                 var bones=new Dictionary<Transform,Transform>();
                 Root=PresentationVisualCopy.Create(visual.alignmentRoot,parent,bones);
+                if (capOverride > 0 && visual.TryGetComponent<AthleteEquipment>(out var kit) &&
+                    kit.NumberRenderer != null && bones.TryGetValue(kit.NumberRenderer.transform, out var label) &&
+                    label.TryGetComponent<Renderer>(out var renderer))
+                    AthleteEquipment.SetNumber(renderer, capOverride, new MaterialPropertyBlock());
                 for(int i=0;i<joints.Length;i++)
                 {
                     var key=visual.Animator.GetBoneTransform((HumanBodyBones)i);
@@ -111,6 +115,18 @@ namespace ToduStudios.WaterPolo
             }
 
             public void ApplyFreestyle(float blend,float phase) => flutter?.Apply(Root.forward,.48f+blend*.47f,phase);
+
+            public void StreamlineRopeCrossing(float phase)
+            {
+                Vector3 aft = -Root.forward;
+                Vector3 flutterKick = Vector3.up * (.12f * Mathf.Sin(phase * Mathf.PI * 4f));
+                Point(HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, aft - Root.right * .10f - Vector3.up * .15f);
+                Point(HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, aft + Root.right * .10f - Vector3.up * .15f);
+                Point(HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot, aft + flutterKick);
+                Point(HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, aft - flutterKick);
+                Point(HumanBodyBones.LeftFoot, HumanBodyBones.LeftToes, aft);
+                Point(HumanBodyBones.RightFoot, HumanBodyBones.RightToes, aft);
+            }
 
             public void LookAt(Vector3 point, float weight)
             {

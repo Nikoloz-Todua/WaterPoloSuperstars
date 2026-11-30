@@ -11,6 +11,11 @@ namespace ToduStudios.WaterPolo
         sealed class MatchAthlete
         {
             public AthleteDefinition Definition;
+            public string Key;
+            public bool Keeper;
+            public float Stamina = 1f;
+            public int Goals;
+            public int Level = 1;
             public int Fouls;
             public int Cap;
             public bool Reserved, Disqualified;
@@ -131,7 +136,7 @@ namespace ToduStudios.WaterPolo
             var service = HubApplication.Instance?.Progression;
             var catalog = service?.Catalog ?? Resources.Load<HubCatalog>("HubCatalog");
             if (catalog == null) return;
-            var owned = service?.Snapshot.collection.Select(entry => entry.playerId).ToHashSet();
+            var owned = service?.Snapshot.collection.ToDictionary(entry => entry.playerId, entry => entry.level);
             foreach (var team in new[] { PrototypeTeam.Blue, PrototypeTeam.White })
             {
                 var bench = new List<MatchAthlete>();
@@ -143,7 +148,12 @@ namespace ToduStudios.WaterPolo
                     var slot = slots[i];
                     originalBindings[slot] = slot.CollectionDefinitionId;
                     var definition = string.IsNullOrEmpty(slot.CollectionDefinitionId) ? catalog.players[i] : catalog.Player(slot.CollectionDefinitionId);
-                    occupants[slot] = new MatchAthlete { Definition = definition, Cap = slot.CapNumber, Fouls = slot.PersonalFouls };
+                    occupants[slot] = new MatchAthlete
+                    {
+                        Key = string.IsNullOrEmpty(slot.CollectionDefinitionId) ? slot.PlayerId : $"{team}/catalog/{slot.CollectionDefinitionId}",
+                        Definition = definition, Keeper = !slot.IsFieldPlayer, Cap = slot.CapNumber, Fouls = slot.PersonalFouls,
+                        Level = EffectiveMatchLevel(team, definition, owned)
+                    };
                     if (!string.IsNullOrEmpty(slot.CollectionDefinitionId))
                         slot.MatchAthleteId = $"{slot.Team}/catalog/{slot.CollectionDefinitionId}";
                     if (definition != null) starters.Add(definition.id);
@@ -151,10 +161,14 @@ namespace ToduStudios.WaterPolo
                 var usedCaps = slots.Select(slot => slot.CapNumber).ToHashSet();
                 var freeCaps = new Queue<int>(Enumerable.Range(2,14).Where(cap => !usedCaps.Contains(cap)));
                 foreach (var definition in catalog.players)
-                    if (freeCaps.Count > 0 && !starters.Contains(definition.id) && (team != PrototypeTeam.Blue || owned == null || owned.Contains(definition.id)))
-                        bench.Add(new MatchAthlete { Definition = definition, Cap = freeCaps.Dequeue() });
+                    if (freeCaps.Count > 0 && !starters.Contains(definition.id) && (team != PrototypeTeam.Blue || owned == null || owned.ContainsKey(definition.id)))
+                        bench.Add(new MatchAthlete { Key = $"{team}/catalog/{definition.id}", Definition = definition,
+                            Keeper = definition.goalkeeper, Cap = freeCaps.Dequeue(), Level = EffectiveMatchLevel(team, definition, owned) });
             }
         }
+
+        static int EffectiveMatchLevel(PrototypeTeam team, AthleteDefinition definition, Dictionary<string, int> owned) =>
+            team == PrototypeTeam.Blue && definition != null && owned != null && owned.TryGetValue(definition.id, out int level) ? level : 1;
 
         public string ReserveName(string id)
         {
@@ -190,13 +204,15 @@ namespace ToduStudios.WaterPolo
         public string[] Replacements(SwimmerIdentity slot)
         {
             PrepareBench();
+            CacheExchangePresentation();
             if (slot == null || slot.EnteringField || !benches.TryGetValue(slot.Team, out var bench) || incoming.ContainsKey(slot)) return System.Array.Empty<string>();
-            return bench.Where(p => p.Definition != null && !p.Reserved && !p.Disqualified && p.Fouls < personalFoulLimit && p.Definition.goalkeeper == !slot.IsFieldPlayer)
+            return bench.Where(p => AvailableAthlete(slot, p))
                         .Select(p => p.Definition.id).ToArray();
         }
 
         public bool ReserveReplacement(SwimmerIdentity slot, string id)
         {
+            if (ProfessionalExclusions) return RequestSubstitution(slot, id);
             if (slot == null || slot.Interaction.HasBall || !Replacements(slot).Contains(id)) return false;
             bool disciplinary = slot.PermanentlyRemoved || slot.ExclusionRemaining > 0 || slot.AwaitingExit;
             if (!disciplinary && match.Phase != MatchPhase.Playing) return false;
@@ -243,6 +259,8 @@ namespace ToduStudios.WaterPolo
             var bench = benches[slot.Team];
             var leaving = occupants[slot];
             leaving.Fouls = slot.PersonalFouls;
+            var stamina = slot.GetComponent<SwimmerStamina>();
+            leaving.Stamina = stamina != null ? stamina.Value : 1f;
             bench.Remove(replacement);
             bench.Add(leaving);
             if (exchanges.Remove(slot, out var exchange))
@@ -253,11 +271,12 @@ namespace ToduStudios.WaterPolo
             occupants[slot] = replacement;
             replacement.Reserved = false;
             slot.SetCollectionDefinition(replacement.Definition.id);
-            slot.MatchAthleteId = $"{slot.Team}/catalog/{replacement.Definition.id}";
+            slot.MatchAthleteId = replacement.Key;
             slot.MatchCapNumber = replacement.Cap;
             slot.PersonalFouls = replacement.Fouls;
             slot.PermanentlyRemoved = false;
             slot.AwaitingExit = false;
+            stamina?.RestoreMatchStamina(replacement.Stamina);
             SubstitutionStage?.Invoke(slot, "Entering");
         }
 
@@ -291,6 +310,7 @@ namespace ToduStudios.WaterPolo
 
         void ResetBench()
         {
+            ResetPhysicalExchanges();
             foreach (var pair in originalBindings)
             {
                 pair.Key.SetCollectionDefinition(pair.Value);
@@ -307,6 +327,43 @@ namespace ToduStudios.WaterPolo
             occupants.Clear();
             incoming.Clear();
             benches.Clear();
+        }
+
+        static string AthleteCaption(MatchAthlete athlete) => $"#{athlete.Cap} {athlete.Definition?.name ?? "Player"}";
+
+        public string ActiveAthleteDetails(SwimmerIdentity slot)
+        {
+            PrepareBench();
+            string name = occupants.TryGetValue(slot, out var athlete) ? AthleteCaption(athlete) : $"#{slot.CapNumber}";
+            string role = slot.IsFieldPlayer ? slot.FieldPosition.ToString() : "Goalkeeper";
+            float stamina = slot.TryGetComponent<SwimmerStamina>(out var state) ? state.Value : 1f;
+            return $"{name} · {role}{Rating(athlete)} · PF {slot.PersonalFouls} · {stamina:P0}";
+        }
+
+        public string ReserveAthleteDetails(SwimmerIdentity slot, string id)
+        {
+            if (!benches.TryGetValue(slot.Team, out var bench)) return id;
+            var athlete = bench.Find(p => p.Definition?.id == id);
+            return athlete == null ? id :
+                $"{AthleteCaption(athlete)} · {athlete.Definition.role}{Rating(athlete)} · PF {athlete.Fouls} · {athlete.Stamina:P0}";
+        }
+
+        static string Rating(MatchAthlete athlete)
+        {
+            if (athlete?.Definition == null) return "";
+            return $" · OVR {athlete.Definition.Overall(athlete.Level)}";
+        }
+
+        void RecordMatchGoal(ConfirmedMatchGoal goal)
+        {
+            PrepareBench();
+            var attribution = match.LastGoalAttribution;
+            var slot = attribution.Actor?.GetComponent<SwimmerIdentity>();
+            if (slot == null || attribution.Kind == GoalAttributionKind.OwnGoal) return;
+            if (occupants.TryGetValue(slot, out var active) && active.Cap == attribution.CapNumber) active.Goals++;
+            else if (benches.TryGetValue(slot.Team, out var bench))
+                foreach (var athlete in bench)
+                    if (athlete.Cap == attribution.CapNumber) { athlete.Goals++; break; }
         }
     }
 }

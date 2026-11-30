@@ -137,7 +137,7 @@ namespace ToduStudios.WaterPolo
                     if (decision.Player?.ActiveExclusion is MatchExclusion record)
                     {
                         if (Covers(action))
-                            SetSignal(RefereeSignal.Exclusion, action, 2f, direction,
+                            SetSignal(RefereeSignal.Exclusion, action, 2.32f, direction,
                                 record.DeparturePoint, decision.Contact, cap);
                         break;
                     }

@@ -28,16 +28,11 @@ namespace ToduStudios.WaterPolo
             }
             var first = pendingHolds[0];
             var possession = ball.Owner?.Identity.Team ?? match.ShotClock.PossessionTeam;
-            bool opposing = false;
-            foreach (var call in pendingHolds)
-                opposing |= call.Offender.Team != first.Offender.Team;
-            if (!opposing)
+            if (pendingHolds.Count == 1)
             {
                 var owner = ball.Owner != null && ball.Owner.Identity.Team == first.Victim.Team
                     ? ball.Owner.Identity : first.Victim;
-                if (Award(first.Offender, first.Victim, owner, false, true, contact: IllegalContact.Hold))
-                    for (int i = 1; i < pendingHolds.Count; i++)
-                        RecordGroupedHold(pendingHolds[i].Offender, first.Victim.Team, 0, possession);
+                Award(first.Offender, first.Victim, owner, false, true, contact: IllegalContact.Hold);
                 pendingHolds.Clear();
                 return;
             }

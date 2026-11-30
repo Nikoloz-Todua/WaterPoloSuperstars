@@ -24,11 +24,14 @@ namespace ToduStudios.WaterPolo
         private SwimmerIdentity[] substitutionSlots;
         private string[] available;
         private int outgoingIndex, incomingIndex;
+        private SubstitutionRoute route;
+        private TMP_Text modeLabel, routeLabel;
 
         public void OpenSubstitutions()
         {
             returnPage = Page;
-            substitutionSlots = match.Rules.MatchMembers.Where(p => p.Team == PrototypeTeam.Blue).ToArray();
+            substitutionSlots = match.Rules.MatchMembers.Where(p => p.Team == match.Selection.HumanTeam).ToArray();
+            if (substitutionSlots.Length == 0) return;
             outgoingIndex = 0;
             RefreshReserves();
             Show(MatchMenuPage.Substitutions);
@@ -47,23 +50,29 @@ namespace ToduStudios.WaterPolo
         void RefreshReserves()
         {
             var slot = substitutionSlots[outgoingIndex];
-            outgoingLabel.text = $"OUT   #{slot.CapNumber}   {slot.FieldPosition}   PF {slot.PersonalFouls}";
+            outgoingLabel.text = "OUT   " + match.Rules.ActiveAthleteDetails(slot);
             available = match.Rules.Replacements(slot);
             incomingIndex = 0;
             ShowReserve();
-            substitutionMessage.text = slot.Interaction.HasBall ? "The ball carrier must release the ball first." :
+            var stage = match.Rules.GetSubstitutionStage(slot);
+            substitutionMessage.text = stage != SubstitutionStageKind.Complete
+                ? $"{stage} · {match.Rules.IncomingSubstitution(slot)}" :
+                slot.Interaction.HasBall ? "The exchange will wait for the ball carrier to release." :
                 available.Length == 0 ? "No available replacement for this slot." : "Tap a row to change your selection.";
+            if (modeLabel != null) modeLabel.text = "COACH  " + match.Rules.CoachMode.ToString().ToUpperInvariant();
+            if (routeLabel != null) routeLabel.text = "VIA  " + route.ToString().ToUpperInvariant();
         }
         void ShowReserve()
         {
-            incomingLabel.text = available.Length == 0 ? "IN   ?" : "IN   " + match.Rules.ReserveName(available[incomingIndex]);
+            incomingLabel.text = available.Length == 0 ? "IN   —" : "IN   " +
+                match.Rules.ReserveAthleteDetails(substitutionSlots[outgoingIndex], available[incomingIndex]);
         }
         public void ConfirmReplacement()
         {
             if (available.Length == 0) return;
-            bool accepted = match.Rules.ReserveReplacement(substitutionSlots[outgoingIndex], available[incomingIndex]);
+            bool accepted = match.Rules.RequestSubstitution(substitutionSlots[outgoingIndex], available[incomingIndex], route);
             RefreshReserves();
-            substitutionMessage.text = accepted ? "Confirmed. Entry follows the referee?s eligibility decision." : "Unavailable during this phase or while carrying the ball.";
+            substitutionMessage.text = accepted ? "Queued. The reserve enters when the exchange is legal." : "This exchange is unavailable.";
         }
         private InputAction back;
         private MatchMenuPage returnPage;
@@ -75,7 +84,39 @@ namespace ToduStudios.WaterPolo
             back.AddBinding("<Gamepad>/start");
         }
         private void OnEnable(){back.Enable();match.Changed+=MatchChanged;match.PauseChanged+=Paused;}
-        private void Start()=>MatchChanged();
+        private void Start()
+        {
+            MatchChanged();
+            if (substitutionPanel == null || !match.Rules.ProfessionalExclusions) return;
+            var parent = (RectTransform)substitutionPanel.transform;
+            var font = outgoingLabel.font;
+            modeLabel = SubstitutionCoachPanel.MakeButton(parent, "Coach mode", new Vector2(-219f, -293f),
+                new Vector2(205f, 52f), font, () =>
+                {
+                    var mode = (SubstitutionMode)(((int)match.Rules.CoachMode + 1) % 3);
+                    match.Rules.SetSubstitutionMode(mode);
+                    RefreshReserves();
+                });
+            routeLabel = SubstitutionCoachPanel.MakeButton(parent, "Exchange route", new Vector2(0f, -293f),
+                new Vector2(205f, 52f), font, () =>
+                {
+                    route = route == SubstitutionRoute.Corner ? SubstitutionRoute.Flying : SubstitutionRoute.Corner;
+                    RefreshReserves();
+                });
+            SubstitutionCoachPanel.MakeButton(parent, "Cancel pending", new Vector2(219f, -293f),
+                new Vector2(205f, 52f), font, () =>
+                {
+                    bool cancelled = match.Rules.CancelSubstitution(substitutionSlots[outgoingIndex]);
+                    RefreshReserves();
+                    substitutionMessage.text = cancelled ? "Request cancelled." : "Only queued changes can be cancelled.";
+                }).text = "CANCEL PENDING";
+            foreach (var name in new[] { outgoingLabel, incomingLabel })
+            {
+                name.enableAutoSizing = true;
+                name.fontSizeMin = 16f;
+                name.fontSizeMax = 26f;
+            }
+        }
         private void OnDisable(){back.Disable();match.Changed-=MatchChanged;match.PauseChanged-=Paused;preferences.Save();match.SetPaused(false);}
         private void OnDestroy()=>back?.Dispose();
         private void OnApplicationPause(bool paused){if(paused && match.Phase!=MatchPhase.PreMatch && match.Phase!=MatchPhase.FullTime)OpenPause();}

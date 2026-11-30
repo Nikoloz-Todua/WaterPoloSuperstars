@@ -238,7 +238,7 @@ namespace ToduStudios.WaterPolo
         public void RefreshEligibility()
         {
             if (!InputLocked && !IsEligible(ActivePlayer)) SelectFieldFallback();
-            else if (InputLocked && ActivePlayer?.ActiveExclusion != null)
+            else if (InputLocked && (ActivePlayer?.ActiveExclusion != null || ActivePlayer?.Exchanging == true))
             {
                 var rules = ball.Match.Rules;
                 foreach (var field in roster.FieldPlayers)

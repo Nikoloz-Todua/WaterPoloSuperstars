@@ -89,6 +89,16 @@ namespace ToduStudios.WaterPolo
         internal void MoveForExclusion(MatchExclusion exclusion, Vector3 target, Vector3 lookAt, float depth)
         {
             if (identity.ActiveExclusion != exclusion) return;
+            MoveRestricted(target, lookAt, depth);
+        }
+
+        internal void MoveForExchange(Vector3 target, Vector3 lookAt, float depth)
+        {
+            if (identity.Exchanging) MoveRestricted(target, lookAt, depth);
+        }
+
+        void MoveRestricted(Vector3 target, Vector3 lookAt, float depth)
+        {
             Vector3 delta = Vector3.ProjectOnPlane(target - Position, Vector3.up);
             float step = Time.fixedDeltaTime;
             Vector3 desired = Vector3.ClampMagnitude(delta * 5.5f, Mathf.Lerp(3.1f, 2.05f, depth));
@@ -228,7 +238,7 @@ namespace ToduStudios.WaterPolo
             CenterContact = interaction.Ball.Match != null ? interaction.Ball.Match.CenterContactFor(identity) : default;
             if (identity != null && !identity.EligibleForPlay)
             {
-                if (identity.ActiveExclusion == null) StopMotion();
+                if (identity.ActiveExclusion == null && !identity.Exchanging) StopMotion();
                 return false;
             }
             if (identity != null && identity.Rules != null && identity.Rules.HoldOutsideAtHorn(identity)) { StopMotion(); return false; }

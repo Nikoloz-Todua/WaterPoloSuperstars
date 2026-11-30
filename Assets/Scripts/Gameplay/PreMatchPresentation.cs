@@ -33,6 +33,8 @@ namespace ToduStudios.WaterPolo
         [SerializeField] private PoolBounds entryPool;
         [SerializeField] private WaterInteractionEffects entryEffects;
         [SerializeField] private AnimationClip entryFreestyle, entryEggbeater;
+        internal AnimationClip ExchangeSwim => entryFreestyle;
+        internal AnimationClip ExchangeTread => entryEggbeater;
         [SerializeField] private float entryEdge, entryDeck, entryDepth;
         [SerializeField, Min(7f)] private float entrySeconds=8.2f;
         [SerializeField, Range(3,6)] private int practiceBallsPerTeam=5;

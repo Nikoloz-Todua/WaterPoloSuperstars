@@ -331,6 +331,8 @@ namespace ToduStudios.WaterPolo
 
         void BeginAuthorizedEntry(SwimmerIdentity player, MatchExclusion record)
         {
+            if (physicalExchanges.ContainsKey(player) || record.Permanent && PhysicalExchangeReady && !record.ReplacementUnavailable)
+                return;
             if (IsPenalty) return;
             if (record.Permanent && !TransferMandatoryReserve(player, record)) return;
             record.Stage = ExclusionStage.Entering;

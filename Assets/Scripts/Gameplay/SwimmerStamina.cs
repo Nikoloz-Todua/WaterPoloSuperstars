@@ -25,6 +25,12 @@ namespace ToduStudios.WaterPolo
         internal void SpendCenterEffort(float seconds) => Value = Mathf.Max(0f, Value - .115f * seconds);
         public void StopSprint(){requested=false;IsSprinting=false;}
         public void ResetStamina(){Value=1f;exhausted=false;StopSprint();}
+        internal void RestoreMatchStamina(float value)
+        {
+            Value = Mathf.Clamp01(value);
+            exhausted = Value < restartThreshold;
+            StopSprint();
+        }
         private void OnEnable(){if(match!=null)match.NewMatch+=ResetStamina;}
         private void OnDisable(){if(match!=null)match.NewMatch-=ResetStamina;StopSprint();}
         public void Simulate(bool moving,float seconds)

@@ -20848,6 +20848,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToduStudios.WaterPolo.MatchRules
   boundaryFlightSeconds: 0.85
+  substitutionMode: 0
   match: {fileID: 253662436}
   roster: {fileID: 1617540743}
   ball: {fileID: 616080028}
@@ -74638,7 +74639,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6552cf6ff054a849946253844afd60d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToduStudios.WaterPolo.WaterVisuals.PoolsideReserveBenches
   match: {fileID: 253662436}
   roster: {fileID: 1617540743}
@@ -88776,6 +88777,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1279365146}
   - component: {fileID: 1279365147}
+  - component: {fileID: 1279365148}
   m_Layer: 0
   m_Name: MatchSafeArea
   m_TagString: Untagged
@@ -88832,6 +88834,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bc6bbcd7c03ba8408734caa09978993, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToduStudios.WaterPolo.SafeAreaLayout
+--- !u!114 &1279365148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279365145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ac21d6c0d4ffa84d9b1d6faef298555, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToduStudios.WaterPolo.SubstitutionCoachPanel
+  match: {fileID: 253662436}
+  menu: {fileID: 1218985483}
+  font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
 --- !u!1 &1279681425
 GameObject:
   m_ObjectHideFlags: 0

@@ -36,8 +36,9 @@ namespace ToduStudios.WaterPolo
         public bool EnteringField { get; internal set; }
         public bool AwaitingExit { get; internal set; }
         public MatchExclusion ActiveExclusion { get; internal set; }
+        public bool Exchanging { get; internal set; }
         public string MatchAthleteId { get; internal set; }
-        public bool EligibleForPlay => ActiveExclusion == null && !EnteringField && !AwaitingExit &&
+        public bool EligibleForPlay => ActiveExclusion == null && !Exchanging && !EnteringField && !AwaitingExit &&
             !PermanentlyRemoved && ExclusionRemaining <= 0f;
         public MatchRules Rules { get; internal set; }
         public Transform StartPosition => startPosition;

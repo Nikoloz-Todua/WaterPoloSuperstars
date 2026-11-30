@@ -9,14 +9,14 @@ namespace ToduStudios.WaterPolo
     public sealed class ReserveRosterMember
     {
         internal ReserveRosterMember(PrototypeTeam team, int cap, bool goalkeeper,
-            AthleteDefinition definition, OwnedAthlete owned, int placeholderSlot)
+            AthleteDefinition definition, OwnedAthlete owned, int placeholderSlot, string stableId = null)
         {
             Team = team;
             CapNumber = cap;
             Goalkeeper = goalkeeper;
             CollectionDefinitionId = definition?.id;
-            MatchAthleteId = definition != null ? $"{team}/catalog/{definition.id}" :
-                $"{team}/guest/{(goalkeeper ? "gk" : "field")}/{placeholderSlot}";
+            MatchAthleteId = stableId ?? (definition != null ? $"{team}/catalog/{definition.id}" :
+                $"{team}/guest/{(goalkeeper ? "gk" : "field")}/{placeholderSlot}");
             Name = definition?.name ?? (goalkeeper ? "Reserve goalkeeper" : $"Reserve #{cap}");
             Position = definition?.role ?? (goalkeeper ? "Goalkeeper" : "Field player");
             Overall = definition?.Overall(owned?.level ?? 1);

@@ -94,7 +94,42 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         }
 
         void QueueRebuild() => rebuild = true;
-        void RosterChanged(SwimmerIdentity slot, string stage) => QueueRebuild();
+        internal void RefreshSeats() => QueueRebuild();
+        void RosterChanged(SwimmerIdentity slot, string stage)
+        {
+            if (!match.Rules.ProfessionalExclusions) QueueRebuild();
+        }
+
+        internal Transform ReserveSeat(PrototypeTeam side, int cap)
+        {
+            foreach (var actor in actors)
+                if (actor.Member.Team == side && actor.Member.CapNumber == cap) return actor.Chair;
+            return null;
+        }
+
+        internal void VacateSeat(PrototypeTeam side, int cap)
+        {
+            for (int i = 0; i < actors.Count; i++)
+            {
+                var actor = actors[i];
+                if (actor.Member.Team != side || actor.Member.CapNumber != cap) continue;
+                actor.Root.gameObject.SetActive(false);
+                actor.Pose.Dispose();
+                Destroy(actor.Root.gameObject);
+                actors.RemoveAt(i);
+                return;
+            }
+        }
+
+        internal void SeatReturningAthlete(ReserveRosterMember member, Transform chair)
+        {
+            if (chair == null) return;
+            foreach (var actor in actors)
+                if (actor.Chair == chair || actor.Member.MatchAthleteId == member.MatchAthleteId) return;
+            var row = Row(member.Team);
+            int index = row != null ? System.Array.IndexOf(row.Chairs, chair) : -1;
+            if (index >= 0) AddActor(member, Source(member.Team, !member.Goalkeeper), chair, index);
+        }
         SeatRow Row(PrototypeTeam side)
         {
             foreach (var row in rows)
@@ -186,8 +221,13 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             foreach (var member in ReserveRoster.Resolve(roster, match.Rules, side, capacity.field, capacity.goalkeepers, row.Chairs.Length))
             {
                 var source = member.Goalkeeper ? keeper : field;
-                if (source == null || source.Animator == null || source.alignmentRoot == null) continue;
-                var chair = row.Chairs[index];
+                if (AddActor(member, source, row.Chairs[index], index)) index++;
+            }
+        }
+
+        bool AddActor(ReserveRosterMember member, RiggedSwimmerVisual source, Transform chair, int index)
+        {
+                if (source == null || source.Animator == null || source.alignmentRoot == null) return false;
                 var root = new GameObject(member.MatchAthleteId).transform;
                 root.SetParent(transform, false);
                 root.SetPositionAndRotation(chair.position, chair.rotation);
@@ -201,11 +241,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     map.TryGetValue(equipment.NumberRenderer.transform, out var surface) &&
                     surface.TryGetComponent<Renderer>(out var number))
                     AthleteEquipment.SetNumber(number, member.CapNumber, new MaterialPropertyBlock());
-                var pose = new ReserveBenchPose(animator, root, index, side);
+                var pose = new ReserveBenchPose(animator, root, index, member.Team);
                 pose.Sample(match.PresentationTime, Vector3.zero, 0f);
                 actors.Add(new Actor { Member = member, Root = root, Chair = chair, Pose = pose });
-                index++;
-            }
+                return true;
         }
 
         RiggedSwimmerVisual Source(PrototypeTeam side, bool field)
@@ -220,6 +259,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         {
             if (rows == null || !ReserveBenchPose.Ready || match.IsPaused) return;
             if (rebuild || blueRow != Row(PrototypeTeam.Blue)) Rebuild();
+            match.Rules.SampleExchangeContacts();
             float now = match.PresentationTime;
             if (now < nextSample) return;
             nextSample = now + 1f / 30f;

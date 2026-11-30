@@ -134,8 +134,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             else
             {
                 float speed=motor.Velocity.magnitude;
-                Locomotion=identity.EligibleForPlay || identity.ActiveExclusion != null ? Mathf.Clamp01(speed/2.8f) : 0f;
-                if (identity.ActiveExclusion != null)
+                Locomotion=identity.EligibleForPlay || identity.ActiveExclusion != null || identity.Exchanging ? Mathf.Clamp01(speed/2.8f) : 0f;
+                if (identity.ActiveExclusion != null || identity.Exchanging)
                     Locomotion = Mathf.Max(Locomotion, motor.ExclusionSubmergence);
                 if(stamina!=null&&stamina.IsSprinting&&speed>3)Locomotion=1+Mathf.Clamp01((speed-3)/2.5f);
                 BallController.PassReception nextReception = default;

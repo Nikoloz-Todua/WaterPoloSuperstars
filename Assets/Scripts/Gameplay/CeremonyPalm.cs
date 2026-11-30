@@ -9,7 +9,7 @@ namespace ToduStudios.WaterPolo
         readonly Transform upper, elbow, wrist;
         readonly Quaternion anatomicalFrame;
         readonly Vector3 centre;
-        readonly (Transform Joint, Quaternion Bind, Vector3 Axis, float Bend)[] digits;
+        readonly (Transform Joint, Quaternion Bind, Vector3 Axis, float Bend, int Digit)[] digits;
 
         public CeremonyPalm(Transform upper, Transform elbow, Transform wrist, bool left)
         {
@@ -33,9 +33,10 @@ namespace ToduStudios.WaterPolo
                 anatomicalFrame = Quaternion.identity;
                 centre = Vector3.forward * .065f;
             }
-            var joints = new List<(Transform, Quaternion, Vector3, float)>(12);
+            var joints = new List<(Transform, Quaternion, Vector3, float, int)>(15);
             Vector3 normalWorld = wrist.TransformDirection(anatomicalFrame * Vector3.up);
-            foreach (string name in new[] { "index", "middle", "ring", "pinky" })
+            int digit = 0;
+            foreach (string name in new[] { "index", "middle", "ring", "pinky", "thumb" })
             {
                 var node = wrist.Find(name + "_01" + suffix);
                 for (int i=1; node != null && i<3; i++)
@@ -43,9 +44,10 @@ namespace ToduStudios.WaterPolo
                     var next = node.Find(name + (i==1 ? "_02" : "_03") + suffix);
                     if (next == null) break;
                     Vector3 axis = Vector3.Cross(next.position-node.position,normalWorld).normalized;
-                    joints.Add((node,node.localRotation,node.InverseTransformDirection(axis),i==1 ? 29f : 32f));
+                    joints.Add((node,node.localRotation,node.InverseTransformDirection(axis),i==1 ? 29f : 32f,digit));
                     node=next;
                 }
+                digit++;
             }
             digits=joints.ToArray();
         }
@@ -75,7 +77,19 @@ namespace ToduStudios.WaterPolo
         {
             if (digits==null) return;
             foreach (var finger in digits)
-                finger.Joint.localRotation=finger.Bind*Quaternion.AngleAxis(finger.Bend*weight,finger.Axis);
+                if (finger.Digit < 4)
+                    finger.Joint.localRotation=finger.Bind*Quaternion.AngleAxis(finger.Bend*weight,finger.Axis);
+        }
+
+        public void ShowDigits(int count, float weight)
+        {
+            if (digits == null) return;
+            foreach (var finger in digits)
+            {
+                float bend = finger.Digit < count ? 0f : finger.Bend * 1.85f;
+                finger.Joint.localRotation = Quaternion.Slerp(finger.Joint.localRotation,
+                    finger.Bind * Quaternion.AngleAxis(bend, finger.Axis), weight);
+            }
         }
     }
 }

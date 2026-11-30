@@ -108,14 +108,15 @@ namespace ToduStudios.WaterPolo
                 if (compactFeed && count > 2) continue;
                 if (p.ActiveExclusion is MatchExclusion record)
                 {
-                    string time = record.Stage == ExclusionStage.Entering ? "ENTERING" :
+                    string time = record.Stage == ExclusionStage.Entering || rules.GetSubstitutionStage(p) == SubstitutionStageKind.Crossing ? "ENTERING" :
                         record.Authorization != ExclusionReturn.Pending
-                            ? record.Permanent ? record.ReplacementUnavailable ? "OUT" : "REPLACEMENT" : "TO GATE"
+                            ? record.Permanent && record.ReplacementUnavailable ? "OUT" : record.ArrivedAtGate ? "AUTHORIZED" : "TO GATE"
                             : (record.Permanent ? "OUT " : "") + Mathf.CeilToInt(record.Remaining) + "s";
                     excluded += record.ReplacementId != null
                         ? $"  {record.Team} #{p.CapNumber} ENTERING"
                         : $"  {record.Team} #{record.CapNumber} {time}";
                 }
+                else if (p.Exchanging) excluded += $"  {p.Team} #{p.CapNumber} EXCHANGE";
                 else
                     excluded += $"  {p.Team} #{p.CapNumber} {(p.PermanentlyRemoved ? "OUT" : p.EnteringField ? "ENTERING" : Mathf.CeilToInt(p.ExclusionRemaining) + "s")}";
             }
