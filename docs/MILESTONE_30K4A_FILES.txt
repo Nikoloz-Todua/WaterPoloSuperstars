@@ -1,0 +1,66 @@
+Water Polo Superstars Milestone 30K.4A
+Exact project file inventory relative to 34fec73cdf6b45f2940b2ecd7b1c479e9f745df3
+Existing local Blue and White Briefs material edits are excluded.
+
+M  Assets/Editor/Milestone30BPreview.Prematch.cs
+M  Assets/Scenes/OlympicMatchArena.unity
+M  Assets/Scripts/Gameplay/GoalReplayDirector.cs
+M  Assets/Scripts/Gameplay/MatchRules.Substitutions.cs
+M  Assets/Scripts/Gameplay/PreMatchPresentation.cs
+M  Assets/Scripts/Gameplay/PrematchFormationCards.cs
+M  Assets/Scripts/Gameplay/PresentationVisualCopy.cs
+M  Assets/Scripts/Gameplay/PrototypeMatch.cs
+M  Assets/Scripts/WaterVisuals/PoolsideCoachPose.cs
+M  Assets/Scripts/WaterVisuals/PoolsideCoaches.cs
+M  plan.md
+
+A  Assets/Editor/Milestone30BPreview.Benches.cs
+A  Assets/Editor/Milestone30BPreview.Benches.cs.meta
+A  Assets/Editor/ProfessionalReserveBenchSetup.cs
+A  Assets/Editor/ProfessionalReserveBenchSetup.cs.meta
+A  Assets/Resources/BenchMotion.meta
+A  Assets/Resources/BenchMotion/Bench_Disappointed.fbx
+A  Assets/Resources/BenchMotion/Bench_Disappointed.fbx.meta
+A  Assets/Resources/BenchMotion/Bench_Seated_Attentive.fbx
+A  Assets/Resources/BenchMotion/Bench_Seated_Attentive.fbx.meta
+A  Assets/Resources/BenchMotion/Bench_Seated_Clap.fbx
+A  Assets/Resources/BenchMotion/Bench_Seated_Clap.fbx.meta
+A  Assets/Resources/BenchMotion/Bench_Seated_Focused.fbx
+A  Assets/Resources/BenchMotion/Bench_Seated_Focused.fbx.meta
+A  Assets/Resources/BenchMotion/Bench_Seated_Posture_Adjust.fbx
+A  Assets/Resources/BenchMotion/Bench_Seated_Posture_Adjust.fbx.meta
+A  Assets/Resources/BenchMotion/Bench_Seated_Relaxed.fbx
+A  Assets/Resources/BenchMotion/Bench_Seated_Relaxed.fbx.meta
+A  Assets/Resources/BenchMotion/Bench_SitDown.fbx
+A  Assets/Resources/BenchMotion/Bench_SitDown.fbx.meta
+A  Assets/Resources/BenchMotion/Bench_StandUp.fbx
+A  Assets/Resources/BenchMotion/Bench_StandUp.fbx.meta
+A  Assets/Resources/BenchMotion/Bench_Stand_Cheer.fbx
+A  Assets/Resources/BenchMotion/Bench_Stand_Cheer.fbx.meta
+A  Assets/Scripts/Gameplay/FormationCardPlate.cs
+A  Assets/Scripts/Gameplay/FormationCardPlate.cs.meta
+A  Assets/Scripts/Gameplay/ReserveRoster.cs
+A  Assets/Scripts/Gameplay/ReserveRoster.cs.meta
+A  Assets/Scripts/WaterVisuals/PoolsideReserveBenches.cs
+A  Assets/Scripts/WaterVisuals/PoolsideReserveBenches.cs.meta
+A  Assets/Scripts/WaterVisuals/ReserveBenchPose.cs
+A  Assets/Scripts/WaterVisuals/ReserveBenchPose.cs.meta
+A  SourceAssets/Athletes/WPS_Animations_001/Blender/WPS_ReserveBench_001.blend
+A  Tools/Art/AuthorReserveBench.py
+A  Tools/Verification/Milestone30K4AVerification.cs
+A  docs/Evidence/Milestone30K4A/Bench-Closeups.jpg
+A  docs/Evidence/Milestone30K4A/Bench-Human.png
+A  docs/Evidence/Milestone30K4A/Bench-Opponent.png
+A  docs/Evidence/Milestone30K4A/Bench-Transitions.jpg
+A  docs/Evidence/Milestone30K4A/Formation-Catalog-1280x960.png
+A  docs/Evidence/Milestone30K4A/Formation-Catalog-1560x720.png
+A  docs/Evidence/Milestone30K4A/Formation-Opponent.png
+A  docs/Evidence/Milestone30K4A/Goal-Reactions.jpg
+A  docs/MILESTONE_30K4A_DIAGNOSTIC_REPORT.md
+A  docs/MILESTONE_30K4A_FILES.txt
+A  docs/MILESTONE_30K4A_FINAL_REPORT.md
+A  docs/MILESTONE_30K4A_LIVE_HANDOFF.md
+A  docs/MILESTONE_30K4A_MANUAL_TEST_GUIDE.md
+A  docs/PREMIUM_WORLD_SPACE_FORMATION_PRESENTATION.md
+A  docs/PROFESSIONAL_RESERVE_ROSTER_ARCHITECTURE.md
+A  docs/REACTIVE_TEAM_BENCHES_AND_COACH_REACTIONS.md

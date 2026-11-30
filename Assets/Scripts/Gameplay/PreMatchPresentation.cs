@@ -178,6 +178,7 @@ namespace ToduStudios.WaterPolo
         private void OnPaused(bool paused)
         {
             if(Active&&overlay!=null)overlay.SetActive(!paused);
+            formation?.SetVisible(!paused);
             huddles?.Pause(paused);
         }
 
@@ -497,11 +498,6 @@ namespace ToduStudios.WaterPolo
             }
             if(formation!=null)
             {
-                var formationSide=Stage==PreMatchStage.HumanFormation?human:opponent;
-                var center=cast.Aquatic.Venue.FieldCenter;
-                lens.transform.SetPositionAndRotation(center+Vector3.up*19.5f,
-                    Quaternion.LookRotation(Vector3.down,match.Team(formationSide).AttackDirection));
-                lens.fieldOfView=74f;
                 formation.Present(lens,StageElapsed,Duration);
                 return true;
             }

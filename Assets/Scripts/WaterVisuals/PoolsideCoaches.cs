@@ -24,9 +24,17 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         readonly Coach[] coaches = new Coach[2];
         bool presenting;
         float previousTime;
+        ConfirmedMatchGoal reaction;
+        float reactionAt;
 
         public Transform Actor(PrototypeTeam team) => coaches[(int)team]?.Root;
         public VenueTeamFacility Facility(PrototypeTeam team) => coaches[(int)team]?.Facility;
+
+        internal void ReactToGoal(ConfirmedMatchGoal goal)
+        {
+            reaction = goal;
+            reactionAt = match.PresentationTime;
+        }
 
         void Start()
         {
@@ -162,7 +170,14 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 Vector3 forward = Vector3.ProjectOnPlane(-point, Vector3.up).normalized;
                 coach.Root.gameObject.SetActive(true);
                 coach.Previous = point;
-                coach.Pose.Sample(point, Vector3.zero, forward, target, match.PresentationTime, delta, 0f);
+                float time = match.PresentationTime;
+                float elapsed = time - reactionAt - .18f - .11f * side;
+                float amount = reaction.MatchId == match.MatchReplayId
+                    ? Mathf.SmoothStep(0f, 1f, Mathf.Min(elapsed / .28f, (2.60f - elapsed) / .45f)) : 0f;
+                bool scored = reaction.Team == (PrototypeTeam)side;
+                if (scored && reaction.ScoringMargin is >= 4 or <= -2) amount *= .72f;
+                coach.Pose.Sample(point, Vector3.zero, forward, target, time, delta, 0f,
+                    scored ? amount : -amount, elapsed);
             }
         }
 

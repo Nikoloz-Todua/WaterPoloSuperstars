@@ -162,6 +162,17 @@ namespace ToduStudios.WaterPolo
             return id;
         }
 
+        // This read-only projection shares the existing match reserve candidates. The bench
+        // presentation cannot reserve a player or change membership through this API.
+        internal IEnumerable<(AthleteDefinition Definition, int Cap)> SeatedReserveCandidates(PrototypeTeam team)
+        {
+            PrepareBench();
+            if (!benches.TryGetValue(team, out var bench)) yield break;
+            foreach (var athlete in bench)
+                if (!athlete.Reserved && !athlete.Disqualified && athlete.BenchVisual == null)
+                    yield return (athlete.Definition, athlete.Cap);
+        }
+
         public string[] Replacements(SwimmerIdentity slot)
         {
             PrepareBench();

@@ -8,13 +8,14 @@ namespace ToduStudios.WaterPolo
     internal static class PresentationVisualCopy
     {
         internal static Transform Create(Transform source, Transform parent, Dictionary<Transform,Transform> map,
-            Action<Transform,Transform> register = null, Action<Renderer> observe = null)
+            Action<Transform,Transform> register = null, Action<Renderer> observe = null, bool visibleOnly = false)
         {
             var root=CopyHierarchy(source,parent,map,register);
             root.localScale=source.lossyScale;
             MaterialPropertyBlock properties=null;
             foreach (var live in source.GetComponentsInChildren<Renderer>(false))
             {
+                if (visibleOnly && !live.enabled) continue;
                 if (!map.TryGetValue(live.transform,out var node)) continue;
                 Renderer copy;
                 if (live is SkinnedMeshRenderer skin)

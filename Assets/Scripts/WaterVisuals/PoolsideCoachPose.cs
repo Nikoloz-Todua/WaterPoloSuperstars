@@ -7,7 +7,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
     // Both Actions use the same manually sampled deck motion as the ceremony athletes.
     internal sealed class PoolsideCoachPose
     {
-        readonly Transform root, head, chest, shoulder, elbow, hand;
+        readonly Transform root, head, chest, shoulder, elbow, hand, leftShoulder, leftElbow, leftHand;
         readonly DeckFootPlacement feet;
         readonly PlayableGraph graph;
         readonly AnimationMixerPlayable mixer;
@@ -25,6 +25,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             shoulder = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
             elbow = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
             hand = animator.GetBoneTransform(HumanBodyBones.RightHand);
+            leftShoulder = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
+            leftElbow = animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
+            leftHand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             feet = new DeckFootPlacement(animator.GetBoneTransform, animator.transform, .095f, .033f);
@@ -41,7 +44,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             graph.Play();
         }
 
-        public void Sample(Vector3 point, Vector3 travel, Vector3 forward, Vector3 look, float time, float delta, float instruction)
+        public void Sample(Vector3 point, Vector3 travel, Vector3 forward, Vector3 look, float time, float delta,
+            float instruction, float goal = 0f, float elapsed = 0f)
         {
             root.SetPositionAndRotation(point, Quaternion.LookRotation(forward));
             float speed = delta > 0.0001f ? travel.magnitude / delta : 0f;
@@ -61,10 +65,30 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             chest.rotation = Quaternion.AngleAxis(yaw * .22f, Vector3.up) * chest.rotation;
             head.rotation = Quaternion.AngleAxis(yaw * .68f, Vector3.up) * head.rotation;
 
+            if (goal > 0f)
+            {
+                float opening = .14f + .24f * (.5f + .5f * Mathf.Cos(elapsed * 16f));
+                Applaud(shoulder, elbow, hand, 1f, opening, goal);
+                Applaud(leftShoulder, leftElbow, leftHand, -1f, opening, goal);
+            }
+            else if (goal < 0f)
+            {
+                head.rotation = Quaternion.AngleAxis(-goal * 17f, root.right) * head.rotation;
+                chest.rotation = Quaternion.AngleAxis(-goal * 7f, root.right) * chest.rotation;
+                Aim(shoulder, elbow, root.forward * .27f + root.right * .25f - root.up, -.56f * goal);
+                Aim(elbow, hand, root.forward * .43f - root.up, -.56f * goal);
+            }
+
             if (instruction <= 0f) return;
             Vector3 direction = (root.forward * .85f + root.right * .23f - root.up * .36f).normalized;
             Aim(shoulder, elbow, direction - root.up * .24f, instruction);
             Aim(elbow, hand, direction + root.up * .12f, instruction);
+        }
+
+        void Applaud(Transform upper, Transform lower, Transform wrist, float side, float opening, float weight)
+        {
+            Aim(upper, lower, root.forward * .58f + root.right * (side * .25f) - root.up * .68f, weight);
+            Aim(lower, wrist, root.forward * .73f - root.right * (side * (1f - opening)) + root.up * .59f, weight);
         }
 
         static void Aim(Transform joint, Transform next, Vector3 direction, float weight)

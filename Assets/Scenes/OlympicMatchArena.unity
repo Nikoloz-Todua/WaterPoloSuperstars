@@ -74611,6 +74611,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1100789786}
   m_Mesh: {fileID: 4300000, guid: 9acab424f31bad1418a7e6ef16a06d90, type: 2}
+--- !u!1 &1101936783
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1101936785}
+  - component: {fileID: 1101936784}
+  m_Layer: 0
+  m_Name: Poolside reserve benches
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1101936784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101936783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6552cf6ff054a849946253844afd60d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ToduStudios.WaterPolo.WaterVisuals.PoolsideReserveBenches
+  match: {fileID: 253662436}
+  roster: {fileID: 1617540743}
+  ball: {fileID: 616080028}
+  coaches: {fileID: 1271367632}
+  facilities:
+  - {fileID: 204774429}
+  - {fileID: 566495276}
+  blue:
+    field: 7
+    goalkeepers: 1
+  white:
+    field: 7
+    goalkeepers: 1
+--- !u!4 &1101936785
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101936783}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1102260682
 GameObject:
   m_ObjectHideFlags: 0
@@ -85395,16 +85452,21 @@ MonoBehaviour:
   entryDeck: 0.7
   entryDepth: 2.05
   entrySeconds: 8.2
+  practiceBallsPerTeam: 5
+  warmupSeconds: 19
+  inWaterHuddles: 1
   blueTeam:
     displayName: BLUE
     crest: {fileID: 0}
     accent: {r: 0.27, g: 0.78, b: 1, a: 1}
     emblem: B
+    chantClip: {fileID: 0}
   whiteTeam:
     displayName: WHITE
     crest: {fileID: 0}
     accent: {r: 0.9, g: 0.94, b: 1, a: 1}
     emblem: W
+    chantClip: {fileID: 0}
   useRefinedDeckWalking: 1
   bluePennant: {fileID: 2100000, guid: fa62a9f9996b6ab41a5148fcfd2733d7, type: 2}
   whitePennant: {fileID: 2100000, guid: 791d9893116d5f445a7dc439e1d1c466, type: 2}
@@ -209629,3 +209691,4 @@ SceneRoots:
   - {fileID: 649703364}
   - {fileID: 925601322}
   - {fileID: 1271367633}
+  - {fileID: 1101936785}

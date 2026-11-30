@@ -5,6 +5,25 @@ namespace ToduStudios.WaterPolo
 {
     public enum MatchPhase { PreMatch, Playing, GoalRestart, TurnoverRestart, QuarterBreak, FullTime, HalfTime,
         FreeThrowSetup, FreeThrowReady, PenaltySetup, PenaltyReady, PenaltyFlight, CentreRestartSetup, CentreRestartReady, SprintSetup, SprintRace, PreMatchPresentation }
+
+    public readonly struct ConfirmedMatchGoal
+    {
+        public readonly Guid MatchId;
+        public readonly int ShotId, Total, ScoringMargin;
+        public readonly PrototypeTeam Team;
+        public readonly bool Late;
+
+        internal ConfirmedMatchGoal(PrototypeMatch match, int shotId, PrototypeTeam team)
+        {
+            MatchId = match.MatchReplayId;
+            ShotId = shotId;
+            Team = team;
+            Total = match.BlueScore + match.WhiteScore;
+            ScoringMargin = team == PrototypeTeam.Blue ? match.BlueScore - match.WhiteScore : match.WhiteScore - match.BlueScore;
+            Late = match.Clock.Quarter == match.Clock.Quarters && match.Clock.DisplayRemaining < 96f;
+        }
+    }
+
     /// <summary>Authoritative phases, score evaluation and transitions. Clocks advance only in Playing.</summary>
     [DefaultExecutionOrder(-100), DisallowMultipleComponent]
     public sealed class PrototypeMatch : MonoBehaviour
@@ -95,6 +114,7 @@ namespace ToduStudios.WaterPolo
         public float RestartDelay => restartDelay;
         public event Action Changed;
         public event Action NewMatch;
+        public event Action<ConfirmedMatchGoal> GoalConfirmed;
 
         private void Awake()
         {
@@ -226,11 +246,16 @@ namespace ToduStudios.WaterPolo
             if(rules!=null)rules.GoalScored();
             Phase=MatchPhase.GoalRestart;
             if (GoalPresentation != null && GoalPresentation.isActiveAndEnabled) GoalPresentation.Begin(goal,ball);
-            if (EndingPenalty && !GoalPresentationActive) { FinishPeriod(); return; }
-            restartTeam=team==PrototypeTeam.Blue?PrototypeTeam.White:PrototypeTeam.Blue;
-            ball.CaptureGoal(goal);
-            restartAt = PresentationTime + restartDelay;
-            StopPlay(false, GoalRecoveryActive);
+            var confirmed = new ConfirmedMatchGoal(this, lastScoredShot, team);
+            if (EndingPenalty && !GoalPresentationActive) FinishPeriod();
+            else
+            {
+                restartTeam=team==PrototypeTeam.Blue?PrototypeTeam.White:PrototypeTeam.Blue;
+                ball.CaptureGoal(goal);
+                restartAt = PresentationTime + restartDelay;
+                StopPlay(false, GoalRecoveryActive);
+            }
+            GoalConfirmed?.Invoke(confirmed);
         }
 
         private void StopPlay(bool clearBall, bool keepAthletesMoving = false)

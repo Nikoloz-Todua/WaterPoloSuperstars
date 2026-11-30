@@ -140,6 +140,13 @@ namespace ToduStudios.WaterPolo.Editor
             var staff = Object.FindAnyObjectByType<PoolsideCoaches>();
             EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView")).Focus();
 
+            if (fixture.StartsWith("ReserveBench", StringComparison.Ordinal))
+            {
+                intro.SkipAll();
+                await StageReserveBench(fixture, match);
+                return;
+            }
+
             if (fixture == "CoachOrbit" || fixture == "Kits")
             {
                 intro.SkipAll();

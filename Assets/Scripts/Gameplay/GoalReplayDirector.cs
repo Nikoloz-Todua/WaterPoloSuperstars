@@ -75,6 +75,10 @@ namespace ToduStudios.WaterPolo
         private WaterInteractionEffects effects;
         private GoalMouth goal;
         private WaterVisuals.ArenaDeveloperCamera inspection;
+        private WaterVisuals.PoolsideReserveBenches benches;
+        private PlayerSelection selection;
+        private bool benchCut;
+        public bool ShowingBenchCutaway => Active && benchCut;
         private const float NetTailSeconds=.40f;
         private const float SlowBeforeGoal=.32f;
         private const float DecisivePlaybackSpeed=.58f;
@@ -105,6 +109,8 @@ namespace ToduStudios.WaterPolo
             lens = broadcast.GetComponent<Camera>();
             effects = FindAnyObjectByType<WaterInteractionEffects>();
             inspection = broadcast.GetComponent<WaterVisuals.ArenaDeveloperCamera>();
+            benches = FindAnyObjectByType<WaterVisuals.PoolsideReserveBenches>();
+            selection = FindAnyObjectByType<PlayerSelection>();
             match.AttachGoalPresentation(this);
             advance = new InputAction("Advance goal presentation",InputActionType.Button,"<Keyboard>/enter");
             advance.AddBinding("<Gamepad>/rightShoulder");
@@ -303,6 +309,7 @@ namespace ToduStudios.WaterPolo
         void SetStage(GoalPresentationPhase value)
         {
             Phase=value;
+            benchCut=false;
             stageAt=match.PresentationTime;
             inputAfter=stageAt+.22f;
             firstPose=true;
@@ -314,6 +321,7 @@ namespace ToduStudios.WaterPolo
         {
             bool restore=Active;
             Phase=GoalPresentationPhase.None;
+            benchCut=false;
             ShowLiveHud(true);
             if (overlay != null) overlay.SetActive(false);
             buffer?.Clear();
@@ -402,6 +410,20 @@ namespace ToduStudios.WaterPolo
             Vector3 forward=goal.transform.forward;
             Vector3 target, wantedEye;
             float fov;
+            if (celebrating && elapsed >= .93f && elapsed < celebration - .17f &&
+                benches != null && selection != null && benches.SelectCutaway(CurrentGoal, selection.HumanTeam, out var team) &&
+                benches.TryFrame(team, false, out wantedEye, out target, out fov))
+            {
+                focus = target;
+                eye = wantedEye;
+                rotation = Quaternion.LookRotation(focus - eye);
+                lens.transform.SetPositionAndRotation(eye, rotation);
+                lens.fieldOfView = fov;
+                benchCut = true;
+                return;
+            }
+            bool leavingBench = benchCut;
+            benchCut = false;
             if (celebrating)
             {
                 int subject=regret>0?regret:scorer>0?scorer:teamReaction;
@@ -437,10 +459,10 @@ namespace ToduStudios.WaterPolo
             }
             wantedEye.x=Mathf.Clamp(wantedEye.x,-15.6f,15.6f);
             wantedEye.z=Mathf.Clamp(wantedEye.z,-14f,14f);
-            if (firstPose)
+            if (firstPose || leavingBench)
             {
                 focus=target;
-                if (!celebrating)
+                if (!celebrating || leavingBench)
                 {
                 eye=wantedEye;
                 rotation=Quaternion.LookRotation(focus-eye);
