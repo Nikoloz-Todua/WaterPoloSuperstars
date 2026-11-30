@@ -73,7 +73,10 @@ namespace ToduStudios.WaterPolo
             }
             Vector3 bounded = movementBounds != null ? movementBounds.ClampMovement(position) : position;
             if (poolBounds.HasPhysicalBasin)
-                bounded = poolBounds.ClampSwimmer(body.position, bounded, swimRadius);
+                bounded = identity != null && identity.Rules != null && identity.Rules.ProfessionalExclusions &&
+                    (protectRestart || !identity.Rules.HoldOutsideAtHorn(identity))
+                    ? poolBounds.ClampFieldSwimmer(body.position, bounded, swimRadius)
+                    : poolBounds.ClampSwimmer(body.position, bounded, swimRadius);
             else if (movementBounds == null)
                 bounded = poolBounds.ClampPosition(bounded, boundaryClearance);
             return protectRestart && identity != null && identity.Rules != null
@@ -81,6 +84,30 @@ namespace ToduStudios.WaterPolo
         }
 
         public Vector3 Velocity => velocity;
+        internal float ExclusionSubmergence { get; private set; }
+
+        internal void MoveForExclusion(MatchExclusion exclusion, Vector3 target, Vector3 lookAt, float depth)
+        {
+            if (identity.ActiveExclusion != exclusion) return;
+            Vector3 delta = Vector3.ProjectOnPlane(target - Position, Vector3.up);
+            float step = Time.fixedDeltaTime;
+            Vector3 desired = Vector3.ClampMagnitude(delta * 5.5f, Mathf.Lerp(3.1f, 2.05f, depth));
+            Vector3 facing = desired.sqrMagnitude > .03f ? desired : Vector3.ProjectOnPlane(lookAt - Position, Vector3.up);
+            if (facing.sqrMagnitude > .001f)
+                body.MoveRotation(Quaternion.RotateTowards(body.rotation, Quaternion.LookRotation(facing), 470f * step));
+            velocity = Vector3.MoveTowards(velocity, desired, 10f * step);
+            Vector3 travel = Vector3.ClampMagnitude(velocity * step, delta.magnitude);
+            if (Vector3.Dot(travel, delta) <= 0f) travel = Vector3.zero;
+            CommitMovement(poolBounds.ClampSwimmer(Position, Position + travel, Mathf.Min(swimRadius, .30f)));
+            ExclusionSubmergence = Mathf.MoveTowards(ExclusionSubmergence, depth,
+                step * (depth < ExclusionSubmergence ? 8f : 6f));
+        }
+
+        internal void ClearExclusionMotion()
+        {
+            ExclusionSubmergence = 0f;
+            StopMotion();
+        }
         internal float SwimRadius => swimRadius;
         private float SwimSpeed => speedOverride > 0f ? speedOverride : maxSpeed;
         public float MaxSpeed => SwimSpeed * (stamina != null ? stamina.SpeedMultiplier : 1f);
@@ -199,7 +226,11 @@ namespace ToduStudios.WaterPolo
         {
             next = body.position;
             CenterContact = interaction.Ball.Match != null ? interaction.Ball.Match.CenterContactFor(identity) : default;
-            if (identity != null && !identity.EligibleForPlay) { StopMotion(); return false; }
+            if (identity != null && !identity.EligibleForPlay)
+            {
+                if (identity.ActiveExclusion == null) StopMotion();
+                return false;
+            }
             if (identity != null && identity.Rules != null && identity.Rules.HoldOutsideAtHorn(identity)) { StopMotion(); return false; }
             if (identity != null && identity.Rules != null && !identity.Rules.CanMove(identity))
             {

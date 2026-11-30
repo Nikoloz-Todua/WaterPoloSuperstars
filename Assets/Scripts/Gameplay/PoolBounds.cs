@@ -80,6 +80,24 @@ namespace ToduStudios.WaterPolo
             return proposed;
         }
 
+        internal Vector3 ClampFieldSwimmer(Vector3 previous, Vector3 proposed, float radius)
+        {
+            if (!HasPhysicalBasin) return ClampSwimmer(previous, proposed, radius);
+            Vector3 local = transform.InverseTransformPoint(proposed);
+            local.x = Mathf.Clamp(local.x, -Width * .5f + radius, Width * .5f - radius);
+            float end = Length * .5f + EndRopeOffset - radius;
+            bool inMouth = false;
+            foreach (var goal in swimGoals)
+            {
+                if (goal == null || !goal.isActiveAndEnabled) continue;
+                Vector3 atGoal = goal.transform.InverseTransformPoint(proposed);
+                if (atGoal.z >= -radius && Mathf.Abs(atGoal.x) <= goal.Width * .5f - radius)
+                    inMouth = true;
+            }
+            if (!inMouth) local.z = Mathf.Clamp(local.z, -end, end);
+            return ClampSwimmer(previous, transform.TransformPoint(local), radius);
+        }
+
         private Vector3 ClampRectangle(Vector3 position, float width, float length, float clearance)
         {
             // Rotation/scale of this component deliberately do not change the world-aligned area.

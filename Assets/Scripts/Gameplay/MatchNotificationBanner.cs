@@ -73,8 +73,11 @@ namespace ToduStudios.WaterPolo
             string player=e.Player!=null?$"{e.Player.Team.ToString().ToUpperInvariant()} #{e.Player.CapNumber}":"";
             switch(e.Decision)
             {
-                case RefereeDecision.Penalty:Show("PENALTY",$"{e.AwardedTeam.ToString().ToUpperInvariant()}  •  Aim with stick or arrows  ?  Hold / release SHOOT",Gold,90,3.8f);break;
-                case RefereeDecision.Exclusion:Show("EXCLUSION",player+(e.Player.PermanentlyRemoved?"  •  Out for the match":$"  •  {Mathf.CeilToInt(e.Player.ExclusionRemaining)} live seconds"),Gold,80,3.4f);break;
+                case RefereeDecision.Penalty:Show("PENALTY",e.Player?.ActiveExclusion?.Permanent == true
+                    ? $"{player}  •  PF {e.Player.PersonalFouls}  •  Out for the match"
+                    : $"{e.AwardedTeam.ToString().ToUpperInvariant()}  •  Aim with stick or arrows  •  Hold / release SHOOT",Gold,90,3.8f);break;
+                case RefereeDecision.Exclusion:Show("EXCLUSION",player+
+                    (e.Player.PermanentlyRemoved?$"  •  PF {e.Player.PersonalFouls}  •  Out for the match":$"  •  PF {e.Player.PersonalFouls}  •  {Mathf.CeilToInt(e.Player.ExclusionRemaining)} live seconds"),Gold,80,3.4f);break;
                 case RefereeDecision.BallOut:
                     if(match.Rules.BoundaryRestart is BoundaryRestartAward restart)
                     {

@@ -32,7 +32,7 @@ namespace ToduStudios.WaterPolo.Editor
             CenterPosition, CenterRear, CenterShade, CenterFront, CenterRegain, CenterWet, CenterStep, CenterBackhand,
             CenterTurn, CenterDefWin, CenterOffensive, CenterExclusion, CenterPenalty, CenterLegal, CenterDisengage,
             CenterPerimeter, CenterCirculate, CenterTarget, CenterOutlet, CenterDrive, CenterDouble, CenterSwitch,
-            CenterHelp, CenterRecovery
+            CenterHelp, CenterRecovery, NumericalFourTwo, NumericalThreeThree
         }
         public static string Active30KFixture { get; private set; }
 

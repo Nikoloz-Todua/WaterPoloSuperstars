@@ -260,7 +260,12 @@ namespace ToduStudios.WaterPolo
             if (animated && incoming)
                 desired = Mathf.Lerp(targetX, defendedGoal.transform.InverseTransformPoint(predicted).x, .78f);
             else if (Ready && !Recovering && (incoming || (carrier != null && carrier.Team != Identity.Team && local.z > -trackingRange && local.z < 0f)))
+            {
                 desired = GoalkeeperPositioning.TrackingX(defendedGoal, ballPoint, velocity, ActiveStationDepth, 2f);
+                if (!PenaltyPosition && !incoming && carrier != null && match.Team(Identity.Team)?.ActiveNumericalFormation ==
+                    NumericalFormation.CompactZone)
+                    desired += Mathf.Clamp(local.x * .052f, -.21f, .21f);
+            }
             if (ReactingToPreparation && !incoming)
                 desired = Mathf.Lerp(desired, pumpShade, .63f);
             if (PenaltyPosition && Identity.Team == selection.HumanTeam)

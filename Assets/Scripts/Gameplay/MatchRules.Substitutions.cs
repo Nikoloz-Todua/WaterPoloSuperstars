@@ -144,10 +144,12 @@ namespace ToduStudios.WaterPolo
                     originalBindings[slot] = slot.CollectionDefinitionId;
                     var definition = string.IsNullOrEmpty(slot.CollectionDefinitionId) ? catalog.players[i] : catalog.Player(slot.CollectionDefinitionId);
                     occupants[slot] = new MatchAthlete { Definition = definition, Cap = slot.CapNumber, Fouls = slot.PersonalFouls };
-                    starters.Add(definition.id);
+                    if (!string.IsNullOrEmpty(slot.CollectionDefinitionId))
+                        slot.MatchAthleteId = $"{slot.Team}/catalog/{slot.CollectionDefinitionId}";
+                    if (definition != null) starters.Add(definition.id);
                 }
                 var usedCaps = slots.Select(slot => slot.CapNumber).ToHashSet();
-                var freeCaps = new Queue<int>(Enumerable.Range(2,13).Where(cap => !usedCaps.Contains(cap)));
+                var freeCaps = new Queue<int>(Enumerable.Range(2,14).Where(cap => !usedCaps.Contains(cap)));
                 foreach (var definition in catalog.players)
                     if (freeCaps.Count > 0 && !starters.Contains(definition.id) && (team != PrototypeTeam.Blue || owned == null || owned.Contains(definition.id)))
                         bench.Add(new MatchAthlete { Definition = definition, Cap = freeCaps.Dequeue() });
@@ -158,7 +160,7 @@ namespace ToduStudios.WaterPolo
         {
             foreach (var bench in benches.Values)
                 foreach (var athlete in bench)
-                    if (athlete.Definition.id == id) return athlete.Definition.name;
+                    if (athlete.Definition?.id == id) return athlete.Definition.name;
             return id;
         }
 
@@ -169,15 +171,27 @@ namespace ToduStudios.WaterPolo
             PrepareBench();
             if (!benches.TryGetValue(team, out var bench)) yield break;
             foreach (var athlete in bench)
-                if (!athlete.Reserved && !athlete.Disqualified && athlete.BenchVisual == null)
+                if (athlete.Definition != null && !athlete.Reserved && !athlete.Disqualified && athlete.BenchVisual == null)
                     yield return (athlete.Definition, athlete.Cap);
+        }
+
+        internal int ConsumeReserveSeats(PrototypeTeam team, AthleteRole role, HashSet<int> usedCaps)
+        {
+            int count = 0;
+            foreach (var record in exclusions)
+            {
+                if (record.Team != team || record.Role != role || record.ReplacementId == null) continue;
+                usedCaps.Add(record.CapNumber);
+                count++;
+            }
+            return count;
         }
 
         public string[] Replacements(SwimmerIdentity slot)
         {
             PrepareBench();
             if (slot == null || slot.EnteringField || !benches.TryGetValue(slot.Team, out var bench) || incoming.ContainsKey(slot)) return System.Array.Empty<string>();
-            return bench.Where(p => !p.Reserved && !p.Disqualified && p.Fouls < personalFoulLimit && p.Definition.goalkeeper == !slot.IsFieldPlayer)
+            return bench.Where(p => p.Definition != null && !p.Reserved && !p.Disqualified && p.Fouls < personalFoulLimit && p.Definition.goalkeeper == !slot.IsFieldPlayer)
                         .Select(p => p.Definition.id).ToArray();
         }
 
@@ -186,7 +200,14 @@ namespace ToduStudios.WaterPolo
             if (slot == null || slot.Interaction.HasBall || !Replacements(slot).Contains(id)) return false;
             bool disciplinary = slot.PermanentlyRemoved || slot.ExclusionRemaining > 0 || slot.AwaitingExit;
             if (!disciplinary && match.Phase != MatchPhase.Playing) return false;
-            var replacement = benches[slot.Team].Find(p => p.Definition.id == id);
+            var replacement = benches[slot.Team].Find(p => p.Definition?.id == id);
+            if (slot.ActiveExclusion != null)
+            {
+                if (!slot.PermanentlyRemoved) return false;
+                replacement.Reserved = true;
+                incoming.Add(slot, replacement);
+                return true;
+            }
             replacement.Reserved = true;
             incoming.Add(slot, replacement);
             Park(slot);
@@ -205,6 +226,7 @@ namespace ToduStudios.WaterPolo
             if (!slot.PermanentlyRemoved) return;
             athlete.Disqualified = true;
             slot.LastDisqualifiedCap = slot.CapNumber;
+            if (ProfessionalExclusions) return;
             if (penaltyFoul) immediateReplacement.Add(slot);
             if (slot.Team != selection.HumanTeam)
             {
@@ -231,6 +253,7 @@ namespace ToduStudios.WaterPolo
             occupants[slot] = replacement;
             replacement.Reserved = false;
             slot.SetCollectionDefinition(replacement.Definition.id);
+            slot.MatchAthleteId = $"{slot.Team}/catalog/{replacement.Definition.id}";
             slot.MatchCapNumber = replacement.Cap;
             slot.PersonalFouls = replacement.Fouls;
             slot.PermanentlyRemoved = false;
@@ -238,11 +261,40 @@ namespace ToduStudios.WaterPolo
             SubstitutionStage?.Invoke(slot, "Entering");
         }
 
+        bool TransferMandatoryReserve(SwimmerIdentity slot, MatchExclusion record)
+        {
+            if (!record.ReplacementEligible || !record.ArrivedAtGate) return false;
+            if (record.ReplacementId != null) return true;
+            PrepareBench();
+            if (!incoming.ContainsKey(slot))
+            {
+                if (record.ReplacementUnavailable) return false;
+                if (!benches.TryGetValue(slot.Team, out var bench))
+                {
+                    record.ReplacementUnavailable = true;
+                    return false;
+                }
+                var replacement = bench.Find(p => p.Definition != null && !p.Reserved && !p.Disqualified &&
+                    p.Fouls < personalFoulLimit && p.Definition.goalkeeper == !slot.IsFieldPlayer);
+                if (replacement == null)
+                {
+                    record.ReplacementUnavailable = true;
+                    return false;
+                }
+                replacement.Reserved = true;
+                incoming.Add(slot, replacement);
+            }
+            SwapAtEntry(slot);
+            record.ReplacementId = slot.MatchAthleteId;
+            return true;
+        }
+
         void ResetBench()
         {
             foreach (var pair in originalBindings)
             {
                 pair.Key.SetCollectionDefinition(pair.Value);
+                pair.Key.MatchAthleteId = null;
                 pair.Key.MatchCapNumber = 0;
                 pair.Key.LastDisqualifiedCap = 0;
             }

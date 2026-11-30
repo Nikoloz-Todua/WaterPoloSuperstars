@@ -41,6 +41,18 @@ namespace ToduStudios.WaterPolo.Editor
         private static void ShowCenterPenalty() => Launch(Scenario.CenterPenalty);
         [MenuItem(Lab + "Center Play/Legal Contact Without Foul")]
         private static void ShowCenterLegal() => Launch(Scenario.CenterLegal);
+        [MenuItem(Lab + "Professional Exclusions/Physical Defensive Exclusion and Re-entry")]
+        private static void ShowProfessionalExclusion() => Launch(Scenario.CenterExclusion);
+        [MenuItem(Lab + "Professional Exclusions/Legal Center Contact")]
+        private static void ShowProfessionalLegal() => Launch(Scenario.CenterLegal);
+        [MenuItem(Lab + "Professional Exclusions/Ordinary Foul")]
+        private static void ShowProfessionalOrdinary() => Launch(Scenario.OrdinaryFoul);
+        [MenuItem(Lab + "Professional Exclusions/Center Penalty Situation")]
+        private static void ShowProfessionalPenalty() => Launch(Scenario.CenterPenalty);
+        [MenuItem(Lab + "Numerical Advantage/4–2 Attack and Compact Defense")]
+        private static void ShowFourTwo() => Launch(Scenario.NumericalFourTwo);
+        [MenuItem(Lab + "Numerical Advantage/3–3 Attack and Cross-Pass Shift")]
+        private static void ShowThreeThree() => Launch(Scenario.NumericalThreeThree);
         [MenuItem(Lab + "Center Play/Center Disengagement and Recovery")]
         private static void ShowCenterDisengage() => Launch(Scenario.CenterDisengage);
         [MenuItem(Lab + "Advanced Team Tactics/Perimeter Center Support")]
@@ -65,7 +77,8 @@ namespace ToduStudios.WaterPolo.Editor
         private static async Task StageCenterLab(Scenario scenario, PrototypeMatch match, PrototypeRoster roster,
             BallController ball, PlayerSelection selection, ArenaDeveloperCamera camera)
         {
-            bool defenseControlled = scenario is Scenario.CenterDefWin or Scenario.CenterExclusion or Scenario.CenterPenalty;
+            bool numerical = scenario is Scenario.NumericalFourTwo or Scenario.NumericalThreeThree;
+            bool defenseControlled = numerical || scenario is Scenario.CenterDefWin or Scenario.CenterExclusion or Scenario.CenterPenalty;
             var attack = Object.FindObjectsByType<PrototypeTeamTactics>().Single(t => (t.Team == selection.HumanTeam) != defenseControlled);
             var defense = Object.FindObjectsByType<PrototypeTeamTactics>().Single(t => t.Team != attack.Team);
             var center = roster.FieldPlayers.Single(p => p.Team == attack.Team && p.FieldPosition == FieldPositionRole.CentreForward);
@@ -79,7 +92,7 @@ namespace ToduStudios.WaterPolo.Editor
             bool tactical = scenario >= Scenario.CenterPerimeter;
             bool possessionAtCenter = scenario is Scenario.CenterBackhand or Scenario.CenterTurn or Scenario.CenterPenalty or Scenario.CenterOutlet;
             bool wide = scenario is Scenario.CenterFront or Scenario.CenterRegain or Scenario.CenterShade or Scenario.CenterCirculate ||
-                scenario >= Scenario.CenterDrive;
+                scenario >= Scenario.CenterDrive && scenario != Scenario.NumericalFourTwo;
             bool selectedCenter = scenario is Scenario.CenterOffensive or Scenario.CenterDisengage;
             Vector3 Local(float x,float z)
             {
@@ -94,8 +107,9 @@ namespace ToduStudios.WaterPolo.Editor
             }
             foreach (var athlete in roster.Members)
             {
-                if (athlete.TryGetComponent<PrototypeSwimmerAI>(out var ai)) ai.enabled = tactical || athlete == marker || athlete == center;
-                if (athlete.TryGetComponent<PrototypeGoalkeeper>(out var controller)) controller.enabled = false;
+                if (athlete.TryGetComponent<PrototypeSwimmerAI>(out var ai))
+                    ai.enabled = tactical || athlete == marker || athlete == center && scenario != Scenario.CenterPenalty;
+                if (athlete.TryGetComponent<PrototypeGoalkeeper>(out var controller)) controller.enabled = numerical;
                 Vector3 point = Local((athlete.Team == attack.Team ? -1f : 1f) * (6.1f + athlete.CapNumber % 2 * 1.65f),
                     -6.6f - (athlete.CapNumber - 2) * 1.84f);
                 Place(athlete, point, point + forward);
@@ -107,8 +121,8 @@ namespace ToduStudios.WaterPolo.Editor
             if (scenario is Scenario.CenterFront or Scenario.CenterRegain)
                 markerPoint = Local(-.49f,-2.17f);
             if (scenario == Scenario.CenterOffensive) markerPoint = Local(.23f,-2.18f);
-            if (scenario == Scenario.CenterExclusion) markerPoint = Local(-.32f,-2.23f);
-            if (scenario == Scenario.CenterPenalty) markerPoint = Local(.31f,-3.43f);
+            if (scenario == Scenario.CenterExclusion || numerical) markerPoint = Local(-.32f,-2.23f);
+            if (scenario == Scenario.CenterPenalty) markerPoint = Local(-.25f,-3.47f);
             if (scenario == Scenario.CenterDefWin) markerPoint = Local(1.53f,-3.70f);
             if (scenario is Scenario.CenterWet or Scenario.CenterStep or Scenario.CenterTarget) markerPoint = Local(-.61f,-2.28f);
             Place(center, station, scenario == Scenario.CenterOffensive ? markerPoint :
@@ -117,6 +131,24 @@ namespace ToduStudios.WaterPolo.Editor
             Place(carrier, passer, station);
             Place(marker, markerPoint, station);
             Place(outlet, Local(3.84f,-7.35f), station);
+            if (numerical)
+            {
+                var defensePositions = new [] { new Vector2(-1.8f, -1.7f), new Vector2(1.8f, -1.7f),
+                    new Vector2(-3.8f, -4.5f), new Vector2(0f, -4.1f), new Vector2(3.8f, -4.5f) };
+                int index = 0;
+                foreach (var p in roster.FieldPlayers)
+                {
+                    if (p.Team == defense.Team && p != marker)
+                    {
+                        var at = defensePositions[index++];
+                        Place(p, Local(at.x, at.y), passer);
+                    }
+                    if (p.Team != attack.Team || p == carrier || p == center || p == outlet) continue;
+                    float sign = p.FieldPosition is FieldPositionRole.RightWing or FieldPositionRole.RightFlat ? 1f : -1f;
+                    bool deep = p.FieldPosition == FieldPositionRole.CentreBack;
+                    Place(p, Local(sign * (deep ? 3.0f : 5.1f), deep ? -6.9f : -3.3f), passer);
+                }
+            }
             if (scenario == Scenario.CenterDefWin)
             {
                 var help = roster.FieldPlayers.First(p => p.Team == defense.Team && p.FieldPosition == FieldPositionRole.LeftWing);
@@ -156,7 +188,14 @@ namespace ToduStudios.WaterPolo.Editor
             {
                 if (Keyboard.current?.tKey.wasPressedThisFrame == true && match.IsPlaying)
                 {
-                    if (scenario is Scenario.CenterWet or Scenario.CenterStep or Scenario.CenterTarget or Scenario.CenterDefWin)
+                    var ownerIdentity = ball.Owner != null ? ball.Owner.GetComponent<SwimmerIdentity>() : null;
+                    if (numerical && ownerIdentity != null && ownerIdentity.Team == attack.Team)
+                    {
+                        var current = ownerIdentity;
+                        var target = current == outlet ? carrier : outlet;
+                        await TurnAndCrossPass(match, ball, current, target);
+                    }
+                    else if (scenario is Scenario.CenterWet or Scenario.CenterStep or Scenario.CenterTarget or Scenario.CenterDefWin)
                         carrier.GetComponent<SwimmerPassing>().TryPass(PassDelivery.Wet,
                             defenseControlled ? BallActionSource.Verification : BallActionSource.HumanInput);
                     else if (scenario == Scenario.CenterTurn || scenario == Scenario.CenterPenalty)
@@ -170,6 +209,30 @@ namespace ToduStudios.WaterPolo.Editor
                         defense.SetDefense(defense.DefenseMode == DefenseStrategy.Press ? DefenseStrategy.Zone : DefenseStrategy.Press);
                 }
                 await Awaitable.NextFrameAsync();
+            }
+        }
+
+        private static async Task TurnAndCrossPass(PrototypeMatch match, BallController ball, SwimmerIdentity carrier,
+            SwimmerIdentity target)
+        {
+            var ai = carrier.GetComponent<PrototypeSwimmerAI>();
+            var passing = carrier.GetComponent<SwimmerPassing>();
+            bool wasDriving = ai != null && ai.enabled;
+            if (wasDriving) ai.enabled = false;
+            try
+            {
+                float until = match.PresentationTime + 1.45f;
+                while (match.IsPlaying && ball.Owner == carrier.Interaction && match.PresentationTime < until)
+                {
+                    Vector3 direction = passing.AimPoint(target) - carrier.Motor.Position;
+                    carrier.Motor.SetFacingDirection(direction);
+                    if (passing.TryPassTo(target, BallActionSource.Verification)) return;
+                    await Awaitable.NextFrameAsync();
+                }
+            }
+            finally
+            {
+                if (wasDriving && ai != null) ai.enabled = true;
             }
         }
     }

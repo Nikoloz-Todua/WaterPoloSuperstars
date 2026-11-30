@@ -224,6 +224,10 @@ namespace ToduStudios.WaterPolo
         {
             if (tactical ? !Live || selection.ActivePlayer == athlete || Opponent == null : !CanChallenge) return false;
             if (Now < nextChallenge || steal == null || !athlete.IsFieldPlayer) return false;
+            var paired = athlete.Motor.CenterContact.Opponent;
+            if (push && !tactical && match.Rules.ProfessionalExclusions && paired != null && paired != Opponent &&
+                PrototypeTeamTactics.Planar(paired.Motor.Position - athlete.Motor.Position).sqrMagnitude < .90f)
+                return BeginCenterContact(paired, IllegalContact.Hold);
             challenged = Opponent;
             challengeAt = Now;
             nextChallenge = Now + steal.Cooldown;
@@ -265,7 +269,7 @@ namespace ToduStudios.WaterPolo
         {
             float elapsed = Now - challengeAt;
             if (challengeResolved || challenged == null || (centerContactIntent.HasValue ?
-                !Human || athlete.Motor.CenterContact.Opponent != challenged : ball.Owner != challenged.Interaction) ||
+                !Human || !challenged.EligibleForPlay : ball.Owner != challenged.Interaction) ||
                 elapsed < .09f || elapsed > .27f) return;
             Vector3 delta = PrototypeTeamTactics.Planar(challenged.Motor.Position - athlete.Motor.Position);
             if (delta.sqrMagnitude < .04f || Vector3.Dot(athlete.Motor.Facing, delta.normalized) < .34f) return;
@@ -300,7 +304,7 @@ namespace ToduStudios.WaterPolo
             }
 
             if (!Live || challenged != null && (centerContactIntent.HasValue ?
-                    !Human || athlete.Motor.CenterContact.Opponent != challenged : ball.Owner != challenged.Interaction) ||
+                    !Human || !challenged.EligibleForPlay : ball.Owner != challenged.Interaction) ||
                 Now > challengeAt + .38f)
                 challenged = null;
             if (!CanBlock)

@@ -61,6 +61,7 @@ namespace ToduStudios.WaterPolo
         { if(notifications!=null)return;older=newest;newest=message;messageUntil=match.PresentationTime+5f; if(eventLabel!=null)eventLabel.text=compactFeed?newest:newest+"\n<size=75%>"+older+"</size>"; if(eventPanel!=null)eventPanel.SetActive(true); }
         private void Decision(RefereeEvent e)
         {
+            nextStatus = 0f;
             string player=e.Player!=null?$"{e.Player.Team.ToString().ToUpperInvariant()} #{e.Player.CapNumber}":"";
             string message=e.Decision==RefereeDecision.Ordinary?$"FOUL | {player} | FREE THROW {e.AwardedTeam}":
                 e.Decision==RefereeDecision.Exclusion?$"EXCLUSION | {player} | {(e.Player.PermanentlyRemoved?"OUT":e.Player.ExclusionRemaining.ToString("0")+"s")}":
@@ -101,8 +102,28 @@ namespace ToduStudios.WaterPolo
             string status=blue==white?"":$"FIELDS {blue} v {white}  |  {(blue>white?"BLUE":"WHITE")} MAN UP";
             string excluded=""; int count=0;
             foreach(var p in roster.Members)
-                if(!p.EligibleForPlay){count++;if(!compactFeed || count<=2)excluded+=$"  {p.Team} #{p.CapNumber} {(p.PermanentlyRemoved?"OUT":p.EnteringField?"ENTERING":p.ExclusionRemaining>0f?Mathf.CeilToInt(p.ExclusionRemaining)+"s":"TO GATE")}";}
-            string text=compactFeed?$"PF {player?.PersonalFouls ?? 0}/{rules.PersonalFoulLimit}   FIELDS {blue} : {white}"+(status.Length>0?$"  {(blue>white?"BLUE":"WHITE")} +{Mathf.Abs(blue-white)}":"")+"\n"+excluded+(count>2?$" +{count-2} more":""):personal+"  "+status+excluded;
+            {
+                if (p.EligibleForPlay) continue;
+                count++;
+                if (compactFeed && count > 2) continue;
+                if (p.ActiveExclusion is MatchExclusion record)
+                {
+                    string time = record.Stage == ExclusionStage.Entering ? "ENTERING" :
+                        record.Authorization != ExclusionReturn.Pending
+                            ? record.Permanent ? record.ReplacementUnavailable ? "OUT" : "REPLACEMENT" : "TO GATE"
+                            : (record.Permanent ? "OUT " : "") + Mathf.CeilToInt(record.Remaining) + "s";
+                    excluded += record.ReplacementId != null
+                        ? $"  {record.Team} #{p.CapNumber} ENTERING"
+                        : $"  {record.Team} #{record.CapNumber} {time}";
+                }
+                else
+                    excluded += $"  {p.Team} #{p.CapNumber} {(p.PermanentlyRemoved ? "OUT" : p.EnteringField ? "ENTERING" : Mathf.CeilToInt(p.ExclusionRemaining) + "s")}";
+            }
+            string strength = rules.ProfessionalExclusions && blue != white
+                ? $"{(blue > white ? "BLUE" : "WHITE")} {Mathf.Max(blue, white)} ON {Mathf.Min(blue, white)}"
+                : $"FIELDS {blue} : {white}";
+            string text=compactFeed?$"PF {player?.PersonalFouls ?? 0}/{rules.PersonalFoulLimit}   {strength}\n"+
+                excluded+(count>2?$" +{count-2} more":""):personal+"  "+status+excluded;
             if(rulesLabel.text!=text)rulesLabel.text=text;
         }
         private static AudioClip Cue(string name,float hz,float seconds,float gain)

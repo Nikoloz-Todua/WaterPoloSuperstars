@@ -74,6 +74,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             match.NewMatch += ResetMatch;
             match.GoalConfirmed += ReactToGoal;
             match.Rules.SubstitutionStage += RosterChanged;
+            match.Rules.Decided += ObserveDiscipline;
             rebuild = true;
         }
 
@@ -83,7 +84,11 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             {
                 match.NewMatch -= ResetMatch;
                 match.GoalConfirmed -= ReactToGoal;
-                if (match.Rules != null) match.Rules.SubstitutionStage -= RosterChanged;
+                if (match.Rules != null)
+                {
+                    match.Rules.SubstitutionStage -= RosterChanged;
+                    match.Rules.Decided -= ObserveDiscipline;
+                }
             }
             ClearActors();
         }
@@ -103,6 +108,19 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             lastGoalShot = -1;
             ObservedGoals = 0;
             QueueRebuild();
+        }
+
+        void ObserveDiscipline(RefereeEvent decision)
+        {
+            if (decision.Player?.ActiveExclusion == null) return;
+            int reactions = 0;
+            foreach (var actor in actors)
+            {
+                if (actor.Member.Team != decision.Player.Team) continue;
+                actor.Pose.SetReaction(ReserveBenchPose.Reaction.Disappointed, match.PresentationTime + reactions * .13f);
+                actor.NeedsPose = true;
+                if (++reactions == 2) break;
+            }
         }
 
         void ReactToGoal(ConfirmedMatchGoal goal)

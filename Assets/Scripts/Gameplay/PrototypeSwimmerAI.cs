@@ -195,6 +195,8 @@ namespace ToduStudios.WaterPolo
                 (burst ? 1f : movementFraction) * blockMobility);
             if (holdPocket)
                 identity.Motor.SetFacingDirection(tacticalTeam.Carrier.Motor.Position - identity.Motor.Position);
+            else if (Behaviour == SwimmerAIBehaviour.Defend && tacticalTeam.ActiveNumericalFormation == NumericalFormation.CompactZone)
+                identity.Motor.SetFacingDirection(ball.PlayPosition - identity.Motor.Position);
             if (Behaviour == SwimmerAIBehaviour.PursueLooseBall && ball.CanCollect && !ball.UsesAutomaticPickup)
                 identity.Interaction.TryCollect();
             if (Behaviour == SwimmerAIBehaviour.Press && ball.Owner != null && stealing != null)

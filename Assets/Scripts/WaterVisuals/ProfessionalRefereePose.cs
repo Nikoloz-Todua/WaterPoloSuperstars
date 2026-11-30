@@ -160,7 +160,12 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     Vector3 exit = Vector3.ProjectOnPlane(cue.Boundary - cue.Point, Vector3.up).normalized;
                     float sweep = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.27f, .56f, age));
                     float hold = cue.Contact == IllegalContact.Hold ? Mathf.SmoothStep(0f, 1f,
-                        Mathf.InverseLerp(.84f, 1.12f, age)) : 0f;
+                        Mathf.InverseLerp(.72f, .92f, age)) * (1f - Mathf.InverseLerp(1.10f, 1.25f, age)) : 0f;
+                    if (age >= 1.25f)
+                    {
+                        SignalDirection(cue, weight * Mathf.InverseLerp(1.25f, 1.45f, age));
+                        break;
+                    }
                     SignalArm(rightArm, rightElbow, rightHand, Vector3.Slerp(rightAtMark.normalized,
                         (exit * .62f + Vector3.up).normalized, sweep), weight * (1f - hold));
                     if (hold > 0f)
@@ -170,6 +175,12 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                             transform.right * .15f - transform.up * .08f, weight * hold);
                         Reach(leftArm, leftElbow, leftHand, rightHand.position + transform.right * .065f, weight * hold);
                     }
+                    break;
+                case RefereeSignal.Reentry:
+                    float beckon = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.15f, .67f, age));
+                    Vector3 infield = Vector3.ProjectOnPlane(cue.Direction, Vector3.up).normalized;
+                    SignalArm(rightArm, rightElbow, rightHand, Vector3.Slerp(rightAtMark.normalized,
+                        (infield + Vector3.up * .38f).normalized, beckon), weight);
                     break;
                 case RefereeSignal.Penalty:
                     SignalArm(leftArm, leftElbow, leftHand, Vector3.up + transform.forward * .08f, weight);

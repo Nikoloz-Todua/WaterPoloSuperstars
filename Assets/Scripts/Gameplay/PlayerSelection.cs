@@ -166,6 +166,12 @@ namespace ToduStudios.WaterPolo
             if (InputLocked || !IsEligible(player))
                 return false;
             if (player == ActivePlayer) return true;
+            ChangeSelection(player);
+            return true;
+        }
+
+        private void ChangeSelection(SwimmerIdentity player)
+        {
             var airborneReceiver = ball != null && ball.IsAirborne && ball.Delivery != PassDelivery.Wet
                 ? ball.IntendedReceiver : null;
             if (ActivePlayer != null)
@@ -179,7 +185,6 @@ namespace ToduStudios.WaterPolo
             if (player.Interaction == airborneReceiver) player.Motor.ClearReceiveHandoffCommands();
             else player.Motor.StopMotion();
             ApplySelection(airborneReceiver);
-            return true;
         }
 
         public void SelectNext()
@@ -233,6 +238,16 @@ namespace ToduStudios.WaterPolo
         public void RefreshEligibility()
         {
             if (!InputLocked && !IsEligible(ActivePlayer)) SelectFieldFallback();
+            else if (InputLocked && ActivePlayer?.ActiveExclusion != null)
+            {
+                var rules = ball.Match.Rules;
+                foreach (var field in roster.FieldPlayers)
+                    if (IsEligible(field) && rules.CanSelect(field))
+                    {
+                        ChangeSelection(field);
+                        return;
+                    }
+            }
             ApplySelection();
         }
 

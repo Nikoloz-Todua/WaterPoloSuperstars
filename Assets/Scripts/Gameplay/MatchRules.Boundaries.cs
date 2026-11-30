@@ -76,7 +76,9 @@ namespace ToduStudios.WaterPolo
             ball.RetireForReplacement();
             match.BeginBoundaryStoppage();
             match.ShotClock.AwardBoundaryRestart(awarded, shortClock, fullClock);
-            if (kind != BoundaryRestartKind.CornerThrow || possession != awarded) ReleaseTeam(awarded);
+            if (kind == BoundaryRestartKind.GoalThrow ||
+                !ProfessionalExclusions && (kind != BoundaryRestartKind.CornerThrow || possession != awarded))
+                ReleaseTeam(awarded, ExclusionReturn.AwardedThrow);
             readyAt = match.PresentationTime + Mathf.Clamp(
                 ball.IsAirborne ? boundaryFlightSeconds : boundaryFlightSeconds * .7f, .34f, 1.5f);
             Emit(RefereeDecision.BallOut, taker, awarded);

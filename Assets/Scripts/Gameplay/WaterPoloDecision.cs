@@ -22,6 +22,7 @@ namespace ToduStudios.WaterPolo
             SwimmerIdentity carrier = team.Carrier;
             if (carrier == player)
             {
+                if (team.TryPowerPlayDecision(player, out var powerPlay)) return powerPlay;
                 float held = Time.time - ball.OwnershipStartedAt;
                 if (held >= team.MinimumHoldTime || team.ShotUrgent)
                 {
@@ -38,6 +39,10 @@ namespace ToduStudios.WaterPolo
                 }
                 return new SwimmerDecision(SwimmerAIBehaviour.Carry, team.CarryTarget(player));
             }
+            if (team.TryNumericalPosition(player, out var station) && ball.IntendedReceiver != player.Interaction &&
+                !(carrier == null && ball.CanRecoverLooseBall && team.LoosePursuer == player))
+                return new SwimmerDecision(team.ActiveNumericalFormation == NumericalFormation.CompactZone
+                    ? SwimmerAIBehaviour.Defend : SwimmerAIBehaviour.Support, station);
             if (carrier != null)
             {
                 if (carrier.Team == player.Team) return new SwimmerDecision(SwimmerAIBehaviour.Support, team.LiveSupport(player, carrier, selected));

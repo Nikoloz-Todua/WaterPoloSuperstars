@@ -252,20 +252,34 @@ public static class Milestone30K2Verification
         ball.Match.Rules.Decided += OnCall;
         try
         {
-            await Tap(Key.H);
-            await For(.045f);
-            await Tap(Key.T);
-            bool delayed = false;
+            var combat = marker.GetComponent<SwimmerCombatActions>();
+            var visual = marker.GetComponentInChildren<RiggedSwimmerVisual>();
+            var reach = typeof(SwimmerCombatActions).GetMethod("ReachPose", Hidden);
+            var shooting = typeof(BallController).GetMethod("CenterShootingAction", Hidden);
             var pending = typeof(MatchRules).GetField("advantageShooter",Hidden);
+            float closest = float.PositiveInfinity;
+            bool delayed = false;
+            bool overlapping = false;
+            await For(.12f);
+            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.H, Key.T));
+            await Frame();
+            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
             float end = Time.unscaledTime + 2.6f;
             while (Time.unscaledTime < end && !penalty && !ball.Match.GoalPresentationActive)
             {
+                object[] args = { Vector3.zero };
+                if ((float)reach.Invoke(combat, args) > .6f)
+                {
+                    closest = Mathf.Min(closest, Vector3.Distance(visual.EvaluatedPalm, (Vector3)args[0]));
+                    overlapping |= (bool)shooting.Invoke(ball, new object[] { center.Interaction });
+                }
                 delayed |= pending.GetValue(ball.Match.Rules) is SwimmerIdentity;
                 await Frame();
             }
             Check(penalty || ball.Match.GoalPresentationActive,"Neither penalty nor successful goal was observed.");
             await Capture("Center-Penalty");
-            Check(penalty || delayed,"The shot scored but the delayed penalty state was never observed.");
+            Check(penalty || delayed,$"The shot scored without a pending penalty. Closest palm gap {closest:F3} m. " +
+                $"Reach overlapped shooting: {overlapping}.");
             return penalty ? "Qualifying contact resulted in a penalty." : "A delayed penalty was observed and canceled after the attacking shot scored.";
         }
         finally { ball.Match.Rules.Decided -= OnCall; }

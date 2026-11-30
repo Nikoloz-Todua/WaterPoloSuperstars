@@ -432,6 +432,7 @@ namespace ToduStudios.WaterPolo
         {
             var active = playBall.Owner != null ? playBall.Owner.Identity : playBall.IntendedReceiver?.Identity;
             var attack = IsPlaying && !AwaitingOpeningPossession && active != null ? Team(active.Team) : null;
+            if (attack != null && attack.ActiveNumericalFormation != NumericalFormation.Normal) attack = null;
             foreach (var side in teams)
             {
                 if (side == attack) side.UpdateCenterAttack();

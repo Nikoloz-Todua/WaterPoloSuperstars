@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ToduStudios.WaterPolo
 {
-    public enum IllegalContact { Push, Hold, Misconduct }
+    public enum IllegalContact { Push, Hold, Misconduct, PenaltyInterference, ViolentAction }
     public enum RefereeDecision { Ordinary, Exclusion, Penalty, Reentry, FreeThrow, BallOut }
     public readonly struct RefereeEvent
     {
@@ -43,12 +43,13 @@ namespace ToduStudios.WaterPolo
         [SerializeField, Min(1)] private int personalFoulLimit = 3;
         [SerializeField, Min(0.1f)] private float setupSeconds = 0.8f;
         [SerializeField, Min(1f)] private float clearance = 2.2f;
-        [Tooltip("Park excluded athletes inside the marked water area behind their current defended goal. Original prototype keeps its legacy waiting positions.")]
+        [Tooltip("Use the marked competition re-entry areas and physical exclusion routes in the production arena.")]
         [SerializeField] private bool useCompetitionReentryArea;
         private Collider[] colliders;
         private bool[] colliderEnabled;
         private float readyAt, flightUntil;
         private bool penalty;
+        private MatchExclusion improperEntryPenalty;
         private bool ordinaryFoul;
         private SwimmerIdentity taker;
         private PrototypeGoalkeeper penaltyKeeper;
@@ -174,17 +175,22 @@ namespace ToduStudios.WaterPolo
         /// <summary>A real close-contact command is required. Failed/out-of-range steals alone never award fouls.</summary>
         public bool ReportContact(SwimmerIdentity offender, SwimmerIdentity victim, IllegalContact contact)
         {
-            if (!match.IsPlaying || offender == null || victim == null || !offender.IsFieldPlayer ||
+            if (!match.IsPlaying || offender == null || victim == null ||
                 !offender.isActiveAndEnabled || !victim.isActiveAndEnabled || !offender.EligibleForPlay || !victim.EligibleForPlay || offender.Team == victim.Team ||
                 !roster.Contains(offender) || !roster.Contains(victim) ||
                 PrototypeTeamTactics.Planar(offender.Motor.Position - victim.Motor.Position).sqrMagnitude > 1.96f) return false;
             var carrier = ball.Owner != null ? ball.Owner.GetComponent<SwimmerIdentity>() : null;
-            if (carrier == null || carrier.Team != victim.Team) return false;
-            bool misconduct = contact == IllegalContact.Misconduct;
-            bool shooting = carrier == victim && IsShooting(victim);
-            bool isPenalty = !misconduct && carrier == victim && ProbableGoal(victim, offender, shooting);
+            if (!ProfessionalExclusions && (!offender.IsFieldPlayer || carrier == null || carrier.Team != victim.Team))
+                return false;
+            var possession = carrier != null ? carrier.Team : match.ShotClock?.PossessionTeam;
+            if (possession == null || contact == IllegalContact.PenaltyInterference) return false;
+            bool attacking = possession == offender.Team;
+            bool misconduct = contact is IllegalContact.Misconduct or IllegalContact.ViolentAction;
+            bool shooting = !attacking && carrier == victim && IsShooting(victim);
+            bool isPenalty = contact == IllegalContact.ViolentAction ||
+                !attacking && !misconduct && carrier == victim && ProbableGoal(victim, offender, shooting);
             if (advantageShooter != null) return false;
-            if (isPenalty && shooting)
+            if (isPenalty && shooting && !misconduct)
             {
                 advantageOffender = offender;
                 advantageShooter = victim;
@@ -193,17 +199,20 @@ namespace ToduStudios.WaterPolo
                 advantageContact = contact;
                 return true;
             }
-            bool exclusion = misconduct || (contact == IllegalContact.Hold && carrier != victim);
+            bool exclusion = misconduct || contact == IllegalContact.Hold &&
+                (carrier != victim || ProfessionalExclusions && ball.IsDribbling);
+            if (ProfessionalExclusions && contact == IllegalContact.Hold && !exclusion && !isPenalty) return false;
             if (!isPenalty && !exclusion && !ordinaryFouls) return false;
-            return Award(offender, victim, carrier, isPenalty, exclusion, misconduct, contact);
+            return Award(offender, victim, carrier != null && carrier.Team == victim.Team ? carrier : victim,
+                isPenalty, exclusion, misconduct, contact);
         }
         private bool Award(SwimmerIdentity offender, SwimmerIdentity victim, SwimmerIdentity carrier, bool isPenalty,
-            bool exclusion, bool misconduct = false, IllegalContact? contact = null)
+            bool exclusion, bool misconduct = false, IllegalContact? contact = null, MatchExclusion continuingExclusion = null)
         {
             penaltyAimX = 0f;
             PenaltyTargetHeight = .36f;
             penalty = isPenalty; taker = carrier; penaltyKeeper = null;
-            ordinaryFoul = !isPenalty && !exclusion && !misconduct;
+            ordinaryFoul = !isPenalty && (ProfessionalExclusions || !exclusion && !misconduct);
             // Capture the restart location before stopping clears the live ball and cancels shot charging.
             Vector3 location = ball.PhysicsPosition;
             Vector3 incident = offender.Motor.Position;
@@ -211,11 +220,18 @@ namespace ToduStudios.WaterPolo
             if (penalty || exclusion)
             {
                 offender.PersonalFouls++;
-                offender.PermanentlyRemoved = misconduct || offender.PersonalFouls >= personalFoulLimit;
-                if (exclusion) offender.ExclusionRemaining = exclusionSeconds;
-                if (!offender.EligibleForPlay) Park(offender);
+                offender.PermanentlyRemoved |= misconduct || offender.PersonalFouls >= personalFoulLimit;
+                if (continuingExclusion != null)
+                    ContinueExclusionAfterImproperEntry(offender, continuingExclusion);
+                else if (ProfessionalExclusions && (exclusion || offender.PermanentlyRemoved))
+                    RegisterExclusion(offender, isPenalty, contact);
+                else
+                {
+                    if (exclusion) offender.ExclusionRemaining = exclusionSeconds;
+                    if (!offender.EligibleForPlay) Park(offender);
+                }
             }
-            ReleaseTeam(victim.Team);
+            ReleaseTeam(victim.Team, ExclusionReturn.AwardedThrow);
             if (!taker.EligibleForPlay) taker = FindTaker(victim.Team, location);
             if (taker == null) { match.EndRuleRestart(); return false; }
             if (penalty)
@@ -241,13 +257,13 @@ namespace ToduStudios.WaterPolo
             if (!ordinaryFoul) ArrangeRestart();
             bool supplied = ball.TryAwardRestart(taker.Interaction);
             if (match.ShotClock != null)
-                match.ShotClock.AwardFoul(victim.Team, exclusion);
+                match.ShotClock.AwardFoul(victim.Team, exclusion && !isPenalty);
             readyAt = match.PresentationTime + setupSeconds;
             Emit(penalty ? RefereeDecision.Penalty : exclusion ? RefereeDecision.Exclusion : RefereeDecision.Ordinary,
                 offender, victim.Team, incident, location, contact);
             if (penalty || exclusion) RecordDiscipline(offender, penalty);
             selection.RefreshEligibility();
-            if (ordinaryFoul && supplied)
+            if (ordinaryFoul && supplied && !exclusion)
             {
                 readyAt = match.PresentationTime;
                 match.ReadyRuleRestart(false);
@@ -272,6 +288,10 @@ namespace ToduStudios.WaterPolo
         {
             var team = Team(victim.Team); Vector3 toGoal = PrototypeTeamTactics.Planar(team.AttackingGoal.transform.position - victim.Motor.Position);
             float depth = -team.AttackingGoal.transform.InverseTransformPoint(victim.Motor.Position).z;
+            Vector3 defender = team.AttackingGoal.transform.InverseTransformPoint(offender.Motor.Position);
+            if (ProfessionalExclusions &&
+                (defender.z < -6f || defender.z > 0f || Mathf.Abs(defender.x) > team.AttackingGoal.Width * .5f + 2f))
+                return false;
             if (depth <= 0f || depth > 6f || toGoal.magnitude > 7f || Vector3.Dot(victim.Motor.Facing, toGoal.normalized) < 0.8f ||
                 Vector3.Dot(offender.Motor.Position - victim.Motor.Position, toGoal.normalized) > -0.15f) return false;
             // A non-shooting carrier must have a clear, central close-range chance and be driving forward.
@@ -297,6 +317,8 @@ namespace ToduStudios.WaterPolo
             foreach (var p in roster.Members)
             { if (p.Team == offender.Team || !p.EligibleForPlay) continue; float d = (p.Motor.Position - offender.Motor.Position).sqrMagnitude; if (d < distance) { nearest = p; distance = d; } }
             if (nearest == null) return false;
+            if (ProfessionalExclusions && offender.TryGetComponent<SwimmerCombatActions>(out var reach))
+                return reach.BeginCenterContact(nearest, match.ShotClock.PossessionTeam == offender.Team ? IllegalContact.Push : IllegalContact.Hold);
             nextHold = Time.time + 1.6f;
             return ReportContact(offender, nearest, IllegalContact.Hold);
         }
@@ -307,7 +329,7 @@ namespace ToduStudios.WaterPolo
                 offender.Team == victim.Team || !pool.ContainsPartOfBall(palm, 0f) ||
                 PrototypeTeamTactics.Planar(victim.Motor.Position - offender.Motor.Position).sqrMagnitude > 1.43f) return false;
             var possession = ball.Owner != null ? ball.Owner.Identity.Team : match.ShotClock.PossessionTeam;
-            if (!possession.HasValue) return false;
+            if (!possession.HasValue && (!ProfessionalExclusions || kind != IllegalContact.Hold)) return false;
             bool attacking = possession == offender.Team;
             bool victimHolding = ball.Owner == victim.Interaction && !ball.IsDribbling;
             var attackingGoal = Team(victim.Team).AttackingGoal;
@@ -334,7 +356,8 @@ namespace ToduStudios.WaterPolo
             bool probable = !attacking && insidePenalty && victimHolding && ProbableGoal(victim, offender, shooting);
             if (victimHolding && !probable) return false;
             var owner = ball.Owner != null && ball.Owner.Identity.Team == victim.Team ? ball.Owner.Identity : victim;
-            bool exclusion = !attacking && kind == IllegalContact.Hold;
+            bool exclusion = kind == IllegalContact.Hold;
+            if (!probable && exclusion && ProfessionalExclusions) return QueueEvaluatedHold(offender, victim);
             return (probable || exclusion || ordinaryFouls) && Award(offender, victim, owner, probable, exclusion, contact: kind);
         }
         private void ArrangeRestart()
@@ -405,6 +428,14 @@ namespace ToduStudios.WaterPolo
             if (match.Phase == MatchPhase.FreeThrowSetup || match.Phase == MatchPhase.PenaltySetup)
             {
                 if (match.PresentationTime < readyAt) return;
+                if (neutralExclusionRestart)
+                {
+                    neutralExclusionRestart = false;
+                    ball.ResetForRestart(neutralExclusionMark);
+                    match.EndRuleRestart();
+                    return;
+                }
+                if (improperEntryPenalty is { Stage: ExclusionStage.LeavingField }) return;
                 if (BoundaryRestart is BoundaryRestartAward restart)
                 {
                     if (!taker.EligibleForPlay)
@@ -429,6 +460,8 @@ namespace ToduStudios.WaterPolo
                 bool away = Vector3.Dot(ball.Velocity, goal.forward) < -.25f;
                 if (ball.Owner != null || local.z > .6f || away || match.PresentationTime >= flightUntil)
                 {
+                    if (ball.Owner != null && ball.Owner.Identity.Team != taker.Team)
+                        ReleaseTeam(ball.Owner.Identity.Team, ExclusionReturn.RecoveredPossession);
                     if (match.ShotClock != null) match.ShotClock.FinishPenalty(taker.Team, ball.Owner);
                     match.EndRuleRestart();
                 }
@@ -509,31 +542,62 @@ namespace ToduStudios.WaterPolo
                 advantageDeadline = match.PresentationTime + 1.5f;
             if (player != taker?.Interaction) return;
             if (match.Phase == MatchPhase.FreeThrowReady) match.EndRuleRestart();
-            else if (match.Phase == MatchPhase.PenaltyReady) { flightUntil = match.PresentationTime + 3f; match.LaunchPenalty(); }
+            else if (match.Phase == MatchPhase.PenaltyReady)
+            {
+                if (improperEntryPenalty != null)
+                {
+                    improperEntryPenalty.AwaitingImproperEntryThrow = false;
+                    improperEntryPenalty = null;
+                }
+                flightUntil = match.PresentationTime + 3f;
+                match.LaunchPenalty();
+            }
         }
         public void TickLive(float seconds)
         {
             if(!match.IsPlaying || seconds<=0f)return;
             foreach (var p in roster.Members)
             {
+                if (p.ActiveExclusion is MatchExclusion record)
+                {
+                    if (record.Authorization == ExclusionReturn.Pending)
+                    {
+                        record.Remaining = p.ExclusionRemaining = Mathf.Max(0f, record.Remaining - seconds);
+                        if (record.Remaining <= 0f) Authorize(p, record, ExclusionReturn.TimeServed);
+                    }
+                    continue;
+                }
                 if (p.ExclusionRemaining <= 0f) continue;
                 p.ExclusionRemaining = Mathf.Max(0f, p.ExclusionRemaining - seconds);
                 if (p.ExclusionRemaining <= 0f && !p.AwaitingExit && (!p.PermanentlyRemoved || incoming.ContainsKey(p))) Reenter(p);
             }
         }
         private void PossessionChanged(SwimmerBallInteraction previous, SwimmerBallInteraction next)
-        { if (match.IsPlaying && next != null) ReleaseTeam(next.GetComponent<SwimmerIdentity>().Team); }
+        {
+            if (match.IsPlaying && next != null && next.Identity.EligibleForPlay)
+            {
+                ReleaseOpposingExclusions(next.Identity.Team);
+                ReleaseTeam(next.Identity.Team, ExclusionReturn.RecoveredPossession);
+            }
+        }
         public void GoalScored()
         {
             advantageShooter = null;
-            ReleaseTeam(PrototypeTeam.Blue, true);
-            ReleaseTeam(PrototypeTeam.White, true);
+            ReleaseTeam(PrototypeTeam.Blue, ExclusionReturn.Goal);
+            ReleaseTeam(PrototypeTeam.White, ExclusionReturn.Goal);
         }
-        private void ReleaseTeam(PrototypeTeam team, bool goal = false)
+        private void ReleaseTeam(PrototypeTeam team, ExclusionReturn cause)
         {
             foreach (var p in roster.Members)
             {
                 if (p.Team != team || p.EligibleForPlay || p.EnteringField) continue;
+                if (p.ActiveExclusion is MatchExclusion record)
+                {
+                    if (record.OpposingExclusionGroup != 0 && cause == ExclusionReturn.RecoveredPossession) continue;
+                    Authorize(p, record, cause);
+                    continue;
+                }
+                bool goal = cause == ExclusionReturn.Goal;
                 p.ExclusionRemaining = 0f;
                 if (p.PermanentlyRemoved && !incoming.ContainsKey(p)) continue;
                 if (goal || !p.AwaitingExit)
@@ -604,10 +668,17 @@ namespace ToduStudios.WaterPolo
         }
         private void FixedUpdate()
         {
-            if (!useCompetitionReentryArea || match.IsPaused || match.GoalPresentationActive) return;
+            ApplyQueuedExclusions();
+            if (!useCompetitionReentryArea || match.IsPaused || match.GoalPresentationActive ||
+                match.Phase is MatchPhase.PreMatch or MatchPhase.FullTime) return;
             foreach (var player in roster.Members)
             {
                 if (player.EligibleForPlay) continue;
+                if (player.ActiveExclusion is MatchExclusion record)
+                {
+                    AdvanceProfessionalExclusion(player, record);
+                    continue;
+                }
                 var body = player.GetComponent<Rigidbody>();
                 bool flying = exchanges.TryGetValue(player, out var exchange) && exchange.Flying;
                 if (player.EnteringField)
@@ -644,8 +715,10 @@ namespace ToduStudios.WaterPolo
         private void ResetMatch()
         {
             ResetBench();
+            ResetExclusions();
+            ResetExclusionDecisions();
             advantageShooter = null; taker = null; penaltyKeeper = null; penalty = false; nextHold = 0f; DecisionCount = 0;
-            foreach (var p in roster.Members) { p.EnteringField = false; p.AwaitingExit = false; p.PersonalFouls = 0; p.ExclusionRemaining = 0f; p.PermanentlyRemoved = false; RestoreCollider(p); }
+            foreach (var p in roster.Members) { p.ActiveExclusion = null; p.EnteringField = false; p.AwaitingExit = false; p.PersonalFouls = 0; p.ExclusionRemaining = 0f; p.PermanentlyRemoved = false; p.Motor.ClearExclusionMotion(); RestoreCollider(p); }
         }
         private void Emit(RefereeDecision decision, SwimmerIdentity player, PrototypeTeam team,
             Vector3? incident = null, Vector3? restart = null, IllegalContact? contact = null)

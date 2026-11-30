@@ -50,8 +50,8 @@ namespace ToduStudios.WaterPolo
             bool collectionTeam = snapshot?.activeMatch != null &&
                 starters.Any(p => snapshot.activeMatch.lineup.Contains(p.CollectionDefinitionId));
             var result = new List<ReserveRosterMember>(capacity);
-            Fill(true, keeperCount);
-            Fill(false, fieldCount);
+            Fill(true, keeperCount - rules.ConsumeReserveSeats(team, AthleteRole.Goalkeeper, caps));
+            Fill(false, fieldCount - rules.ConsumeReserveSeats(team, AthleteRole.FieldPlayer, caps));
             return result.ToArray();
 
             void Fill(bool goalkeeper, int requested)

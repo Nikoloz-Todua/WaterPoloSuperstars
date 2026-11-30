@@ -134,7 +134,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             else
             {
                 float speed=motor.Velocity.magnitude;
-                Locomotion=identity.EligibleForPlay?Mathf.Clamp01(speed/2.8f):0;
+                Locomotion=identity.EligibleForPlay || identity.ActiveExclusion != null ? Mathf.Clamp01(speed/2.8f) : 0f;
+                if (identity.ActiveExclusion != null)
+                    Locomotion = Mathf.Max(Locomotion, motor.ExclusionSubmergence);
                 if(stamina!=null&&stamina.IsSprinting&&speed>3)Locomotion=1+Mathf.Clamp01((speed-3)/2.5f);
                 BallController.PassReception nextReception = default;
                 bool reading = identity.IsFieldPlayer &&
@@ -159,7 +161,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     Locomotion = Mathf.Lerp(Locomotion, .08f, motor.CenterContact.Weight);
                 if (blockWeight > .08f)
                     Locomotion = Mathf.Min(Locomotion, Mathf.Lerp(.7f, .13f, blockWeight));
-                if (ball.ProfessionalThrows && keeper != null && !keeper.PursuingLooseBall && (keeper.AtStation || keeper.Recovering))
+                if (identity.EligibleForPlay && ball.ProfessionalThrows && keeper != null &&
+                    !keeper.PursuingLooseBall && (keeper.AtStation || keeper.Recovering))
                     Locomotion = Mathf.Min(Locomotion, .12f);
                 animator.SetBool(Hold,!evaluatedHold &&
                     ((identity.Interaction.HasBall && !ball.IsDribbling)||(charge!=null&&charge.IsCharging)));
@@ -234,6 +237,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     water?.EmitAthleteSurface(motor.Position, .34f, true);
                 }
             }
+            if (identity != null) elevation = Mathf.Lerp(elevation, -.34f, motor.ExclusionSubmergence);
             Vector3 p=alignmentRoot.position;p.y+=surface+elevation-head.position.y;alignmentRoot.position=p;
             if (useAuthoredWaterline)
             {

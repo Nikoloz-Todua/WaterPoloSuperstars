@@ -35,7 +35,10 @@ namespace ToduStudios.WaterPolo
         internal Vector3 EntryPoint { get; set; }
         public bool EnteringField { get; internal set; }
         public bool AwaitingExit { get; internal set; }
-        public bool EligibleForPlay => !EnteringField && !AwaitingExit && !PermanentlyRemoved && ExclusionRemaining <= 0f;
+        public MatchExclusion ActiveExclusion { get; internal set; }
+        public string MatchAthleteId { get; internal set; }
+        public bool EligibleForPlay => ActiveExclusion == null && !EnteringField && !AwaitingExit &&
+            !PermanentlyRemoved && ExclusionRemaining <= 0f;
         public MatchRules Rules { get; internal set; }
         public Transform StartPosition => startPosition;
         public SwimmerMotor Motor => motor != null ? motor : motor = GetComponent<SwimmerMotor>();

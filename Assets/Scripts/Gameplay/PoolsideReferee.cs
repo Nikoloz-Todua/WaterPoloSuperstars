@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace ToduStudios.WaterPolo
 {
-    public enum RefereeSignal { None, Foul, Exclusion, Penalty, Goal, Period, Restart, Start }
+    public enum RefereeSignal { None, Foul, Exclusion, Penalty, Goal, Period, Restart, Start, Reentry }
 
     public readonly struct RefereePoseCue
     {
@@ -79,6 +79,7 @@ namespace ToduStudios.WaterPolo
         private void OnEnable()
         {
             rules.Decided += Decision;
+            rules.ReturnAuthorized += AuthorizeReturn;
             match.Changed += Phase;
             match.NewMatch += ResetObserver;
             match.CentreRestartSignalled += CentreSignal;
@@ -88,6 +89,7 @@ namespace ToduStudios.WaterPolo
         private void OnDisable()
         {
             rules.Decided -= Decision;
+            rules.ReturnAuthorized -= AuthorizeReturn;
             match.Changed -= Phase;
             match.NewMatch -= ResetObserver;
             match.CentreRestartSignalled -= CentreSignal;
@@ -132,6 +134,13 @@ namespace ToduStudios.WaterPolo
             switch (decision.Decision)
             {
                 case RefereeDecision.Exclusion:
+                    if (decision.Player?.ActiveExclusion is MatchExclusion record)
+                    {
+                        if (Covers(action))
+                            SetSignal(RefereeSignal.Exclusion, action, 2f, direction,
+                                record.DeparturePoint, decision.Contact, cap);
+                        break;
+                    }
                     Vector3 boundary = new(pool.transform.position.x + Mathf.Sign(deckSide) * pool.Width * .5f,
                         pool.Waterline + .35f, action.z);
                     SetSignal(RefereeSignal.Exclusion, action, 1.8f, direction, boundary, decision.Contact, cap);
@@ -146,6 +155,19 @@ namespace ToduStudios.WaterPolo
                     SetSignal(RefereeSignal.Foul, mark, 1.8f, direction, contact: decision.Contact);
                     break;
             }
+        }
+
+        private bool Covers(Vector3 point)
+        {
+            float lateral = pool.transform.InverseTransformPoint(point).x;
+            return (lateral >= 0f) == (deckSide > 0f);
+        }
+
+        private void AuthorizeReturn(SwimmerIdentity player, MatchExclusion record)
+        {
+            if (record.Authorization != ExclusionReturn.RecoveredPossession || !Covers(record.EntryOutside)) return;
+            SetSignal(RefereeSignal.Reentry, record.EntryOutside, .9f,
+                record.EntryInside - record.EntryOutside, cap: player.CapNumber);
         }
 
         private void Phase()

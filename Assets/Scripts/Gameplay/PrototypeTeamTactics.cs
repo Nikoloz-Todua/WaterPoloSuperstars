@@ -120,7 +120,7 @@ namespace ToduStudios.WaterPolo
             blockingPlayer = null; blockChecked = lastBlockShot = -1;
             lastPumpShooter = interceptingPlayer = null; lastPump = interceptionMotion = -1; nextInterceptSample = 0f; }
         public void SetGoals(GoalMouth attack,GoalMouth defend)
-        { attackingGoal=attack;defendedGoal=defend;ResetDecisions(); }
+        { attackingGoal=attack;defendedGoal=defend;nextNumericalSample=changeShapeAt=0f;ResetDecisions(); }
         private void OnEnable() { if (match != null) { match.Changed += ResetDecisions; match.NewMatch += ClearHistory; } if(ball!=null)ball.PossessionChanged+=ObserveRecovery; }
         private void OnDisable() { if (match != null) { match.Changed -= ResetDecisions; match.NewMatch -= ClearHistory; } if(ball!=null)ball.PossessionChanged-=ObserveRecovery; }
         private PrototypeTeam? lastPossessionTeam;
@@ -187,6 +187,7 @@ namespace ToduStudios.WaterPolo
 
         internal Vector3 LiveSupport(SwimmerIdentity player, SwimmerIdentity carrier, SwimmerIdentity selected)
         {
+            if (TryNumericalPosition(player, out var station)) return station;
             if (supportOwner != ball.Owner || supportPossessionStarted != ball.OwnershipStartedAt ||
                 selected != supportSelection || Time.time >= nextSupportSample)
                 SampleSupport(carrier, selected);
@@ -321,6 +322,12 @@ namespace ToduStudios.WaterPolo
         }
         public Vector3 Defense(SwimmerIdentity player, SwimmerIdentity carrier)
         {
+            if (TryNumericalPosition(player, out var station)) return station;
+            return RecoverFromZone(player, OrdinaryDefense(player, carrier));
+        }
+
+        private Vector3 OrdinaryDefense(SwimmerIdentity player, SwimmerIdentity carrier)
+        {
             SwimmerIdentity mark = MarkFor(player);
             if (mark != null && player.FieldPosition == FieldPositionRole.CentreBack &&
                 mark.FieldPosition == FieldPositionRole.CentreForward)
@@ -397,7 +404,8 @@ namespace ToduStudios.WaterPolo
             foreach (var player in roster.FieldPlayers)
             {
                 if (!Eligible(player) || player.Team != team || match.Selection.ActivePlayer == player ||
-                    (player != Presser && MarkFor(player) != shooter && ball.Owner != null)) continue;
+                    (ActiveNumericalFormation != NumericalFormation.CompactZone &&
+                    player != Presser && MarkFor(player) != shooter && ball.Owner != null)) continue;
                 Vector3 delta = Planar(player.Motor.Position - origin);
                 float distance = delta.magnitude;
                 float forward = Vector3.Dot(delta, lane);
@@ -484,7 +492,7 @@ namespace ToduStudios.WaterPolo
             Vector3 aim=ShotTarget();
             float keeperPenalty=0f;
             for(int i=0;i<roster.Members.Count;i++)
-            {var member=roster.Members[i];if(!member.IsFieldPlayer && member.Team!=team && Vector3.Distance(member.Motor.Position,aim)<2f)keeperPenalty=0.08f;}
+            {var member=roster.Members[i];if(!member.IsFieldPlayer && member.Team!=team && member.EligibleForPlay && Vector3.Distance(member.Motor.Position,aim)<2f)keeperPenalty=0.08f;}
             return Mathf.Clamp01(0.5f * (1f - distance / Mathf.Max(0.1f,effectiveRange * 1.5f)) + 0.3f * angle + (LaneClear(position, aim) ? 0.2f : 0f) - Pressure(position) * 0.2f - keeperPenalty);
         }
         public Vector3 ShotTarget()
@@ -494,7 +502,7 @@ namespace ToduStudios.WaterPolo
             for(int i=0;i<roster.Members.Count;i++)
             {
                 var member=roster.Members[i];
-                if(!member.IsFieldPlayer && member.Team!=team)
+                if(!member.IsFieldPlayer && member.Team!=team && member.EligibleForPlay)
                 {float keeperX=attackingGoal.transform.InverseTransformPoint(member.Motor.Position).x;x=keeperX>=0f?-corner:corner;break;}
             }
             Vector3 point=attackingGoal.transform.TransformPoint(new Vector3(x,0f,0f));point.y=pool.Waterline;return point;
