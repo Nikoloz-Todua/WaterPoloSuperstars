@@ -16,7 +16,7 @@ namespace ToduStudios.WaterPolo
         public float RealDuration => Mathf.Max(1f,realSecondsPerQuarter);
         public float DisplayRatio => displayedSecondsPerQuarter/RealDuration;
         public float Remaining => (float)Math.Max(0d,RealDuration-elapsedLiveSeconds);
-        public float DisplayRemaining => Remaining*DisplayRatio;
+        public float DisplayRemaining => Mathf.Min(displayedSecondsPerQuarter, Remaining * DisplayRatio);
         public void Reset() { Quarter=1;elapsedLiveSeconds=0d; }
         public void NextQuarter() { Quarter++;elapsedLiveSeconds=0d; }
         public bool Tick(double seconds)

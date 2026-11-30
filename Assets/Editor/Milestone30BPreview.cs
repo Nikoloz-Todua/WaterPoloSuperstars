@@ -28,11 +28,11 @@ namespace ToduStudios.WaterPolo.Editor
             SidelineFreedom, MouthFreedom, KeeperBehind, PartialLine, WideMiss, HighMiss, KeeperExit,
             PostRebound, GoalFlow, LateGoal, KeeperConceding, SidelineExit, DefenderExit,
             Pump, PumpKeeper, LeanShot, CatchShoot, ManualSteal, ProtectedSteal, ManualBlock, ContactChallenge,
-            CentreDefense, Interception, DefenderPump, ContextualControls,
+            CentreDefense, Interception, DefenderPump, ContextualControls, FakeStealPractice, StealDribble,
             CenterPosition, CenterRear, CenterShade, CenterFront, CenterRegain, CenterWet, CenterStep, CenterBackhand,
             CenterTurn, CenterDefWin, CenterOffensive, CenterExclusion, CenterPenalty, CenterLegal, CenterDisengage,
             CenterPerimeter, CenterCirculate, CenterTarget, CenterOutlet, CenterDrive, CenterDouble, CenterSwitch,
-            CenterHelp, CenterRecovery, NumericalFourTwo, NumericalThreeThree
+            CenterHelp, CenterRecovery, NumericalFourTwo, NumericalThreeThree, CoreMatch
         }
         public static string Active30KFixture { get; private set; }
 
@@ -42,6 +42,8 @@ namespace ToduStudios.WaterPolo.Editor
         private static void PlayFullGame() => Milestone12HubSetup.PlayHub();
         [MenuItem("Tools/Water Polo/Play/Play Match", false, 2)]
         private static void PlayMatch() => Launch(Scenario.Match);
+        [MenuItem(Lab + "Core Gameplay Integration/Play Short Match")]
+        private static void PlayShortMatch() => Launch(Scenario.CoreMatch);
         [MenuItem(Lab + "Ceremony and Walking/Arena Walkout and Pennants", false, 410)]
         private static void Ceremony() => Launch(Scenario.Match);
         [MenuItem(Lab + "Ceremony and Walking/Natural Athlete Walk", false, 411)]
@@ -188,6 +190,11 @@ namespace ToduStudios.WaterPolo.Editor
         [MenuItem(Lab + "Controls/Possession Change During Held Input")]
         private static void PossessionChangeDuringHeldInput() => Launch(Scenario.ContextualControls);
 
+        [MenuItem(Lab + "Fake and Steal/Practice Fake and Steal")]
+        private static void PracticeFakeAndSteal() => Launch(Scenario.FakeStealPractice);
+        [MenuItem(Lab + "Fake and Steal/Steal Against Sprint Dribble")]
+        private static void StealAgainstSprintDribble() => Launch(Scenario.StealDribble);
+
         private static void Launch(Scenario scenario)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
@@ -252,6 +259,15 @@ namespace ToduStudios.WaterPolo.Editor
                 throw new InvalidOperationException("The preview requires the saved production arena.");
             EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView")).Focus();
             await Awaitable.NextFrameAsync();
+            if (scenario == Scenario.CoreMatch)
+            {
+                // Only the Play Mode instance is shortened. The saved production scene stays intact.
+                var duration = typeof(MatchClock).GetField("realSecondsPerQuarter",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                duration.SetValue(match.Clock, 32f);
+                if (intro != null && intro.Active) intro.SkipAll();
+                return;
+            }
             if (intro != null && intro.Active) intro.SkipAll();
             await WaitFor(() => match != null && match.IsPlaying && !match.AwaitingOpeningPossession, 25f);
             if (scenario >= Scenario.CenterPosition)
@@ -753,7 +769,8 @@ namespace ToduStudios.WaterPolo.Editor
                 scenario >= Scenario.ManualSteal && scenario <= Scenario.Interception ? opponent : human;
             StageOwner(ball, initial);
             selection.Select(human);
-            if (scenario is Scenario.ContextualControls or Scenario.CentreDefense or Scenario.Interception)
+            if (scenario is Scenario.ContextualControls or Scenario.CentreDefense or Scenario.Interception or
+                Scenario.FakeStealPractice or Scenario.StealDribble)
             {
                 camera.SetView(-1);
                 match.GameplayView.SnapToTarget();
@@ -774,6 +791,11 @@ namespace ToduStudios.WaterPolo.Editor
             if (scenario == Scenario.Pump)
                 FollowInspection(camera, () => human != null ? human.Motor.Position : (Vector3?)null);
             Active30KFixture = scenario.ToString();
+            if (scenario is Scenario.FakeStealPractice or Scenario.StealDribble)
+            {
+                await RunFakeStealPractice(scenario == Scenario.StealDribble, match, ball, selection, human, opponent, origin, forward, right);
+                return;
+            }
             if (scenario is not (Scenario.ContextualControls or Scenario.ManualBlock or Scenario.CatchShoot or Scenario.Interception or Scenario.CentreDefense))
                 return;
 
@@ -795,6 +817,50 @@ namespace ToduStudios.WaterPolo.Editor
                         opponent.Interaction.TryShoot(14f, ShotType.Normal, BallActionSource.Verification);
                     else if (ball.Owner == passer.Interaction)
                         passer.GetComponent<SwimmerPassing>().TryPassTo(target, BallActionSource.Verification);
+                }
+                await Awaitable.NextFrameAsync();
+            }
+        }
+
+        private static async Task RunFakeStealPractice(bool startWithDribble, PrototypeMatch match, BallController ball,
+            PlayerSelection selection, SwimmerIdentity human, SwimmerIdentity opponent,
+            Vector3 origin, Vector3 forward, Vector3 right)
+        {
+            var stamina = opponent.GetComponent<SwimmerStamina>();
+            int drill = startWithDribble ? 2 : 0;
+            bool drive = false;
+            void Stage()
+            {
+                opponent.Motor.StopMotion();
+                human.Motor.ResetPose(origin, Quaternion.LookRotation(forward));
+                var position = origin + forward * (drill == 0 ? 3.4f : drill == 2 ? 3.6f : .90f) +
+                    right * (drill == 2 ? .57f : .22f);
+                opponent.Motor.ResetPose(position, Quaternion.LookRotation(drill == 3 ? forward : -forward));
+                StageOwner(ball, drill == 0 ? human : opponent);
+                selection.Select(human);
+                drive = drill == 2;
+            }
+            Stage();
+            while (EditorApplication.isPlaying && match != null)
+            {
+                if (match.IsPlaying)
+                {
+                    if (Keyboard.current?.tKey.wasPressedThisFrame == true)
+                    {
+                        drill = startWithDribble ? 2 : (drill + 1) % 4;
+                        Stage();
+                    }
+                    if (drive && ball.Owner == opponent.Interaction &&
+                        Vector3.Dot(opponent.Motor.Position - origin, forward) > -.18f)
+                    {
+                        opponent.Motor.SetMoveInput(new Vector2(-forward.x, -forward.z));
+                        stamina.RequestSprint(true);
+                    }
+                    else if (drive)
+                    {
+                        drive = false;
+                        opponent.Motor.StopMotion();
+                    }
                 }
                 await Awaitable.NextFrameAsync();
             }

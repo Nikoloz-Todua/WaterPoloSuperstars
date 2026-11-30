@@ -161,6 +161,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     Locomotion = Mathf.Lerp(Locomotion, .08f, motor.CenterContact.Weight);
                 if (blockWeight > .08f)
                     Locomotion = Mathf.Min(Locomotion, Mathf.Lerp(.7f, .13f, blockWeight));
+                if (combat != null && combat.ReachingForBall)
+                    Locomotion = Mathf.Min(Locomotion, Mathf.Lerp(Locomotion, .22f, combat.ReachPose(out _)));
                 if (identity.EligibleForPlay && ball.ProfessionalThrows && keeper != null &&
                     !keeper.PursuingLooseBall && (keeper.AtStation || keeper.Recovering))
                     Locomotion = Mathf.Min(Locomotion, .12f);
@@ -327,6 +329,15 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 evaluatedPose.ResetFingers();
                 return;
             }
+            Vector3 reachPoint = default;
+            float reaching = combat != null ? combat.ReachPose(out reachPoint) : 0f;
+            if (reaching > .005f && combat.ReachingForBall && blockWeight <= 0f)
+            {
+                bool left = combat.UseLeftStealArm(evaluatedPose.BallOnLeft(reachPoint));
+                Vector3 palm = evaluatedPose.ChallengeBall(forward, reachPoint, reaching, left, out Vector3 shoulder);
+                combat.ResolveBallReach(palm, shoulder);
+                return;
+            }
             if (receiveWeight > .005f)
             {
                 float reach = reception.Airborne ? 1f - Mathf.InverseLerp(.08f, .30f, reception.Seconds) : 0f;
@@ -335,8 +346,6 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 return;
             }
             evaluatedPose.ResetFingers();
-            Vector3 reachPoint = default;
-            float reaching = combat != null ? combat.ReachPose(out reachPoint) : 0f;
             if (keeperStation)
             {
                 evaluatedPose.Keeper(forward, ball.transform.position, saveContact, saveWeight,

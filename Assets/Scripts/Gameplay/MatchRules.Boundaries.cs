@@ -48,7 +48,7 @@ namespace ToduStudios.WaterPolo
                 var defenders = atBlue ? PrototypeTeam.Blue : PrototypeTeam.White;
                 var defendedGoal = atBlue ? blueGoal : whiteGoal;
                 bool corner = previousTeam == defenders && touch.Player != null &&
-                    (keeperTouch || touch.ControlledRelease || touch.BlockedShot || !shot && touch.Intentional);
+                    (keeperTouch || touch.ControlledRelease || !shot && touch.Intentional);
                 kind = corner ? BoundaryRestartKind.CornerThrow : BoundaryRestartKind.GoalThrow;
                 awarded = corner ? Other(defenders) : defenders;
                 // Use the same side as the exit. Put a goal-throw replacement just inside 2m.
@@ -67,7 +67,7 @@ namespace ToduStudios.WaterPolo
             bool shortClock = kind == BoundaryRestartKind.CornerThrow || fromPenalty && awarded == taker?.Team ||
                 kind == BoundaryRestartKind.ThrowIn && awarded == possession &&
                 (touch.BlockedShot && keeperTouch || touch.Intentional && previousTeam != possession);
-            bool fullClock = kind == BoundaryRestartKind.ThrowIn && shot;
+            bool fullClock = kind == BoundaryRestartKind.GoalThrow || kind == BoundaryRestartKind.ThrowIn && shot;
             penalty = false;
             penaltyKeeper = null;
             taker = boundaryTaker;

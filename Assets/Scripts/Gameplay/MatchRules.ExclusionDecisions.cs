@@ -21,13 +21,14 @@ namespace ToduStudios.WaterPolo
         void ApplyQueuedExclusions()
         {
             if (pendingHolds.Count == 0) return;
-            if (!match.IsPlaying)
+            if (!match.IsPlaying || advantageShooter != null)
             {
                 pendingHolds.Clear();
                 return;
             }
             var first = pendingHolds[0];
-            var possession = ball.Owner?.Identity.Team ?? match.ShotClock.PossessionTeam;
+            var possession = ball.Owner?.Identity.Team ??
+                (match.ShotClock.AwaitingShotRecovery ? null : match.ShotClock.PossessionTeam);
             if (pendingHolds.Count == 1)
             {
                 var owner = ball.Owner != null && ball.Owner.Identity.Team == first.Victim.Team
@@ -42,26 +43,35 @@ namespace ToduStudios.WaterPolo
             ordinaryFoul = true;
             penalty = false;
             penaltyKeeper = null;
+            bool opposing = pendingHolds.Exists(call => call.Offender.Team != first.Offender.Team);
+            if (!opposing) possession = Other(first.Offender.Team);
             match.BeginRuleRestart(false, true);
-            int group = ++opposingGroup;
+            int group = opposing ? ++opposingGroup : 0;
             foreach (var call in pendingHolds)
                 RecordGroupedHold(call.Offender, possession ?? Other(call.Offender.Team), group, possession);
             pendingHolds.Clear();
             readyAt = match.PresentationTime + setupSeconds;
             taker = possession.HasValue
-                ? previousOwner != null && previousOwner.EligibleForPlay ? previousOwner : FindTaker(possession.Value, mark)
+                ? previousOwner != null && previousOwner.Team == possession && previousOwner.EligibleForPlay
+                    ? previousOwner : FindTaker(possession.Value, mark)
                 : null;
+            if (!opposing)
+            {
+                match.ShotClock.AwardFoul(possession.Value, true);
+                ReleaseTeam(possession.Value, ExclusionReturn.AwardedThrow);
+            }
             if (taker != null)
             {
                 taker.Motor.ResetPose(mark, Quaternion.LookRotation(Team(taker.Team).AttackDirection));
                 ball.TryAwardRestart(taker.Interaction, mark);
             }
-            else
+            else if (!possession.HasValue)
             {
                 neutralExclusionRestart = true;
                 neutralExclusionMark = mark;
                 match.ShotClock.ResetPossession();
             }
+            else match.EndRuleRestart();
             selection.RefreshEligibility();
         }
 

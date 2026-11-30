@@ -101,7 +101,23 @@ namespace ToduStudios.WaterPolo
 
         bool CanAdvanceExchange(PhysicalExchange change) =>
             !IsPenalty || change.Exclusion?.Reason == ExclusionReason.ThirdPersonalPenalty &&
-                match.Phase is MatchPhase.PenaltySetup or MatchPhase.PenaltyReady;
+                match.Phase == MatchPhase.PenaltySetup;
+
+        bool WaitingForImmediateReplacement()
+        {
+            foreach (var slot in roster.Members)
+            {
+                if (slot.ActiveExclusion?.Reason != ExclusionReason.ThirdPersonalPenalty) continue;
+                if (physicalExchanges.TryGetValue(slot, out var change))
+                {
+                    if (change.Stage == SubstitutionStageKind.Crossing ||
+                        match.PresentationTime < immediateReplacementUntil) return true;
+                }
+                else if (match.PresentationTime < immediateReplacementUntil && RecommendReserve(slot) != null)
+                    return true;
+            }
+            return false;
+        }
 
         void AdvancePhysicalExchanges()
         {
@@ -109,10 +125,17 @@ namespace ToduStudios.WaterPolo
             foreach (var slot in roster.Members)
             {
                 if (!physicalExchanges.TryGetValue(slot, out var change)) continue;
-                if (change.Facility != null && change.Facility.defendedEnd != DefendedEnd(slot))
-                    InterruptAtChangeOfEnds(slot, change);
-                else if (CanAdvanceExchange(change)) StepExchange(slot, change);
+                if (CanAdvanceExchange(change)) StepExchange(slot, change);
             }
+        }
+
+        internal void InterruptExchangesAtChangeOfEnds()
+        {
+            if (physicalExchanges.Count == 0) return;
+            foreach (var slot in roster.Members)
+                if (physicalExchanges.TryGetValue(slot, out var change) &&
+                    change.Facility != null && change.Facility.defendedEnd != DefendedEnd(slot))
+                    InterruptAtChangeOfEnds(slot, change);
         }
 
         void InterruptAtChangeOfEnds(SwimmerIdentity slot, PhysicalExchange change)
@@ -126,6 +149,8 @@ namespace ToduStudios.WaterPolo
             if (!slot.Exchanging) return;
 
             slot.Exchanging = false;
+            if (slot.ActiveExclusion != null) return;
+            slot.AwaitingExit = false;
             slot.Motor.ClearExclusionMotion();
             var start = slot.StartPosition;
             if (start != null) slot.Motor.ResetPose(start.position, start.rotation);
@@ -343,7 +368,7 @@ namespace ToduStudios.WaterPolo
             }
             if (!slot.Exchanging)
             {
-                if (!slot.EligibleForPlay || slot.Interaction.HasBall || match.IsPeriodSprint) return;
+                if (!match.IsPlaying || !slot.EligibleForPlay || slot.Interaction.HasBall) return;
                 slot.Exchanging = true;
                 Park(slot);
                 EligibilityRevision++;
@@ -355,9 +380,10 @@ namespace ToduStudios.WaterPolo
                 : pool.transform.forward * change.Facility.defendedEnd;
             Vector3 line = change.Route == SubstitutionRoute.Flying
                 ? change.Gate - normal * .45f : change.Gate - normal * .38f;
-            float depth = RopeDepth(Vector3.Dot(slot.Motor.Position - line, normal));
+            bool atGate = Near(slot.Motor.Position, change.Gate);
+            float depth = atGate ? 0f : RopeDepth(Vector3.Dot(slot.Motor.Position - line, normal));
             slot.Motor.MoveForExchange(change.Gate, change.Waiting, depth);
-            if (!Near(slot.Motor.Position, change.Gate) || slot.Motor.ExclusionSubmergence > .06f) return;
+            if (!atGate || slot.Motor.ExclusionSubmergence > .06f) return;
             if (change.Route == SubstitutionRoute.Flying)
             {
                 var animation = slot.Interaction.Visual.Animator;
@@ -460,6 +486,7 @@ namespace ToduStudios.WaterPolo
             slot.ExclusionRemaining = 0f;
             slot.Motor.ClearExclusionMotion();
             slot.Motor.ResetPose(change.Entry, Quaternion.LookRotation(Team(slot.Team).AttackDirection));
+            admittedBeforePenalty |= match.Phase == MatchPhase.PenaltySetup;
             RestoreCollider(slot);
             EligibilityRevision++;
             selection.RefreshEligibility();
@@ -502,6 +529,35 @@ namespace ToduStudios.WaterPolo
         {
             foreach (var change in physicalExchanges.Values) RemoveExchangeActor(change);
             physicalExchanges.Clear();
+        }
+
+        void ClosePhysicalExchanges()
+        {
+            if (physicalExchanges.Count == 0) return;
+            foreach (var (slot, change) in physicalExchanges)
+            {
+                change.Reserve.Reserved = false;
+                incoming.Remove(slot);
+                if (change.Stage >= SubstitutionStageKind.Returning)
+                {
+                    if (change.Exclusion == null || !change.Exclusion.Permanent ||
+                        change.Exclusion.Reason is ExclusionReason.ThirdPersonalFoul or ExclusionReason.ThirdPersonalPenalty)
+                        benchPresentation.SeatReturningAthlete(new ReserveRosterMember(slot.Team, change.Outgoing.Cap,
+                            change.Outgoing.Keeper, change.Outgoing.Definition, null, 0, change.Outgoing.Key), change.Chair);
+                }
+                change.Outgoing.BenchVisual = null;
+                RemoveExchangeActor(change);
+                if (!slot.Exchanging) continue;
+                slot.Exchanging = false;
+                if (slot.ActiveExclusion != null) continue;
+                slot.AwaitingExit = false;
+                slot.Motor.ClearExclusionMotion();
+                RestoreCollider(slot);
+                EligibilityRevision++;
+            }
+            physicalExchanges.Clear();
+            benchPresentation?.RefreshSeats();
+            selection.RefreshEligibility();
         }
 
         void RemoveExchangeActor(PhysicalExchange change)

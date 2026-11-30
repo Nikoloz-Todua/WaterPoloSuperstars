@@ -46,7 +46,7 @@ namespace ToduStudios.WaterPolo
                 else if(match.IsCentreRestart)
                 {
                     centre=true;bool human=match.CentreTaker!=null && match.CentreTaker.Team==PrototypeTeam.Blue;
-                    Show("CENTER RESTART",next==MatchPhase.CentreRestartSetup?"Wait for the referee":human?"BLUE  •  Tap PASS to restart":"WHITE  •  Center pass",Cyan,75,3f,true);
+                    Show("CENTER RESTART",next==MatchPhase.CentreRestartSetup?"Wait for the referee":human?"B / PASS to resume play":"WHITE  •  Center pass",Cyan,75,3f,true);
                 }
                 else if(next==MatchPhase.FreeThrowReady && match.Rules.BoundaryRestart is BoundaryRestartAward restart)
                 {

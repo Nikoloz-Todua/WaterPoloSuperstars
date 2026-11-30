@@ -1,0 +1,153 @@
+Q1 22.00 live left | PreMatchPresentation | 0-0 | 6:6 fields | scene=Assets/Scenes/OlympicMatchArena.unity startList=14 bench=16 scale=1 fixed=0.01999999
+Q1 22.00 live left | PreMatchPresentation | 0-0 | 6:6 fields | editor=6000.6.7f1 system=12th Gen Intel(R) Core(TM) i5-12600K, 32509 MiB RAM, NVIDIA GeForce RTX 5060 Ti, Direct3D12, 7891 MiB reported VRAM, quality=Mobile render=1421x434
+Q1 22.00 live left | SprintSetup | 0-0 | 6:6 fields | phase from , ends=0, sprints=0
+Q1 22.00 live left | SprintRace | 0-0 | 6:6 fields | phase from SprintSetup, ends=0, sprints=1
+Q1 22.00 live left | Playing | 0-0 | 6:6 fields | acquisition Blue/catalog/wp_002 possession=28.00
+Q1 22.00 live left | Playing | 0-0 | 6:6 fields | phase from SprintRace, ends=0, sprints=1
+INVENTORY | runtime roster=14, eligible=14, benched=16, live rig renderers=56, live rig triangles=220332, distinct rig meshes=4, rig materials=11, arena active renderers=1386, arena animators=34, tracked Unity allocation=1374 MiB, managed heap used=116 MiB
+MESH | AthleteBody vertices=7970 triangles=10536
+MESH | Atlas Competition Briefs vertices=1541 triangles=2688
+MESH | PremiumCapGameplay vertices=3348 triangles=2322
+MESH | PremiumNumberGameplay vertices=126 triangles=192
+Q1 20.92 live left | Playing | 0-0 | 6:6 fields | Pass Blue/catalog/wp_002 source=HumanInput receiver=BlueField4 possession=26.92
+Q1 19.30 live left | Playing | 0-0 | 6:6 fields | acquisition Blue/catalog/wp_005 possession=25.30
+Q1 19.24 live left | Playing | 0-0 | 6:6 fields | Drop Blue/catalog/wp_005 source=VoluntaryRelease receiver=- possession=25.24
+Q1 18.40 live left | Playing | 0-0 | 6:6 fields | acquisition Blue/catalog/wp_005 possession=24.40
+Q1 18.34 live left | Playing | 0-0 | 6:6 fields | Drop Blue/catalog/wp_005 source=VoluntaryRelease receiver=- possession=24.34
+Q1 18.08 live left | Playing | 0-0 | 6:6 fields | acquisition prototype-white-1 possession=28.00
+Q1 16.58 live left | Playing | 0-0 | 6:6 fields | Shot prototype-white-1 source=TacticalAI receiver=- possession=18.00
+Q1 16.26 live left | GoalRestart | 0-1 | 6:6 fields | goal shot=4 team=White actor=prototype-white-1
+Q1 16.26 live left | GoalRestart | 0-1 | 6:6 fields | phase from Playing, ends=0, sprints=1
+Q1 16.26 live left | GoalRestart | 0-1 | 6:6 fields | replay invariant interval passed
+Q1 16.26 live left | CentreRestartSetup | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_002 possession=18.00
+Q1 16.26 live left | CentreRestartSetup | 0-1 | 6:6 fields | phase from GoalRestart, ends=0, sprints=1
+Q1 16.26 live left | CentreRestartReady | 0-1 | 6:6 fields | phase from CentreRestartSetup, ends=0, sprints=1
+Q1 16.26 live left | Playing | 0-1 | 6:6 fields | Pass Blue/catalog/wp_002 source=HumanInput receiver=BlueField5 possession=28.00
+Q1 16.18 live left | Playing | 0-1 | 6:6 fields | phase from CentreRestartReady, ends=0, sprints=1
+Q1 13.26 live left | Playing | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_006 possession=25.00
+Q1 13.20 live left | Playing | 0-1 | 6:6 fields | Drop Blue/catalog/wp_006 source=VoluntaryRelease receiver=- possession=24.94
+Q1 12.90 live left | Playing | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_004 possession=24.64
+Q1 12.84 live left | Playing | 0-1 | 6:6 fields | Drop Blue/catalog/wp_004 source=VoluntaryRelease receiver=- possession=24.58
+Q1 12.84 live left | Playing | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_006 possession=24.58
+Q1  8.12 live left | Playing | 0-1 | 6:6 fields | Shot Blue/catalog/wp_006 source=HumanInput receiver=- possession=18.00
+Q1  7.62 live left | FreeThrowSetup | 0-1 | 6:6 fields | referee BallOut awarded=White cap=1 contact=
+Q1  7.62 live left | FreeThrowSetup | 0-1 | 6:6 fields | phase from Playing, ends=0, sprints=1
+Q1  7.62 live left | FreeThrowSetup | 0-1 | 6:6 fields | acquisition prototype-white-4 possession=28.00
+Q1  7.62 live left | FreeThrowReady | 0-1 | 6:6 fields | phase from FreeThrowSetup, ends=0, sprints=1
+Q1  7.62 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-4 source=RuleRestart receiver=Opponent2 possession=28.00
+Q1  7.62 live left | Playing | 0-1 | 6:6 fields | phase from FreeThrowReady, ends=0, sprints=1
+Q1  6.06 live left | Playing | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_004 possession=28.00
+Q1  6.00 live left | Playing | 0-1 | 6:6 fields | Drop Blue/catalog/wp_004 source=VoluntaryRelease receiver=- possession=27.94
+Q1  5.20 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-2 possession=28.00
+Q1  3.66 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-2 source=TacticalAI receiver=WhiteField5 possession=26.46
+Q1  3.36 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-5 possession=26.16
+Q1  0.26 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-5 source=TacticalAI receiver=Opponent possession=23.06
+Q1  0.00 live left | QuarterBreak | 0-1 | 6:6 fields | phase from Playing, ends=0, sprints=1
+Q2 22.00 live left | SprintSetup | 0-1 | 6:6 fields | phase from QuarterBreak, ends=0, sprints=1
+Q2 22.00 live left | SprintRace | 0-1 | 6:6 fields | phase from SprintSetup, ends=0, sprints=2
+Q2 22.00 live left | Playing | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_002 possession=28.00
+Q2 22.00 live left | Playing | 0-1 | 6:6 fields | phase from SprintRace, ends=0, sprints=2
+Q2 22.00 live left | Playing | 0-1 | 6:6 fields | manual substitution request accepted=True for Blue/catalog/wp_003
+Q2 21.98 live left | Playing | 0-1 | 6:6 fields | substitution slot=prototype-blue-2 identity=Blue/catalog/wp_003 stage=Rising
+Q2 20.96 live left | Playing | 0-1 | 6:6 fields | substitution slot=prototype-blue-2 identity=Blue/catalog/wp_003 stage=Walking
+Q2 20.34 live left | Playing | 0-1 | 6:6 fields | Shot Blue/catalog/wp_002 source=HumanInput receiver=- possession=18.00
+Q2 19.98 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-goalkeeper possession=28.00
+Q2 19.98 live left | Playing | 0-1 | 6:6 fields | keeper made physical contact
+Q2 18.52 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-goalkeeper source=TacticalAI receiver=WhiteField4 possession=26.54
+Q2 18.20 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-4 possession=26.22
+Q2 17.06 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-4 source=TacticalAI receiver=Opponent possession=25.08
+Q2 16.72 live left | Playing | 0-1 | 6:6 fields | substitution slot=prototype-blue-2 identity=Blue/catalog/wp_003 stage=WaterEntry
+Q2 16.24 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-1 possession=24.26
+Q2 13.72 live left | Playing | 0-1 | 6:6 fields | substitution slot=prototype-blue-2 identity=Blue/catalog/wp_003 stage=Waiting
+Q2 13.58 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-1 source=TacticalAI receiver=Opponent2 possession=21.60
+Q2 12.64 live left | FreeThrowSetup | 0-1 | 5:6 fields | referee BallOut awarded=White cap=4 contact=
+Q2 12.64 live left | FreeThrowSetup | 0-1 | 5:6 fields | phase from Playing, ends=0, sprints=2
+Q2 12.64 live left | FreeThrowSetup | 0-1 | 5:6 fields | acquisition prototype-white-2 possession=20.66
+Q2 12.64 live left | FreeThrowReady | 0-1 | 5:6 fields | phase from FreeThrowSetup, ends=0, sprints=2
+Q2 12.64 live left | Playing | 0-1 | 5:6 fields | Pass prototype-white-2 source=RuleRestart receiver=WhiteField5 possession=20.66
+Q2 12.64 live left | Playing | 0-1 | 5:6 fields | phase from FreeThrowReady, ends=0, sprints=2
+Q2 12.02 live left | Playing | 0-1 | 5:6 fields | acquisition prototype-white-5 possession=20.04
+Q2 11.22 live left | Playing | 0-1 | 5:6 fields | Pass prototype-white-5 source=TacticalAI receiver=WhiteField3 possession=19.24
+Q2 10.28 live left | Playing | 0-1 | 5:6 fields | acquisition prototype-white-3 possession=18.30
+Q2  9.26 live left | Playing | 0-1 | 5:6 fields | Pass prototype-white-3 source=TacticalAI receiver=Opponent possession=17.28
+Q2  8.92 live left | Playing | 0-1 | 5:6 fields | acquisition prototype-white-1 possession=16.94
+Q2  7.92 live left | Playing | 0-1 | 5:6 fields | Pass prototype-white-1 source=TacticalAI receiver=WhiteField4 possession=15.94
+Q2  7.62 live left | Playing | 0-1 | 5:6 fields | acquisition prototype-white-4 possession=15.64
+Q2  6.12 live left | Playing | 0-1 | 5:6 fields | Pass prototype-white-4 source=TacticalAI receiver=WhiteField3 possession=14.14
+Q2  5.40 live left | Playing | 0-1 | 5:6 fields | acquisition prototype-white-3 possession=13.42
+Q2  4.40 live left | Playing | 0-1 | 5:6 fields | Pass prototype-white-3 source=TacticalAI receiver=Opponent possession=12.42
+Q2  4.08 live left | Playing | 0-1 | 5:6 fields | acquisition prototype-white-1 possession=12.10
+Q2  3.06 live left | Playing | 0-1 | 5:6 fields | Pass prototype-white-1 source=TacticalAI receiver=WhiteField4 possession=11.08
+Q2  2.62 live left | Playing | 0-1 | 5:6 fields | acquisition prototype-white-4 possession=10.64
+Q2  0.70 live left | Playing | 0-1 | 5:6 fields | Pass prototype-white-4 source=TacticalAI receiver=WhiteField5 possession=8.72
+Q2  0.38 live left | Playing | 0-1 | 5:6 fields | acquisition prototype-white-5 possession=8.40
+Q2  0.00 live left | HalfTime | 0-1 | 5:6 fields | phase from Playing, ends=0, sprints=2
+Q3 22.00 live left | SprintSetup | 0-1 | 5:6 fields | phase from HalfTime, ends=1, sprints=2
+Q3 22.00 live left | SprintRace | 0-1 | 5:6 fields | phase from SprintSetup, ends=1, sprints=3
+Q3 22.00 live left | SprintRace | 0-1 | 5:6 fields | substitution slot=prototype-blue-2 identity=Blue/catalog/wp_003 stage=At exit
+Q3 22.00 live left | SprintRace | 0-1 | 6:6 fields | referee Reentry awarded=Blue cap=2 contact=
+Q3 22.00 live left | Playing | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_002 possession=28.00
+Q3 22.00 live left | Playing | 0-1 | 6:6 fields | phase from SprintRace, ends=1, sprints=3
+INVENTORY | runtime roster=14, eligible=14, benched=16, live rig renderers=56, live rig triangles=220332, distinct rig meshes=4, rig materials=11, arena active renderers=1386, arena animators=34, tracked Unity allocation=1377 MiB, managed heap used=124 MiB
+MESH | AthleteBody vertices=7970 triangles=10536
+MESH | Atlas Competition Briefs vertices=1541 triangles=2688
+MESH | PremiumCapGameplay vertices=3348 triangles=2322
+MESH | PremiumNumberGameplay vertices=126 triangles=192
+Q3 20.34 live left | Playing | 0-1 | 6:6 fields | Shot Blue/catalog/wp_002 source=HumanInput receiver=- possession=18.00
+Q3 19.96 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-goalkeeper possession=28.00
+Q3 19.96 live left | Playing | 0-1 | 6:6 fields | keeper made physical contact
+Q3 18.52 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-goalkeeper source=TacticalAI receiver=WhiteField4 possession=26.56
+Q3 18.16 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-4 possession=26.20
+Q3 16.84 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-4 source=TacticalAI receiver=Opponent possession=24.88
+Q3 16.14 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-1 possession=24.18
+Q3 13.30 live left | Playing | 0-1 | 6:6 fields | Shot prototype-white-1 source=TacticalAI receiver=- possession=18.00
+Q3 12.88 live left | Playing | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_001 possession=28.00
+Q3 12.88 live left | Playing | 0-1 | 6:6 fields | keeper made physical contact
+Q3 12.00 live left | Playing | 0-1 | 6:6 fields | Pass Blue/catalog/wp_001 source=HumanInput receiver=BlueField6 possession=27.12
+Q3  9.32 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-5 possession=28.00
+Q3  7.94 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-5 source=TacticalAI receiver=Opponent2 possession=26.62
+Q3  7.62 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-2 possession=26.30
+Q3  4.50 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-2 source=TacticalAI receiver=WhiteField3 possession=23.18
+Q3  3.84 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-3 possession=22.52
+Q3  0.00 live left | QuarterBreak | 0-1 | 6:6 fields | phase from Playing, ends=1, sprints=3
+Q4 22.00 live left | SprintSetup | 0-1 | 6:6 fields | phase from QuarterBreak, ends=1, sprints=3
+Q4 22.00 live left | SprintRace | 0-1 | 6:6 fields | phase from SprintSetup, ends=1, sprints=4
+Q4 22.00 live left | Playing | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_002 possession=28.00
+Q4 22.00 live left | Playing | 0-1 | 6:6 fields | phase from SprintRace, ends=1, sprints=4
+Q4 20.32 live left | Playing | 0-1 | 6:6 fields | Shot Blue/catalog/wp_002 source=HumanInput receiver=- possession=18.00
+Q4 19.98 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-goalkeeper possession=28.00
+Q4 19.98 live left | Playing | 0-1 | 6:6 fields | keeper made physical contact
+Q4 18.52 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-goalkeeper source=TacticalAI receiver=WhiteField4 possession=26.54
+Q4 18.20 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-4 possession=26.22
+Q4 17.08 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-4 source=TacticalAI receiver=Opponent possession=25.10
+Q4 16.24 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-1 possession=24.26
+Q4 13.10 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-1 source=TacticalAI receiver=WhiteField4 possession=21.12
+Q4 12.62 live left | Playing | 0-1 | 6:6 fields | acquisition prototype-white-4 possession=20.64
+Q4  9.62 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-4 source=TacticalAI receiver=Opponent possession=17.64
+Q4  8.00 live left | FreeThrowSetup | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_005 possession=16.02
+Q4  8.00 live left | FreeThrowSetup | 0-1 | 6:6 fields | referee Ordinary awarded=Blue cap=3 contact=
+Q4  8.00 live left | FreeThrowReady | 0-1 | 6:6 fields | referee FreeThrow awarded=Blue cap=3 contact=
+Q4  8.00 live left | FreeThrowReady | 0-1 | 6:6 fields | phase from Playing, ends=1, sprints=4
+Q4  8.00 live left | Playing | 0-1 | 6:6 fields | Pass Blue/catalog/wp_005 source=HumanInput receiver=Swimmer possession=28.00
+Q4  7.94 live left | Playing | 0-1 | 6:6 fields | phase from FreeThrowReady, ends=1, sprints=4
+Q4  6.26 live left | Playing | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_002 possession=26.26
+Q4  4.32 live left | Playing | 0-1 | 6:6 fields | Shot Blue/catalog/wp_002 source=HumanInput receiver=- possession=18.00
+Q4  3.88 live left | FreeThrowSetup | 0-1 | 6:6 fields | referee BallOut awarded=White cap=13 contact=
+Q4  3.88 live left | FreeThrowSetup | 0-1 | 6:6 fields | phase from Playing, ends=1, sprints=4
+Q4  3.88 live left | FreeThrowSetup | 0-1 | 6:6 fields | acquisition prototype-white-goalkeeper possession=28.00
+Q4  3.88 live left | FreeThrowReady | 0-1 | 6:6 fields | phase from FreeThrowSetup, ends=1, sprints=4
+Q4  3.88 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-goalkeeper source=RuleRestart receiver=Opponent2 possession=28.00
+Q4  3.88 live left | Playing | 0-1 | 6:6 fields | phase from FreeThrowReady, ends=1, sprints=4
+Q4  3.12 live left | Playing | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_007 possession=28.00
+Q4  1.82 live left | Playing | 0-1 | 6:6 fields | Shot Blue/catalog/wp_007 source=HumanInput receiver=- possession=18.00
+Q4  1.28 live left | FreeThrowSetup | 0-1 | 6:6 fields | referee BallOut awarded=White cap=1 contact=
+Q4  1.28 live left | FreeThrowSetup | 0-1 | 6:6 fields | phase from Playing, ends=1, sprints=4
+Q4  1.28 live left | FreeThrowSetup | 0-1 | 6:6 fields | acquisition prototype-white-4 possession=28.00
+Q4  1.28 live left | FreeThrowReady | 0-1 | 6:6 fields | phase from FreeThrowSetup, ends=1, sprints=4
+Q4  1.28 live left | Playing | 0-1 | 6:6 fields | Pass prototype-white-4 source=RuleRestart receiver=WhiteField6 possession=28.00
+Q4  1.28 live left | Playing | 0-1 | 6:6 fields | phase from FreeThrowReady, ends=1, sprints=4
+Q4  0.42 live left | Playing | 0-1 | 6:6 fields | acquisition Blue/catalog/wp_006 possession=28.00
+Q4  0.00 live left | FullTime | 0-1 | 6:6 fields | phase from Playing, ends=1, sprints=4
+Q4  0.00 live left | FullTime | 0-1 | 6:6 fields | full time
+FRAME BASELINE | normal Q1 game frame n=100, median=16.46 ms, p95=27.95 ms | hardware timing samples=100, CPU=17.81 ms, GPU=0.42 ms
+Verified 1 full time, four sprints/acquisitions, one halftime reversal, DEFEAT 0-1, 28 passes, 8 shots (8 live shot-clock holds), 44 acquisitions, 4 keeper contacts, 1 goals, 0 exclusions, 0 return signals, 0 substitutions; captures pass/shot/save/replay 1/1/1/1; one result and lobby return.

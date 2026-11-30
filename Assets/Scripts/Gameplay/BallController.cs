@@ -86,8 +86,8 @@ namespace ToduStudios.WaterPolo
         private Collider ignoredOwnerCollider;
         private float collectAfter;
         private bool simulationPaused;
-        private SwimmerBallInteraction retreatDropper;
-        private float retreatPickupAfter;
+        private SwimmerBallInteraction pickupSuppressedPlayer;
+        private float pickupSuppressedUntil;
         private SwimmerPassing intendedReceiver;
         private float receiveAfter, receiveUntil;
         private Vector3 receivingCentre;
@@ -227,7 +227,7 @@ namespace ToduStudios.WaterPolo
             SwimmerBallInteraction previousOwner = Owner;
             // The ball is the only ownership authority: a second claim sees Held immediately.
             intendedReceiver = null;
-            retreatDropper = null;
+            pickupSuppressedPlayer = null;
             RestoreOwnerCollision();
             if (!body.isKinematic)
             {
@@ -492,21 +492,59 @@ namespace ToduStudios.WaterPolo
             return StealResult.Success;
         }
 
-        internal StealResult TryReachedSteal(SwimmerBallInteraction claimant, Vector3 palm, float protection, float exposure)
+        internal StealResult TryReachedSteal(SwimmerBallInteraction claimant, Vector3 palmOffset, Vector3 previousOffset,
+            Vector3 shoulder, float reach, float protection, float exposure)
         {
             if (match == null || !match.IsPlaying || simulationPaused || AwaitingReplacement || Owner == null ||
                 !Eligible(claimant) || !Eligible(Owner) || claimant.Identity.Team == Owner.Identity.Team)
                 return StealResult.Unavailable;
             var carrier = Owner.Identity;
+            Vector3 approach = PrototypeTeamTactics.Planar(claimant.Identity.Motor.Position - carrier.Motor.Position);
+            Vector3 contact = transform.position;
+            Vector3 sweep = palmOffset - previousOffset;
+            Vector3 closest = sweep.sqrMagnitude > .000001f
+                ? previousOffset + sweep * Mathf.Clamp01(-Vector3.Dot(previousOffset, sweep) / sweep.sqrMagnitude)
+                : palmOffset;
+            float contactRadius = Radius + .065f;
+            if (!InPlay(contact) || approach.sqrMagnitude > reach * reach || closest.sqrMagnitude > contactRadius * contactRadius)
+                return StealResult.OutOfRange;
+            var motor = claimant.Identity.Motor;
+            Vector3 toBall = PrototypeTeamTactics.Planar(contact - motor.Position);
+            if (Vector3.Dot(motor.Facing, toBall.normalized) < -.05f) return StealResult.WrongFacing;
             if (!carrier.IsFieldPlayer && carrier.TryGetComponent<PrototypeGoalkeeper>(out var keeper) && keeper.PossessionProtected ||
                 Time.time - OwnershipStartedAt < protection) return StealResult.Protected;
-            Vector3 approach = PrototypeTeamTactics.Planar(claimant.Identity.Motor.Position - carrier.Motor.Position);
-            if (Vector3.Dot(carrier.Motor.Facing, approach.normalized) < exposure) return StealResult.Shielded;
-            Vector3 contact = transform.position;
-            if (!InPlay(contact) || (contact - palm).sqrMagnitude > (Radius + .035f) * (Radius + .035f))
-                return StealResult.OutOfRange;
-            AssignOwner(claimant, contact);
-            return StealResult.Success;
+
+            // A side reach can play an exposed ball even if the carrier's chest is turned away.
+            Vector3 lane = PrototypeTeamTactics.Planar(contact - shoulder);
+            Vector3 torso = PrototypeTeamTactics.Planar(carrier.Motor.Position - shoulder);
+            float along = Vector3.Dot(torso, lane) / Mathf.Max(.0001f, lane.sqrMagnitude);
+            bool fromRear = Vector3.Dot(carrier.Motor.Facing, approach.normalized) < exposure;
+            float cover = Mathf.Min(.34f, carrier.Motor.SwimRadius * (fromRear ? .85f : .62f));
+            if (along > .12f && along < 1f && (torso - lane * along).sqrMagnitude < cover * cover)
+                return StealResult.Shielded;
+
+            float cleanRadius = Radius + .015f;
+            if (!IsDribbling && closest.sqrMagnitude <= cleanRadius * cleanRadius)
+            {
+                AssignOwner(claimant, contact);
+                return StealResult.Success;
+            }
+
+            // A fingertip or leading-ball contact puts the same ball back in play.
+            var outgoing = Owner;
+            Vector3 exit = PrototypeTeamTactics.Planar(contact - carrier.Motor.Position).normalized;
+            Vector3 swipe = Vector3.ClampMagnitude(PrototypeTeamTactics.Planar(sweep) /
+                Mathf.Max(.012f, Time.deltaTime) * .34f, 1.1f);
+            Vector3 drift = Vector3.ClampMagnitude(exit * .65f + swipe, 1.65f);
+            Release(outgoing, 0f, claimant.transform.forward, BallReleaseKind.Drop, contact);
+            LastTouch = new BallTouch(claimant.Identity, false, true, false);
+            pickupSuppressedPlayer = outgoing;
+            pickupSuppressedUntil = Time.time + .32f;
+            collectAfter = Time.time + .10f;
+            if (contact.y > SurfaceHeight + .02f) BeginFlight(contact, drift);
+            else body.linearVelocity = drift;
+            CompleteRelease(outgoing, BallReleaseKind.Drop, BallActionSource.PossessionLoss);
+            return StealResult.Dislodged;
         }
 
         public bool TryPass(SwimmerBallInteraction claimant, Vector3 direction, float speed,
@@ -515,7 +553,7 @@ namespace ToduStudios.WaterPolo
         {
             if (!CanRequestThrow(claimant, BallReleaseKind.Pass, source))
                 return false;
-            if (match != null && match.IsCentreRestart && (receiver == null || !match.IsCentreReceiver(receiver.Identity))) return false;
+            if (match != null && match.IsCentreRestart && receiver != null && !match.IsCentreReceiver(receiver.Identity)) return false;
             direction = Vector3.ProjectOnPlane(direction, Vector3.up).normalized;
             if (direction.sqrMagnitude < .5f || speed <= 0f || (receiver != null && !receiver.CanReceiveFrom(claimant))) return false;
             if (CanScheduleThrow)
@@ -686,8 +724,8 @@ namespace ToduStudios.WaterPolo
             Vector3 forward = claimant.GetComponent<SwimmerMotor>().Facing;
             Release(claimant, 0f, forward, BallReleaseKind.Drop, origin);
             transform.position = origin;
-            retreatDropper = claimant;
-            retreatPickupAfter = Time.time + retreatPickupDelay;
+            pickupSuppressedPlayer = claimant;
+            pickupSuppressedUntil = Time.time + retreatPickupDelay;
             collectAfter = Time.time;
             State = BallState.Free;
             if (origin.y > SurfaceHeight + .002f) BeginFlight(origin, Vector3.zero);
@@ -695,7 +733,7 @@ namespace ToduStudios.WaterPolo
         }
 
         private bool PickupSuppressed(SwimmerBallInteraction player) =>
-            player == retreatDropper && Time.time < retreatPickupAfter;
+            player == pickupSuppressedPlayer && Time.time < pickupSuppressedUntil;
 
         internal bool CanRecoverLooseBall => CanCollect && !IsAirborne && nettedGoal == null &&
             Velocity.sqrMagnitude <= automaticPickupSpeed * automaticPickupSpeed &&
@@ -1385,7 +1423,7 @@ namespace ToduStudios.WaterPolo
             RestoreSurfacePhysics();
             SwimmerBallInteraction previousOwner = Owner;
             intendedReceiver = null;
-            retreatDropper = null;
+            pickupSuppressedPlayer = null;
             nettedGoal=null;WaterBounces=0;
             simulationPaused = false;
             IsScoringShot = CanScoreGoal = false;

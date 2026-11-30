@@ -275,7 +275,7 @@ namespace ToduStudios.WaterPolo
                 IsRetreatInput(input);
             if (IsRetreating && (!wasRetreating || Vector3.Dot(input.normalized, retreatDirection) <= .94f))
                 retreatDirection = input.normalized;
-            if (IsRetreating && sprinting && interaction.HasBall && (!explicitFacing || wasRetreating))
+            if (IsRetreating && sprinting && !fakeCarry && interaction.HasBall && (!explicitFacing || wasRetreating))
                 interaction.Ball.TryReleaseForRetreat(interaction);
 
             bool protectedCarry = live && UsesProtectedCarry;

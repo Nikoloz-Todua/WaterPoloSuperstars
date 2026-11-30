@@ -83,6 +83,7 @@ namespace ToduStudios.WaterPolo
         private SwimmerIdentity presser, loosePursuer;
         private SwimmerBallInteraction assignedOwner;
         private float nextAssignment, nextPass;
+        private int assignmentEligibilityRevision, supportEligibilityRevision;
         public PrototypeTeam Team => team;
         public PrototypeRoster Roster => roster;
         public BallController Ball => ball;
@@ -189,7 +190,8 @@ namespace ToduStudios.WaterPolo
         {
             if (TryNumericalPosition(player, out var station)) return station;
             if (supportOwner != ball.Owner || supportPossessionStarted != ball.OwnershipStartedAt ||
-                selected != supportSelection || Time.time >= nextSupportSample)
+                selected != supportSelection || supportEligibilityRevision != RosterEligibilityRevision ||
+                Time.time >= nextSupportSample)
                 SampleSupport(carrier, selected);
             for (int i = 0; i < roster.Members.Count; i++)
                 if (roster.Members[i] == player && supportAssigned[i]) return ReserveCenterSpace(player, supportTargets[i]);
@@ -209,12 +211,14 @@ namespace ToduStudios.WaterPolo
                 supportAssigned = new bool[count];
             }
             Vector3 origin = carrier.Motor.Position;
-            bool changed = supportOwner != ball.Owner || supportPossessionStarted != ball.OwnershipStartedAt || selected != supportSelection;
+            bool changed = supportOwner != ball.Owner || supportPossessionStarted != ball.OwnershipStartedAt ||
+                selected != supportSelection || supportEligibilityRevision != RosterEligibilityRevision;
             bool moved = Planar(origin - supportOrigin).sqrMagnitude > 2.25f;
             if (changed || moved) supportOrigin = origin;
             supportOwner = ball.Owner;
             supportPossessionStarted = ball.OwnershipStartedAt;
             supportSelection = selected;
+            supportEligibilityRevision = RosterEligibilityRevision;
             nextSupportSample = Time.time + SupportInterval;
             for (int i = 0; i < count; i++)
             {
@@ -543,6 +547,8 @@ namespace ToduStudios.WaterPolo
             }
             return best;
         }
+        private int RosterEligibilityRevision => match.Rules != null ? match.Rules.EligibilityRevision : 0;
+
         private void RefreshAssignments()
         {
             if(automaticDefense && Time.time>=nextDefenseChoice)
@@ -551,7 +557,9 @@ namespace ToduStudios.WaterPolo
                 float danger=Planar(ball.PhysicsPosition-defendedGoal.transform.position).magnitude;
                 if(danger<7f)SetDefense(DefenseStrategy.Press);else if(danger>11f)SetDefense(DefenseStrategy.Zone);
             }
-            if (assignedOwner == ball.Owner && Time.time < nextAssignment) return;
+            int revision = RosterEligibilityRevision;
+            if (assignedOwner == ball.Owner && revision == assignmentEligibilityRevision && Time.time < nextAssignment) return;
+            assignmentEligibilityRevision = revision;
             bool changed = assignedOwner != ball.Owner; assignedOwner = ball.Owner;
             nextAssignment = Time.time + assignmentInterval;
             Vector3 point = Carrier != null ? Carrier.Motor.Position : ball.IsAirborne?ball.LandingPoint:ball.PhysicsPosition;
@@ -573,8 +581,8 @@ namespace ToduStudios.WaterPolo
                 if (!changed && p == previous) distance -= reassignmentAdvantage;
                 if (distance < best) { nearest = p; best = distance; }
             }
-            if (ball.Owner != null) presser = Carrier!=null && Carrier.IsFieldPlayer && Carrier.Team!=team ? nearest:null;
-            else loosePursuer = nearest;
+            presser = Carrier != null && Carrier.IsFieldPlayer && Carrier.Team != team ? nearest : null;
+            loosePursuer = ball.Owner == null ? nearest : null;
             AssignMarks();
         }
 

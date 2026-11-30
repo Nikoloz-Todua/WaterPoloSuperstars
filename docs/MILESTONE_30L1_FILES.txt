@@ -1,0 +1,52 @@
+Milestone 30L.1 exact paths
+
+Production rules, match and gameplay integration
+Assets/Scripts/Gameplay/BallController.cs
+Assets/Scripts/Gameplay/BallController.ProfessionalThrows.cs
+Assets/Scripts/Gameplay/MatchClock.cs
+Assets/Scripts/Gameplay/MatchRules.cs
+Assets/Scripts/Gameplay/MatchRules.Boundaries.cs
+Assets/Scripts/Gameplay/MatchRules.ExclusionDecisions.cs
+Assets/Scripts/Gameplay/MatchRules.Exclusions.cs
+Assets/Scripts/Gameplay/MatchRules.PhysicalSubstitutions.cs
+Assets/Scripts/Gameplay/PossessionShotClock.cs
+Assets/Scripts/Gameplay/PrototypeMatch.cs
+Assets/Scripts/Gameplay/PrototypeTeamTactics.cs
+
+Editor and verification
+Assets/Editor/Milestone30BPreview.cs
+Tools/Verification/Milestone30L1Verification.cs
+
+Documentation
+plan.md
+docs/CORE_GAMEPLAY_DEFECT_REGISTER.md
+docs/MILESTONE_30L1_DIAGNOSTIC_REPORT.md
+docs/MILESTONE_30L1_FILES.txt
+docs/MILESTONE_30L1_FINAL_REPORT.md
+docs/MILESTONE_30L1_LIVE_HANDOFF.md
+docs/MILESTONE_30L1_MANUAL_TEST_GUIDE.md
+docs/MILESTONE_30L1_RULESET.md
+docs/NEXT_GENERATION_ATHLETE_COMPATIBILITY_BASELINE.md
+
+Rendered Game View evidence and traces
+docs/Evidence/Milestone30L1/01-exclusion-offer.jpg
+docs/Evidence/Milestone30L1/02-exclusion-wait.jpg
+docs/Evidence/Milestone30L1/03-legal-admission.jpg
+docs/Evidence/Milestone30L1/04-outgoing-back-on-bench.jpg
+docs/Evidence/Milestone30L1/05-third-personal-penalty.jpg
+docs/Evidence/Milestone30L1/06-keeper-admission.jpg
+docs/Evidence/Milestone30L1/10-q1-live.jpg
+docs/Evidence/Milestone30L1/11-physical-pass.jpg
+docs/Evidence/Milestone30L1/12-physical-shot.jpg
+docs/Evidence/Milestone30L1/12b-keeper-contact.jpg
+docs/Evidence/Milestone30L1/13-goal-replay.jpg
+docs/Evidence/Milestone30L1/14-halftime.jpg
+docs/Evidence/Milestone30L1/15-q3-reverse-end-live.jpg
+docs/Evidence/Milestone30L1/16-full-time.jpg
+docs/Evidence/Milestone30L1/17-isolated-result.jpg
+docs/Evidence/Milestone30L1/18-focused-full-time-cleanup.jpg
+docs/Evidence/Milestone30L1/complete-match-contact-sheet.jpg
+docs/Evidence/Milestone30L1/discipline-contact-sheet.jpg
+docs/Evidence/Milestone30L1/integration-trace.txt
+docs/Evidence/Milestone30L1/q1-initial-trace.txt
+docs/Evidence/Milestone30L1/q2-stale-presser-trace.txt

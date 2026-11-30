@@ -254,7 +254,8 @@ namespace ToduStudios.WaterPolo
                     MoveExcluded(player, record, exit, look, range);
                     if (!Near(position, exit)) return;
                     record.Stage = ExclusionStage.SwimmingOutside;
-                    if (!record.Permanent && record.Authorization == ExclusionReturn.Goal && !IsPenalty)
+                    if (!record.Permanent && record.Authorization == ExclusionReturn.Goal && !IsPenalty &&
+                        !physicalExchanges.ContainsKey(player))
                     {
                         record.EntryOutside = exit;
                         record.EntryRope = record.DeparturePoint;

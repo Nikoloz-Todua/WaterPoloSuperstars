@@ -65,6 +65,7 @@ namespace ToduStudios.WaterPolo
         public Vector3 PeriodCenter=>new Vector3(ballStart.position.x,ball.SurfaceHeight,ballStart.position.z);
         public bool IsSprintRace=>Phase==MatchPhase.SprintRace;
         private bool awaitingOpeningPossession;
+        private bool awaitingNeutralTouch;
         public bool AwaitingOpeningPossession=>awaitingOpeningPossession;
         public bool IsPeriodSprint=>Phase==MatchPhase.SprintSetup||IsSprintRace;
         public bool CanSwim=>!IsPaused&&(Phase==MatchPhase.Playing||IsSprintRace);
@@ -128,6 +129,7 @@ namespace ToduStudios.WaterPolo
             movementInput = swimmer.GetComponent<SwimmerInput>();
             interactionInput = swimmer.GetComponent<BallInteractionInput>();
             clock.Reset();
+            MatchReplayId = Guid.NewGuid();
             CaptureInitialEnds();
         }
 
@@ -148,13 +150,12 @@ namespace ToduStudios.WaterPolo
                 BeginPeriodSprint();
                 return;
             }
-            MatchReplayId=Guid.NewGuid();
             Phase=MatchPhase.PreMatchPresentation;
             StopPlay(true);
         }
         private void BeginPeriodSprint()
         {
-            Phase=MatchPhase.SprintSetup;awaitingOpeningPossession=true;CentreTaker=CentreReceiver=null;restartTeam=null;
+            Phase=MatchPhase.SprintSetup;awaitingOpeningPossession=true;awaitingNeutralTouch=false;CentreTaker=CentreReceiver=null;restartTeam=null;
             StopPlay(true);shotClock.ResetPossession();periodSprint.Prepare();
             playerSelection.SetInputLocked(false);if(periodSprint.HumanSprinter!=null)playerSelection.Select(periodSprint.HumanSprinter);playerSelection.SetInputLocked(true);
             Changed?.Invoke();
@@ -168,6 +169,7 @@ namespace ToduStudios.WaterPolo
         }
         private void SprintAcquired(SwimmerBallInteraction previous,SwimmerBallInteraction next)
         {
+            if (next != null) awaitingNeutralTouch = false;
             if(!awaitingOpeningPossession||IsPaused||next==null)return;
             Phase=MatchPhase.Playing;awaitingOpeningPossession=false;periodSprint.Finish();
             playerSelection.RestorePossessionSelection();
@@ -193,6 +195,8 @@ namespace ToduStudios.WaterPolo
             {
                 if (goal != null && goal.isActiveAndEnabled && goal.TryGetCrossing(from, current, ball.Radius, out _))
                 {
+                    if (rules != null && rules.PendingPenaltyTeam is PrototypeTeam advantaged &&
+                        goal.ScoringTeam != advantaged && rules.ResolvePendingPenalty()) return;
                     RegisterGoal(goal);
                     return;
                 }
@@ -211,7 +215,7 @@ namespace ToduStudios.WaterPolo
         internal bool EndingPenalty { get; private set; }
         public void AdvanceLiveTime(float seconds)
         {
-            if(!IsPlaying || awaitingOpeningPossession || seconds<=0f || float.IsNaN(seconds) || float.IsInfinity(seconds))return;
+            if(!IsPlaying || awaitingOpeningPossession || awaitingNeutralTouch || seconds<=0f || float.IsNaN(seconds) || float.IsInfinity(seconds))return;
             float step=Mathf.Min(seconds,clock.Remaining);
             if(shotClock!=null)step=Mathf.Min(step,shotClock.LiveSecondsRemaining);
             if(rules!=null)rules.TickLive(step);
@@ -297,6 +301,7 @@ namespace ToduStudios.WaterPolo
         {
             if (IsSprintRace) periodSprint.EndUnclaimedContest();
             awaitingOpeningPossession = false;
+            awaitingNeutralTouch = false;
             restartTeam = null;
             Phase = MatchPhase.FreeThrowSetup;
             StopPlay(false);
@@ -310,7 +315,7 @@ namespace ToduStudios.WaterPolo
             // MatchRules retains the protected mark and permits ordinary-foul support movement.
             ball.SetSimulationPaused(false);
             playerSelection.SetInputLocked(false);
-            if (rules.Taker.Team == playerSelection.HumanTeam) playerSelection.Select(rules.Taker);
+            if (rules.Taker != null && rules.Taker.Team == playerSelection.HumanTeam) playerSelection.Select(rules.Taker);
             previousPosition = ballBody.position; previousMotion = ball.MotionRevision;
             Changed?.Invoke();
         }
@@ -321,10 +326,11 @@ namespace ToduStudios.WaterPolo
             playerSelection.SetInputLocked(true);
             Changed?.Invoke();
         }
-        public void EndRuleRestart()
+        public void EndRuleRestart(bool awaitNeutralTouch = false)
         {
             if (IsPaused || rules == null || !rules.IsRulePhase) return;
             if (EndingPenalty) { FinishPeriod(); return; }
+            awaitingNeutralTouch = awaitNeutralTouch;
             Phase = MatchPhase.Playing;
             roster.SetSimulationPaused(false); ball.SetSimulationPaused(false);
             playerSelection.SetInputLocked(false);
@@ -343,7 +349,11 @@ namespace ToduStudios.WaterPolo
             if(Phase==MatchPhase.PreMatch){RestartMatch();return;}
             if(Phase!=MatchPhase.QuarterBreak && Phase!=MatchPhase.HalfTime)return;
             bool half=Phase==MatchPhase.HalfTime;
-            if(half)SetEnds(true);
+            if (half)
+            {
+                SetEnds(true);
+                rules?.InterruptExchangesAtChangeOfEnds();
+            }
             clock.NextQuarter();restartTeam=null;if(periodSprint!=null)BeginPeriodSprint();else CompleteRestart(half);
         }
         public void RestartMatch()=>PrepareMatch(true);
@@ -352,7 +362,7 @@ namespace ToduStudios.WaterPolo
         {
             SetPaused(false);
             EndingPenalty = false;
-            CentreTaker=CentreReceiver=null;CentreSignals=0;awaitingOpeningPossession=false;
+            CentreTaker=CentreReceiver=null;CentreSignals=0;awaitingOpeningPossession=false;awaitingNeutralTouch=false;
             MatchReplayId = Guid.NewGuid();
             Phase=MatchPhase.PreMatch;StopPlay(true);
             SetEnds(false);EndSwitchCount=0;
@@ -485,11 +495,15 @@ namespace ToduStudios.WaterPolo
         private void BeginCentreRestart()
         {
             if(Phase!=MatchPhase.GoalRestart || !restartTeam.HasValue)return;
-            var awarded=restartTeam.Value;restartTeam=null;CentreTaker=CentreReceiver=null;
-            // Stable designated field taker; never assign a goalkeeper or an excluded athlete.
-            foreach(var p in roster.FieldPlayers)
-                if(p.Team==awarded && p.EligibleForPlay && (CentreTaker==null || p.CapNumber<CentreTaker.CapNumber))CentreTaker=p;
-            if(CentreTaker==null){Debug.LogWarning("No eligible field athlete for centre restart; match remains stopped.",this);return;}
+            var awarded=restartTeam.Value;CentreTaker=CentreReceiver=null;
+            foreach (var p in roster.Members)
+                if (p.Team == awarded && p.EligibleForPlay && (CentreTaker == null ||
+                    p.IsFieldPlayer && !CentreTaker.IsFieldPlayer ||
+                    p.IsFieldPlayer == CentreTaker.IsFieldPlayer && p.CapNumber < CentreTaker.CapNumber))
+                    CentreTaker = p;
+            // A legal return may still be in progress after the goal. Keep the award while it finishes.
+            if (CentreTaker == null) return;
+            restartTeam = null;
             Vector3 center=ballStart.position;center.y=CentreTaker.Motor.Position.y;
             foreach(var p in roster.FieldPlayers)
             {
@@ -538,8 +552,12 @@ namespace ToduStudios.WaterPolo
             Vector3.Dot(receiver.Motor.Position-ballStart.position,Team(receiver.Team).AttackDirection)<=0f;
         public bool TryCentrePass(SwimmerIdentity player, BallActionSource source = BallActionSource.HumanInput)
         {
-            if(player==null || !CanCentreRelease(player.Interaction,BallReleaseKind.Pass) || !IsCentreReceiver(CentreReceiver))return false;
-            return player.GetComponent<SwimmerPassing>().TryPassTo(CentreReceiver, source);
+            if (player == null || !CanCentreRelease(player.Interaction, BallReleaseKind.Pass)) return false;
+            if (IsCentreReceiver(CentreReceiver) &&
+                player.GetComponent<SwimmerPassing>().TryPassTo(CentreReceiver, source)) return true;
+            // A centre free throw can put the ball into play even when every outlet is unavailable.
+            return ball.TryPass(player.Interaction, -Team(player.Team).AttackDirection, 6f, null, .08f, 2.5f,
+                PassDelivery.Wet, source);
         }
         private void CentreReleased(SwimmerBallInteraction player,BallReleaseKind kind)
         {

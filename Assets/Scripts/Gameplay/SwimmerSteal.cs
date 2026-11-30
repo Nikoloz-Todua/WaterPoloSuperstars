@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace ToduStudios.WaterPolo
 {
-    public enum StealResult { Unavailable, Cooldown, NoOpponent, OutOfRange, WrongFacing, Protected, Shielded, Success, Foul }
+    public enum StealResult { Unavailable, Cooldown, NoOpponent, OutOfRange, WrongFacing, Protected, Shielded, Success, Foul, Dislodged }
 
     /// <summary>Same command for human/touch/AI. The ball resolves every ownership change atomically.</summary>
     [DisallowMultipleComponent, RequireComponent(typeof(SwimmerIdentity))]
@@ -23,6 +23,7 @@ namespace ToduStudios.WaterPolo
         public StealResult LastResult { get; private set; }
         public float Reach => reach;
         public float Cooldown => cooldown;
+        internal float ContactCooldown => Mathf.Max(.45f, cooldown * .625f);
 
         private void Awake()
         {
@@ -34,13 +35,15 @@ namespace ToduStudios.WaterPolo
         private void OnDisable() { if (match != null) match.Changed -= ResetAttempt; }
         private void ResetAttempt() { NextAttemptAt = 0f; LastResult = StealResult.Unavailable; }
 
-        internal StealResult ResolveReachedBall(Vector3 palm)
+        internal void BeginReachAttempt()
         {
-            if (!CanAttempt) return LastResult = StealResult.Cooldown;
-            NextAttemptAt = Time.time + cooldown;
-            return LastResult = identity.Interaction.Ball.TryReachedSteal(identity.Interaction, palm,
-                acquisitionProtection, minimumExposure);
+            NextAttemptAt = Time.time + ContactCooldown;
+            LastResult = StealResult.OutOfRange;
         }
+
+        internal StealResult ResolveReachedBall(Vector3 palmOffset, Vector3 previousOffset, Vector3 shoulder) =>
+            LastResult = identity.Interaction.Ball.TryReachedSteal(identity.Interaction, palmOffset, previousOffset,
+                shoulder, reach, Mathf.Min(acquisitionProtection, .38f), minimumExposure);
 
         public StealResult TrySteal()
         {

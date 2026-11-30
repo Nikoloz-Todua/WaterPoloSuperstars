@@ -20,33 +20,38 @@ namespace ToduStudios.WaterPolo
         private SwimmerStamina stamina;
         private SwimmerSteal steal;
         private object fakeInput, blockInput;
-        private float fakeAt = -1f, settleAt = -1f, chargeBlendUntil;
+        private float fakeAt = -1f, settleAt = -1f, fakePendingUntil = -1f, chargeBlendUntil;
         private float lastCycleAt = -100f, settleLateral;
         private float blockAt, blockUntil, nextBlock, challengeAt = -100f, nextChallenge;
-        private bool pushing, challengeResolved;
+        private bool pushing, challengeResolved, tacticalReach, hasPreviousPalm;
+        private bool? leftStealArm;
         private IllegalContact? centerContactIntent;
         private int pumpSequence, repeatCount, currentCycle;
         private PumpPose chargeSeed, entryPose;
         private SwimmerIdentity challenged;
-        private Vector3 blockPoint;
-        private const float LiftSeconds = .20f;
-        private const float CycleSeconds = .62f;
+        private Vector3 blockPoint, stealPoint, previousPalmOffset;
+        private const float LiftSeconds = .17f;
+        private const float CycleSeconds = .60f;
         private const float SettleSeconds = .24f;
+        private const float FakeBufferSeconds = .32f;
         private const float ChargeBlend = .22f;
         private const float BlockRecovery = .23f;
+        private const float StealDuration = .53f;
+        private const float PushDuration = .38f;
         private float Now => match.PresentationTime;
         private bool Live => match != null && match.IsPlaying && !match.AwaitingOpeningPossession &&
             athlete.EligibleForPlay && athlete.Motor.isActiveAndEnabled;
         private bool Human => Live && !selection.InputLocked && selection.ActivePlayer == athlete;
-        private bool Defending => !athlete.Interaction.HasBall && match.ShotClock.PossessionTeam != athlete.Team &&
-            (ball.Owner == null || ball.Owner.Identity.Team != athlete.Team);
+        private bool Defending => !athlete.Interaction.HasBall &&
+            (ball.Owner != null ? ball.Owner.Identity.Team : match.ShotClock.PossessionTeam) != athlete.Team;
         public bool CanFake => Human && athlete.Interaction.HasBall && ball.ProfessionalThrows &&
-            athlete.Interaction.Visual != null && athlete.Interaction.Visual.SupportsEvaluatedGrip && !ball.HasPendingThrow;
+            athlete.Interaction.Visual != null && !ball.HasPendingThrow;
         public bool CanBlock => Human && athlete.IsFieldPlayer && Defending;
         public bool CanChallenge => Human && athlete.IsFieldPlayer && Opponent != null && Defending;
         private SwimmerIdentity Opponent => ball.Owner != null && ball.Owner.Identity.Team != athlete.Team
             ? ball.Owner.Identity : null;
-        internal bool HoldingUp => CanFake && fakeAt >= 0f && (settleAt < 0f || Now < settleAt + SettleSeconds);
+        internal bool HoldingUp => CanFake && (fakePendingUntil >= Now ||
+            fakeAt >= 0f && (settleAt < 0f || Now < settleAt + SettleSeconds));
         private bool Charging => chargeBlendUntil > 0f;
         private ShotCharge charge;
 
@@ -95,11 +100,20 @@ namespace ToduStudios.WaterPolo
             if (!CanFake || charge.IsCharging || fakeInput != null) return false;
             entryPose = Pump;
             fakeInput = source;
+            fakePendingUntil = Now + FakeBufferSeconds;
+            TryStartFake();
+            return true;
+        }
+
+        private void TryStartFake()
+        {
+            if (ball.IsDribbling || ball.IsGathering || !athlete.Interaction.Visual.SupportsEvaluatedGrip) return;
+            fakePendingUntil = -1f;
             fakeAt = Now;
             settleAt = -1f;
             currentCycle = 0;
             AdvanceFakeCue();
-            return true;
+            if (fakeInput == null) ScheduleSingleFake();
         }
 
         public void EndFake(object source, bool cancel = false)
@@ -107,17 +121,19 @@ namespace ToduStudios.WaterPolo
             if (!ReferenceEquals(fakeInput, source)) return;
             fakeInput = null;
             if (cancel) ClearFake();
-            else if (Now - fakeAt < LiftSeconds)
-            {
-                // A tap finishes one outward-inward gesture, including the initial lift.
-                settleAt = fakeAt + LiftSeconds + CycleSeconds;
-                settleLateral = 0f;
-            }
+            else if (fakePendingUntil >= 0f) return;
+            else if (Now - fakeAt < LiftSeconds + CycleSeconds) ScheduleSingleFake();
             else
             {
                 settleLateral = Pump.Lateral;
                 settleAt = Now;
             }
+        }
+
+        private void ScheduleSingleFake()
+        {
+            settleAt = fakeAt + LiftSeconds + CycleSeconds;
+            settleLateral = 0f;
         }
 
         private void AdvanceFakeCue()
@@ -130,7 +146,7 @@ namespace ToduStudios.WaterPolo
         private void ClearFake()
         {
             fakeInput = null;
-            fakeAt = settleAt = -1f;
+            fakeAt = settleAt = fakePendingUntil = -1f;
             chargeBlendUntil = 0f;
         }
 
@@ -140,7 +156,7 @@ namespace ToduStudios.WaterPolo
             {
                 if (!CanFake) return default;
                 if (Charging) return charge.IsCharging ? ChargePose() : default;
-                if (!HoldingUp) return default;
+                if (fakeAt < 0f || !HoldingUp) return default;
                 float age = Now - fakeAt;
                 if (settleAt >= 0f && Now >= settleAt)
                 {
@@ -160,9 +176,8 @@ namespace ToduStudios.WaterPolo
         internal void BeginShotCharge()
         {
             chargeSeed = Pump;
+            ClearFake();
             if (chargeSeed.Load <= .01f) return;
-            fakeInput = null;
-            fakeAt = settleAt = -1f;
             chargeBlendUntil = Now + ChargeBlend;
         }
 
@@ -223,17 +238,21 @@ namespace ToduStudios.WaterPolo
         internal bool BeginChallenge(bool push, bool tactical)
         {
             if (tactical ? !Live || selection.ActivePlayer == athlete || Opponent == null : !CanChallenge) return false;
-            if (Now < nextChallenge || steal == null || !athlete.IsFieldPlayer) return false;
+            if (Now < nextChallenge || steal == null || !athlete.IsFieldPlayer || !push && !steal.CanAttempt) return false;
             var paired = athlete.Motor.CenterContact.Opponent;
             if (push && !tactical && match.Rules.ProfessionalExclusions && paired != null && paired != Opponent &&
                 PrototypeTeamTactics.Planar(paired.Motor.Position - athlete.Motor.Position).sqrMagnitude < .90f)
                 return BeginCenterContact(paired, IllegalContact.Hold);
             challenged = Opponent;
             challengeAt = Now;
-            nextChallenge = Now + steal.Cooldown;
+            nextChallenge = Now + (push ? steal.Cooldown : steal.ContactCooldown);
             challengeResolved = false;
             pushing = push;
             centerContactIntent = null;
+            tacticalReach = tactical;
+            leftStealArm = null;
+            hasPreviousPalm = false;
+            if (!push) steal.BeginReachAttempt();
             return true;
         }
 
@@ -253,7 +272,7 @@ namespace ToduStudios.WaterPolo
         {
             point = default;
             float t = Now - challengeAt;
-            if (!Live || challenged == null || t >= .38f) return 0f;
+            if (!Live || challenged == null || t >= (pushing ? PushDuration : StealDuration)) return 0f;
             if (pushing)
             {
                 Vector3 nearSide = PrototypeTeamTactics.Planar(athlete.Motor.Position - challenged.Motor.Position).normalized;
@@ -261,8 +280,31 @@ namespace ToduStudios.WaterPolo
                 point = (challenged.Interaction.Visual != null ? challenged.Interaction.Visual.UpperTorso :
                     challenged.Motor.Position + Vector3.up * .17f) + nearSide * surface;
             }
-            else point = ball.transform.position;
+            else
+            {
+                if (ball.Owner == challenged.Interaction) stealPoint = ball.transform.position;
+                point = stealPoint;
+                return Ease(t / .105f) * (1f - Ease(Mathf.InverseLerp(.33f, StealDuration, t)));
+            }
             return Ease(t / .13f) * (1f - Ease(Mathf.InverseLerp(.24f, .38f, t)));
+        }
+
+        internal bool ReachingForBall => challenged != null && !pushing;
+        internal bool UseLeftStealArm(bool preferred) => leftStealArm ??= preferred;
+
+        internal void ResolveBallReach(Vector3 palm, Vector3 shoulder)
+        {
+            float elapsed = Now - challengeAt;
+            if (elapsed < .078f || elapsed > .385f || challengeResolved || challenged == null ||
+                ball.Owner != challenged.Interaction || (tacticalReach ? selection.ActivePlayer == athlete : !Human)) return;
+            Vector3 offset = palm - ball.transform.position;
+            // Use relative hand-to-ball travel. A dropped render frame cannot step over a moving contact.
+            Vector3 previous = hasPreviousPalm && (previousPalmOffset - offset).sqrMagnitude <= .45f * .45f
+                ? previousPalmOffset : offset;
+            previousPalmOffset = offset;
+            hasPreviousPalm = true;
+            var result = steal.ResolveReachedBall(offset, previous, shoulder);
+            challengeResolved = result is StealResult.Success or StealResult.Dislodged;
         }
 
         internal void ResolveReach(Vector3 palm, Vector3 point)
@@ -273,27 +315,26 @@ namespace ToduStudios.WaterPolo
                 elapsed < .09f || elapsed > .27f) return;
             Vector3 delta = PrototypeTeamTactics.Planar(challenged.Motor.Position - athlete.Motor.Position);
             if (delta.sqrMagnitude < .04f || Vector3.Dot(athlete.Motor.Facing, delta.normalized) < .34f) return;
-            if (pushing)
-            {
-                float pad = athlete.Motor.CenterContact.Opponent == challenged ? .145f : .12f;
-                if (delta.sqrMagnitude > 1.18f * 1.18f || (palm - point).sqrMagnitude > pad * pad) return;
-                challengeResolved = true;
-                if (centerContactIntent.HasValue)
-                    match.Rules.ReportCenterContact(athlete, challenged, centerContactIntent.Value, palm);
-                else match.Rules.TryContactChallenge(athlete, challenged, palm);
-            }
-            else if ((palm - ball.transform.position).sqrMagnitude <= (ball.Radius + .035f) * (ball.Radius + .035f))
-            {
-                challengeResolved = true;
-                steal.ResolveReachedBall(palm);
-            }
+            float pad = athlete.Motor.CenterContact.Opponent == challenged ? .145f : .12f;
+            if (delta.sqrMagnitude > 1.18f * 1.18f || (palm - point).sqrMagnitude > pad * pad) return;
+            challengeResolved = true;
+            if (centerContactIntent.HasValue)
+                match.Rules.ReportCenterContact(athlete, challenged, centerContactIntent.Value, palm);
+            else match.Rules.TryContactChallenge(athlete, challenged, palm);
         }
 
         private void Update()
         {
-            if (!CanFake || Charging && !charge.IsCharging || fakeAt >= 0f && !HoldingUp)
+            if (!CanFake || Charging && !charge.IsCharging)
                 ClearFake();
-            else if (fakeInput != null)
+            else if (fakePendingUntil >= 0f)
+            {
+                if (Now > fakePendingUntil) ClearFake();
+                else TryStartFake();
+            }
+            else if (fakeAt >= 0f && !HoldingUp)
+                ClearFake();
+            else if (fakeInput != null && fakeAt >= 0f)
             {
                 int cycle = Mathf.Max(0, Mathf.FloorToInt((Now - fakeAt - LiftSeconds) / CycleSeconds));
                 if (cycle > currentCycle)
@@ -304,8 +345,8 @@ namespace ToduStudios.WaterPolo
             }
 
             if (!Live || challenged != null && (centerContactIntent.HasValue ?
-                    !Human || !challenged.EligibleForPlay : ball.Owner != challenged.Interaction) ||
-                Now > challengeAt + .38f)
+                    !Human || !challenged.EligibleForPlay : ball.Owner != challenged.Interaction && (pushing || !challengeResolved)) ||
+                Now > challengeAt + (pushing ? PushDuration : StealDuration))
                 challenged = null;
             if (!CanBlock)
             {

@@ -1,0 +1,47 @@
+Milestone 30L.1A exact paths
+
+Runtime
+Assets/Scripts/Gameplay/BallController.cs
+Assets/Scripts/Gameplay/MatchNotificationBanner.cs
+Assets/Scripts/Gameplay/SwimmerCombatActions.cs
+Assets/Scripts/Gameplay/SwimmerMotor.cs
+Assets/Scripts/Gameplay/SwimmerSteal.cs
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs
+Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs
+
+Test Lab and verification
+Assets/Editor/Milestone30BPreview.cs
+Tools/Verification/Milestone30L1AVerification.cs
+
+Documentation
+docs/CORE_GAMEPLAY_DEFECT_REGISTER.md
+docs/MILESTONE_30L1A_FILES.txt
+docs/MILESTONE_30L1A_FINAL_REPORT.md
+docs/MILESTONE_30L1A_LIVE_HANDOFF.md
+docs/MILESTONE_30L1A_MANUAL_TEST_GUIDE.md
+plan.md
+
+Rendered evidence
+docs/Evidence/Milestone30L1A/01-keyboard-outward-broadcast.jpg
+docs/Evidence/Milestone30L1A/02-keyboard-inward-broadcast.jpg
+docs/Evidence/Milestone30L1A/03-mouse-held-outward.jpg
+docs/Evidence/Milestone30L1A/04-mouse-released.jpg
+docs/Evidence/Milestone30L1A/05-fake-to-shot.jpg
+docs/Evidence/Milestone30L1A/06-fake-to-pass.jpg
+docs/Evidence/Milestone30L1A/07-keyboard-steal.jpg
+docs/Evidence/Milestone30L1A/08-protected-reach.jpg
+docs/Evidence/Milestone30L1A/09-defense-recovered.jpg
+docs/Evidence/Milestone30L1A/10-mouse-steal.jpg
+docs/Evidence/Milestone30L1A/11-sprint-dribble-reach.jpg
+docs/Evidence/Milestone30L1A/12-dribble-dislodged.jpg
+docs/Evidence/Milestone30L1A/13-loose-ball-recovery.jpg
+docs/Evidence/Milestone30L1A/14-normal-match-fake.jpg
+docs/Evidence/Milestone30L1A/15-fake-after-dribble-gather.jpg
+docs/Evidence/Milestone30L1A/16-center-exclusion-regression.jpg
+docs/Evidence/Milestone30L1A/17-normal-match-steal.jpg
+docs/Evidence/Milestone30L1A/18-fake-close-out.jpg
+docs/Evidence/Milestone30L1A/19-fake-close-in.jpg
+docs/Evidence/Milestone30L1A/20-center-wet-entry-regression.jpg
+docs/Evidence/Milestone30L1A/21-raised-shot-challenge.jpg
+docs/Evidence/Milestone30L1A/fake-sequence.jpg
+docs/Evidence/Milestone30L1A/steal-sequence.jpg

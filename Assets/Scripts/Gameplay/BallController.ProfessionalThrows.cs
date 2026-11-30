@@ -387,7 +387,8 @@ namespace ToduStudios.WaterPolo
             // Clear before passing through the release path, which can synchronously notify rules and selection.
             CancelPendingThrow();
             if (!CanPerformThrow(player, action.Kind, action.Source) ||
-                (!directionalPass && action.Receiver != null && !action.Receiver.CanReceiveFrom(player)))
+                (!directionalPass && action.Receiver != null && (!action.Receiver.CanReceiveFrom(player) ||
+                    match != null && match.IsCentreRestart && !match.IsCentreReceiver(action.Receiver.Identity))))
                 return false;
 
             Vector3 release = poolBounds.ClampPosition(grip, Radius);

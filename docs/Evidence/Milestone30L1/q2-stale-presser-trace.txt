@@ -1,0 +1,30 @@
+Q1 22.00 live left | PreMatchPresentation | 0-0 | 6:6 fields | scene=Assets/Scenes/OlympicMatchArena.unity startList=14 bench=16 scale=1 fixed=0.01999999
+Q1 22.00 live left | PreMatchPresentation | 0-0 | 6:6 fields | editor=6000.6.7f1 system=12th Gen Intel(R) Core(TM) i5-12600K, 32509 MiB RAM, NVIDIA GeForce RTX 5060 Ti, Direct3D12, 7891 MiB reported VRAM, quality=Mobile render=1624x764
+Q1 22.00 live left | SprintSetup | 0-0 | 6:6 fields | phase from , ends=0, sprints=0
+Q1 22.00 live left | SprintRace | 0-0 | 6:6 fields | phase from SprintSetup, ends=0, sprints=1
+Q1 22.00 live left | Playing | 0-0 | 6:6 fields | acquisition prototype-white-1 possession=28.00
+Q1 22.00 live left | Playing | 0-0 | 6:6 fields | phase from SprintRace, ends=0, sprints=1
+INVENTORY | runtime roster=14, eligible=14, benched=16, live rig renderers=56, live rig triangles=220332, distinct rig meshes=4, rig materials=11, arena active renderers=1384, arena animators=34, tracked Unity allocation=1359 MiB, managed heap used=118 MiB
+MESH | AthleteBody vertices=7970 triangles=10536
+MESH | Atlas Competition Briefs vertices=1541 triangles=2688
+MESH | PremiumCapGameplay vertices=3348 triangles=2322
+MESH | PremiumNumberGameplay vertices=126 triangles=192
+Q1 20.10 live left | Playing | 0-0 | 6:6 fields | Pass prototype-white-1 source=TacticalAI receiver=WhiteField6 possession=26.10
+Q1 19.64 live left | Playing | 0-0 | 6:6 fields | acquisition prototype-white-6 possession=25.64
+Q1 15.10 live left | Playing | 0-0 | 6:6 fields | Pass prototype-white-6 source=TacticalAI receiver=Opponent2 possession=21.10
+Q1 14.12 live left | Playing | 0-0 | 6:6 fields | acquisition Blue/catalog/wp_004 possession=28.00
+Q1  0.00 live left | QuarterBreak | 0-0 | 6:6 fields | phase from Playing, ends=0, sprints=1
+Q2 22.00 live left | SprintSetup | 0-0 | 6:6 fields | phase from QuarterBreak, ends=0, sprints=1
+Q2 22.00 live left | SprintRace | 0-0 | 6:6 fields | phase from SprintSetup, ends=0, sprints=2
+Q2 22.00 live left | Playing | 0-0 | 6:6 fields | acquisition prototype-white-1 possession=28.00
+Q2 22.00 live left | Playing | 0-0 | 6:6 fields | phase from SprintRace, ends=0, sprints=2
+Q2 22.00 live left | Playing | 0-0 | 6:6 fields | manual substitution request accepted=True for Blue/catalog/wp_003
+Q2 21.98 live left | Playing | 0-0 | 6:6 fields | substitution slot=prototype-blue-2 identity=Blue/catalog/wp_003 stage=Rising
+Q2 20.96 live left | Playing | 0-0 | 6:6 fields | substitution slot=prototype-blue-2 identity=Blue/catalog/wp_003 stage=Walking
+Q2 19.86 live left | Playing | 0-0 | 6:6 fields | Pass prototype-white-1 source=TacticalAI receiver=WhiteField6 possession=25.86
+Q2 19.44 live left | Playing | 0-0 | 6:6 fields | acquisition prototype-white-6 possession=25.44
+Q2 16.72 live left | Playing | 0-0 | 6:6 fields | substitution slot=prototype-blue-2 identity=Blue/catalog/wp_003 stage=WaterEntry
+Q2 16.42 live left | Playing | 0-0 | 6:6 fields | Pass prototype-white-6 source=TacticalAI receiver=WhiteField3 possession=22.42
+Q2 16.12 live left | Playing | 0-0 | 6:6 fields | acquisition prototype-white-3 possession=22.12
+Q2 13.72 live left | Playing | 0-0 | 6:6 fields | substitution slot=prototype-blue-2 identity=Blue/catalog/wp_003 stage=Waiting
+Q2 13.16 live left | Playing | 0-0 | 6:6 fields | Pass prototype-white-3 source=TacticalAI receiver=Opponent possession=19.16

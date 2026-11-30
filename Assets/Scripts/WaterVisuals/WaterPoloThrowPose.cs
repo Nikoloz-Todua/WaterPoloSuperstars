@@ -59,10 +59,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             new Vector3(.32f, .38f, -.43f), new Vector3(.46f, .16f, -.30f),
             new Vector3(.14f, 1f, .24f), new Vector3(.14f, .30f, -.91f));
         private static readonly ArmPose FakeInward = new ArmPose(
-            new Vector3(.18f, .35f, -.34f), new Vector3(.41f, .19f, -.18f),
+            new Vector3(.055f, .36f, -.34f), new Vector3(.41f, .19f, -.18f),
             new Vector3(.14f, 1f, .19f), new Vector3(.16f, .20f, -.97f));
         private static readonly ArmPose FakeOutward = new ArmPose(
-            new Vector3(.63f, .39f, -.50f), new Vector3(.57f, .15f, -.30f),
+            new Vector3(.69f, .33f, -.39f), new Vector3(.60f, .16f, -.26f),
             new Vector3(.12f, 1f, .11f), new Vector3(.55f, .27f, -.79f));
         private static readonly ArmPose CompactLoad = new ArmPose(
             new Vector3(.34f, .24f, -.20f), new Vector3(.45f, .12f, -.16f),
@@ -210,9 +210,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             {
                 pose = ArmPose.Blend(pose, ArmPose.Blend(FakeInward, FakeOutward, pump.Lateral), pump.Load);
                 departure = Mathf.Lerp(departure, 1f, pump.Load);
-                shoulderTurn = Mathf.Lerp(shoulderTurn, Mathf.Lerp(-16f, -9f, pump.Lateral), pump.Load);
-                shoulderRoll = -2f * pump.Lateral * pump.Load;
-                shoulderLean = 4f * pump.Lateral * pump.Load;
+                shoulderTurn = Mathf.Lerp(shoulderTurn, Mathf.Lerp(-17f, -5f, pump.Lateral), pump.Load);
+                shoulderRoll = -4f * pump.Lateral * pump.Load;
+                shoulderLean = 6f * pump.Lateral * pump.Load;
             }
             if (motion != ThrowMotion.None)
             {
@@ -369,6 +369,40 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 wrist.rotation = handRotation;
             }
             Look(facing, point - head.position, amount * .6f, 45f);
+        }
+
+        internal bool BallOnLeft(Vector3 point) => leftUpper != null && leftForearm != null && leftWrist != null &&
+            (point - leftUpper.position).sqrMagnitude + .01f < (point - upper.position).sqrMagnitude;
+
+        internal Vector3 ChallengeBall(Vector3 facing, Vector3 point, float amount, bool left, out Vector3 shoulderPoint)
+        {
+            var shoulder = left ? leftUpper : upper;
+            var elbow = left ? leftForearm : forearm;
+            var hand = left ? leftWrist : wrist;
+            Quaternion frame = left ? leftHandFrame : handFrame;
+            Vector3 palmOffset = left ? leftPalmLocal : palmLocal;
+            Vector3 across = Vector3.Cross(Up, facing);
+            Vector3 side = left ? -across : across;
+            Vector3 flat = Vector3.ProjectOnPlane(point - chest.position, Up);
+            float turn = Mathf.Clamp(Vector3.SignedAngle(facing, flat, Up), -28f, 28f);
+            float dip = Mathf.InverseLerp(.03f, .48f, shoulder.position.y - point.y);
+            chest.rotation = Quaternion.AngleAxis(turn * amount * .62f, Up) *
+                Quaternion.AngleAxis(14f * dip * amount, across) * chest.rotation;
+            shoulderPoint = shoulder.position;
+            Vector3 toward = (point - shoulderPoint).normalized;
+            Vector3 pole = shoulderPoint + side * .41f - Up * .20f;
+            Vector3 wristTarget = point - toward * .025f - hand.TransformVector(palmOffset);
+            Reach(shoulder, elbow, hand, wristTarget, pole, amount);
+            OpenHand(hand, elbow, frame, toward + Up * .36f, amount);
+            if (amount > .40f)
+            {
+                var rotation = hand.rotation;
+                var correction = point - toward * .025f - hand.TransformPoint(palmOffset);
+                Reach(shoulder, elbow, hand, hand.position + correction, pole, Ease((amount - .40f) / .60f));
+                hand.rotation = rotation;
+            }
+            Look(facing, point - head.position, amount * .75f, 64f);
+            return hand.TransformPoint(palmOffset);
         }
 
         internal void BraceCenter(Vector3 facing, CenterContact contact, float time)
