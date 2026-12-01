@@ -1,0 +1,22 @@
+[
+  {
+    "action": "WaterPoloFreestyle",
+    "variant": "WaterPoloFreestyle_33A2_WristAligned",
+    "frames": [
+      0,
+      84
+    ],
+    "beforePeakDegrees": 127.05276105361101,
+    "afterPeakDegrees": 19.142515271667637
+  },
+  {
+    "action": "WaterPoloSprint",
+    "variant": "WaterPoloSprint_33A2_WristAligned",
+    "frames": [
+      0,
+      65
+    ],
+    "beforePeakDegrees": 125.24893541456733,
+    "afterPeakDegrees": 19.132869337012288
+  }
+]

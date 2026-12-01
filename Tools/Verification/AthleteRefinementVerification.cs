@@ -20,6 +20,7 @@ using Object = UnityEngine.Object;
 public static class AthleteRefinementVerification
 {
     const string Output = "docs/Evidence/Milestone33A1";
+    const string IntegratedOutput = "docs/Evidence/Milestone33A2";
     const string Menu = BalancedAthleteRefinement.Menu;
     public static void Review() => BalancedAthleteRefinement.PlayReview();
     public static void Build() => BalancedAthleteRefinement.Build();
@@ -128,8 +129,12 @@ public static class AthleteRefinementVerification
     public static Task<string> Grip() => GripCore(true);
     public static Task<string> BaselineGrip() => GripCore(false);
     public static Task<string> CalibrateGrip() => GripCore(true, true);
+    public static Task<string> IntegratedGrip() => GripCore(true, integrated: true);
+    public static Task<string> IntegratedShoulderCalibration() => GripCore(true, true, true);
+    public static Task<string> IntegratedFakeSteal() => FakeStealCore(true);
+    public static Task<string> IntegratedKeeper() => KeeperCore(true);
 
-    static async Task<string> GripCore(bool refined, bool calibrate = false)
+    static async Task<string> GripCore(bool refined, bool calibrate = false, bool integrated = false)
     {
         var match = Find<PrototypeMatch>();
         var ball = Find<BallController>();
@@ -139,10 +144,11 @@ public static class AthleteRefinementVerification
             ball.Owner == selection.ActivePlayer.Interaction && !ball.IsGathering, 28f, "The carry fixture did not settle.");
         Check(!HubMatchBridge.Active, "Arena test must avoid the hub profile.");
         var actor = selection.ActivePlayer;
-        var visual = Pilot(actor, refined);
+        var visual = Pilot(actor, refined, integrated);
         var charge = actor.GetComponent<ShotCharge>();
         var trace = new List<string>();
-        string prefix = refined ? "Refined" : "Previous";
+        string prefix = integrated ? "Integrated" : refined ? "Refined" : "Previous";
+        string output = integrated ? IntegratedOutput : Output;
         int shots = 0;
         int passes = 0;
         float releaseError = float.NaN;
@@ -169,7 +175,8 @@ public static class AthleteRefinementVerification
                 await Wait(.44f);
                 Frame(camera, Vector3.Lerp(ball.transform.position, visual.HeadPosition, .32f), facing, -1.55f, .34f);
                 await Awaitable.EndOfFrameAsync();
-                if (calibrate && yaw == 0) WriteGripCalibration(visual, ball);
+                if (calibrate && yaw == 0)
+                    WriteGripCalibration(visual, ball, integrated ? "Tools/Art/Athlete002ShotShoulder.json" : "Tools/Art/Athlete002LoadedGrip.json");
                 var contact = MeasureHand(visual, ball);
                 float gap = Vector3.Distance(ball.transform.position, visual.EvaluatedBallGrip);
                 float support = Vector3.Dot(ball.transform.position - visual.EvaluatedPalm, actor.transform.forward);
@@ -177,15 +184,28 @@ public static class AthleteRefinementVerification
                     $"radial grip error {gap:F4}m, behind-ball support {support:F3}m, " +
                     $"contact bind vertex {contact.rest:F4}, outward bind vector {contact.outward:F4}, wrist relief {contact.weight:F0}%.");
                 Check(gap < .020f && support > .045f && ball.Owner == actor.Interaction, "The evaluated carry must remain stable.");
-                await Capture("Unity-" + prefix + "-Grip-" + (yaw + 48));
+                await Capture("Unity-" + prefix + "-Grip-" + (yaw + 48), output);
                 if (yaw != 48) charge.CancelCharge();
             }
             Check(charge.ReleaseCharge(), "Release the ordinary shot.");
             Frame(camera, visual.HeadPosition + actor.transform.forward * .12f, actor.transform.forward, -2.55f, .50f);
-            await Capture("Unity-" + prefix + "-Shot-Prepare");
+            await Capture("Unity-" + prefix + "-Shot-Prepare", output);
+            if (integrated)
+            {
+                for (int i = 0; i < 9; i++)
+                {
+                    await Capture($"Unity-Integrated-Shot-{i:00}", output);
+                    await Wait(.018f);
+                }
+            }
             await Until(() => shots == 1, 1.45f, "The public charge command did not release one physical shot.");
-            await Capture("Unity-" + prefix + "-Shot-Release");
+            await Capture("Unity-" + prefix + "-Shot-Release", output);
             Check(releaseError < .018f && ball.LastReleaseSource == BallActionSource.HumanInput, "Physical release contact/source.");
+            if (integrated)
+            {
+                trace.Add($"One physical shot, grip-origin error {releaseError:F4}m. Source {ball.LastReleaseSource}.");
+                return string.Join("\n", trace);
+            }
             actor.Motor.ResetPose(origin, Quaternion.LookRotation(initial));
             ball.ResetForRestart(origin + initial * .57f);
             Check(actor.Interaction.TryCollect(), "Staged legal ball pickup.");
@@ -197,18 +217,21 @@ public static class AthleteRefinementVerification
         }
         finally
         {
-            File.WriteAllLines(Path.Combine(Output, prefix.ToLowerInvariant() + "-grip.txt"), trace);
+            File.WriteAllLines(Path.Combine(output, prefix.ToLowerInvariant() + "-grip.txt"), trace);
             charge.CancelCharge();
             ball.Released -= OnRelease;
         }
     }
 
-    public static async Task<string> FakeSteal()
+    public static Task<string> FakeSteal() => FakeStealCore(false);
+
+    static async Task<string> FakeStealCore(bool integrated)
     {
         await Until(() => Milestone30BPreview.Active30KFixture == "FakeStealPractice", 27f, "The practice fixture did not stage.");
         var selection = Find<PlayerSelection>();
         var actor = selection.ActivePlayer;
-        var pilot = Pilot(actor, true);
+        var pilot = Pilot(actor, true, integrated);
+        string output = integrated ? IntegratedOutput : Output;
         var ball = Find<BallController>();
         var camera = Find<ArenaDeveloperCamera>();
         var steal = actor.GetComponent<SwimmerSteal>();
@@ -225,7 +248,7 @@ public static class AthleteRefinementVerification
             Check(combat.BeginFake(source), "The pilot must begin the original fake.");
             await Until(() => Lateral() > .94f, .80f, "The fake did not advance outward.");
             float outer = actor.transform.InverseTransformPoint(ball.transform.position).x;
-            await Capture("Unity-Refined-Fake-Out");
+            await Capture("Unity-Refined-Fake-Out", output);
             combat.EndFake(source);
             await Until(() => Lateral() < .05f, .75f, "The fake did not return.");
             float inner = actor.transform.InverseTransformPoint(ball.transform.position).x;
@@ -240,26 +263,29 @@ public static class AthleteRefinementVerification
             Check(combat.BeginChallenge(false), "Physical steal reach did not start.");
             await Until(() => steal.LastResult is StealResult.Success or StealResult.Dislodged, .85f, "No swept ball contact.");
             Check(ball.Owner != rival.Interaction, "The swept reach must change possession.");
-            await Capture("Unity-Refined-Steal");
+            await Capture("Unity-Refined-Steal", output);
             var result = $"Lateral travel {Mathf.Abs(outer - inner):F3}m, possession maintained. Swept steal {steal.LastResult}.";
-            File.WriteAllText(Path.Combine(Output, "refined-fake-steal.txt"), result);
+            File.WriteAllText(Path.Combine(output, "refined-fake-steal.txt"), result);
             return result;
         }
         finally { combat.EndFake(source, true); }
     }
 
-    public static async Task<string> Keeper()
+    public static Task<string> Keeper() => KeeperCore(false);
+
+    static async Task<string> KeeperCore(bool integrated)
     {
         var match = Find<PrototypeMatch>();
-        var keeper = Object.FindObjectsByType<PrototypeGoalkeeper>().Single(k => IsRefined(k.Identity.GetComponentInChildren<RiggedSwimmerVisual>()));
-        var visual = Pilot(keeper.Identity, true);
+        var keeper = Object.FindObjectsByType<PrototypeGoalkeeper>().Single(k => IsRefined(k.Identity.GetComponentInChildren<RiggedSwimmerVisual>(), integrated));
+        var visual = Pilot(keeper.Identity, true, integrated);
+        string output = integrated ? IntegratedOutput : Output;
         var camera = Find<ArenaDeveloperCamera>();
         using var viewSize = new GameViewSize();
         await Until(() => match.IsPlaying && !match.AwaitingOpeningPossession && keeper.enabled && camera.ViewIndex == 2,
             27f, "The high-shot fixture did not stage.");
         Vector3 facing = -keeper.DefendedGoal.transform.forward;
         Frame(camera, visual.HeadPosition + Vector3.up * .22f, facing, -2.95f, .48f);
-        await Capture("Unity-Refined-Keeper-Ready");
+        await Capture("Unity-Refined-Keeper-Ready", output);
         await Until(() => keeper.ThreateningShot || keeper.SaveAttempts > 0, 4f, "The high ball never reached the animated goalkeeper's threat window.");
         float maxPalm = float.MinValue;
         int frames = 0;
@@ -273,18 +299,18 @@ public static class AthleteRefinementVerification
             if (height > maxPalm + .012f)
             {
                 maxPalm = height;
-                Save("Unity-Refined-Keeper-Peak");
+                Save("Unity-Refined-Keeper-Peak", output);
             }
             if (frames < 3 && Time.time - lastPicture >= .14f)
             {
                 lastPicture = Time.time;
-                Save("Unity-Refined-Keeper-Elevation-" + frames);
+                Save("Unity-Refined-Keeper-Elevation-" + frames, output);
                 frames++;
             }
             await Awaitable.NextFrameAsync();
         }
         string result = $"Physical high-ball threat, {keeper.SaveAttempts} save attempts, peak wrist {maxPalm:F3}m above water in sampled window.";
-        File.WriteAllText(Path.Combine(Output, "refined-keeper.txt"), result);
+        File.WriteAllText(Path.Combine(output, "refined-keeper.txt"), result);
         return result;
     }
 
@@ -333,13 +359,13 @@ public static class AthleteRefinementVerification
     static Vector3 LocalBone(RiggedSwimmerVisual athlete, HumanBodyBones bone) =>
         athlete.transform.root.InverseTransformPoint(athlete.GetComponent<Animator>().GetBoneTransform(bone).position);
 
-    static bool IsRefined(RiggedSwimmerVisual visual) => visual != null && visual.GetComponentsInChildren<SkinnedMeshRenderer>()
-        .Any(r => r.name == "AthleteBody" && AssetDatabase.GetAssetPath(r.sharedMesh).Contains("/Refinement/"));
+    static bool IsRefined(RiggedSwimmerVisual visual, bool integrated = false) => visual != null && visual.GetComponentsInChildren<SkinnedMeshRenderer>()
+        .Any(r => r.name == "AthleteBody" && AssetDatabase.GetAssetPath(r.sharedMesh).Contains(integrated ? "/Integrated Pilot/" : "/Refinement/"));
 
-    static RiggedSwimmerVisual Pilot(SwimmerIdentity actor, bool refined)
+    static RiggedSwimmerVisual Pilot(SwimmerIdentity actor, bool refined, bool integrated = false)
     {
         var visual = actor.GetComponentInChildren<RiggedSwimmerVisual>();
-        Check(IsRefined(visual) == refined && visual.SupportsEvaluatedGrip, "The expected evaluated pilot must be in the fixture.");
+        Check(IsRefined(visual, integrated) == refined && visual.SupportsEvaluatedGrip, "The expected evaluated pilot must be in the fixture.");
         return visual;
     }
 
@@ -372,7 +398,7 @@ public static class AthleteRefinementVerification
     static SkinnedMeshRenderer Body(RiggedSwimmerVisual actor) =>
         actor.GetComponentsInChildren<SkinnedMeshRenderer>().Single(r => r.name == "AthleteBody");
 
-    static void WriteGripCalibration(RiggedSwimmerVisual pilot, BallController ball)
+    static void WriteGripCalibration(RiggedSwimmerVisual pilot, BallController ball, string path)
     {
         var renderer = Body(pilot);
         var bindings = renderer.sharedMesh.bindposes;
@@ -387,7 +413,7 @@ public static class AthleteRefinementVerification
         Check(matrices.Length == 66, "The calibrated sample must contain the production rig.");
         var center = renderer.transform.InverseTransformPoint(ball.transform.position);
         var radius = ball.Radius / renderer.transform.lossyScale.x;
-        File.WriteAllText("Tools/Art/Athlete002LoadedGrip.json", "{\n" +
+        File.WriteAllText(path, "{\n" +
             "\"meshBallCenter\": " + JsonUtility.ToJson(center) + ",\n" +
             "\"meshBallRadius\": " + Number(radius) + ",\n" +
             "\"bones\": [\n" + string.Join(",\n", matrices) + "\n]\n}\n");
@@ -428,15 +454,15 @@ public static class AthleteRefinementVerification
         Check(accepted(), $"Input System key {key} did not reach the review.");
     }
 
-    static async Task Capture(string name)
+    static async Task Capture(string name, string output = Output)
     {
         await Awaitable.NextFrameAsync();
         await Awaitable.EndOfFrameAsync();
-        Save(name);
+        Save(name, output);
         await Awaitable.NextFrameAsync();
     }
 
-    static void Save(string name) => ScreenCapture.CaptureScreenshot(Path.GetFullPath(Path.Combine(Output, name + ".png")));
+    static void Save(string name, string output = Output) => ScreenCapture.CaptureScreenshot(Path.GetFullPath(Path.Combine(output, name + ".png")));
 
     static async Task Wait(float time)
     {

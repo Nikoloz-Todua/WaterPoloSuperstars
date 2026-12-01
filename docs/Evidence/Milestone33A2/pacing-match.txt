@@ -1,0 +1,1 @@
+match: 240 frames, p50 9.51 ms, p95 11.26 ms, max 13.65 ms, 0 over 25 ms, Move max 0.00, phase resets 0, Animator marker Animators.Update mean 500155 ns; whole frame GC 11522 B mean; controller Authentic Athlete Preview, mode Normal, rigidbody Interpolate.

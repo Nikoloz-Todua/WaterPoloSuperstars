@@ -35,3 +35,9 @@ For a noticeably shorter or taller body, maintain compatible names and hierarchy
 5. Certify each stage of the rollout separately. Preserve the original player rig and source art and record Windows samples independently of Android profiling.
 
 [Per-athlete fit notes and duplicate export finding](ATHLETE_SOURCE_INVENTORY.md) · [Equipment pipeline](CUSTOMIZABLE_SWIMWEAR_AND_CAP_PIPELINE.md) · [Animation coverage](NEXT_GENERATION_ATHLETE_ANIMATION_COMPATIBILITY.md)
+# Milestone 33A.2 pilot addendum
+
+The developer selected the source-fitted swimsuit silhouette. For this pilot, identify the integrated garment on each new source atlas before considering separate equipment. Calibrate the body and garment regions independently. Use the measured Unity shoulder samples and free-swim wrist landmarks to validate each fit. The original 33A and 33A.1 workflows below remain part of the production history and keep the alternate equipment available.
+
+[Integrated garment workflow](INTEGRATED_SWIMWEAR_CUSTOMIZATION_PIPELINE.md) · [Shoulder and wrist workflow](ATHLETE_SHOULDER_AND_WRIST_DEFORMATION.md)
+

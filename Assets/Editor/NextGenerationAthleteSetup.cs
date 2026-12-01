@@ -152,19 +152,23 @@ namespace ToduStudios.WaterPolo.Editor
                 return mapped;
             }
 
-            var bindings = Parts.Select((name, index) =>
+            bool integrated = appearance.integratedSwimwear;
+            var slots = integrated ? new[] { 0, 2, 3 } : new[] { 0, 1, 2, 3 };
+            var bindings = slots.Select(index =>
             {
+                string name = Parts[index];
                 string sourceName = index < 2 ? name + fitSuffix : name;
                 var part = source.Single(renderer => renderer.name == sourceName);
                 var destination = state.FindProperty(Slots[index]).objectReferenceValue as SkinnedMeshRenderer;
                 if (destination == null || part.sharedMesh == null)
                     throw new InvalidOperationException($"Missing required renderer {name}.");
-                return (part.sharedMesh, destination, sourceRoot: Map(part.rootBone), bones: part.bones.Select(Map).ToArray(),
-                    matrix: model.worldToLocalMatrix * part.transform.localToWorldMatrix);
+                return (index, part.sharedMesh, destination, sourceRoot: Map(part.rootBone), bones: part.bones.Select(Map).ToArray(),
+                    matrix: model.worldToLocalMatrix * part.transform.localToWorldMatrix, part.localBounds);
             }).ToArray();
-            int briefsSlots = bindings[1].sharedMesh.subMeshCount;
-            if (briefsSlots is < 1 or > 2 || bindings[2].sharedMesh.subMeshCount != 2)
+            int briefsSlots = integrated ? 1 : bindings[1].sharedMesh.subMeshCount;
+            if (briefsSlots is < 1 or > 2 || bindings[^2].sharedMesh.subMeshCount != 2)
                 throw new InvalidOperationException("Pilot briefs need one or two submeshes and the cap needs two.");
+            state.FindProperty("integratedSwimwear").boolValue = integrated;
             state.FindProperty("skin").objectReferenceValue = appearance.skin;
             state.FindProperty("blue").objectReferenceValue = appearance.blue;
             state.FindProperty("white").objectReferenceValue = appearance.white;
@@ -173,19 +177,28 @@ namespace ToduStudios.WaterPolo.Editor
             var kit = visual.identity != null && visual.identity.Team == PrototypeTeam.White ? appearance.white : appearance.blue;
             Material[][] materials =
             {
-                new[] { appearance.skin }, briefsSlots == 1 ? new[] { kit.Briefs } : new[] { kit.Briefs, kit.BriefsTrim },
+                new[] { integrated ? kit.Briefs : appearance.skin }, briefsSlots == 1 ? new[] { kit.Briefs } : new[] { kit.Briefs, kit.BriefsTrim },
                 kit.Cap(goalkeeper), new[] { kit.Number(goalkeeper) }
             };
-            for (int i = 0; i < bindings.Length; i++)
+            foreach (var (index, mesh, renderer, root, bones, matrix, bounds) in bindings)
             {
-                var (mesh, renderer, root, bones, matrix) = bindings[i];
                 renderer.transform.SetLocalPositionAndRotation(matrix.GetPosition(), matrix.rotation);
                 renderer.transform.localScale = matrix.lossyScale;
                 renderer.sharedMesh = mesh;
                 renderer.bones = bones;
                 renderer.rootBone = root;
-                renderer.sharedMaterials = materials[i];
+                if (integrated) renderer.localBounds = bounds;
+                renderer.sharedMaterials = materials[index];
             }
+            var briefs = (SkinnedMeshRenderer)state.FindProperty("briefs").objectReferenceValue;
+            if (integrated && briefs != null)
+            {
+                briefs.enabled = false;
+                briefs.sharedMesh = null;
+                briefs.sharedMaterials = Array.Empty<Material>();
+                briefs.bones = Array.Empty<Transform>();
+            }
+            visual.UsePilotSwimPose(integrated);
             visual.UseRearLoadedGrip(true);
             if (bindings[0].sharedMesh.blendShapeCount > 0)
             {

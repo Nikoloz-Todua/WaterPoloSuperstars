@@ -180,7 +180,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         public void Apply(float radius, float surfaceHeight, Vector3 facing, Vector3 aim, float loadWeight, float gather,
             Vector3 gatherPoint, ThrowMotion motion, float phase, float follow, float readyCarry = 0f,
-            Vector3 gatherArrival = default, float lateralLean = 0f, PumpPose pump = default, bool supportFromBehind = false)
+            Vector3 gatherArrival = default, float lateralLean = 0f, PumpPose pump = default, bool supportFromBehind = false,
+            bool limitUpperArmRoll = false)
         {
             Quaternion facingFrame = Quaternion.LookRotation(facing, Up);
             float yaw = Mathf.Clamp(Vector3.SignedAngle(facing, aim, Up), -45f, 45f);
@@ -302,7 +303,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 fingers = Vector3.Slerp(Up, fingers, absorb);
                 palm = Vector3.Slerp(ReceptionNormal(gatherArrival), palm, absorb);
             }
-            SolveArm(target, pole, fingers, palm, radius, weight);
+            SolveArm(target, pole, fingers, palm, radius, weight, limitUpperArmRoll);
             if (gather < 1f && gatherArrival.sqrMagnitude > .01f)
             {
                 Vector3 correction = target - Grip(radius);
@@ -566,21 +567,33 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 Quaternion.FromToRotation(hand.position - elbow.position, lowerAim) * elbow.rotation, weight);
         }
 
-        private void SolveArm(Vector3 ballTarget, Vector3 pole, Vector3 fingers, Vector3 palm, float radius, float weight)
+        private void SolveArm(Vector3 ballTarget, Vector3 pole, Vector3 fingers, Vector3 palm, float radius, float weight,
+            bool limitUpperArmRoll = false)
         {
             fingers.Normalize();
             palm = Vector3.ProjectOnPlane(palm, fingers).normalized;
             Quaternion desiredHand = Quaternion.LookRotation(fingers, palm) * Quaternion.Inverse(handFrame);
             Vector3 wristTarget = ballTarget -
                 desiredHand * Vector3.Scale(palmLocal, wrist.lossyScale) - palm * radius;
+            Vector3 sampledUpperAxis = forearm.position - upper.position;
+            Quaternion sampledUpper = upper.rotation;
 
-            if (!JointDirections(upper.position, wristTarget, pole, forearm.position - upper.position,
+            if (!JointDirections(upper.position, wristTarget, pole, sampledUpperAxis,
                 wrist.position - forearm.position, out var upperDirection, out var lowerDirection)) return;
             Quaternion upperRotation = Quaternion.LookRotation(upperDirection, lowerDirection) * Quaternion.Inverse(upperFrame);
             Quaternion lowerRotation = Quaternion.LookRotation(lowerDirection, -upperDirection) * Quaternion.Inverse(forearmFrame);
 
             upper.rotation = Quaternion.Slerp(upper.rotation, upperRotation, weight);
             forearm.rotation = Quaternion.Slerp(forearm.rotation, lowerRotation, weight);
+            if (limitUpperArmRoll)
+            {
+                // Keep the solved elbow axis and forearm frame. This redistributes
+                // twist at the shoulder without translating the physical grip.
+                var elbowFrame = forearm.rotation;
+                var transported = Quaternion.FromToRotation(sampledUpperAxis, forearm.position - upper.position) * sampledUpper;
+                upper.rotation = Quaternion.RotateTowards(transported, upper.rotation, 40f);
+                forearm.rotation = elbowFrame;
+            }
             Vector3 actualForearm = (wrist.position - forearm.position).normalized;
             fingers = Vector3.RotateTowards(actualForearm, fingers, 73f * Mathf.Deg2Rad, 0f);
             if (Vector3.Cross(fingers, palm).sqrMagnitude > .001f)

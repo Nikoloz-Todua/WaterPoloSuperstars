@@ -9,6 +9,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         [Min(.1f)] public float heightMeters = 1.9f;
         public GameObject equippedModel;
         public Material skin;
+        public bool integratedSwimwear;
         public AthleteKitStyle blue, white;
         public Sprite portrait;
     }

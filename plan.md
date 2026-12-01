@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-01.
 
+## Current handoff — Milestone 33A.2 integrated pilot and animation refinement
+
+33A.2 keeps the Meshy swimsuit on the original covered body surface. The pilot has a reusable UV bake for plain colors, stripes, two-tone and wave designs with a crest location, a fitted removable cap and an alternate scalp shape during cap wear. The isolated pilot still uses the existing 66-bone Avatar, evaluator, gameplay motor and physical ball authority. The free-stroke hand correction and sprint presentation ramp apply only to this pilot. [Integrated kit pipeline](docs/INTEGRATED_SWIMWEAR_CUSTOMIZATION_PIPELINE.md) · [Deformation workflow](docs/ATHLETE_SHOULDER_AND_WRIST_DEFORMATION.md)
+
+Use **Tools > Water Polo > Test Lab > Next-Generation Athletes > Pilot Animation Refinement**. Compare both shoulders in the isolated stand, sprint, loaded shot and goalkeeper poses. The wrist bend and selected gameplay fixtures have fresh evidence. The shoulder and axilla corrections are a candidate and visual acceptance remains open. Inspect close cap fit and UV boundaries before rollout. [Manual guide](docs/MILESTONE_33A2_MANUAL_TEST_GUIDE.md) · [Rendered evidence](docs/Evidence/Milestone33A2/) · [Final report](docs/MILESTONE_33A2_FINAL_REPORT.md)
+
+Stop before 33B. Preserve the original fallback, the two earlier pilot generations, all editable Blender Actions, both profile files and the production arena. The byte-identical unique-athlete exports still require source confirmation. Boot is the normal Editor Play entry, and Git writes remain human-only. [Live handoff](docs/MILESTONE_33A2_LIVE_HANDOFF.md) · [Exact paths](docs/MILESTONE_33A2_FILES.txt)
+
 ## Current handoff — Milestone 33A.1 anatomy and professional swimwear
 
 The developer approved the direction of 002's face and skin and rejected 33A's rigged anatomy and oversized shiny briefs. The new isolated fit solves the original A-pose against the same 66-bone rig, adds bounded visual shoulder corrections, and preserves the source face, proportions and hair. Three matte navy briefs cuts use registered waist and leg edges, a neutral covered fit, and copied textures with local garment-edge repair. The old 33A pilot remains available for comparison. [Final report](docs/MILESTONE_33A1_FINAL_REPORT.md)

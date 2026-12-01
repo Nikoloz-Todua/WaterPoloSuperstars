@@ -1,0 +1,1 @@
+isolated: 240 frames, p50 5.19 ms, p95 7.73 ms, max 352.22 ms, 1 over 25 ms, Move max 1.00, phase resets 0, Animator marker Animators.Update mean 117581 ns; whole frame GC 11438 B mean; controller , mode Normal, rigidbody .

@@ -180,7 +180,7 @@ namespace ToduStudios.WaterPolo.Editor
             NextGenerationAthleteSetup.Apply(visual, appearance, true, fit == "Standard" ? "" : fit);
         }
 
-        static void CopyReference(GameObject source, string name, Transform parent, Material material)
+        internal static void CopyReference(GameObject source, string name, Transform parent, Material material)
         {
             var mesh = source.GetComponentsInChildren<MeshFilter>().Single(item => item.name == name);
             var copy = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
@@ -192,7 +192,7 @@ namespace ToduStudios.WaterPolo.Editor
             copy.GetComponent<MeshRenderer>().sharedMaterial = material;
         }
 
-        static void Light(string name, float power, Vector3 angles, Color color)
+        internal static void Light(string name, float power, Vector3 angles, Color color)
         {
             var light = new GameObject(name, typeof(Light)).GetComponent<Light>();
             light.type = LightType.Directional;
@@ -278,7 +278,7 @@ namespace ToduStudios.WaterPolo.Editor
             return asset;
         }
 
-        static void RequireSaved()
+        internal static void RequireSaved()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
                 throw new InvalidOperationException("Stop Play Mode and wait for compilation.");

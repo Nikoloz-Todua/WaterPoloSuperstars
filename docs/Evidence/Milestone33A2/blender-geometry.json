@@ -1,0 +1,94 @@
+{
+  "originalTriangles": 13044,
+  "parts": {
+    "AthleteBody": {
+      "triangles": 13044,
+      "vertices": 6524,
+      "influenceCounts": {
+        "1": 2451,
+        "2": 2961,
+        "3": 269,
+        "4": 843
+      },
+      "weightedBoneCount": 52,
+      "weightErrorMax": 4.470348358154297e-08,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.9647482633590698,
+          -0.17214320600032806,
+          -0.0027775741182267666
+        ],
+        [
+          0.9667986035346985,
+          0.17046870291233063,
+          1.899999976158142
+        ]
+      ]
+    },
+    "WaterPoloCap": {
+      "triangles": 2262,
+      "vertices": 1151,
+      "influenceCounts": {
+        "1": 1151
+      },
+      "weightedBoneCount": 1,
+      "weightErrorMax": 0.0,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.1182262971997261,
+          -0.09700294584035873,
+          1.6410130262374878
+        ],
+        [
+          0.11975140124559402,
+          0.11453250795602798,
+          1.9042562246322632
+        ]
+      ]
+    },
+    "CapNumber": {
+      "triangles": 192,
+      "vertices": 126,
+      "influenceCounts": {
+        "1": 126
+      },
+      "weightedBoneCount": 1,
+      "weightErrorMax": 0.0,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.08626452088356018,
+          -0.0615340992808342,
+          1.8093401193618774
+        ],
+        [
+          0.08619259297847748,
+          0.037250299006700516,
+          1.8596299886703491
+        ]
+      ]
+    }
+  },
+  "rigBones": 66,
+  "mask": {
+    "affectedTexels": 153322,
+    "fullCoverageTexels": 119762,
+    "paddingTexels": 31045,
+    "outsideMaskPixelsIdenticalBeforeEncoding": true
+  },
+  "cap": {
+    "sampledClothVertices": 741,
+    "maximumClothMoveM": 0.04405106279196891,
+    "recessedScalpVertices": 651,
+    "maximumScalpMoveM": 0.012265666168780859
+  },
+  "loadedWristRelief": {
+    "vertices": 27,
+    "maxBindOffsetM": 0.015090730814079691,
+    "ballRadiusM": 0.14
+  },
+  "aPoseRoundTripMaxM": 4.572898163474671e-07,
+  "correctives": 10
+}

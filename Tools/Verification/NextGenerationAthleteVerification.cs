@@ -17,7 +17,59 @@ using Object = UnityEngine.Object;
 
 public static class NextGenerationAthleteVerification
 {
-    const string Evidence = "docs/Evidence/Milestone33A";
+    static bool integrated;
+    static string Evidence => integrated ? "docs/Evidence/Milestone33A2" : "docs/Evidence/Milestone33A";
+    public static async Task<string> IntegratedReceiving() { integrated = true; return await CaptureReceiving(); }
+    public static async Task<string> IntegratedCenter() { integrated = true; return await CaptureCenter(); }
+    public static async Task<string> IntegratedExclusion() { integrated = true; return await CaptureExclusion(); }
+    public static async Task<string> IntegratedCeremony() { integrated = true; return await CaptureCeremony(); }
+
+    public static async Task<string> IntegratedPoolExit()
+    {
+        integrated = true;
+        await Until(() => Milestone30BPreview.Active30K2Fixture == "CenterExclusion", 25f, "The exclusion fixture did not stage.");
+        var match = Find<PrototypeMatch>();
+        var rules = match.Rules;
+        var slot = Find<PlayerSelection>().ActivePlayer;
+        var pilot = Pilot(slot);
+        var mesh = ActiveParts(pilot).Single(part => part.name == "AthleteBody").sharedMesh;
+        var original = slot.MatchAthleteId ?? slot.PlayerId;
+        int cap = slot.CapNumber;
+        await Wait(.26f);
+        Require(rules.TryHold(slot), "The contact command was rejected.");
+        await Until(() => slot.ActiveExclusion != null, 4f, "The physical hold did not award an exclusion.");
+        var exclusion = slot.ActiveExclusion;
+        var reserve = rules.Replacements(slot).First();
+        Require(rules.RequestSubstitution(slot, reserve), "The existing replacement transaction was rejected.");
+        await Until(() => rules.GetSubstitutionStage(slot) == SubstitutionStageKind.Climbing, 44f,
+            "The active exclusion exchange did not reach pool exit.");
+        bool ExchangeCopy(Transform transform)
+        {
+            for (var item = transform; item != null; item = item.parent)
+                if (item.name.StartsWith("Exchange ", StringComparison.Ordinal)) return true;
+            return false;
+        }
+        var outgoing = Object.FindObjectsByType<SkinnedMeshRenderer>()
+            .Single(part => part.enabled && part.sharedMesh == mesh && ExchangeCopy(part.transform));
+        Require(exclusion.Resolved && slot.CapNumber != cap, "The original exclusion was not resolved by the incoming athlete.");
+        var camera = Find<ArenaDeveloperCamera>();
+        using var size = new GameViewSize();
+        var start = outgoing.rootBone.position;
+        float peak = start.y;
+        for (int frame = 0; frame < 8; frame++)
+        {
+            var position = outgoing.rootBone.position;
+            peak = Mathf.Max(peak, position.y);
+            Frame(camera, position + Vector3.up * .20f, Vector3.forward * Mathf.Sign(position.z), -3.3f, 1f);
+            await Capture($"Unity-Pilot-Physical-Exit-{frame:00}");
+            await Wait(.18f);
+        }
+        await Until(() => Find<PoolsideReserveBenches>().Members.Any(p => p.MatchAthleteId == original), 19f,
+            "The outgoing athlete did not return to a reserve chair.");
+        var result = $"Integrated outgoing mesh reached Climbing after one legal replacement, sampled root rise {peak - start.y:F3}m, and the outgoing identity returned to its bench.";
+        File.WriteAllText(Path.Combine(Evidence, "unity-physical-exit-trace.txt"), result);
+        return result;
+    }
     const string Menu = NextGenerationAthleteSetup.Menu;
 
     public static void Build() => NextGenerationAthleteSetup.Prepare();
@@ -222,6 +274,17 @@ public static class NextGenerationAthleteVerification
             Frame(camera, actor.Motor.Position + facing * .35f, facing, -3f, .42f);
             await Capture("Unity-Pilot-Sprint-Dribble");
             stamina.RequestSprint(false);
+            if (integrated)
+            {
+                actor.Motor.SetMoveInput(Vector2.zero);
+                await Until(() => ball.Owner == actor.Interaction && !ball.IsDribbling && !ball.IsGathering,
+                    2.5f, "The original carrier did not gather from sprint dribble.");
+                var receiver = passer;
+                receiver.Motor.ResetPose(actor.Motor.Position + facing * 4.4f, Quaternion.LookRotation(-facing));
+                Require(actor.GetComponent<SwimmerPassing>().TryPassTo(receiver, BallActionSource.Verification),
+                    "The existing API rejected the pilot's outgoing pass.");
+                await Until(() => ball.Owner == receiver.Interaction, 2.5f, "The teammate did not receive the pilot's physical pass.");
+            }
             actor.Motor.ResetPose(origin, Quaternion.LookRotation(facing));
             var passerSpot = origin + facing * 4.5f;
             passer.Motor.ResetPose(passerSpot, Quaternion.LookRotation(-facing));
@@ -236,7 +299,9 @@ public static class NextGenerationAthleteVerification
             await Capture("Unity-Pilot-Receiving");
             await Until(() => ball.Owner == actor.Interaction, 2.5f, "The pilot did not collect the physical delivery.");
             await Capture("Unity-Pilot-Reception-Possession");
-            var report = $"Pilot entered live sprint dribble and acquired a physical teammate pass after an evaluated receiving pose.";
+            var report = integrated ?
+                "Pilot entered live sprint dribble, gathered, released a physical teammate pass and received a physical return delivery." :
+                "Pilot entered live sprint dribble and acquired a physical teammate pass after an evaluated receiving pose.";
             File.WriteAllText(Path.Combine(Evidence, "unity-receiving-trace.txt"), report);
             return report;
         }
@@ -474,8 +539,9 @@ public static class NextGenerationAthleteVerification
     }
 
     static bool IsPilot(RiggedSwimmerVisual visual) => visual != null &&
-        visual.GetComponentsInChildren<SkinnedMeshRenderer>().Any(p =>
-            p.name == "CompetitionBriefs" && p.sharedMesh != null && p.sharedMesh.subMeshCount == 2);
+        visual.GetComponentsInChildren<SkinnedMeshRenderer>().Any(p => p.sharedMesh != null &&
+            (integrated ? p.name == "AthleteBody" && AssetDatabase.GetAssetPath(p.sharedMesh).Contains("/Integrated Pilot/") :
+                p.name == "CompetitionBriefs" && p.sharedMesh.subMeshCount == 2));
 
     static float ClosestHandSurface(RiggedSwimmerVisual visual, BallController ball)
     {

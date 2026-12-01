@@ -1,0 +1,1 @@
+pilot: 240 frames, p50 14.56 ms, p95 16.90 ms, max 30.53 ms, 1 over 25 ms, Move max 1.99, phase resets 0, Animator marker Animators.Update mean 983997 ns; whole frame GC 11689 B mean; controller Authentic Athlete Preview, mode Normal, rigidbody Interpolate.

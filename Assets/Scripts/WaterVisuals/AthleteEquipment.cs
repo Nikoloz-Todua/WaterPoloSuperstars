@@ -11,6 +11,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         [SerializeField] Renderer[] fallback;
         [SerializeField] Material skin;
         [SerializeField] AthleteKitStyle blue, white;
+        [SerializeField] bool integratedSwimwear;
         [Header("Preview without a match identity")]
         [SerializeField] PrototypeTeam previewTeam;
         [SerializeField] bool previewGoalkeeper;
@@ -21,10 +22,22 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         AthleteKitStyle currentStyle;
         Material currentSkin;
         bool ready, currentGoalkeeper, detached;
+        Material previewBody;
         [SerializeField] bool capWorn = true;
         int printedNumber = -1;
+        int cappedHair = -1;
         public Renderer NumberRenderer => number;
         public bool CapWorn => capWorn;
+
+        public void SetPreviewKit(PrototypeTeam team, bool goalkeeper, Material integratedBody)
+        {
+            if (identity != null) return;
+            previewTeam = team;
+            previewGoalkeeper = goalkeeper;
+            previewBody = integratedBody;
+            ready = false;
+            Refresh();
+        }
 
         public void SwapPreviewTeam()
         {
@@ -38,6 +51,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             capWorn = worn;
             if (cap != null) cap.enabled = ready && worn;
             if (number != null) number.enabled = ready && worn;
+            if (cappedHair >= 0) body.SetBlendShapeWeight(cappedHair, ready && worn ? 100f : 0f);
         }
 
         void Awake() => Refresh();
@@ -61,9 +75,11 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (style != currentStyle || skin != currentSkin || goalkeeper != currentGoalkeeper || !ready)
             {
                 var capMaterials = style != null ? style.Cap(goalkeeper) : null;
-                ready = IsRenderable(body) && IsRenderable(briefs) && IsRenderable(cap) && IsRenderable(number) &&
+                ready = IsRenderable(body) && (integratedSwimwear || IsRenderable(briefs)) &&
+                    IsRenderable(cap) && IsRenderable(number) &&
                     skin != null && style != null && style.Briefs != null && style.Number(goalkeeper) != null &&
-                    (briefs.sharedMesh.subMeshCount == 1 || briefs.sharedMesh.subMeshCount == 2 && style.BriefsTrim != null) &&
+                    (integratedSwimwear || briefs.sharedMesh.subMeshCount == 1 ||
+                        briefs.sharedMesh.subMeshCount == 2 && style.BriefsTrim != null) &&
                     capMaterials != null && capMaterials.Length == cap.sharedMesh.subMeshCount;
                 if (ready)
                     foreach (var material in capMaterials)
@@ -71,9 +87,13 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
                 if (ready)
                 {
-                    body.sharedMaterial = skin;
-                    if (briefs.sharedMesh.subMeshCount == 2) briefs.sharedMaterials = new[] { style.Briefs, style.BriefsTrim };
-                    else briefs.sharedMaterial = style.Briefs;
+                    cappedHair = integratedSwimwear ? body.sharedMesh.GetBlendShapeIndex("CappedHair") : -1;
+                    body.sharedMaterial = integratedSwimwear ? previewBody != null ? previewBody : style.Briefs : skin;
+                    if (!integratedSwimwear)
+                    {
+                        if (briefs.sharedMesh.subMeshCount == 2) briefs.sharedMaterials = new[] { style.Briefs, style.BriefsTrim };
+                        else briefs.sharedMaterial = style.Briefs;
+                    }
                     cap.sharedMaterials = capMaterials;
                     number.sharedMaterial = style.Number(goalkeeper);
                 }
@@ -92,9 +112,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         void SetVisible(bool visible)
         {
             if (body != null) body.enabled = visible;
-            if (briefs != null) briefs.enabled = visible;
+            if (briefs != null) briefs.enabled = visible && !integratedSwimwear;
             if (cap != null) cap.enabled = visible && capWorn;
             if (number != null) number.enabled = visible && capWorn;
+            if (cappedHair >= 0) body.SetBlendShapeWeight(cappedHair, visible && capWorn ? 100f : 0f);
             if (fallback == null) return;
             foreach (var renderer in fallback)
                 if (renderer != null) renderer.enabled = !visible;

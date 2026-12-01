@@ -20,6 +20,7 @@ namespace ToduStudios.WaterPolo.Editor
         private const string DeckPreview = "WaterPolo.DeckPreview";
         private const string PilotPreview = "WaterPolo.M33A.LiveSlot";
         private const string RefinedPilotPreview = "WaterPolo.M33A1.LiveSlot";
+        private const string IntegratedPilotPreview = "WaterPolo.M33A2.LiveSlot";
         private enum Scenario
         {
             Carry, Passing, Underwater, Drop, Skip, Defense, KeeperLeft, KeeperRight, KeeperHigh,
@@ -223,19 +224,43 @@ namespace ToduStudios.WaterPolo.Editor
         [MenuItem(BalancedAthleteRefinement.Menu + "Goalkeeper Elevation")]
         private static void RefinedKeeper() => Launch(Scenario.KeeperHigh, true, true);
 
-        private static void Launch(Scenario scenario, bool pilot = false, bool refined = false)
+        [MenuItem(PilotAnimationRefinementSetup.Menu + "Shooting and Ball Grip")]
+        private static void IntegratedGrip() => Launch(Scenario.Carry, pilot: true, integrated: true);
+        [MenuItem(PilotAnimationRefinementSetup.Menu + "Swimming Transitions")]
+        private static void IntegratedSwim() => Launch(Scenario.FreestyleSide, pilot: true, integrated: true);
+        [MenuItem(PilotAnimationRefinementSetup.Menu + "Live Pilot Gameplay")]
+        private static void IntegratedMatch() => Launch(Scenario.CoreMatch, pilot: true, integrated: true);
+        [MenuItem(PilotAnimationRefinementSetup.Menu + "Animation Performance Comparison")]
+        private static void OriginalSwimPerformance() => Launch(Scenario.FreestyleSide);
+        [MenuItem(PilotAnimationRefinementSetup.Menu + "Fake and Steal")]
+        private static void IntegratedFakeSteal() => Launch(Scenario.FakeStealPractice, pilot: true, integrated: true);
+        [MenuItem(PilotAnimationRefinementSetup.Menu + "Goalkeeper Elevation")]
+        private static void IntegratedKeeper() => Launch(Scenario.KeeperHigh, pilot: true, integrated: true);
+        [MenuItem(PilotAnimationRefinementSetup.Menu + "Center Backhand")]
+        private static void IntegratedCenter() => Launch(Scenario.CenterBackhand, pilot: true, integrated: true);
+        [MenuItem(PilotAnimationRefinementSetup.Menu + "Exclusion Departure")]
+        private static void IntegratedExclusion() => Launch(Scenario.CenterExclusion, pilot: true, integrated: true);
+        [MenuItem(PilotAnimationRefinementSetup.Menu + "Ceremony and Pool Entry")]
+        private static void IntegratedCeremony() => Launch(Scenario.Match, pilot: true, integrated: true);
+
+        private static AthleteAppearance PreviewAppearance(bool refined, bool integrated) =>
+            integrated ? PilotAnimationRefinementSetup.Load() :
+            refined ? BalancedAthleteRefinement.Load() : NextGenerationAthleteSetup.LoadPilot();
+
+        private static void Launch(Scenario scenario, bool pilot = false, bool refined = false, bool integrated = false)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
             {
                 Debug.LogWarning("Stop Play Mode before starting a Water Polo Test Lab preview.");
                 return;
             }
-            if (pilot && (refined ? BalancedAthleteRefinement.Load() : NextGenerationAthleteSetup.LoadPilot()) == null)
+            if (pilot && PreviewAppearance(refined, integrated) == null)
                 throw new InvalidOperationException("Build the next-generation pilot assets first.");
             OlympicArenaSetup.Open();
             SessionState.SetInt(Pending, (int)scenario);
             SessionState.SetBool(PilotPreview, pilot);
             SessionState.SetBool(RefinedPilotPreview, refined);
+            SessionState.SetBool(IntegratedPilotPreview, integrated);
             EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(OlympicArenaSetup.ScenePath);
             EditorApplication.isPlaying = true;
         }
@@ -256,6 +281,7 @@ namespace ToduStudios.WaterPolo.Editor
             SessionState.EraseInt(Pending);
             SessionState.EraseBool(PilotPreview);
             SessionState.EraseBool(RefinedPilotPreview);
+            SessionState.EraseBool(IntegratedPilotPreview);
             ClearPrematchFixture();
             Active30KFixture = null;
             Active30K2Fixture = null;
@@ -305,7 +331,7 @@ namespace ToduStudios.WaterPolo.Editor
                     _ => roster.FieldPlayers.First(player => player.Team == selection.HumanTeam)
                 };
                 NextGenerationAthleteSetup.Apply(athlete.GetComponentInChildren<RiggedSwimmerVisual>(),
-                    refined ? BalancedAthleteRefinement.Load() : NextGenerationAthleteSetup.LoadPilot());
+                    PreviewAppearance(refined, SessionState.GetBool(IntegratedPilotPreview, false)));
             }
             EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView")).Focus();
             if (scenario == Scenario.Match) return;
