@@ -1,0 +1,260 @@
+{
+  "suits": {
+    "Compact": {
+      "nominalWaistM": 1.049,
+      "registeredSeamVertices": 238
+    },
+    "Standard": {
+      "nominalWaistM": 1.067,
+      "registeredSeamVertices": 253
+    },
+    "Higher": {
+      "nominalWaistM": 1.085,
+      "registeredSeamVertices": 257
+    }
+  },
+  "repairedTexels": 139255,
+  "aPoseRoundTripMaxM": 4.0846325963603795e-07,
+  "correctives": [
+    {
+      "name": "Shoulder_L_Lowered",
+      "vertices": 660,
+      "maxBindOffsetM": 0.013359004985713524
+    },
+    {
+      "name": "Shoulder_L_Forward",
+      "vertices": 660,
+      "maxBindOffsetM": 0.03024227626305169
+    },
+    {
+      "name": "Shoulder_L_Elevated",
+      "vertices": 660,
+      "maxBindOffsetM": 0.0330943526128546
+    },
+    {
+      "name": "Shoulder_L_Loaded",
+      "vertices": 660,
+      "maxBindOffsetM": 0.02967008644961843
+    },
+    {
+      "name": "Shoulder_R_Lowered",
+      "vertices": 598,
+      "maxBindOffsetM": 0.01000425369463195
+    },
+    {
+      "name": "Shoulder_R_Forward",
+      "vertices": 598,
+      "maxBindOffsetM": 0.030060252730333536
+    },
+    {
+      "name": "Shoulder_R_Elevated",
+      "vertices": 598,
+      "maxBindOffsetM": 0.033092982042756014
+    },
+    {
+      "name": "Shoulder_R_Loaded",
+      "vertices": 598,
+      "maxBindOffsetM": 0.03700000395230311
+    }
+  ],
+  "maxWaistRelaxationM": 0.0038000584245925706,
+  "loadedWristRelief": {
+    "vertices": 27,
+    "maxBindOffsetM": 0.015090730814079691,
+    "ballRadiusM": 0.14
+  },
+  "parts": {
+    "AthleteBodyCompact": {
+      "triangles": 12630,
+      "vertices": 6437,
+      "influenceCounts": {
+        "1": 2430,
+        "2": 2973,
+        "3": 225,
+        "4": 809
+      },
+      "weightedBoneCount": 52,
+      "weightErrorMax": 3.818422555923462e-08,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.9647482633590698,
+          -0.17214320600032806,
+          -0.0027775741182267666
+        ],
+        [
+          0.9667986035346985,
+          0.17046870291233063,
+          1.899999976158142
+        ]
+      ]
+    },
+    "CompetitionBriefsCompact": {
+      "triangles": 890,
+      "vertices": 563,
+      "influenceCounts": {
+        "2": 401,
+        "1": 67,
+        "3": 95
+      },
+      "weightedBoneCount": 4,
+      "weightErrorMax": 3.162131179124117e-08,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.18704929947853088,
+          -0.10794679820537567,
+          0.8816952109336853
+        ],
+        [
+          0.18637409806251526,
+          0.15489983558654785,
+          1.0637894868850708
+        ]
+      ]
+    },
+    "AthleteBody": {
+      "triangles": 12505,
+      "vertices": 6382,
+      "influenceCounts": {
+        "1": 2423,
+        "2": 2948,
+        "3": 202,
+        "4": 809
+      },
+      "weightedBoneCount": 52,
+      "weightErrorMax": 3.818422555923462e-08,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.9647482633590698,
+          -0.17214320600032806,
+          -0.0027775741182267666
+        ],
+        [
+          0.9667986035346985,
+          0.17046870291233063,
+          1.899999976158142
+        ]
+      ]
+    },
+    "CompetitionBriefs": {
+      "triangles": 1045,
+      "vertices": 648,
+      "influenceCounts": {
+        "2": 504,
+        "1": 67,
+        "3": 77
+      },
+      "weightedBoneCount": 4,
+      "weightErrorMax": 3.3120159059762955e-08,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.190038800239563,
+          -0.10794620215892792,
+          0.8746387958526611
+        ],
+        [
+          0.18963634967803955,
+          0.15482603013515472,
+          1.0815680027008057
+        ]
+      ]
+    },
+    "AthleteBodyHigher": {
+      "triangles": 12311,
+      "vertices": 6287,
+      "influenceCounts": {
+        "1": 2422,
+        "2": 2868,
+        "3": 188,
+        "4": 809
+      },
+      "weightedBoneCount": 52,
+      "weightErrorMax": 3.818422555923462e-08,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.9647482633590698,
+          -0.17214320600032806,
+          -0.0027775741182267666
+        ],
+        [
+          0.9667986035346985,
+          0.17046870291233063,
+          1.899999976158142
+        ]
+      ]
+    },
+    "CompetitionBriefsHigher": {
+      "triangles": 1247,
+      "vertices": 751,
+      "influenceCounts": {
+        "2": 623,
+        "1": 66,
+        "3": 62
+      },
+      "weightedBoneCount": 4,
+      "weightErrorMax": 3.166496753692627e-08,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.1918012946844101,
+          -0.10794620215892792,
+          0.8703243136405945
+        ],
+        [
+          0.19177629053592682,
+          0.15481750667095184,
+          1.0992690324783325
+        ]
+      ]
+    },
+    "WaterPoloCap": {
+      "triangles": 2262,
+      "vertices": 1151,
+      "influenceCounts": {
+        "1": 1151
+      },
+      "weightedBoneCount": 1,
+      "weightErrorMax": 0.0,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.12594470381736755,
+          -0.12467289716005325,
+          1.6410130262374878
+        ],
+        [
+          0.12596820294857025,
+          0.1322931945323944,
+          1.9125449657440186
+        ]
+      ]
+    },
+    "CapNumber": {
+      "triangles": 192,
+      "vertices": 126,
+      "influenceCounts": {
+        "1": 126
+      },
+      "weightedBoneCount": 1,
+      "weightErrorMax": 0.0,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.10814540088176727,
+          -0.0615340992808342,
+          1.8093401193618774
+        ],
+        [
+          0.10879530012607574,
+          0.037250299006700516,
+          1.8596299886703491
+        ]
+      ]
+    }
+  },
+  "rigBones": 66
+}

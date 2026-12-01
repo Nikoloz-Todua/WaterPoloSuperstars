@@ -1,0 +1,2 @@
+Matched 6735 face/hair UV corners against the original 2K base-color texture. Max sampled channel difference 0.0000000.
+Compared decoded RGB; 136991 texels differ by more than one 8-bit level.

@@ -1,0 +1,37 @@
+# Reusable athlete production pipeline
+
+## Inputs and build
+
+Treat each original Meshy FBX and its same-stem PBR companions as read-only. Place candidate files together beneath their stable source directory in `SourceAssets/Athletes`. `InspectAthleteSources.py` recursively enumerates each candidate, resolves companions and fingerprints them. This catches identical exports with different folder IDs as well as one-off scale errors. It measures the original export before placing a temporary, normalized display copy in the gallery.
+
+```powershell
+$blenderExe = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
+& $blenderExe -b --python-exit-code 1 --python Tools/Art/InspectAthleteSources.py
+& $blenderExe -b --python-exit-code 1 --python Tools/Art/PrepareNextGenerationAthlete.py -- --render
+```
+
+The second command uses `Tools/Art/Athlete002Fit.json`. Its landmarks describe the right and left chains by mirroring local X in metres after normalization. Measure ground, facing, shoulder, elbow, wrist, finger axis, hip, knee, ankle, toe and suit bounds from the actual candidate. Fit template assumptions are calibrated to 002. Other bodies can start with `--fit path/to/fit.json` and need their own landmark, arm separation, UV and headgear review. Run the authoring commands outside Unity Play Mode. They overwrite generated working outputs for the selected ID, so save reviewed Blender edits to a separate artist copy before regenerating. Original exports and existing Blender libraries remain separate.
+
+The authoring tool samples the same production 66-bone rig seed as the existing Atlas pipeline, converts the pilot from its A-pose into the production T-pose, fits hands to the finger branches, fits the legs to the established knee and foot frames, and assigns up to four normalized influences. Upper-body correction combines segment fitting with an inverse weighted pose transform and localized axilla relaxation. The fit preserves the original UV surface, the face and cap-off hairstyle. The working .blend stores an editable rig, body, two-region briefs, cap, number carrier and hidden original mesh. The report records dimensions, vertex and triangle counts, degenerate faces, weight normalization and data-map ranges.
+
+In Unity, use **Tools > Water Polo > Test Lab > Next-Generation Athletes > Build Pilot Assets** in saved Edit Mode. This imports the interchange FBX with exposed hierarchy and no animation payload, prepares the pilot URP materials and texture overrides, checks resolved paths and rest matrices against the existing equipped preview rig, and writes `Balanced Pilot.prefab`. The first run creates the test scene. Following runs reuse its saved layout and the created material assets. The avatar comes from the same production Animator as the original. No build list change is needed for the Editor-only Test Lab.
+
+## Rig fit decision
+
+002 was normalized to 1.90 m and fitted into the existing length class. Keeping exact bind frames lets the pilot use the original Humanoid Avatar, masks, manual finger joints, crawl overlays, foot placement and physical palm contacts. The raw 002 mesh would fail alignment if attached directly. The 22-channel Humanoid map and the complete named hierarchy serve different needs. The manual finger and palm paths remain on actual transforms. The skeleton has 66 bones, while the pilot body assigns nonzero weights to 50 transform groups.
+
+For a noticeably shorter or taller body, maintain compatible names and hierarchy while fitting joint lengths in that body's working rig. Generate and validate its own Humanoid Avatar with the same mappings. The current renderer transplant explicitly rejects different rest matrices in Edit Mode. A body-specific rig therefore needs a new prefab that owns its compatible Avatar, plus independent procedural basis, waterline, rooted contact, keeper reach, collision and replay validation. The new Unity binding tool is reusable for exact-bind models. A body-specific Avatar generator and automatic fitting for every size class remain future work.
+
+## Identity and ownership boundary
+
+`AthleteAppearance` is a local asset with a stable **source body ID**, physical height, equipped body asset, shared skin and kit assets, and optional portrait. For this pilot, face and buzz cut are baked into the source body's geometry and UVs. Future appearance variants can reference a separate face/head and hair piece or alternate scalp without changing the identity of a game athlete. The fit recipe governs equipment separately from the kit materials. The compatible Avatar is supplied by the target prefab's production Animator. The existing `HubCatalog.AthleteDefinition` already carries collection identity, portrait and gameplay ratings. A future card edition and owned instance can reference stable identity and appearance IDs while sharing one render asset. No catalog, save, rating, ownership, card or backend change was needed for this pilot.
+
+## Repeatable review gate
+
+1. Run the source inventory. Resolve orientation, multi-mesh inputs, duplicate files, texture correspondence, desired height and landmark differences before authoring.
+2. Check the generated Blender head, shoulder, hand, leg, garment and cap from front, rear and side. Review hands and closed fabric borders closely, including a cap-off render.
+3. Build the Unity prefab. Bone path or bind discrepancies must be resolved upstream. Match skin data-map import to the intended URP color space.
+4. Run the old/new comparison, swimming, grip, fake/steal, keeper and short-match Test Lab scenarios. Inspect actual moving frames and run the production deck, bench, entry and exit poses with those structures before approving an appearance.
+5. Certify each stage of the rollout separately. Preserve the original player rig and source art and record Windows samples independently of Android profiling.
+
+[Per-athlete fit notes and duplicate export finding](ATHLETE_SOURCE_INVENTORY.md) · [Equipment pipeline](CUSTOMIZABLE_SWIMWEAR_AND_CAP_PIPELINE.md) · [Animation coverage](NEXT_GENERATION_ATHLETE_ANIMATION_COMPATIBILITY.md)

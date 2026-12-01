@@ -67,6 +67,12 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         private static readonly ArmPose CompactLoad = new ArmPose(
             new Vector3(.34f, .24f, -.20f), new Vector3(.45f, .12f, -.16f),
             new Vector3(.07f, 1f, .37f), new Vector3(.16f, .49f, -.69f));
+        private static readonly ArmPose RearSupportLoad = new ArmPose(
+            new Vector3(.34f, .32f, -.16f), new Vector3(.50f, .10f, -.16f),
+            new Vector3(-.09f, 1f, -.13f), new Vector3(.20f, .12f, .94f));
+        private static readonly ArmPose RearSupportCompact = new ArmPose(
+            new Vector3(.31f, .26f, -.07f), new Vector3(.46f, .10f, -.10f),
+            new Vector3(-.05f, 1f, -.17f), new Vector3(.17f, .16f, .96f));
         private static readonly ArmPose Overarm = new ArmPose(
             new Vector3(.14f, .49f, .44f), new Vector3(.25f, .28f, .03f),
             new Vector3(0f, .89f, .38f), new Vector3(.04f, .33f, 1f));
@@ -174,7 +180,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         public void Apply(float radius, float surfaceHeight, Vector3 facing, Vector3 aim, float loadWeight, float gather,
             Vector3 gatherPoint, ThrowMotion motion, float phase, float follow, float readyCarry = 0f,
-            Vector3 gatherArrival = default, float lateralLean = 0f, PumpPose pump = default)
+            Vector3 gatherArrival = default, float lateralLean = 0f, PumpPose pump = default, bool supportFromBehind = false)
         {
             Quaternion facingFrame = Quaternion.LookRotation(facing, Up);
             float yaw = Mathf.Clamp(Vector3.SignedAngle(facing, aim, Up), -45f, 45f);
@@ -184,7 +190,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (backhand) yaw = 0f;
             bool compact = motion is ThrowMotion.QuickShot or ThrowMotion.CompactPass or ThrowMotion.CenterStepOut or ThrowMotion.CenterBackhand;
             bool pass = motion == ThrowMotion.CompactPass || motion == ThrowMotion.LongPass;
-            ArmPose load = compact ? CompactLoad : Load;
+            bool rearSupport = supportFromBehind && pump.Load <= .01f && motion is
+                ThrowMotion.None or ThrowMotion.QuickShot or ThrowMotion.Shot or ThrowMotion.CompactPass or ThrowMotion.LongPass;
+            ArmPose load = rearSupport ? (compact ? RearSupportCompact : RearSupportLoad) : (compact ? CompactLoad : Load);
             ArmPose release = pass ? PushPass : Overarm;
             if (backhand)
             {
@@ -199,7 +207,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 release = ArmPose.Blend(release, new ArmPose(new Vector3(.16f, .54f, .30f),
                     Overarm.Pole, Overarm.Fingers, Overarm.Palm), .7f);
 
-            ArmPose pose = ArmPose.Blend(ArmPose.Blend(Low, ReadyCarry, readyCarry), Load, loadWeight);
+            ArmPose pose = ArmPose.Blend(ArmPose.Blend(Low, ReadyCarry, readyCarry),
+                rearSupport ? RearSupportLoad : Load, loadWeight);
             float departure = Mathf.Lerp(readyCarry, 1f, loadWeight);
             float shoulderTurn = -16f * loadWeight;
             float shoulderRoll = 0f;

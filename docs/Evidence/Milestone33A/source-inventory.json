@@ -1,0 +1,1180 @@
+{
+  "blender": "5.2.3 LTS",
+  "athletes": [
+    {
+      "id": "WPS_Athlete_001",
+      "files": [
+        "WPS_Athlete_001/Blender/WPS_Athlete_001.blend",
+        "WPS_Athlete_001/Original/Meshy_AI_Atlas_Form_20261124_texture.fbx",
+        "WPS_Athlete_001/Original/Meshy_AI_Atlas_Form_20261124_texture.png",
+        "WPS_Athlete_001/Original/Meshy_AI_Atlas_Form_20261124_texture_metallic.png",
+        "WPS_Athlete_001/Original/Meshy_AI_Atlas_Form_20261124_texture_normal.png",
+        "WPS_Athlete_001/Original/Meshy_AI_Atlas_Form_20261124_texture_roughness.png"
+      ],
+      "fbx": "SourceAssets/Athletes/WPS_Athlete_001/Original/Meshy_AI_Atlas_Form_20261124_texture.fbx",
+      "fbxSha256": "a26f6b992350256338478ce762b8f8bcc0a8e05e4cfc309e5df4fc872adb3b64",
+      "objectTypes": {
+        "MESH": 1
+      },
+      "textures": {
+        "baseColor": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_001/Original/Meshy_AI_Atlas_Form_20261124_texture.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "6cdd088f8042c483cbf38d1f721ba1023cbe92b49e667febe5e4aa9e47faccdb"
+        },
+        "normal": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_001/Original/Meshy_AI_Atlas_Form_20261124_texture_normal.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "3f44da0d465f0d0c911c2eccad87616902719b7d279e702989bf3055d54a1ebc"
+        },
+        "metallic": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_001/Original/Meshy_AI_Atlas_Form_20261124_texture_metallic.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "42e2a7b17567c46070f8290851589b9fc021b57fa867aa3b744ce76a40eb7499"
+        },
+        "roughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_001/Original/Meshy_AI_Atlas_Form_20261124_texture_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "0e12eae6ffcb53a24999e8fc9516fabc97fcf9d2dd80dd39a6aefdf0593619e7"
+        }
+      },
+      "meshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 10452,
+          "vertices": 5228,
+          "weldedVertices": 5228,
+          "heightM": 1.9000000922151359,
+          "bounds": [
+            [
+              -0.5740519165992737,
+              -0.16055695712566376,
+              3.1522957577578836e-09
+            ],
+            [
+              0.5747923851013184,
+              0.1646299660205841,
+              1.9000000953674316
+            ]
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotationDegrees": [
+            -2.5044780654876655e-06,
+            0.0,
+            0.0
+          ],
+          "materials": [
+            "Material.001"
+          ],
+          "components": 1,
+          "largestComponentTriangles": [
+            [
+              3093,
+              10452
+            ]
+          ],
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "degenerateFaces": 0,
+          "uvLayers": 1,
+          "uvOutside01": 0,
+          "mirrorDistanceMedianPctHeight": 0.30911513819549813,
+          "mirrorDistanceP95PctHeight": 0.8355479674060929
+        }
+      ]
+    },
+    {
+      "id": "WPS_Athlete_002",
+      "files": [
+        "WPS_Athlete_002/Meshy_AI_Athletic_Male_Figure_Study_20261130_texture.fbx",
+        "WPS_Athlete_002/Meshy_AI_Athletic_Male_Figure_Study_20261130_texture.png",
+        "WPS_Athlete_002/Meshy_AI_Athletic_Male_Figure_Study_20261130_texture_metallic.png",
+        "WPS_Athlete_002/Meshy_AI_Athletic_Male_Figure_Study_20261130_texture_normal.png",
+        "WPS_Athlete_002/Meshy_AI_Athletic_Male_Figure_Study_20261130_texture_roughness.png"
+      ],
+      "fbx": "SourceAssets/Athletes/WPS_Athlete_002/Meshy_AI_Athletic_Male_Figure_Study_20261130_texture.fbx",
+      "fbxSha256": "f82fe9481b3f2443d3968dd674f85e31cdb43f31c3bf70df96af03ba41f20e1b",
+      "objectTypes": {
+        "MESH": 1
+      },
+      "textures": {
+        "baseColor": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_002/Meshy_AI_Athletic_Male_Figure_Study_20261130_texture.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "4fa7b8cf98987ce98c657cbdf844c6e4d8df60dd911d5c25fccc7974705ffd06"
+        },
+        "normal": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_002/Meshy_AI_Athletic_Male_Figure_Study_20261130_texture_normal.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "0a3d00e1620182222c6615d58185cf61ea39b94a4cb013613b0c402395797538"
+        },
+        "metallic": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_002/Meshy_AI_Athletic_Male_Figure_Study_20261130_texture_metallic.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "5006e8a9fb9fa771f77d6291b31bf10c6c296edb0109a9462240422de5bd8472"
+        },
+        "roughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_002/Meshy_AI_Athletic_Male_Figure_Study_20261130_texture_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "50a91fc5d2b12f60bf251e02e87bab9ed93d7d54ba1897c0403289a85ec29064"
+        }
+      },
+      "meshes": [
+        {
+          "name": "Mesh_0.001",
+          "triangles": 13044,
+          "vertices": 6524,
+          "weldedVertices": 6524,
+          "heightM": 19.90000053192489,
+          "bounds": [
+            [
+              -5.855151176452637,
+              -1.7924317121505737,
+              -9.133946150541306e-07
+            ],
+            [
+              5.854805946350098,
+              1.7854353189468384,
+              19.899999618530273
+            ]
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotationDegrees": [
+            -2.5044780654876655e-06,
+            0.0,
+            0.0
+          ],
+          "materials": [
+            "Material.002"
+          ],
+          "components": 1,
+          "largestComponentTriangles": [
+            [
+              271,
+              13044
+            ]
+          ],
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "degenerateFaces": 0,
+          "uvLayers": 1,
+          "uvOutside01": 0,
+          "mirrorDistanceMedianPctHeight": 0.2672203263004442,
+          "mirrorDistanceP95PctHeight": 0.7827290728306487
+        }
+      ]
+    },
+    {
+      "id": "WPS_Athlete_003",
+      "files": [
+        "WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri.fbx",
+        "WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri.png",
+        "WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_metallic.png",
+        "WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_metallic_roughness.png",
+        "WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_normal.png",
+        "WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_roughness.png"
+      ],
+      "fbx": "SourceAssets/Athletes/WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri.fbx",
+      "fbxSha256": "4c0c412b03c123dc52e7308a824c09d9db572000f7a30208876ff171576f4433",
+      "objectTypes": {
+        "MESH": 1
+      },
+      "textures": {
+        "baseColor": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "efbed7303a469f90caecc38df88a3b57f91b4c4efadf53ea63731404b8ec8b86"
+        },
+        "normal": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_normal.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "aca6abc8b2bfa1e1599513b872a40a246d5769aadce7a74632835adbdb222043"
+        },
+        "metallic": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_metallic.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "fe18894ff8e0c35931464dead9c2ebd32927ef4a39318bd0340d6256d3113423"
+        },
+        "roughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "ebc693224645ba247e4928e8457208119d48a15571b68927afc81e627ba1ce04"
+        },
+        "packedMetallicRoughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_003/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Male_Figure_20261130_texture_remesh_tri_metallic_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "7c653044cb30547576ce01e3c799c8b17295a8c83f83fac8923ba34bb1ecdd76"
+        }
+      },
+      "meshes": [
+        {
+          "name": "output_unwrapped",
+          "triangles": 10430,
+          "vertices": 5210,
+          "weldedVertices": 5210,
+          "heightM": 1.7999999559574904,
+          "bounds": [
+            [
+              -0.4801535904407501,
+              -0.1680775135755539,
+              -3.6412062254242983e-09
+            ],
+            [
+              0.47972917556762695,
+              0.16600364446640015,
+              1.7999999523162842
+            ]
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotationDegrees": [
+            -2.5044780654876655e-06,
+            0.0,
+            0.0
+          ],
+          "materials": [
+            "Material.003"
+          ],
+          "components": 1,
+          "largestComponentTriangles": [
+            [
+              82,
+              10430
+            ]
+          ],
+          "boundaryEdges": 4,
+          "nonManifoldEdges": 2,
+          "degenerateFaces": 0,
+          "uvLayers": 1,
+          "uvOutside01": 0,
+          "mirrorDistanceMedianPctHeight": 0.2957120506632592,
+          "mirrorDistanceP95PctHeight": 0.8604675741927059
+        }
+      ]
+    },
+    {
+      "id": "WPS_Athlete_004",
+      "files": [
+        "WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri.fbx",
+        "WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri.png",
+        "WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_metallic.png",
+        "WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_metallic_roughness.png",
+        "WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_normal.png",
+        "WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_roughness.png"
+      ],
+      "fbx": "SourceAssets/Athletes/WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri.fbx",
+      "fbxSha256": "b03bbefe9f55c1208d1cdc31f9d0d92dab51346fed459fb1e9574e0ec50074c4",
+      "objectTypes": {
+        "MESH": 1
+      },
+      "textures": {
+        "baseColor": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "54863539ef9c42084bd443c3a95759e7995819907bc1ec0d8ee8725f9f7d8f8d"
+        },
+        "normal": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_normal.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "460fe1b0dcb3b3abf2523d23ed79f28ea28aca258c5570f804789da29f3ca651"
+        },
+        "metallic": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_metallic.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "d4b02f36c81aaa575050f65a7f36107a0ca76969dcabbb518fca9909ff10e23f"
+        },
+        "roughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "1c4808d149169e4331d5d189b7a7058ba446555747f9699ae781bdb7f38e74a1"
+        },
+        "packedMetallicRoughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_004/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_metallic_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "4d52449105f3eadc99ab29a274e15ed70fd86f16e6c3494f7c3cdf071075068d"
+        }
+      },
+      "meshes": [
+        {
+          "name": "output_unwrapped.001",
+          "triangles": 10454,
+          "vertices": 5229,
+          "weldedVertices": 5229,
+          "heightM": 1.8500000814683908,
+          "bounds": [
+            [
+              -0.6073386669158936,
+              -0.16069813072681427,
+              -5.762653287888497e-08
+            ],
+            [
+              0.6065673828125,
+              0.16719600558280945,
+              1.850000023841858
+            ]
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotationDegrees": [
+            -2.5044780654876655e-06,
+            0.0,
+            0.0
+          ],
+          "materials": [
+            "Material.004"
+          ],
+          "components": 1,
+          "largestComponentTriangles": [
+            [
+              105,
+              10454
+            ]
+          ],
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "degenerateFaces": 0,
+          "uvLayers": 1,
+          "uvOutside01": 0,
+          "mirrorDistanceMedianPctHeight": 0.32379615230113357,
+          "mirrorDistanceP95PctHeight": 0.8923538844430543
+        }
+      ]
+    },
+    {
+      "id": "WPS_Athlete_005",
+      "files": [
+        "WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri.fbx",
+        "WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri.png",
+        "WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_metallic.png",
+        "WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_metallic_roughness.png",
+        "WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_normal.png",
+        "WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_roughness.png"
+      ],
+      "fbx": "SourceAssets/Athletes/WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri.fbx",
+      "fbxSha256": "dad1c2b328a8a8848eac070944384707ff631284ce149e36c1edb6231210c6dc",
+      "objectTypes": {
+        "MESH": 1
+      },
+      "textures": {
+        "baseColor": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "dff19fdce516f7cc29a56dd935be80ee89377cf1009faff35bf6313c6dde7b71"
+        },
+        "normal": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_normal.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "3b0bca4f994cf7f4fdbb1c9b14e5479a30f8c2ccca38c1972d2ad8042e9ab119"
+        },
+        "metallic": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_metallic.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "2f3219caa34cb096d26ef5aae5881a571a80f62f79f7771a9c1422b07d77d947"
+        },
+        "roughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "33411f2f8fa340d982c83608534dd064da460a9e0cea8cb3218ca3d3f125783b"
+        },
+        "packedMetallicRoughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_005/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Athletic_Figure_Study_20261130_texture_remesh_tri_metallic_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "3e7f09533ac09bba8eb44a4638203893db139cf03cb2d02e0cb6327a366a86ff"
+        }
+      },
+      "meshes": [
+        {
+          "name": "output_unwrapped.002",
+          "triangles": 10458,
+          "vertices": 5224,
+          "weldedVertices": 5224,
+          "heightM": 2.0000000033560674,
+          "bounds": [
+            [
+              -0.5280858874320984,
+              -0.17554786801338196,
+              -3.3560674239652144e-09
+            ],
+            [
+              0.5271610617637634,
+              0.17827005684375763,
+              2.0
+            ]
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotationDegrees": [
+            -2.5044780654876655e-06,
+            0.0,
+            0.0
+          ],
+          "materials": [
+            "Material.005"
+          ],
+          "components": 1,
+          "largestComponentTriangles": [
+            [
+              106,
+              10458
+            ]
+          ],
+          "boundaryEdges": 7,
+          "nonManifoldEdges": 6,
+          "degenerateFaces": 0,
+          "uvLayers": 1,
+          "uvOutside01": 0,
+          "mirrorDistanceMedianPctHeight": 0.6504932873211405,
+          "mirrorDistanceP95PctHeight": 1.3815188757244627
+        }
+      ]
+    },
+    {
+      "id": "WPS_Athlete_006",
+      "files": [
+        "WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri.fbx",
+        "WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri.png",
+        "WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_metallic.png",
+        "WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_metallic_roughness.png",
+        "WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_normal.png",
+        "WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_roughness.png"
+      ],
+      "fbx": "SourceAssets/Athletes/WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri.fbx",
+      "fbxSha256": "9c469ad669121e8e48396b66d62760747e0a1aa003d18bb458ed14aa5cc2216a",
+      "objectTypes": {
+        "MESH": 1
+      },
+      "textures": {
+        "baseColor": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "1a8bc6e302852daa29cb5bc727dfa3b5d7b51c8215c1b1fa7f3b96e9b2dcd06a"
+        },
+        "normal": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_normal.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "b2987657aec26fd30d7fa33a59f906c9a97932c31160e7ccbf56e6f821e20dd2"
+        },
+        "metallic": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_metallic.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "e27a15797d93d900aabe5a6cb285bd7f2f7baf366946956a521733cf8fabcba8"
+        },
+        "roughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "0b6c78ec8450b86af6f24a432c850734368bd1acb952d726f2ba0c9ecc568301"
+        },
+        "packedMetallicRoughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_006/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_fbx/Meshy_AI_Strength_in_Stillness_20261130_texture_remesh_tri_metallic_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "cc2719e97e0e870567b794c9642bb53ff042a2873e3a93463d9871a38cfe0740"
+        }
+      },
+      "meshes": [
+        {
+          "name": "output_unwrapped.003",
+          "triangles": 10441,
+          "vertices": 5218,
+          "weldedVertices": 5218,
+          "heightM": 1.9500001036831023,
+          "bounds": [
+            [
+              -0.5894323587417603,
+              -0.18565990030765533,
+              -5.5999386461280665e-08
+            ],
+            [
+              0.5885673761367798,
+              0.18364252150058746,
+              1.9500000476837158
+            ]
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotationDegrees": [
+            -2.5044780654876655e-06,
+            0.0,
+            0.0
+          ],
+          "materials": [
+            "Material.006"
+          ],
+          "components": 1,
+          "largestComponentTriangles": [
+            [
+              409,
+              10441
+            ]
+          ],
+          "boundaryEdges": 6,
+          "nonManifoldEdges": 4,
+          "degenerateFaces": 0,
+          "uvLayers": 1,
+          "uvOutside01": 0,
+          "mirrorDistanceMedianPctHeight": 0.3140879484671714,
+          "mirrorDistanceP95PctHeight": 0.8984538129393013
+        }
+      ]
+    },
+    {
+      "id": "WPS_Athlete_007",
+      "files": [
+        "WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri.fbx",
+        "WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri.png",
+        "WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri_metallic.png",
+        "WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri_metallic_roughness.png",
+        "WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri_normal.png",
+        "WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri_roughness.png"
+      ],
+      "fbx": "SourceAssets/Athletes/WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri.fbx",
+      "fbxSha256": "ff38fea57f0e2c967c57a60640373794e6aa77655deb09d55e5dda946045183b",
+      "objectTypes": {
+        "MESH": 1
+      },
+      "textures": {
+        "baseColor": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "86574ea0d596fe1eec10e2269412f273dc101c0e367cad9f2d1c3763264c082d"
+        },
+        "normal": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri_normal.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "e62e8c45a056809f2c735072e74747e43f182b4033ed985ea8fb176e8d5a96d9"
+        },
+        "metallic": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri_metallic.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "991845cda213419b3bb996c9c530fce709e9fdac7e12305e736002da5808da8b"
+        },
+        "roughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "8a425f54b39e36ad65452be1f56ac1e8bc016c6219a4ea4287dc7809dda96180"
+        },
+        "packedMetallicRoughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_007/Meshy_AI_Standing_Male_Figure_Study_20261130_texture_remesh_tri_metallic_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "ee5d96a1306ceac41e3cab20c156ebf0695369389fd525bc6ee0cbea772f3c52"
+        }
+      },
+      "meshes": [
+        {
+          "name": "output_unwrapped.004",
+          "triangles": 10458,
+          "vertices": 5233,
+          "weldedVertices": 5233,
+          "heightM": 1.7499999964799418,
+          "bounds": [
+            [
+              -0.5151717066764832,
+              -0.16460111737251282,
+              3.5200582448879913e-09
+            ],
+            [
+              0.5151145458221436,
+              0.16500452160835266,
+              1.75
+            ]
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotationDegrees": [
+            -2.5044780654876655e-06,
+            0.0,
+            0.0
+          ],
+          "materials": [
+            "Material.007"
+          ],
+          "components": 1,
+          "largestComponentTriangles": [
+            [
+              329,
+              10458
+            ]
+          ],
+          "boundaryEdges": 12,
+          "nonManifoldEdges": 7,
+          "degenerateFaces": 0,
+          "uvLayers": 1,
+          "uvOutside01": 0,
+          "mirrorDistanceMedianPctHeight": 0.3114164946212515,
+          "mirrorDistanceP95PctHeight": 0.9315300219404071
+        }
+      ]
+    },
+    {
+      "id": "WPS_Athlete_008",
+      "files": [
+        "WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri.fbx",
+        "WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri.png",
+        "WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_metallic.png",
+        "WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_metallic_roughness.png",
+        "WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_normal.png",
+        "WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_roughness.png"
+      ],
+      "fbx": "SourceAssets/Athletes/WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri.fbx",
+      "fbxSha256": "de4d793f347dd0ec1d45323581f1f489076db6ff52f2f5ba819a1343efef67a5",
+      "objectTypes": {
+        "MESH": 1
+      },
+      "textures": {
+        "baseColor": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "5dc0e381e2676a55e2dcbbdaff7856a1bb7a53237fbe743757f94d22bf940d34"
+        },
+        "normal": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_normal.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "9a966cc7d9ecbd94e0be83035920aa09cc470c6f1099f43fbfe79ba7cd39ad38"
+        },
+        "metallic": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_metallic.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "02601c94d275f2f39929c994c51fa4eaa2d90941627cd5d60fc7e9a68bfee32c"
+        },
+        "roughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "c6b52973ebcc198a934e4ec2f4357576fba807a149dccf4d9d68f25d132794fb"
+        },
+        "packedMetallicRoughness": {
+          "file": "SourceAssets/Athletes/WPS_Athlete_008/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_fbx/Meshy_AI_Neutral_Figure_Study_20261130_texture_remesh_tri_metallic_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "ab5664fadc4bd4723116d82aa20b9bc4faf33c13319958c58c98067083aa141b"
+        }
+      },
+      "meshes": [
+        {
+          "name": "output_unwrapped.005",
+          "triangles": 10424,
+          "vertices": 5207,
+          "weldedVertices": 5207,
+          "heightM": 1.750000003366276,
+          "bounds": [
+            [
+              -0.4741046726703644,
+              -0.1375725418329239,
+              -3.3662759246766427e-09
+            ],
+            [
+              0.4738909900188446,
+              0.13915954530239105,
+              1.75
+            ]
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotationDegrees": [
+            -2.5044780654876655e-06,
+            0.0,
+            0.0
+          ],
+          "materials": [
+            "Material.008"
+          ],
+          "components": 1,
+          "largestComponentTriangles": [
+            [
+              275,
+              10424
+            ]
+          ],
+          "boundaryEdges": 13,
+          "nonManifoldEdges": 10,
+          "degenerateFaces": 0,
+          "uvLayers": 1,
+          "uvOutside01": 0,
+          "mirrorDistanceMedianPctHeight": 0.28364828600135766,
+          "mirrorDistanceP95PctHeight": 0.8379725989332895
+        }
+      ]
+    },
+    {
+      "id": "WPS_Unique_Athlete_001",
+      "files": [
+        "WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri.fbx",
+        "WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri.png",
+        "WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_metallic.png",
+        "WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_metallic_roughness.png",
+        "WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_normal.png",
+        "WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_roughness.png"
+      ],
+      "fbx": "SourceAssets/Athletes/WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri.fbx",
+      "fbxSha256": "2d611f4aaaf616b4fadfb425772e5217cae33a2f6643ef1f94937d0a4a5517d6",
+      "objectTypes": {
+        "MESH": 1
+      },
+      "textures": {
+        "baseColor": {
+          "file": "SourceAssets/Athletes/WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "74f9788a7b5a5c9540606f75328d0f0b297f784bc5002c141b834943b317306e"
+        },
+        "normal": {
+          "file": "SourceAssets/Athletes/WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_normal.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "c29b52ca6fd247391dcacd9168ed74401709727ff3065b9c7b920535185e80cc"
+        },
+        "metallic": {
+          "file": "SourceAssets/Athletes/WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_metallic.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "c16ce8348b2c83456732704d32f7b1dd731fa17daf44c679ec8c0e7748118c89"
+        },
+        "roughness": {
+          "file": "SourceAssets/Athletes/WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "6882d219fa7462d5748ec4c6139e98c6533f4797af43d62bb60bc9a9f23ed910"
+        },
+        "packedMetallicRoughness": {
+          "file": "SourceAssets/Athletes/WPS_Unique_Athlete_001/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_metallic_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "d71aae2f1a56ae88f9cc9b18deb4f91ebd619fe0f07d0bb30c276cf8d1b85772"
+        }
+      },
+      "meshes": [
+        {
+          "name": "output_unwrapped.006",
+          "triangles": 15649,
+          "vertices": 7829,
+          "weldedVertices": 7829,
+          "heightM": 1.9000000317894141,
+          "bounds": [
+            [
+              -0.5236793756484985,
+              -0.15821979939937592,
+              -5.563127203345175e-08
+            ],
+            [
+              0.5230406522750854,
+              0.16022208333015442,
+              1.899999976158142
+            ]
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotationDegrees": [
+            -2.5044780654876655e-06,
+            0.0,
+            0.0
+          ],
+          "materials": [
+            "Material.009"
+          ],
+          "components": 1,
+          "largestComponentTriangles": [
+            [
+              112,
+              15649
+            ]
+          ],
+          "boundaryEdges": 10,
+          "nonManifoldEdges": 5,
+          "degenerateFaces": 0,
+          "uvLayers": 1,
+          "uvOutside01": 0,
+          "mirrorDistanceMedianPctHeight": 0.314716661083061,
+          "mirrorDistanceP95PctHeight": 0.8268101296622767
+        }
+      ]
+    },
+    {
+      "id": "WPS_Unique_Athlete_002",
+      "files": [
+        "WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri.fbx",
+        "WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri.png",
+        "WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_metallic.png",
+        "WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_metallic_roughness.png",
+        "WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_normal.png",
+        "WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_roughness.png"
+      ],
+      "fbx": "SourceAssets/Athletes/WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri.fbx",
+      "fbxSha256": "2d611f4aaaf616b4fadfb425772e5217cae33a2f6643ef1f94937d0a4a5517d6",
+      "objectTypes": {
+        "MESH": 1
+      },
+      "textures": {
+        "baseColor": {
+          "file": "SourceAssets/Athletes/WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "74f9788a7b5a5c9540606f75328d0f0b297f784bc5002c141b834943b317306e"
+        },
+        "normal": {
+          "file": "SourceAssets/Athletes/WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_normal.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "c29b52ca6fd247391dcacd9168ed74401709727ff3065b9c7b920535185e80cc"
+        },
+        "metallic": {
+          "file": "SourceAssets/Athletes/WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_metallic.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "c16ce8348b2c83456732704d32f7b1dd731fa17daf44c679ec8c0e7748118c89"
+        },
+        "roughness": {
+          "file": "SourceAssets/Athletes/WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "6882d219fa7462d5748ec4c6139e98c6533f4797af43d62bb60bc9a9f23ed910"
+        },
+        "packedMetallicRoughness": {
+          "file": "SourceAssets/Athletes/WPS_Unique_Athlete_002/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_fbx/Meshy_AI_Gray_Studio_Physique_20261130_texture_remesh_tri_metallic_roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "sha256": "d71aae2f1a56ae88f9cc9b18deb4f91ebd619fe0f07d0bb30c276cf8d1b85772"
+        }
+      },
+      "meshes": [
+        {
+          "name": "output_unwrapped.007",
+          "triangles": 15649,
+          "vertices": 7829,
+          "weldedVertices": 7829,
+          "heightM": 1.9000000317894141,
+          "bounds": [
+            [
+              -0.5236793756484985,
+              -0.15821979939937592,
+              -5.563127203345175e-08
+            ],
+            [
+              0.5230406522750854,
+              0.16022208333015442,
+              1.899999976158142
+            ]
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotationDegrees": [
+            -2.5044780654876655e-06,
+            0.0,
+            0.0
+          ],
+          "materials": [
+            "Material.010"
+          ],
+          "components": 1,
+          "largestComponentTriangles": [
+            [
+              112,
+              15649
+            ]
+          ],
+          "boundaryEdges": 10,
+          "nonManifoldEdges": 5,
+          "degenerateFaces": 0,
+          "uvLayers": 1,
+          "uvOutside01": 0,
+          "mirrorDistanceMedianPctHeight": 0.314716661083061,
+          "mirrorDistanceP95PctHeight": 0.8268101296622767
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "file": "SourceAssets/Athletes/References/WPS_Athlete_001.webp",
+      "size": [
+        682,
+        1024
+      ],
+      "sha256": "4c9551c2ae9f7f559083c56281504650e7b7af443802c16055ff1020f0082d7d"
+    },
+    {
+      "file": "SourceAssets/Athletes/References/WPS_Athlete_002.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "1879d10fd015f9c4adfee1b9b797fd5ed9c7279b0c4db59d973d942fe7d1902d"
+    },
+    {
+      "file": "SourceAssets/Athletes/References/WPS_Athlete_003.png",
+      "size": [
+        1024,
+        1535
+      ],
+      "sha256": "e3fc4356321a62f9b7740b9ee12414a846f6bdd08815411db70e0faf7c49dc5d"
+    },
+    {
+      "file": "SourceAssets/Athletes/References/WPS_Athlete_004.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "087d15211e4f8cd327ad6510961ae2854c6b469db70d9b178a132486c3ecbfb2"
+    },
+    {
+      "file": "SourceAssets/Athletes/References/WPS_Athlete_005.png",
+      "size": [
+        1024,
+        1535
+      ],
+      "sha256": "eaa5f6760cb151b07c51f2239f967f688ae1bcf9d92a605a2c06fa8fcb5adc16"
+    },
+    {
+      "file": "SourceAssets/Athletes/References/WPS_Athlete_006.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "58ff9bc22ac8e290a48f55b16507f12bd2a147b2e3879ba13f722466175df277"
+    },
+    {
+      "file": "SourceAssets/Athletes/References/WPS_Athlete_007.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "de1abe2be66d12997a5bc15545d6f9fbf41e8f35f9a4f8a71f718eb76e1453b0"
+    },
+    {
+      "file": "SourceAssets/Athletes/References/WPS_Athlete_008.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "1c9025d69966ec1a10d4dfe8642a0852ba1f6fffc136093788a27b6e294b90d5"
+    },
+    {
+      "file": "SourceAssets/Athletes/References/WPS_Unique_Athlete_001.png",
+      "size": [
+        724,
+        2172
+      ],
+      "sha256": "8ff61c745d1ff974dd322b007c087aa322d6704fb76146973aac5ba2e10583c0"
+    },
+    {
+      "file": "SourceAssets/Athletes/References/WPS_Unique_Athlete_002.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "1c03d4d1784d3ff6520dec8595e1720ae73adbb2d1c5111eba24d5ea09e86535"
+    }
+  ]
+}

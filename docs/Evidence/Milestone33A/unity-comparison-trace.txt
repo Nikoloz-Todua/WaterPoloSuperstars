@@ -1,0 +1,28 @@
+Original preview AthleteBody: 7970 vertices, 10536 triangles, 66 weighted bones, 1 materials
+Original preview CompetitionBriefs: 594 vertices, 820 triangles, 66 weighted bones, 1 materials
+Original preview WaterPoloCap: 3348 vertices, 2322 triangles, 66 weighted bones, 2 materials
+Original preview CapNumber: 126 vertices, 192 triangles, 66 weighted bones, 1 materials
+Pilot preview AthleteBody: 9127 vertices, 12100 triangles, 66 weighted bones, 1 materials
+Pilot preview CompetitionBriefs: 1213 vertices, 1946 triangles, 66 weighted bones, 2 materials
+Pilot preview WaterPoloCap: 3227 vertices, 2262 triangles, 66 weighted bones, 2 materials
+Pilot preview CapNumber: 126 vertices, 192 triangles, 66 weighted bones, 1 materials
+clip 00 WPSDeckStand length 2.500s sampled 1.351s frames 326 wristDelta 0.006m
+clip 01 WPSDeckWalk length 1.100s sampled 0.606s frames 133 wristDelta 0.205m
+clip 02 Bench_SitDown length 1.300s sampled 0.715s frames 125 wristDelta 0.282m
+clip 03 Bench_Seated_Relaxed length 3.000s sampled 1.623s frames 353 wristDelta 0.004m
+clip 04 Bench_StandUp length 1.000s sampled 0.548s frames 102 wristDelta 0.199m
+clip 05 Bench_Stand_Cheer length 1.500s sampled 0.811s frames 170 wristDelta 0.689m
+clip 06 WPS_Ceremony_Pennants length 1.800s sampled 0.985s frames 229 wristDelta 0.404m
+clip 07 WPS_Ceremony_HighFiveRight length 0.900s sampled 0.486s frames 92 wristDelta 0.700m
+clip 08 WPS_Ceremony_HighFiveLeft length 0.900s sampled 0.490s frames 112 wristDelta 0.023m
+clip 09 WPS_Aquatic_Entry length 2.700s sampled 1.471s frames 313 wristDelta 0.231m
+clip 10 WPS_Substitution_PoolExit length 2.400s sampled 1.310s frames 270 wristDelta 1.095m
+clip 11 WPS_Aquatic_VerticalThrust length 1.500s sampled 0.810s frames 182 wristDelta 0.145m
+clip 12 WaterPoloEggbeater length 1.233s sampled 0.674s frames 167 wristDelta 0.193m
+clip 13 WaterPoloBallTread length 1.233s sampled 0.669s frames 171 wristDelta 0.005m
+clip 14 WaterPoloFreestyle length 1.400s sampled 0.763s frames 148 wristDelta 0.858m
+clip 15 WaterPoloSprint length 1.083s sampled 0.596s frames 121 wristDelta 0.798m
+clip 16 Pass length 0.467s sampled 0.252s frames 48 wristDelta 0.050m
+clip 17 Shoot length 0.533s sampled 0.300s frames 65 wristDelta 0.051m
+clip 18 Block length 1.400s sampled 0.757s frames 173 wristDelta 0.030m
+clip 19 Save length 0.533s sampled 0.291s frames 71 wristDelta 0.051m

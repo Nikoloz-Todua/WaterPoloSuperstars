@@ -1,0 +1,114 @@
+{
+  "athlete": "WPS_Athlete_002",
+  "rigBones": 66,
+  "parts": {
+    "AthleteBody": {
+      "triangles": 12100,
+      "vertices": 6178,
+      "influenceCounts": {
+        "1": 2664,
+        "2": 3006,
+        "3": 483,
+        "4": 25
+      },
+      "weightedBoneCount": 50,
+      "weightErrorMax": 4.0978193283081055e-08,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.9640833139419556,
+          -0.17214323580265045,
+          -0.002777568995952606
+        ],
+        [
+          0.9659876823425293,
+          0.17046870291233063,
+          1.899999976158142
+        ]
+      ]
+    },
+    "CompetitionBriefs": {
+      "triangles": 1946,
+      "vertices": 1100,
+      "influenceCounts": {
+        "2": 676,
+        "1": 88,
+        "3": 336
+      },
+      "weightedBoneCount": 5,
+      "weightErrorMax": 3.329478204250336e-08,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.19220396876335144,
+          -0.10862349718809128,
+          0.8552138805389404
+        ],
+        [
+          0.19228637218475342,
+          0.1549433171749115,
+          1.132916808128357
+        ]
+      ]
+    },
+    "WaterPoloCap": {
+      "triangles": 2262,
+      "vertices": 1151,
+      "influenceCounts": {
+        "1": 1151
+      },
+      "weightedBoneCount": 1,
+      "weightErrorMax": 0.0,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.12594470381736755,
+          -0.12467289716005325,
+          1.6410130262374878
+        ],
+        [
+          0.12596820294857025,
+          0.1322931945323944,
+          1.9125449657440186
+        ]
+      ]
+    },
+    "CapNumber": {
+      "triangles": 192,
+      "vertices": 126,
+      "influenceCounts": {
+        "1": 126
+      },
+      "weightedBoneCount": 1,
+      "weightErrorMax": 0.0,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.10814540088176727,
+          -0.0615340992808342,
+          1.8093401193618774
+        ],
+        [
+          0.10879530012607574,
+          0.037250299006700516,
+          1.8596299886703491
+        ]
+      ]
+    }
+  },
+  "textures": {
+    "sourceMetallicRange": [
+      0.0,
+      0.4235294461250305
+    ],
+    "sourceRoughnessRange": [
+      0.27843138575553894,
+      0.7215686440467834
+    ],
+    "roughnessPercentiles": [
+      0.5058823823928833,
+      0.5647059082984924,
+      0.6509804129600525
+    ]
+  }
+}

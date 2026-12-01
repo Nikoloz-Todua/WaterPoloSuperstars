@@ -1,6 +1,24 @@
 # Water Polo Superstars — Project Plan and Handoff
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-01.
+
+## Current handoff — Milestone 33A.1 anatomy and professional swimwear
+
+The developer approved the direction of 002's face and skin and rejected 33A's rigged anatomy and oversized shiny briefs. The new isolated fit solves the original A-pose against the same 66-bone rig, adds bounded visual shoulder corrections, and preserves the source face, proportions and hair. Three matte navy briefs cuts use registered waist and leg edges, a neutral covered fit, and copied textures with local garment-edge repair. The old 33A pilot remains available for comparison. [Final report](docs/MILESTONE_33A1_FINAL_REPORT.md)
+
+Use **Tools > Water Polo > Test Lab > Next-Generation Athletes > Pilot Refinement > Compare Anatomy and Briefs**. **Tab** compares the calibrated source A-pose and advancing production clips. The live labs equip one standard fit in memory. The loaded wrist correction is visual, with an unchanged evaluated grip, physical shot and pass, and existing fake, steal and possession paths. [Manual guide](docs/MILESTONE_33A1_MANUAL_TEST_GUIDE.md) · [Rendered evidence](docs/Evidence/Milestone33A1/) · [Exact files](docs/MILESTONE_33A1_FILES.txt)
+
+Stop at developer visual review. Select from compact, standard or slightly higher after comparing the original and corrected shoulders in motion. Remaining strongly rotated shoulder poses, physical bench/pool-exit contacts and device review are still open. No batch or production rollout is authorized. [Live handoff](docs/MILESTONE_33A1_LIVE_HANDOFF.md)
+
+## Current handoff — Milestone 33A next-generation athlete pilot
+
+The developer accepted the restored 30L.1A fake and steal for continuation. 33A inventories all ten athlete source folders and delivers one isolated `WPS_Athlete_002` pilot. The pilot FBX was 19.900 m at import and is fitted to the 1.90 m production rig class. Both unique-person folders contain the same FBX and five identical textures even though their references differ. Confirm the correct sets before changing either face or hairstyle. [Athlete inventory](docs/ATHLETE_SOURCE_INVENTORY.md) · [Reusable pipeline](docs/REUSABLE_ATHLETE_PRODUCTION_PIPELINE.md)
+
+The editable working art is `SourceAssets/Athletes/WPS_Athlete_002/Blender/NextGenerationPilot.blend`. The prefab uses the current 66-bone production Avatar and finger paths, in-place motion, kit bindings and the existing gameplay authority. The new briefs replace the covered source faces and expose separate fabric and binding regions. The cap shares the number atlas and can be removed independently. The pilot's ordinary loaded arm pose supports the ball from behind. The pilot measures 16,500 equipped triangles against 15,738 for the current live original. [Final report](docs/MILESTONE_33A_FINAL_REPORT.md) · [Diagnostics](docs/MILESTONE_33A_DIAGNOSTIC_REPORT.md)
+
+In saved Edit Mode use **Tools > Water Polo > Test Lab > Next-Generation Athletes > Old vs New Athlete Comparison**. The separate live labs apply one appearance in memory to an existing swimmer. Twenty real clips advanced, and targeted Windows checks exercised the physical shot, pass and reception, dribbling, fake, swept steal, swim/sprint and turn, goalkeeper catch, center backhand, exclusion departure, ceremony and normal Q1. Further shoulder/axilla, finger and full-contact transition work remains open. Production scene GUID and bytes, real profile, backup and original art remain preserved. [Test Lab guide](docs/MILESTONE_33A_MANUAL_TEST_GUIDE.md) · [Evidence](docs/Evidence/Milestone33A/) · [Exact files](docs/MILESTONE_33A_FILES.txt)
+
+Stop after 33A and obtain the developer's personal pilot review before any roster rollout or later milestone. Preserve all historical defects and prior match verification limits below. Android, broader replay/bench contact and full-match pilot coverage remain open. Git writes remain human-only.
 
 ## Current handoff — Milestone 30L.1A lateral fake and physical steal
 

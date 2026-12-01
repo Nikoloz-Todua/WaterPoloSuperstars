@@ -21,8 +21,24 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         AthleteKitStyle currentStyle;
         Material currentSkin;
         bool ready, currentGoalkeeper, detached;
+        [SerializeField] bool capWorn = true;
         int printedNumber = -1;
         public Renderer NumberRenderer => number;
+        public bool CapWorn => capWorn;
+
+        public void SwapPreviewTeam()
+        {
+            if (identity != null) return;
+            previewTeam = previewTeam == PrototypeTeam.Blue ? PrototypeTeam.White : PrototypeTeam.Blue;
+            Refresh();
+        }
+
+        public void SetCapWorn(bool worn)
+        {
+            capWorn = worn;
+            if (cap != null) cap.enabled = ready && worn;
+            if (number != null) number.enabled = ready && worn;
+        }
 
         void Awake() => Refresh();
 
@@ -47,6 +63,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 var capMaterials = style != null ? style.Cap(goalkeeper) : null;
                 ready = IsRenderable(body) && IsRenderable(briefs) && IsRenderable(cap) && IsRenderable(number) &&
                     skin != null && style != null && style.Briefs != null && style.Number(goalkeeper) != null &&
+                    (briefs.sharedMesh.subMeshCount == 1 || briefs.sharedMesh.subMeshCount == 2 && style.BriefsTrim != null) &&
                     capMaterials != null && capMaterials.Length == cap.sharedMesh.subMeshCount;
                 if (ready)
                     foreach (var material in capMaterials)
@@ -55,7 +72,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 if (ready)
                 {
                     body.sharedMaterial = skin;
-                    briefs.sharedMaterial = style.Briefs;
+                    if (briefs.sharedMesh.subMeshCount == 2) briefs.sharedMaterials = new[] { style.Briefs, style.BriefsTrim };
+                    else briefs.sharedMaterial = style.Briefs;
                     cap.sharedMaterials = capMaterials;
                     number.sharedMaterial = style.Number(goalkeeper);
                 }
@@ -75,8 +93,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         {
             if (body != null) body.enabled = visible;
             if (briefs != null) briefs.enabled = visible;
-            if (cap != null) cap.enabled = visible;
-            if (number != null) number.enabled = visible;
+            if (cap != null) cap.enabled = visible && capWorn;
+            if (number != null) number.enabled = visible && capWorn;
             if (fallback == null) return;
             foreach (var renderer in fallback)
                 if (renderer != null) renderer.enabled = !visible;

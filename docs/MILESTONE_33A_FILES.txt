@@ -1,0 +1,139 @@
+Assets/Editor/Milestone30BPreview.cs
+Assets/Editor/NextGenerationAthleteSetup.cs
+Assets/Editor/NextGenerationAthleteSetup.cs.meta
+Assets/ProductionAthletes/NextGeneration.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/AthleteComparison.unity
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/AthleteComparison.unity.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Appearance.asset
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Appearance.asset.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Pilot.prefab
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Pilot.prefab.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Skin.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Skin.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Binding.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Binding.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Briefs.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Briefs.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Kit.asset
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Kit.asset.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/EquippedAthlete.fbx
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/EquippedAthlete.fbx.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinAlbedo.png
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinAlbedo.png.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinMetallicSmoothness.png
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinMetallicSmoothness.png.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinNormal.png
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinNormal.png.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Binding.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Binding.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Briefs.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Briefs.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Kit.asset
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Kit.asset.meta
+Assets/Scripts/WaterVisuals/AthleteAppearance.cs
+Assets/Scripts/WaterVisuals/AthleteAppearance.cs.meta
+Assets/Scripts/WaterVisuals/AthleteEquipment.cs
+Assets/Scripts/WaterVisuals/AthleteKitStyle.cs
+Assets/Scripts/WaterVisuals/NextGenerationAthleteReview.cs
+Assets/Scripts/WaterVisuals/NextGenerationAthleteReview.cs.meta
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs
+Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs
+docs/ATHLETE_SOURCE_INVENTORY.md
+docs/CUSTOMIZABLE_SWIMWEAR_AND_CAP_PIPELINE.md
+docs/Evidence/Milestone33A/Blender-Pilot-Briefs-Front.jpg
+docs/Evidence/Milestone33A/Blender-Pilot-Briefs-Rear.jpg
+docs/Evidence/Milestone33A/Blender-Pilot-Cap-Fit.jpg
+docs/Evidence/Milestone33A/Blender-Pilot-Face-Cap-Off.jpg
+docs/Evidence/Milestone33A/Blender-Pilot-Front.jpg
+docs/Evidence/Milestone33A/Blender-Pilot-Rear.jpg
+docs/Evidence/Milestone33A/Blender-Pilot-Side.jpg
+docs/Evidence/Milestone33A/Blender-Source-Gallery-Front.jpg
+docs/Evidence/Milestone33A/Blender-Source-Gallery-Rear.jpg
+docs/Evidence/Milestone33A/Blender-Source-Gallery-Side.jpg
+docs/Evidence/Milestone33A/pilot-preparation.json
+docs/Evidence/Milestone33A/source-inventory.json
+docs/Evidence/Milestone33A/Unity-Center-Backhand-Prepare.png
+docs/Evidence/Milestone33A/Unity-Center-Backhand-Release.png
+docs/Evidence/Milestone33A/Unity-Center-Possession.png
+docs/Evidence/Milestone33A/unity-center-trace.txt
+docs/Evidence/Milestone33A/Unity-Ceremony-Lineup-Pilot.png
+docs/Evidence/Milestone33A/Unity-Ceremony-Pool-Entry-A.png
+docs/Evidence/Milestone33A/Unity-Ceremony-Pool-Entry-B.png
+docs/Evidence/Milestone33A/unity-ceremony-trace.txt
+docs/Evidence/Milestone33A/Unity-Ceremony-Walkout.png
+docs/Evidence/Milestone33A/Unity-Clip-01-A.png
+docs/Evidence/Milestone33A/Unity-Clip-01-B.png
+docs/Evidence/Milestone33A/Unity-Clip-02-A.png
+docs/Evidence/Milestone33A/Unity-Clip-02-B.png
+docs/Evidence/Milestone33A/Unity-Clip-04-A.png
+docs/Evidence/Milestone33A/Unity-Clip-04-B.png
+docs/Evidence/Milestone33A/Unity-Clip-06-A.png
+docs/Evidence/Milestone33A/Unity-Clip-06-B.png
+docs/Evidence/Milestone33A/Unity-Clip-09-A.png
+docs/Evidence/Milestone33A/Unity-Clip-09-B.png
+docs/Evidence/Milestone33A/Unity-Clip-10-A.png
+docs/Evidence/Milestone33A/Unity-Clip-10-B.png
+docs/Evidence/Milestone33A/Unity-Clip-12-A.png
+docs/Evidence/Milestone33A/Unity-Clip-12-B.png
+docs/Evidence/Milestone33A/Unity-Clip-14-A.png
+docs/Evidence/Milestone33A/Unity-Clip-14-B.png
+docs/Evidence/Milestone33A/Unity-Clip-15-A.png
+docs/Evidence/Milestone33A/Unity-Clip-15-B.png
+docs/Evidence/Milestone33A/Unity-Clip-17-A.png
+docs/Evidence/Milestone33A/Unity-Clip-17-B.png
+docs/Evidence/Milestone33A/unity-comparison-trace.txt
+docs/Evidence/Milestone33A/Unity-Deck-and-Pool-Clip-Sheet.jpg
+docs/Evidence/Milestone33A/Unity-Exclusion-Departure-A.png
+docs/Evidence/Milestone33A/Unity-Exclusion-Departure-B.png
+docs/Evidence/Milestone33A/Unity-Exclusion-Gate.png
+docs/Evidence/Milestone33A/unity-exclusion-trace.txt
+docs/Evidence/Milestone33A/Unity-Fake-Inward.png
+docs/Evidence/Milestone33A/Unity-Fake-Outward.png
+docs/Evidence/Milestone33A/unity-fake-steal-trace.txt
+docs/Evidence/Milestone33A/unity-gameplay-trace.txt
+docs/Evidence/Milestone33A/Unity-Grip-Loaded-0.png
+docs/Evidence/Milestone33A/Unity-Grip-Loaded-48.png
+docs/Evidence/Milestone33A/Unity-Grip-Loaded-96.png
+docs/Evidence/Milestone33A/unity-grip-trace.txt
+docs/Evidence/Milestone33A/Unity-Keeper-Possession.png
+docs/Evidence/Milestone33A/Unity-Keeper-Ready.png
+docs/Evidence/Milestone33A/unity-keeper-trace.txt
+docs/Evidence/Milestone33A/Unity-Live-Contact-Sheet.jpg
+docs/Evidence/Milestone33A/Unity-Old-vs-New-Front.png
+docs/Evidence/Milestone33A/Unity-Old-vs-New-Rear.png
+docs/Evidence/Milestone33A/Unity-Pilot-Cap-Off.png
+docs/Evidence/Milestone33A/Unity-Pilot-Cap-On.png
+docs/Evidence/Milestone33A/Unity-Pilot-Pass-Released.png
+docs/Evidence/Milestone33A/Unity-Pilot-Production-Gameplay.png
+docs/Evidence/Milestone33A/Unity-Pilot-Receiving.png
+docs/Evidence/Milestone33A/Unity-Pilot-Reception-Possession.png
+docs/Evidence/Milestone33A/Unity-Pilot-Side.png
+docs/Evidence/Milestone33A/Unity-Pilot-Sprint-Dribble.png
+docs/Evidence/Milestone33A/Unity-Pilot-Swimwear-Blue.png
+docs/Evidence/Milestone33A/Unity-Pilot-Swimwear-White.png
+docs/Evidence/Milestone33A/unity-receiving-trace.txt
+docs/Evidence/Milestone33A/Unity-Shooting-Drive.png
+docs/Evidence/Milestone33A/Unity-Shooting-Released.png
+docs/Evidence/Milestone33A/Unity-Steal-Approach.png
+docs/Evidence/Milestone33A/Unity-Steal-Contact.png
+docs/Evidence/Milestone33A/Unity-Swim-Eggbeater.png
+docs/Evidence/Milestone33A/Unity-Swim-Freestyle-A.png
+docs/Evidence/Milestone33A/Unity-Swim-Freestyle-B.png
+docs/Evidence/Milestone33A/unity-swimming-trace.txt
+docs/Evidence/Milestone33A/Unity-Swim-Sprint-A.png
+docs/Evidence/Milestone33A/Unity-Swim-Sprint-B.png
+docs/Evidence/Milestone33A/Unity-Swim-Turn.png
+docs/MILESTONE_33A_DIAGNOSTIC_REPORT.md
+docs/MILESTONE_33A_FILES.txt
+docs/MILESTONE_33A_FINAL_REPORT.md
+docs/MILESTONE_33A_LIVE_HANDOFF.md
+docs/MILESTONE_33A_MANUAL_TEST_GUIDE.md
+docs/NEXT_GENERATION_ATHLETE_ANIMATION_COMPATIBILITY.md
+docs/REUSABLE_ATHLETE_PRODUCTION_PIPELINE.md
+plan.md
+SourceAssets/Athletes/WPS_Athlete_002/Blender/NextGenerationPilot.blend
+Tools/Art/Athlete002Fit.json
+Tools/Art/InspectAthleteSources.py
+Tools/Art/PrepareNextGenerationAthlete.py
+Tools/Verification/NextGenerationAthleteVerification.cs

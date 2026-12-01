@@ -18,6 +18,8 @@ namespace ToduStudios.WaterPolo.Editor
         private const string Lab = "Tools/Water Polo/Test Lab/";
         private const string Pending = "WaterPolo.M30B.Preview";
         private const string DeckPreview = "WaterPolo.DeckPreview";
+        private const string PilotPreview = "WaterPolo.M33A.LiveSlot";
+        private const string RefinedPilotPreview = "WaterPolo.M33A1.LiveSlot";
         private enum Scenario
         {
             Carry, Passing, Underwater, Drop, Skip, Defense, KeeperLeft, KeeperRight, KeeperHigh,
@@ -195,15 +197,45 @@ namespace ToduStudios.WaterPolo.Editor
         [MenuItem(Lab + "Fake and Steal/Steal Against Sprint Dribble")]
         private static void StealAgainstSprintDribble() => Launch(Scenario.StealDribble);
 
-        private static void Launch(Scenario scenario)
+        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Swimming and Eggbeater")]
+        private static void PilotSwim() => Launch(Scenario.FreestyleSide, true);
+        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Ball Grip and Throwing")]
+        private static void PilotGrip() => Launch(Scenario.Carry, true);
+        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Fake and Steal")]
+        private static void PilotFakeSteal() => Launch(Scenario.FakeStealPractice, true);
+        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Production Gameplay")]
+        private static void PilotMatch() => Launch(Scenario.CoreMatch, true);
+        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Goalkeeper Catch")]
+        private static void PilotKeeper() => Launch(Scenario.KeeperCatch, true);
+        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Center Backhand")]
+        private static void PilotCenterBackhand() => Launch(Scenario.CenterBackhand, true);
+        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Exclusion Departure")]
+        private static void PilotExclusion() => Launch(Scenario.CenterExclusion, true);
+        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Production Ceremony")]
+        private static void PilotCeremony() => Launch(Scenario.Match, true);
+
+        [MenuItem(BalancedAthleteRefinement.Menu + "Ball Grip and Shooting")]
+        private static void RefinedGrip() => Launch(Scenario.Carry, true, true);
+        [MenuItem(BalancedAthleteRefinement.Menu + "Fake and Steal")]
+        private static void RefinedFakeSteal() => Launch(Scenario.FakeStealPractice, true, true);
+        [MenuItem(BalancedAthleteRefinement.Menu + "Swimming and Eggbeater")]
+        private static void RefinedSwim() => Launch(Scenario.FreestyleSide, true, true);
+        [MenuItem(BalancedAthleteRefinement.Menu + "Goalkeeper Elevation")]
+        private static void RefinedKeeper() => Launch(Scenario.KeeperHigh, true, true);
+
+        private static void Launch(Scenario scenario, bool pilot = false, bool refined = false)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
             {
                 Debug.LogWarning("Stop Play Mode before starting a Water Polo Test Lab preview.");
                 return;
             }
+            if (pilot && (refined ? BalancedAthleteRefinement.Load() : NextGenerationAthleteSetup.LoadPilot()) == null)
+                throw new InvalidOperationException("Build the next-generation pilot assets first.");
             OlympicArenaSetup.Open();
             SessionState.SetInt(Pending, (int)scenario);
+            SessionState.SetBool(PilotPreview, pilot);
+            SessionState.SetBool(RefinedPilotPreview, refined);
             EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(OlympicArenaSetup.ScenePath);
             EditorApplication.isPlaying = true;
         }
@@ -222,6 +254,8 @@ namespace ToduStudios.WaterPolo.Editor
             if (state == PlayModeStateChange.EnteredPlayMode) _ = SetUpLogged((Scenario)scenario);
             if (state != PlayModeStateChange.EnteredEditMode) return;
             SessionState.EraseInt(Pending);
+            SessionState.EraseBool(PilotPreview);
+            SessionState.EraseBool(RefinedPilotPreview);
             ClearPrematchFixture();
             Active30KFixture = null;
             Active30K2Fixture = null;
@@ -244,7 +278,8 @@ namespace ToduStudios.WaterPolo.Editor
 
         private static async Task SetUp(Scenario scenario)
         {
-            if (scenario == Scenario.Match)
+            bool usingPilot = SessionState.GetBool(PilotPreview, false);
+            if (scenario == Scenario.Match && !usingPilot)
             {
                 await StagePrematchFixture();
                 return;
@@ -257,7 +292,23 @@ namespace ToduStudios.WaterPolo.Editor
             var intro = Object.FindAnyObjectByType<PreMatchPresentation>();
             if (match == null || roster == null || ball == null || selection == null || camera == null || HubMatchBridge.Active)
                 throw new InvalidOperationException("The preview requires the saved production arena.");
+            if (usingPilot)
+            {
+                bool refined = SessionState.GetBool(RefinedPilotPreview, false);
+                var athlete = scenario switch
+                {
+                    Scenario.KeeperCatch or Scenario.KeeperHigh => roster.Members.Single(player => player.Team != selection.HumanTeam && !player.IsFieldPlayer),
+                    Scenario.CenterBackhand => roster.FieldPlayers.Single(player =>
+                        player.Team == selection.HumanTeam && player.FieldPosition == FieldPositionRole.CentreForward),
+                    Scenario.CenterExclusion => roster.FieldPlayers.Single(player =>
+                        player.Team == selection.HumanTeam && player.FieldPosition == FieldPositionRole.CentreBack),
+                    _ => roster.FieldPlayers.First(player => player.Team == selection.HumanTeam)
+                };
+                NextGenerationAthleteSetup.Apply(athlete.GetComponentInChildren<RiggedSwimmerVisual>(),
+                    refined ? BalancedAthleteRefinement.Load() : NextGenerationAthleteSetup.LoadPilot());
+            }
             EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView")).Focus();
+            if (scenario == Scenario.Match) return;
             await Awaitable.NextFrameAsync();
             if (scenario == Scenario.CoreMatch)
             {

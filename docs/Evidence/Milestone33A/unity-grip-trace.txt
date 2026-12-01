@@ -1,0 +1,5 @@
+charge yaw 0° rear contact 0.136m grip gap 0.0000m closest rendered hand surface to ball -0.017m signed clearance
+charge yaw -48° rear contact 0.136m grip gap 0.0000m closest rendered hand surface to ball -0.017m signed clearance
+charge yaw +48° rear contact 0.136m grip gap 0.0000m closest rendered hand surface to ball -0.017m signed clearance
+releases 1 releaseError 0.0000m human HumanInput
+passes 1 source HumanInput

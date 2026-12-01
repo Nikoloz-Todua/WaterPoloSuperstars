@@ -21,6 +21,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         [Tooltip("Use the lower visual waterline authored for the Milestone 28 pose set.")]
         public bool useAuthoredWaterline;
         public AnimationClip deckWalk;
+        [SerializeField] bool rearLoadedGrip;
+
+        public void UseRearLoadedGrip(bool enabled) => rearLoadedGrip = enabled;
         Animator animator;
         SwimmerStamina stamina;
         PrototypeGoalkeeper keeper;
@@ -297,7 +300,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 PumpPose pump = ball.HasPendingThrow ? ball.ThrowPump : combat != null ? combat.Pump : default;
                 if (pump.Load > .01f) aim = ball.HasPendingThrow ? queuedAim : motor.ControlAim;
                 evaluatedPose.Apply(ball.Radius, ball.SurfaceHeight, forward, aim, loadedWeight,
-                    gather, gatheringAt, motion, phase, 0f, carryWeight, arrival, shootingLean, pump);
+                    gather, gatheringAt, motion, phase, 0f, carryWeight, arrival, shootingLean, pump,
+                    rearLoadedGrip && keeper == null && (motion != ThrowMotion.None || charge != null && charge.IsCharging));
                 if (ball.CommitEvaluatedGrip(identity.Interaction, evaluatedPose.Grip(ball.Radius)))
                 {
                     followMotion = motion;

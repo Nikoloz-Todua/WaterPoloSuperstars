@@ -1,0 +1,9 @@
+Production sprint-off and live play reached. Players 14, one pilot, one ball. Pilot cap 1. Current ball owner . Windows Game View 1280x720 whole frame, 100 samples: median 16.01 ms p95 19.87 ms.
+Live original AthleteBody: 7970 vertices, 10536 triangles, 66 weighted bones, 1 materials
+Live original CompetitionBriefs: 1541 vertices, 2688 triangles, 66 weighted bones, 1 materials
+Live original WaterPoloCap: 3348 vertices, 2322 triangles, 66 weighted bones, 2 materials
+Live original CapNumber: 126 vertices, 192 triangles, 66 weighted bones, 1 materials
+Live pilot AthleteBody: 9127 vertices, 12100 triangles, 66 weighted bones, 1 materials
+Live pilot CompetitionBriefs: 1213 vertices, 1946 triangles, 66 weighted bones, 2 materials
+Live pilot WaterPoloCap: 3227 vertices, 2262 triangles, 66 weighted bones, 2 materials
+Live pilot CapNumber: 126 vertices, 192 triangles, 66 weighted bones, 1 materials

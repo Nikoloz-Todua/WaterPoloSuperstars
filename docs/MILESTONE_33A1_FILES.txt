@@ -1,0 +1,104 @@
+Assets/Editor/BalancedAthleteRefinement.cs
+Assets/Editor/BalancedAthleteRefinement.cs.meta
+Assets/Editor/Milestone30BPreview.cs
+Assets/Editor/NextGenerationAthleteSetup.cs
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Anatomy and Briefs.unity
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Anatomy and Briefs.unity.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/AnatomyReference.fbx
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/AnatomyReference.fbx.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Matte Navy Briefs.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Matte Navy Briefs.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Matte White Briefs.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Matte White Briefs.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Navy Refinement Kit.asset
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Navy Refinement Kit.asset.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Reference Skin.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Reference Skin.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Appearance.asset
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Appearance.asset.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Pilot.prefab
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Pilot.prefab.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Skin.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Skin.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RefinedAthlete.fbx
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RefinedAthlete.fbx.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RepairedAlbedo.png
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RepairedAlbedo.png.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RepairedNormal.png
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RepairedNormal.png.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/SkinSmoothness.png
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/SkinSmoothness.png.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/White Refinement Kit.asset
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/White Refinement Kit.asset.meta
+Assets/Scripts/WaterVisuals/AthletePoseCorrectives.cs
+Assets/Scripts/WaterVisuals/AthletePoseCorrectives.cs.meta
+Assets/Scripts/WaterVisuals/AthleteRefinementReview.cs
+Assets/Scripts/WaterVisuals/AthleteRefinementReview.cs.meta
+docs/Evidence/Milestone33A1/Blender-A-Pose-Briefs.jpg
+docs/Evidence/Milestone33A1/Blender-A-Pose-Front.jpg
+docs/Evidence/Milestone33A1/Blender-A-Pose-Rear.jpg
+docs/Evidence/Milestone33A1/Blender-A-Pose-Side.jpg
+docs/Evidence/Milestone33A1/blender-mesh-report.json
+docs/Evidence/Milestone33A1/previous-grip.txt
+docs/Evidence/Milestone33A1/refined-fake-steal.txt
+docs/Evidence/Milestone33A1/refined-grip.txt
+docs/Evidence/Milestone33A1/refined-keeper.txt
+docs/Evidence/Milestone33A1/refined-swim.txt
+docs/Evidence/Milestone33A1/texture-verification.txt
+docs/Evidence/Milestone33A1/Unity-Advancing-Contact-Sheet.jpg
+docs/Evidence/Milestone33A1/Unity-A-Pose-Briefs.png
+docs/Evidence/Milestone33A1/Unity-A-Pose-Face.png
+docs/Evidence/Milestone33A1/Unity-A-Pose-Front.png
+docs/Evidence/Milestone33A1/Unity-A-Pose-Rear.png
+docs/Evidence/Milestone33A1/Unity-A-Pose-Side.png
+docs/Evidence/Milestone33A1/unity-comparison.txt
+docs/Evidence/Milestone33A1/Unity-Motion-00-A.png
+docs/Evidence/Milestone33A1/Unity-Motion-00-B.png
+docs/Evidence/Milestone33A1/Unity-Motion-01-A.png
+docs/Evidence/Milestone33A1/Unity-Motion-01-B.png
+docs/Evidence/Milestone33A1/Unity-Motion-02-A.png
+docs/Evidence/Milestone33A1/Unity-Motion-02-B.png
+docs/Evidence/Milestone33A1/Unity-Motion-03-A.png
+docs/Evidence/Milestone33A1/Unity-Motion-03-B.png
+docs/Evidence/Milestone33A1/Unity-Motion-04-A.png
+docs/Evidence/Milestone33A1/Unity-Motion-04-B.png
+docs/Evidence/Milestone33A1/Unity-Motion-05-A.png
+docs/Evidence/Milestone33A1/Unity-Motion-05-B.png
+docs/Evidence/Milestone33A1/Unity-Motion-06-A.png
+docs/Evidence/Milestone33A1/Unity-Motion-06-B.png
+docs/Evidence/Milestone33A1/Unity-Motion-07-A.png
+docs/Evidence/Milestone33A1/Unity-Motion-07-B.png
+docs/Evidence/Milestone33A1/Unity-Previous-Grip-0.png
+docs/Evidence/Milestone33A1/Unity-Previous-Grip-48.png
+docs/Evidence/Milestone33A1/Unity-Previous-Grip-96.png
+docs/Evidence/Milestone33A1/Unity-Previous-Shot-Prepare.png
+docs/Evidence/Milestone33A1/Unity-Previous-Shot-Release.png
+docs/Evidence/Milestone33A1/Unity-Refined-Cap-Off.png
+docs/Evidence/Milestone33A1/Unity-Refined-Cap-On.png
+docs/Evidence/Milestone33A1/Unity-Refined-Eggbeater.png
+docs/Evidence/Milestone33A1/Unity-Refined-Fake-Out.png
+docs/Evidence/Milestone33A1/Unity-Refined-Freestyle-0.png
+docs/Evidence/Milestone33A1/Unity-Refined-Freestyle-1.png
+docs/Evidence/Milestone33A1/Unity-Refined-Freestyle-2.png
+docs/Evidence/Milestone33A1/Unity-Refined-Grip-0.png
+docs/Evidence/Milestone33A1/Unity-Refined-Grip-48.png
+docs/Evidence/Milestone33A1/Unity-Refined-Grip-96.png
+docs/Evidence/Milestone33A1/Unity-Refined-Keeper-Elevation-0.png
+docs/Evidence/Milestone33A1/Unity-Refined-Keeper-Elevation-1.png
+docs/Evidence/Milestone33A1/Unity-Refined-Keeper-Elevation-2.png
+docs/Evidence/Milestone33A1/Unity-Refined-Keeper-Peak.png
+docs/Evidence/Milestone33A1/Unity-Refined-Keeper-Ready.png
+docs/Evidence/Milestone33A1/Unity-Refined-Shot-Prepare.png
+docs/Evidence/Milestone33A1/Unity-Refined-Shot-Release.png
+docs/Evidence/Milestone33A1/Unity-Refined-Steal.png
+docs/Evidence/Milestone33A1/Unity-Refined-White-Kit.png
+docs/MILESTONE_33A1_FILES.txt
+docs/MILESTONE_33A1_FINAL_REPORT.md
+docs/MILESTONE_33A1_LIVE_HANDOFF.md
+docs/MILESTONE_33A1_MANUAL_TEST_GUIDE.md
+plan.md
+SourceAssets/Athletes/WPS_Athlete_002/Blender/NextGenerationPilot_33A1.blend
+Tools/Art/Athlete002LoadedGrip.json
+Tools/Art/RefineBalancedAthlete.py
+Tools/Verification/AthleteRefinementVerification.cs

@@ -1,0 +1,4 @@
+0 deg: vertex clearance -16.6 mm, nearest joint thumb_01_r, radial grip error 0.0000m, behind-ball support 0.136m.
+-48 deg: vertex clearance -16.6 mm, nearest joint thumb_01_r, radial grip error 0.0000m, behind-ball support 0.136m.
++48 deg: vertex clearance -16.6 mm, nearest joint thumb_01_r, radial grip error 0.0000m, behind-ball support 0.136m.
+One physical shot, grip-origin error 0.0000m. One physical pass. Source HumanInput.

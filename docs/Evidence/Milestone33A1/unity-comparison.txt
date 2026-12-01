@@ -1,0 +1,19 @@
+Shoulder_L_Lowered maximum imported vertex delta 0.0134m.
+Shoulder_L_Forward maximum imported vertex delta 0.0302m.
+Shoulder_L_Elevated maximum imported vertex delta 0.0331m.
+Shoulder_L_Loaded maximum imported vertex delta 0.0297m.
+Shoulder_R_Lowered maximum imported vertex delta 0.0100m.
+Shoulder_R_Forward maximum imported vertex delta 0.0301m.
+Shoulder_R_Elevated maximum imported vertex delta 0.0331m.
+Shoulder_R_Loaded maximum imported vertex delta 0.0370m.
+LoadedWristRelief maximum imported vertex delta 0.0151m.
+WPSDeckStand through 214 advancing frames, hand movement 0.015m, shared shoulder-transform discrepancy 0.00000m, peak sampled shoulder shape weight 100%.
+WaterPoloFreestyle through 118 advancing frames, hand movement 0.744m, shared shoulder-transform discrepancy 0.00000m, peak sampled shoulder shape weight 100%.
+WaterPoloEggbeater through 83 advancing frames, hand movement 0.169m, shared shoulder-transform discrepancy 0.00000m, peak sampled shoulder shape weight 36%.
+Shoot through 95 advancing frames, hand movement 0.040m, shared shoulder-transform discrepancy 0.00000m, peak sampled shoulder shape weight 30%.
+Save through 98 advancing frames, hand movement 0.067m, shared shoulder-transform discrepancy 0.00000m, peak sampled shoulder shape weight 67%.
+Bench_SitDown through 251 advancing frames, hand movement 0.271m, shared shoulder-transform discrepancy 0.00000m, peak sampled shoulder shape weight 0%.
+Bench_Seated_Relaxed through 636 advancing frames, hand movement 0.006m, shared shoulder-transform discrepancy 0.00000m, peak sampled shoulder shape weight 2%.
+WPS_Substitution_PoolExit through 494 advancing frames, hand movement 0.568m, shared shoulder-transform discrepancy 0.00000m, peak sampled shoulder shape weight 100%.
+Normals and tangents: 33A Import/CalculateMikk, 33A.1 Import/CalculateMikk.
+Input System keyboard tested all-subject/reference toggles, side/rear views, solo fit, cap/number and team kit.
