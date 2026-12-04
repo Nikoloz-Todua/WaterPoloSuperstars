@@ -41,3 +41,15 @@ The developer selected the source-fitted swimsuit silhouette. For this pilot, id
 
 [Integrated garment workflow](INTEGRATED_SWIMWEAR_CUSTOMIZATION_PIPELINE.md) · [Shoulder and wrist workflow](ATHLETE_SHOULDER_AND_WRIST_DEFORMATION.md)
 
+## Milestone 33A.3 body-specific bind experiment
+
+`Tools/Art/RebuildPilotAnatomicalRig.py` starts from the original 002 acquisition. Its body stays in the calibrated A-pose with the original gray garment and atlas. The 66-bone hierarchy keeps its names while the clavicle, elbow, wrist, digit and leg positions follow that source. Connectivity below the axilla prevents hand and thigh weights from crossing the spatial gap. Optional `--poses docs/Evidence/Milestone33A3/unity-candidate-deformation.csv` generates bounded shoulder blend shapes from the captured Unity transforms. The independent Avatar copies the production Humanoid map. Build the review prefab via **Tools > Water Polo > Test Lab > Next-Generation Athletes > Anatomical Pilot > Build Isolated Rig Candidate**.
+
+The old exact-rest renderer transplant applies to 33A.2 and earlier. The native bind needs a separate, verified attachment integration for the production motor, ball, keepers, replay and presentation. Review the remaining dynamic folds and digit retarget offsets before expanding scope. Each future athlete needs its own anatomical landmarks and connectivity, garment UV and scalp calibration. [33A.3 findings and limits](MILESTONE_33A3_FINAL_REPORT.md) · [Future equipment and preview](ATHLETE_CUSTOMIZATION_PREVIEW_ARCHITECTURE.md)
+
+## Milestone 33A.3B Studio candidate
+
+Build from the 33A.3 anatomical Blend using `Tools/Art/FinishAnatomicalPilot.py`. The verified output preserves all 6,524 body positions, topology, UVs and weights exactly. It adjusts six existing movement correctives, adds the fitted removable cap and one per-body garment mask, and persists a separate 33A.3B Blend. Use **Tools > Water Polo > Main Lobby > Set Up Athlete Studio** to import the isolated prefab and catalog. The prior 33A.3 A-pose remains the approved front-view baseline.
+
+The Studio supports legacy hand-pose repair through a candidate-only component and real production clips. In disposable arena fixtures the same native bind exercised the existing animation driver and physical grip/release. Permanent roster integration, replay and water presentation changes remain separate. [Studio architecture](ATHLETE_STUDIO_ARCHITECTURE.md) · [33A.3B verification](MILESTONE_33A3B_FINAL_REPORT.md)
+

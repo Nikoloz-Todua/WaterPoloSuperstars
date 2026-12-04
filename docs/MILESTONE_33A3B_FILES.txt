@@ -1,0 +1,88 @@
+﻿Assets/Editor/AthleteStudioSetup.cs
+Assets/Editor/AthleteStudioSetup.cs.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Athlete Studio Catalog.asset
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Athlete Studio Catalog.asset.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Garment Mask.png
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Garment Mask.png.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Athlete.prefab
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Athlete.prefab.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Cap Fabric.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Cap Fabric.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Cap Trim.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Cap Trim.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Skin.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Skin.mat.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthlete.fbx
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthlete.fbx.meta
+Assets/Scenes/MainLobby.unity
+Assets/Scripts/Hub/AthleteStudioCatalog.cs
+Assets/Scripts/Hub/AthleteStudioCatalog.cs.meta
+Assets/Scripts/Hub/AthleteStudioStage.cs
+Assets/Scripts/Hub/AthleteStudioStage.cs.meta
+Assets/Scripts/Hub/HubAthleteStudio.cs
+Assets/Scripts/Hub/HubAthleteStudio.cs.meta
+Assets/Scripts/Hub/HubModeViews.cs
+Assets/Scripts/Hub/HubView.cs
+Assets/Scripts/WaterVisuals/AthleteHandPresentation.cs
+Assets/Scripts/WaterVisuals/AthleteHandPresentation.cs.meta
+Assets/Scripts/WaterVisuals/AthleteStudioKit.cs
+Assets/Scripts/WaterVisuals/AthleteStudioKit.cs.meta
+Assets/Scripts/WaterVisuals/AthleteSwimHands.cs
+Assets/Shaders/AthleteIntegratedGarment.shader
+Assets/Shaders/AthleteIntegratedGarment.shader.meta
+docs/ATHLETE_STUDIO_ARCHITECTURE.md
+docs/Evidence/Milestone33A3B/Anatomy-Approved-Bind-Comparison.png
+docs/Evidence/Milestone33A3B/Anatomy-Freestyle-Comparison.png
+docs/Evidence/Milestone33A3B/Anatomy-Raised-Arms-Comparison.png
+docs/Evidence/Milestone33A3B/anatomy-runtime-poses.csv
+docs/Evidence/Milestone33A3B/Anatomy-Sprint-Comparison.png
+docs/Evidence/Milestone33A3B/Anatomy-Standing-Comparison.png
+docs/Evidence/Milestone33A3B/asset-build.json
+docs/Evidence/Milestone33A3B/baseline-surface-match.json
+docs/Evidence/Milestone33A3B/Cap-Blue-Front.png
+docs/Evidence/Milestone33A3B/Cap-Blue-Rear.png
+docs/Evidence/Milestone33A3B/Cap-Blue-Side.png
+docs/Evidence/Milestone33A3B/Cap-Keeper-Red.png
+docs/Evidence/Milestone33A3B/Cap-Off.png
+docs/Evidence/Milestone33A3B/Cap-White.png
+docs/Evidence/Milestone33A3B/Kit-Black.png
+docs/Evidence/Milestone33A3B/Kit-Blue.png
+docs/Evidence/Milestone33A3B/Kit-Gray.png
+docs/Evidence/Milestone33A3B/Kit-Green.png
+docs/Evidence/Milestone33A3B/Kit-Red.png
+docs/Evidence/Milestone33A3B/Kit-Side-Stripe.png
+docs/Evidence/Milestone33A3B/Kit-White.png
+docs/Evidence/Milestone33A3B/Live-Candidate-Fake.png
+docs/Evidence/Milestone33A3B/Live-Candidate-Keeper.png
+docs/Evidence/Milestone33A3B/Live-Candidate-Possession.png
+docs/Evidence/Milestone33A3B/Live-Candidate-Sprint.png
+docs/Evidence/Milestone33A3B/Live-Candidate-Steal.png
+docs/Evidence/Milestone33A3B/live-fake-and-steal.txt
+docs/Evidence/Milestone33A3B/live-grip-and-movement.txt
+docs/Evidence/Milestone33A3B/live-keeper.txt
+docs/Evidence/Milestone33A3B/Normal-Match-After-Studio.png
+docs/Evidence/Milestone33A3B/normal-match-transition.txt
+docs/Evidence/Milestone33A3B/studio-landscape.txt
+docs/Evidence/Milestone33A3B/Studio-Landscape-2340x1080.png
+docs/Evidence/Milestone33A3B/studio-performance.txt
+docs/Evidence/Milestone33A3B/Studio-Shooting-Pose.png
+docs/Evidence/Milestone33A3B/Studio-Shoulder-Close.png
+docs/Evidence/Milestone33A3B/Studio-Standing.png
+docs/Evidence/Milestone33A3B/Studio-Swimming-Rear.png
+docs/Evidence/Milestone33A3B/studio-verification.txt
+docs/Evidence/Milestone33A3B/Studio-Wrist-Close.png
+docs/Evidence/Milestone33A3B/Team-Navigation.png
+docs/INTEGRATED_SWIMWEAR_CUSTOMIZATION_PIPELINE.md
+docs/MILESTONE_33A3B_FILES.txt
+docs/MILESTONE_33A3B_FINAL_REPORT.md
+docs/MILESTONE_33A3B_LIVE_HANDOFF.md
+docs/MILESTONE_33A3B_MANUAL_TEST_GUIDE.md
+docs/REUSABLE_ATHLETE_PRODUCTION_PIPELINE.md
+plan.md
+SourceAssets/Athletes/WPS_Athlete_002/Blender/NextGenerationPilot_33A3B.blend
+Tools/Art/Athlete002StudioHead.json
+Tools/Art/FinishAnatomicalPilot.py
+Tools/Verification/AthleteStudioAnatomyVerification.cs
+Tools/Verification/AthleteStudioGameplayVerification.cs
+Tools/Verification/AthleteStudioVerification.cs

@@ -1,0 +1,16 @@
+{
+  "correctiveDeltaMeters": {
+    "Shoulder_L_Forward": 0.016,
+    "Shoulder_L_Elevated": 0.016,
+    "Shoulder_L_Loaded": 0.016,
+    "Shoulder_R_Forward": 0.016,
+    "Shoulder_R_Elevated": 0.016,
+    "Shoulder_R_Loaded": 0.016
+  },
+  "coveredTexels": 162003,
+  "triangles": {
+    "AthleteBody": 13044,
+    "WaterPoloCap": 2960,
+    "CapNumber": 128
+  }
+}

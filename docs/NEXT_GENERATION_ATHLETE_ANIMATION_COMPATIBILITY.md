@@ -1,5 +1,7 @@
 # Next-generation athlete animation compatibility
 
+The 33A.3 anatomical candidate uses a separate body-specific Avatar with the production mapping and 66 named bones. Its isolated clip verification exposed an additional fixed finger curl that appears after Unity pose evaluation. Its comparison harness restores neutral digit bind transforms for diagnostic renders. Keep those results separate from the production-avatar pilot results below. Match-side grip, release and goalkeeper contact for the new bind remain pending. [33A.3 diagnostic report](MILESTONE_33A3_DIAGNOSTIC_REPORT.md)
+
 The pilot uses the production 66-bone hierarchy, valid Humanoid Avatar and existing Animator/rig drivers. The Unity import checks the complete bone paths and the cloned rig's relative rest matrices before it copies the render bindings. The source animation FBXs, controllers, masks and procedural rig algorithms remain shared. The rear-loaded grip is explicitly enabled only for the pilot. The original model keeps its existing throw profile.
 
 | Family | Fresh Windows evidence | Limits |

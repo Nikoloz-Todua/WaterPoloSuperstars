@@ -103,6 +103,7 @@ namespace ToduStudios.WaterPolo.Hub
                 case "Lobby":Lobby(p);break;case "Play":GameModes();break;case "Mode Details":ModeDetails(p);break;case "Collection":Collection(p);break;case "Details":Details(p);break;
                 case "Tactics":Tactics(p);break;case "Shop":Shop(p);break;case "Season Pass":Season(p);break;case "Profile":Profile(p);break;
                 case "Trophies":Trophies(p);break;case "Missions":Achievements(p,.94f);break;case "Friends":ShowComingSoon("Friends");break;case "Clubs":ShowComingSoon("Clubs");break;case "Settings":Settings();break;case "Result":Result(p);break;
+                case "Athlete Studio":ShowAthleteStudio();break;
             }
         }
         void Lobby(LocalProfile p)

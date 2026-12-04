@@ -1,0 +1,25 @@
+# Athlete Studio architecture
+
+`HubView` presents **Athlete Studio** from the Team page and owns its route and Back history. The saved MainLobby points to an `AthleteStudioCatalog`. Each ready athlete entry holds a prefab and height. The initial catalog contains WPS_Athlete_002. The catalog also binds the real source clips, legacy hand-pose modes and the branded ball visual. Unprepared athletes are kept out of the catalog.
+
+## Studio presentation
+
+`AthleteStudioStage` mounts the selected prefab and one three-light dry stage while the page is active. Its dedicated orthographic camera sees the preview layer and renders into a viewport-aspect target up to 640 pixels high. The orbit changes camera yaw and pitch while the athlete keeps a fixed facing. Pointer IDs drive both desktop drag and two-touch pinch. The existing uGUI EventSystem handles the inputs with no global registration from the stage.
+
+The stage owns a manual PlayableGraph. Standing, walking, sitting, eggbeater, freestyle, sprint, block, goalkeeper, jump and celebration use production clips. Possession, shoot, pass, receive, fake and steal reuse the existing procedural pose solver with a local ball visual. Those actions have deterministic preview timing. The shot and pass ball visual leaves the evaluated grip and follows a local display trajectory. Match physics and scoring stay in the match context. Play, Pause, Replay and speed changes are stage-local.
+
+`AthleteHandPresentation` runs before the procedural gameplay visual driver. Legacy action entries select a neutral, open, cupped or stroke pose built from the body-specific bind rotations. Authored hand mode passes clip evaluation through. The old production rig and animation assets keep their existing behavior. The candidate's eight shoulder targets still use `AthletePoseCorrectives`, and six now include local edge-length correction.
+
+Exiting the page disables and destroys the stage, releases and destroys the render texture and destroys the graph. Staged kit bindings unsubscribe when disabled. The screen owns the page-local draft and launches without a profile write.
+
+## Equipment
+
+`AthleteTeamKit` broadcasts one `AthleteKitColors` draft to compatible `AthleteStudioKit` bindings. Kit fields include original-fabric selection, primary and secondary garment colors, cap and trim colors, side stripe, and a future logo reference. Cap resolution accepts an optional competition override, otherwise gives goalkeepers the red variant. The binding reuses shared materials and cached property blocks, with no per-frame material creation. Applying a draft to actual team identities or persisting it will require a future validated hub transaction.
+
+The pilot's source UV atlas uses one two-channel mask. The red channel marks garment coverage and the green channel places the side stripe. The body shader also gates recoloring using the original albedo's chroma near UV seams. Matte fabric keeps the supplied albedo detail and original sculpted garment. Future athletes need their own atlas coverage and design mapping.
+
+The cap shell follows the sampled head surface. Its profile specifies the aperture angle, rear and side coverage, ear center, projected print rectangle and the route beneath the jaw. A cap-only scalp target suppresses small overlaps at the crown. Cap off resets that target and hides the number and shell. Number UVs use the same atlas convention as `AthleteEquipment`.
+
+## Future Practice Pool
+
+Add an alternate stage context at the Studio route. Reuse the selected equipment and orbit surface, but mount the production swimmer motor and ball/keeper/rules interfaces inside an isolated practice session. Keep ownership, contact and physical release with the real match authorities. Use the production water system and avoid official receipts or progression updates. This checkpoint contains only the dry preview.

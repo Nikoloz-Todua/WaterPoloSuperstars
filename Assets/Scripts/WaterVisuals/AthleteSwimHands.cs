@@ -13,11 +13,11 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             right = new Hand(rig, HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, "r");
         }
 
-        public void Apply(float weight)
+        public void Apply(float weight, float maxBendDegrees = 19f)
         {
             if (weight < .001f) return;
-            left.Apply(weight);
-            right.Apply(weight);
+            left.Apply(weight, maxBendDegrees);
+            right.Apply(weight, maxBendDegrees);
         }
 
         readonly struct Hand
@@ -40,13 +40,13 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 frame = palm.sqrMagnitude > 1e-8f ? Quaternion.LookRotation(finger, palm) : Quaternion.identity;
             }
 
-            public void Apply(float weight)
+            public void Apply(float weight, float maxBendDegrees)
             {
                 if (upper == null || elbow == null || finger == Vector3.zero) return;
                 var axis = (wrist.position - elbow.position).normalized;
                 var current = wrist.rotation * frame;
                 // Retain modest cupping, while rejecting the large Humanoid swing away from the forearm.
-                var direction = Vector3.RotateTowards(axis, current * Vector3.forward, 19f * Mathf.Deg2Rad, 0f);
+                var direction = Vector3.RotateTowards(axis, current * Vector3.forward, maxBendDegrees * Mathf.Deg2Rad, 0f);
                 var sampledPalm = (Quaternion.FromToRotation(current * Vector3.forward, direction) * current) * Vector3.up;
                 var elbowPlane = Vector3.Cross(axis, elbow.position - upper.position);
                 var inward = Vector3.ProjectOnPlane(Vector3.Cross(elbowPlane, axis), direction);

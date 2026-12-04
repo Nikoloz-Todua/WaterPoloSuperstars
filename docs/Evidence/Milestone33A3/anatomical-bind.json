@@ -1,0 +1,151 @@
+{
+  "body": {
+    "AthleteBody": {
+      "triangles": 13044,
+      "vertices": 6524,
+      "influenceCounts": {
+        "1": 2445,
+        "2": 2892,
+        "3": 274,
+        "4": 913
+      },
+      "weightedBoneCount": 52,
+      "weightErrorMax": 4.470348358154297e-08,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -0.559018075466156,
+          -0.17113670706748962,
+          0.0
+        ],
+        [
+          0.559018075466156,
+          0.17046870291233063,
+          1.899999976158142
+        ]
+      ]
+    }
+  },
+  "bones": 66,
+  "legacyCrossWeightsBelow132cm": {
+    "coreWithArmInfluence": 28,
+    "armWithTorsoInfluence": 5
+  },
+  "shoulderWristCenters": {
+    "clavicle_l": [
+      0.0729999989271164,
+      0.03099999949336052,
+      1.5240000486373901
+    ],
+    "upperarm_l": [
+      0.2280000001192093,
+      0.05900000035762787,
+      1.4989999532699585
+    ],
+    "lowerarm_l": [
+      0.3490000069141388,
+      0.0430000014603138,
+      1.25600004196167
+    ],
+    "hand_l": [
+      0.46799999475479126,
+      -0.02800000086426735,
+      1.0440000295639038
+    ],
+    "clavicle_r": [
+      -0.0729999989271164,
+      0.03099999949336052,
+      1.5240000486373901
+    ],
+    "upperarm_r": [
+      -0.2280000001192093,
+      0.05900000035762787,
+      1.4989999532699585
+    ],
+    "lowerarm_r": [
+      -0.3490000069141388,
+      0.0430000014603138,
+      1.25600004196167
+    ],
+    "hand_r": [
+      -0.46799999475479126,
+      -0.02800000086426735,
+      1.0440000295639038
+    ]
+  },
+  "maxBindVertexChangeMeters": 0.0,
+  "correctives": {
+    "Shoulder_L_Lowered": {
+      "pose": [
+        "WPSDeckStand",
+        9
+      ],
+      "directionMatch": 0.9983681833837181,
+      "affectedVertices": 515,
+      "maxBindOffsetMeters": 0.002827548152351142
+    },
+    "Shoulder_L_Forward": {
+      "pose": [
+        "WaterPoloSprint",
+        3
+      ],
+      "directionMatch": 0.9768688851036131,
+      "affectedVertices": 515,
+      "maxBindOffsetMeters": 0.026838049582596075
+    },
+    "Shoulder_L_Elevated": {
+      "pose": [
+        "Save",
+        4
+      ],
+      "directionMatch": 0.9980268059298396,
+      "affectedVertices": 515,
+      "maxBindOffsetMeters": 0.03200000591395146
+    },
+    "Shoulder_L_Loaded": {
+      "pose": [
+        "WaterPoloSprint",
+        11
+      ],
+      "directionMatch": 0.9962494373321533,
+      "affectedVertices": 515,
+      "maxBindOffsetMeters": 0.03200000484813754
+    },
+    "Shoulder_R_Lowered": {
+      "pose": [
+        "WPSDeckStand",
+        3
+      ],
+      "directionMatch": 0.9983756900765002,
+      "affectedVertices": 464,
+      "maxBindOffsetMeters": 0.0028518727528550874
+    },
+    "Shoulder_R_Forward": {
+      "pose": [
+        "WaterPoloSprint",
+        9
+      ],
+      "directionMatch": 0.9771063581574708,
+      "affectedVertices": 464,
+      "maxBindOffsetMeters": 0.026161278750784583
+    },
+    "Shoulder_R_Elevated": {
+      "pose": [
+        "WaterPoloSprint",
+        6
+      ],
+      "directionMatch": 0.9951564494986087,
+      "affectedVertices": 464,
+      "maxBindOffsetMeters": 0.03200000507551118
+    },
+    "Shoulder_R_Loaded": {
+      "pose": [
+        "WaterPoloSprint",
+        5
+      ],
+      "directionMatch": 0.9960502237081528,
+      "affectedVertices": 464,
+      "maxBindOffsetMeters": 0.03200000496182436
+    }
+  }
+}

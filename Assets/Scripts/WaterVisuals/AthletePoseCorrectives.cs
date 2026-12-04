@@ -63,7 +63,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 rightShapes[i] = Shape("Shoulder_R_" + Poses[i]);
             }
             contact = Shape("LoadedWristRelief");
-            athlete = GetComponent<RiggedSwimmerVisual>().identity;
+            if (TryGetComponent<RiggedSwimmerVisual>(out var visual)) athlete = visual.identity;
             if (athlete != null)
             {
                 charge = athlete.GetComponent<ShotCharge>();

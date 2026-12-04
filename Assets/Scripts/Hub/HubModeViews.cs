@@ -57,6 +57,9 @@ namespace ToduStudios.WaterPolo.Hub
         {
             HubWidgets.Button(content,"TeamLineup","LINEUP & TACTICS",.02f,.91f,.30f,.085f,()=>ShowSibling("Tactics"),page=="Tactics"?HubWidgets.Palette[0]:HubWidgets.Card);
             HubWidgets.Button(content,"TeamCollection","COLLECTION",.34f,.91f,.30f,.085f,()=>ShowSibling("Collection"),page=="Collection"?HubWidgets.Palette[0]:HubWidgets.Card);
+            if (athleteStudio != null)
+                HubWidgets.Button(content, "OpenAthleteStudio", "ATHLETE STUDIO", .66f, .91f, .32f, .085f,
+                    () => Show("Athlete Studio"), HubWidgets.Card);
         }
     }
 }

@@ -10409,6 +10409,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0061d1892e4c82648987fe0e22d227d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToduStudios.WaterPolo.Hub.HubView
+  athleteStudio: {fileID: 11400000, guid: 96a794bd5194c9a4e8e79aebdbe0f47f, type: 2}
   content: {fileID: 262146439}
   modal: {fileID: 349931323}
   header: {fileID: 2132601147}

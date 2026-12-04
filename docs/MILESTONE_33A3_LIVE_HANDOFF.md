@@ -1,0 +1,17 @@
+﻿# Milestone 33A.3 live handoff
+
+Starting HEAD `6eff6c37fd424502310f7f7b5e2e478906433a83` with an empty read-only short status (including standard untracked files). Editor pinned to 6000.6.7f1. No Git writes.
+
+Task A starts from the original WPS_Athlete_002 Meshy export. The prepared pilot and all production assets are reference inputs. Task B is gated on visible dynamic shoulder and wrist improvement.
+
+Checkpoint audit: 33A.2 was committed as partial. The integrated body, seven baked kit materials, separate fitted cap/scalp morph, variant Actions and disposable review/live fixtures exist. The final report linked from plan.md is absent. The old shoulder solver has an indentation defect that only applies the edge constraint to the last neighbor of each processed vertex. Earlier evidence reproduces authored wrist extremes in both Blender and Unity.
+
+The new experimental Blender file and FBX use the original surface in its native calibrated pose with no inverse-baked rest geometry. Joint fitting and topology-smoothed skinning are in Tools/Art/RebuildPilotAnatomicalRig.py. The Blender tool confirmed 66 bones, 13,044 triangles, 6,524 vertices, no degenerate faces and four or fewer normalized weights. This is a bind audit. Unity animation quality is pending.
+
+Starting arena GUID 5c4d3741df6b7f54e8cfd34d391d78d1, SHA-256 F472AF286BA46D317496B454E8DBC43591F2FF3D86D89BD6A7E8AE60FB176509. Starting profile SHA-256 A82EF8BE5312D3BEBE110CD0DE6C8252716224569C7194747B61DD87443C3049; backup 1D0A4DC99DF5E33F27424B5F30B713CCF1E1CEAA040B5071C213A84F991E1D85. Starting Unity was in clean OlympicMatchArena Edit Mode with no explicit Play entry override reported. Console had zero errors and 22 warnings.
+
+First advancing Unity comparison passed Avatar validation using the production 22-bone Humanoid mapping and all 66 skeleton paths. The isolated study sampled 11 production clips, 12 phases per clip and rig. Anchoring weights to connected source components removed the visible thigh spikes. The uncorrected direct bind improved the relaxed shoulder shape and reduced compression there, but several recovery and elevation samples compressed more triangles than 33A.2. The existing free-stroke hand correction capped measured bend at 19 degrees on both profiles. Loaded and keeper wrist posture still needs work. A second variant bakes limited shoulder volume recovery against the sampled Unity matrices. It is awaiting fresh verification.
+
+Final checkpoint: the isolated review saved 264 representative pose measurements over 555 advancing Editor frames, full-cycle contact sheets and a Game View standing image. A/B shows rounder relaxed shoulders, removal of large leg spikes and visibly cleaner fingers when restored to bind in the diagnostic harness. Raw digit evaluation still bends about 106.7 degrees relative to the palm. Multiple recovery frames show axilla compression and the body-specific match-side connection remains unverified. Task A stays partial. New team customization, cap fitting, the lobby page and candidate gameplay checks remain pending.
+
+Unity ended in saved OlympicMatchArena Edit Mode. Boot.unity is the configured play entry. Auto-tick is disabled. Live Console showed zero errors and warnings. Final arena, profile and backup fingerprints matched. Historical tracked source, animation, equipment, scene and old-plan.md files matched their initial Git versions. No Git writes.

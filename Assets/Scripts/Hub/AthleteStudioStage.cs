@@ -1,0 +1,309 @@
+using System.Collections.Generic;
+using ToduStudios.WaterPolo.WaterVisuals;
+using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.EventSystems;
+using UnityEngine.Playables;
+using UnityEngine.UI;
+using Unity.Profiling;
+
+namespace ToduStudios.WaterPolo.Hub
+{
+    /// <summary>Owns one dry preview world, detached from all live match objects.</summary>
+    [DefaultExecutionOrder(185)]
+    public sealed class AthleteStudioStage : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IDragHandler,
+        IScrollHandler, IInitializePotentialDragHandler
+    {
+        public enum Frame { Full, Upper, Cap, Hands, Swimwear }
+        const int PreviewLayer = 30;
+        const float BallRadius = .14f;
+        static readonly ProfilerMarker AnimationCost = new(ProfilerCategory.Animation, "Athlete Studio Animation");
+        readonly Dictionary<int, Vector2> pointers = new(2);
+        readonly AthleteTeamKit kit = new(AthleteKitColors.Source);
+        RawImage display;
+        Camera lens;
+        GameObject stage, actor, ball;
+        RenderTexture target;
+        Animator animator;
+        AthleteHandPresentation hands;
+        AthleteStudioKit equipment;
+        WaterPoloThrowPose throwing;
+        PlayableGraph graph;
+        AnimationPlayableOutput output;
+        AnimationClipPlayable clip;
+        AthleteStudioCatalog catalog;
+        AthleteStudioCatalog.Move move;
+        float height, yaw, pitch, zoom = 1f;
+        Frame framing;
+        bool dirty, ballLaunched;
+        Vector3 launchPoint;
+        public float Speed { get; set; } = 1f;
+        public bool Playing { get; set; } = true;
+        public float MotionTime { get; private set; }
+        public float Yaw => yaw;
+        public float ZoomFactor => zoom;
+        public GameObject PreviewAthlete => actor;
+        public Camera PreviewCamera => lens;
+        public RenderTexture PreviewTarget => target;
+        public AthleteTeamKit Kit => kit;
+        public AthleteStudioKit Equipment => equipment;
+
+        public void Open(AthleteStudioCatalog source, int selected)
+        {
+            catalog = source;
+            display = GetComponent<RawImage>();
+            stage = new GameObject("Athlete Studio Stage");
+            stage.transform.position = new Vector3(256, -128, 192);
+            lens = Child("Athlete Studio Camera").AddComponent<Camera>();
+            lens.orthographic = true;
+            lens.clearFlags = CameraClearFlags.SolidColor;
+            lens.backgroundColor = new Color(.10f, .145f, .20f);
+            lens.cullingMask = 1 << PreviewLayer;
+            lens.nearClipPlane = .05f;
+            lens.farClipPlane = 8f;
+            lens.allowHDR = false;
+            lens.allowMSAA = false;
+            MakeLight("Key", new Vector3(-1.6f, 2.7f, 2.7f), 6.1f, new Color(1f, .96f, .91f));
+            MakeLight("Fill", new Vector3(2f, 1.2f, 2f), 3.8f, new Color(.86f, .94f, 1f));
+            MakeLight("Rim", new Vector3(.7f, 2f, -2f), 4.6f, new Color(.86f, .94f, 1f));
+
+            if (source.ballMesh != null && source.ballMaterial != null)
+            {
+                ball = Child("Preview Ball");
+                ball.AddComponent<MeshFilter>().sharedMesh = source.ballMesh;
+                ball.AddComponent<MeshRenderer>().sharedMaterial = source.ballMaterial;
+                ball.transform.localScale = Vector3.one * (2f * BallRadius / source.ballMesh.bounds.size.x);
+                ball.SetActive(false);
+            }
+            SelectAthlete(selected);
+        }
+
+        public void SelectAthlete(int index)
+        {
+            if (graph.IsValid()) graph.Destroy();
+            if (actor != null) { actor.SetActive(false); Destroy(actor); }
+            var entry = catalog.athletes[index];
+            height = entry.height;
+            actor = Instantiate(entry.prefab, stage.transform);
+            foreach (var node in actor.GetComponentsInChildren<Transform>(true)) node.gameObject.layer = PreviewLayer;
+            animator = actor.GetComponent<Animator>();
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            animator.runtimeAnimatorController = null;
+            animator.applyRootMotion = false;
+            equipment = actor.GetComponent<AthleteStudioKit>();
+            equipment.Bind(kit);
+            hands = actor.GetComponent<AthleteHandPresentation>();
+            throwing = new WaterPoloThrowPose(animator, Vector3.forward);
+            graph = PlayableGraph.Create("Athlete Studio Playback");
+            graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+            output = AnimationPlayableOutput.Create(graph, "Athlete", animator);
+            graph.Play();
+            SelectMove(0);
+        }
+
+        public void SelectMove(int index)
+        {
+            move = catalog.moves[index];
+            if (clip.IsValid()) graph.DestroyPlayable(clip);
+            clip = AnimationClipPlayable.Create(graph, move.clip);
+            clip.SetApplyFootIK(false);
+            clip.SetSpeed(0);
+            output.SetSourcePlayable(clip);
+            hands.Mode = move.hands;
+            Replay();
+        }
+
+        public void Replay()
+        {
+            MotionTime = 0f;
+            Playing = true;
+            ballLaunched = false;
+            dirty = true;
+        }
+
+        public void Resume()
+        {
+            if (!move.loop && MotionTime >= Duration) Replay();
+            else Playing = true;
+        }
+
+        public void FrameCamera(Frame preset)
+        {
+            framing = preset;
+            zoom = 1f;
+        }
+
+        public void ResetCamera()
+        {
+            yaw = pitch = 0f;
+            FrameCamera(Frame.Full);
+        }
+
+        public void Zoom(float delta) => zoom = Mathf.Clamp(zoom * Mathf.Exp(delta), .46f, 2.3f);
+
+        void Update()
+        {
+            if (!graph.IsValid() || (!Playing && !dirty && move.motion == AthleteStudioCatalog.Motion.Clip)) return;
+            dirty = false;
+            float duration = Duration;
+            MotionTime += Playing ? Time.unscaledDeltaTime * Speed : 0;
+            if (move.loop) MotionTime = Mathf.Repeat(MotionTime, duration);
+            else if (MotionTime >= duration) { MotionTime = duration; Playing = false; }
+            clip.SetTime(Mathf.Min(MotionTime, Mathf.Max(0, move.clip.length - .0001f)));
+            using (AnimationCost.Auto()) graph.Evaluate(0);
+        }
+
+        float Duration => move.motion == AthleteStudioCatalog.Motion.Clip
+            ? Mathf.Max(.001f, move.clip.length) : move.motion == AthleteStudioCatalog.Motion.Hold ? 1.2f : 1.45f;
+
+        // The visual solver runs after the hand fallback, using the same grip
+        // geometry as the match while leaving possession and physics out of this stage.
+        void LateUpdate()
+        {
+            if (lens == null || !graph.IsValid()) return;
+            PresentAction();
+            UpdateTarget();
+            var hips = animator.GetBoneTransform(HumanBodyBones.Hips);
+            var head = animator.GetBoneTransform(HumanBodyBones.Head);
+            var chest = animator.GetBoneTransform(HumanBodyBones.Chest);
+            var wrist = animator.GetBoneTransform(HumanBodyBones.RightHand);
+            Vector3 aim = framing switch
+            {
+                Frame.Upper => chest.position,
+                Frame.Cap => head.position + Vector3.up * .12f,
+                Frame.Hands => wrist.position,
+                Frame.Swimwear => hips.position + Vector3.up * .09f,
+                _ => (head.position + hips.position) * .5f - Vector3.up * height * .16f
+            };
+            float size = framing switch { Frame.Upper => .47f, Frame.Cap => .24f, Frame.Hands => .24f, Frame.Swimwear => .33f, _ => height * .64f };
+            var orbit = Quaternion.Euler(pitch, yaw, 0);
+            lens.orthographicSize = size * zoom * Mathf.Max(1f, .73f / lens.aspect);
+            lens.transform.SetPositionAndRotation(aim + orbit * Vector3.forward * 4f, orbit * Quaternion.Euler(0, 180, 0));
+        }
+
+        void PresentAction()
+        {
+            var type = move.motion;
+            if (ball != null) ball.SetActive(type != AthleteStudioCatalog.Motion.Clip);
+            if (type == AthleteStudioCatalog.Motion.Clip || !throwing.Ready) return;
+            const float release = .9f;
+            float time = MotionTime;
+            float load = Mathf.SmoothStep(0, 1, Mathf.Clamp01(time / .66f));
+            var origin = stage.transform.position;
+            var facing = Vector3.forward;
+            var incoming = origin + new Vector3(.28f, 1.30f, .6f * (1 - load) + .34f);
+            if (type == AthleteStudioCatalog.Motion.Receive)
+            {
+                throwing.Receive(BallRadius, facing, -facing, incoming, incoming, load, .8f);
+                MoveBall(incoming);
+                return;
+            }
+            if (type == AthleteStudioCatalog.Motion.Steal)
+            {
+                var target = origin + new Vector3(.32f, 1.25f, .48f);
+                throwing.ChallengeBall(facing, target, Mathf.Sin(time / Duration * Mathf.PI), false, out _);
+                MoveBall(target);
+                return;
+            }
+            bool released = time >= release && type is AthleteStudioCatalog.Motion.Shoot or AthleteStudioCatalog.Motion.Pass;
+            var action = type == AthleteStudioCatalog.Motion.Pass ? ThrowMotion.CompactPass : ThrowMotion.Shot;
+            var aim = type == AthleteStudioCatalog.Motion.Pass ? new Vector3(.50f, .1f, .87f).normalized : facing + Vector3.up * .19f;
+            var pump = type == AthleteStudioCatalog.Motion.Fake ? new PumpPose(load, Mathf.Sin(time * 9f) * .5f + .5f) : default;
+            float follow = released ? Mathf.Clamp01((time - release) / .23f) : 0;
+            if (released && !ballLaunched)
+            {
+                throwing.Apply(BallRadius, origin.y + .86f, facing, aim, 1f, 0, default,
+                    action, 0, 0, supportFromBehind: true, limitUpperArmRoll: true);
+                launchPoint = throwing.Grip(BallRadius);
+                ballLaunched = true;
+            }
+            throwing.Apply(BallRadius, origin.y + .86f, facing, aim,
+                type == AthleteStudioCatalog.Motion.Hold ? .2f : load, 0, default, action, follow,
+                released ? 1 - follow : 0, pump: pump, supportFromBehind: true, limitUpperArmRoll: true);
+            float air = time - release;
+            MoveBall(released ? launchPoint + aim * air * 4f + Physics.gravity * (.5f * air * air) : throwing.Grip(BallRadius));
+        }
+
+        void MoveBall(Vector3 position)
+        {
+            if (ball != null) ball.transform.position = position;
+        }
+
+        void UpdateTarget()
+        {
+            var area = display.rectTransform.rect.size;
+            float aspect = Mathf.Clamp(area.x / Mathf.Max(1f, area.y), .45f, 2.6f);
+            int width = Mathf.RoundToInt(640 * aspect / 8f) * 8;
+            if (target != null && target.width == width) return;
+            ReleaseTarget();
+            target = new RenderTexture(width, 640, 24) { name = "Athlete Studio Preview" };
+            target.Create();
+            lens.targetTexture = target;
+            lens.aspect = aspect;
+            display.texture = target;
+        }
+
+        GameObject Child(string objectName)
+        {
+            var child = new GameObject(objectName) { layer = PreviewLayer };
+            child.transform.SetParent(stage.transform, false);
+            return child;
+        }
+
+        void MakeLight(string label, Vector3 position, float power, Color tint)
+        {
+            var light = Child(label).AddComponent<Light>();
+            light.transform.localPosition = position;
+            light.type = LightType.Point;
+            light.cullingMask = 1 << PreviewLayer;
+            light.range = 8f;
+            light.intensity = power;
+            light.color = tint;
+        }
+
+        public void OnInitializePotentialDrag(PointerEventData e) => e.useDragThreshold = false;
+        public void OnPointerDown(PointerEventData e)
+        {
+            if (e.button == PointerEventData.InputButton.Left && pointers.Count < 2) pointers[e.pointerId] = e.position;
+        }
+        public void OnPointerUp(PointerEventData e) => pointers.Remove(e.pointerId);
+        public void OnDrag(PointerEventData e)
+        {
+            if (!pointers.TryGetValue(e.pointerId, out var last)) return;
+            if (pointers.Count == 2)
+            {
+                Vector2 other = default;
+                foreach (var pair in pointers)
+                    if (pair.Key != e.pointerId) other = pair.Value;
+                Zoom((Vector2.Distance(last, other) - Vector2.Distance(e.position, other)) * .006f);
+            }
+            else
+            {
+                var delta = e.position - last;
+                yaw = Mathf.Repeat(yaw - delta.x * .38f, 360f);
+                pitch = Mathf.Clamp(pitch + delta.y * .31f, -55f, 55f);
+            }
+            pointers[e.pointerId] = e.position;
+        }
+        public void OnScroll(PointerEventData e) => Zoom(-Mathf.Clamp(e.scrollDelta.y, -3f, 3f) * .12f);
+
+        void ReleaseTarget()
+        {
+            if (target == null) return;
+            if (lens != null) lens.targetTexture = null;
+            if (display != null) display.texture = null;
+            target.Release();
+            Destroy(target);
+            target = null;
+        }
+
+        void OnDisable()
+        {
+            pointers.Clear();
+            if (graph.IsValid()) graph.Destroy();
+            ReleaseTarget();
+            if (stage != null) { stage.SetActive(false); Destroy(stage); }
+            stage = null;
+        }
+    }
+}

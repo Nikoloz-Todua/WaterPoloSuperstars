@@ -1,0 +1,5 @@
+Bodies use the original single integrated garment. No separate briefs renderer.
+Mouse drag, wheel, two-touch pinch, ½×, ¼×, pause, resume passed.
+Six garment colors, stripe, blue/white/keeper-red cap, cap removal and two-instance team draft passed.
+All sixteen visible movement previews advance.
+Three opens/closes via Escape and X released the camera, target and athlete.

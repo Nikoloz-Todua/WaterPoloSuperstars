@@ -1,0 +1,36 @@
+﻿Assets/Editor/AnatomicalPilotSetup.cs
+Assets/Editor/AnatomicalPilotSetup.cs.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/Anatomical Pilot.prefab
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/Anatomical Pilot.prefab.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/Anatomical Rig Review.unity
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/Anatomical Rig Review.unity.meta
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/AnatomicalAthlete.fbx
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/AnatomicalAthlete.fbx.meta
+Assets/Scripts/WaterVisuals/AthletePoseCorrectives.cs
+docs/ATHLETE_CUSTOMIZATION_PREVIEW_ARCHITECTURE.md
+docs/Evidence/Milestone33A3/anatomical-bind.json
+docs/Evidence/Milestone33A3/Candidate-GameView-Stand.png
+docs/Evidence/Milestone33A3/Candidate-Keeper-And-Wrist.png
+docs/Evidence/Milestone33A3/Candidate-Lateral-And-Overhead.png
+docs/Evidence/Milestone33A3/Shoot-Cycle.png
+docs/Evidence/Milestone33A3/Source-Previous-Candidate-Shoulders.png
+docs/Evidence/Milestone33A3/unity-candidate-deformation.csv
+docs/Evidence/Milestone33A3/unity-digit-local-bind.csv
+docs/Evidence/Milestone33A3/unity-finger-motion.csv
+docs/Evidence/Milestone33A3/unity-sampled-motion.csv
+docs/Evidence/Milestone33A3/WaterPoloFreestyle-Cycle.png
+docs/Evidence/Milestone33A3/WaterPoloFreestyle-Opposite-Cycle.png
+docs/Evidence/Milestone33A3/WaterPoloSprint-Cycle.png
+docs/Evidence/Milestone33A3/windows-editor-render-cost.csv
+docs/MILESTONE_33A3_DIAGNOSTIC_REPORT.md
+docs/MILESTONE_33A3_FILES.txt
+docs/MILESTONE_33A3_FINAL_REPORT.md
+docs/MILESTONE_33A3_LIVE_HANDOFF.md
+docs/MILESTONE_33A3_MANUAL_TEST_GUIDE.md
+docs/NEXT_GENERATION_ATHLETE_ANIMATION_COMPATIBILITY.md
+docs/REUSABLE_ATHLETE_PRODUCTION_PIPELINE.md
+plan.md
+SourceAssets/Athletes/WPS_Athlete_002/Blender/NextGenerationPilot_33A3.blend
+Tools/Art/RebuildPilotAnatomicalRig.py
+Tools/Verification/AnatomicalPilotVerification.cs
