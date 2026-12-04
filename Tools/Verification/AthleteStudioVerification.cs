@@ -20,7 +20,16 @@ using Object = UnityEngine.Object;
 
 public static class AthleteStudioVerification
 {
-    const string Evidence = "docs/Evidence/Milestone33A4/";
+    const string ArticulationEvidence = "docs/Evidence/Milestone33A4C/";
+    static string Evidence = "docs/Evidence/Milestone33A4B/";
+
+    public static async Task<string> Articulation()
+    {
+        var original = Evidence;
+        Evidence = ArticulationEvidence;
+        try { return await Run() + " " + await Landscape() + " " + await NormalMatch(); }
+        finally { Evidence = original; }
+    }
 
     sealed class MemoryProfile : IProfileRepository
     {
@@ -187,6 +196,7 @@ public static class AthleteStudioVerification
             float start = stage.MotionTime;
             await Frames(12);
             Check(Mathf.Abs(stage.MotionTime - start) > .003f, "Swimming advances");
+            if (Evidence == ArticulationEvidence) await Shot("Studio-Swimming-Front");
             await Click(mouse, Button("Playback4"));
             Check(Mathf.Approximately(stage.Speed, .5f), "Half speed");
             Vector2 point = Point((RectTransform)stage.transform);

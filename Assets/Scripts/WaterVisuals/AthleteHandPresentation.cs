@@ -20,7 +20,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         {
             if (body == null) return;
             var animator = GetComponent<Animator>();
-            stroke = new AthleteSwimHands(animator);
+            stroke = new AthleteSwimHands(animator,
+                TryGetComponent<AthleteStrokePresentation>(out var fitted) && fitted.AnatomicalWrist);
             var bones = body.bones;
             var bind = body.sharedMesh.bindposes;
             foreach (var side in new[] { "l", "r" })

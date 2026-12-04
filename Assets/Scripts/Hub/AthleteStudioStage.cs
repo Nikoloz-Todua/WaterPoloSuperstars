@@ -36,6 +36,8 @@ namespace ToduStudios.WaterPolo.Hub
         AthleteStudioCatalog catalog;
         AthleteStudioCatalog.Move move;
         float height, yaw, pitch, zoom = 1f;
+        Vector3 actorRest;
+        float previewRise;
         Frame framing;
         bool dirty, ballLaunched;
         Vector3 launchPoint;
@@ -87,6 +89,7 @@ namespace ToduStudios.WaterPolo.Hub
             var entry = catalog.athletes[index];
             height = entry.height;
             actor = Instantiate(entry.prefab, stage.transform);
+            actorRest = actor.transform.localPosition;
             foreach (var node in actor.GetComponentsInChildren<Transform>(true)) node.gameObject.layer = PreviewLayer;
             animator = actor.GetComponent<Animator>();
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
@@ -160,7 +163,13 @@ namespace ToduStudios.WaterPolo.Hub
             else if (MotionTime >= duration) { MotionTime = duration; Playing = false; }
             clip.SetTime(Mathf.Min(MotionTime, Mathf.Max(0, move.clip.length - .0001f)));
             using (AnimationCost.Auto()) graph.Evaluate(0);
-            legs?.Preview(move.legs, MotionTime / move.clip.length);
+            if (legs != null)
+            {
+                float rise = move.legs == AthleteLegPresentation.Motion.Jump ? AthleteLegPresentation.PreviewJumpHeight(MotionTime) : 0f;
+                if (previewRise != rise) actor.transform.localPosition = actorRest + Vector3.up * rise;
+                previewRise = rise;
+                legs.Preview(move.legs, MotionTime / move.clip.length, MotionTime);
+            }
         }
 
         float Duration => move.motion == AthleteStudioCatalog.Motion.Clip
@@ -191,6 +200,18 @@ namespace ToduStudios.WaterPolo.Hub
                 Frame.Legs => .60f, _ => height * .64f
             };
             var orbit = Quaternion.Euler(pitch, yaw, 0);
+            if (framing == Frame.Full)
+            {
+                aim -= Vector3.up * previewRise;
+                if (prone)
+                {
+                    var view = orbit * Vector3.forward;
+                    float front = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.83f, 1f, Vector3.Dot(view, actor.transform.forward)));
+                    // A head-on swimmer occupies less vertical screen space than in a side view.
+                    size *= Mathf.Lerp(1f, .78f, front);
+                    aim = Vector3.Lerp(aim, Vector3.Lerp(chest.position, head.position, .40f), .32f * front);
+                }
+            }
             lens.orthographicSize = size * zoom * Mathf.Max(1f, .73f / lens.aspect);
             lens.transform.SetPositionAndRotation(aim + orbit * Vector3.forward * 4f, orbit * Quaternion.Euler(0, 180, 0));
         }

@@ -16,15 +16,132 @@ using Object = UnityEngine.Object;
 
 public static class AthleteLowerBodyVerification
 {
-    const string Evidence = "docs/Evidence/Milestone33A4/";
+    const string PreviousEvidence = "docs/Evidence/Milestone33A4/";
+    const string DynamicEvidence = "docs/Evidence/Milestone33A4B/";
     const int Width = 288, Height = 232, Samples = 24;
     static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
     static readonly BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
 
     public static Task<string> Before() => Capture("Before");
     public static Task<string> After() => Capture("After");
+    public static Task<string> DynamicBefore() => Capture("Before", true);
+    public static Task<string> DynamicAfter() => Capture("After", true);
 
-    static async Task<string> Capture(string label)
+    public static async Task<string> HeadAndShoulders()
+    {
+        var hub = Object.FindAnyObjectByType<HubView>();
+        var catalog = AssetDatabase.LoadAssetAtPath<AthleteStudioCatalog>(AthleteStudioSetup.Folder + "/Athlete Studio Catalog.asset");
+        var athletes = catalog.athletes;
+        var report = new List<string> { "variant,move,phase,head_scale_x,head_scale_y,head_scale_z,projected_head_width_m,shoulder_centers_width_m,axilla_triangles_over_2x,axilla_triangles_below_0.35x" };
+        const int columnCount = 6;
+        var sheet = new Texture2D(Width * columnCount, Height * 2, TextureFormat.RGB24, false);
+        var target = new RenderTexture(Width, Height, 24);
+        var camera = new GameObject("Matched head evidence camera").AddComponent<Camera>();
+        var baked = new Mesh();
+        try
+        {
+            for (int variant = 0; variant < 2; variant++)
+            {
+                catalog.athletes = (AthleteStudioCatalog.Athlete[])athletes.Clone();
+                if (variant == 0) catalog.athletes[0].prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                    AthleteStudioSetup.Folder + "/Studio Athlete 33A4.prefab");
+                hub.Show("Tactics");
+                hub.Show("Athlete Studio");
+                await Awaitable.NextFrameAsync();
+                var stage = Object.FindAnyObjectByType<AthleteStudioStage>();
+                var actor = stage.PreviewAthlete;
+                var animator = actor.GetComponent<Animator>();
+                var head = animator.GetBoneTransform(HumanBodyBones.Head);
+                var left = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
+                var right = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
+                var body = actor.GetComponentsInChildren<SkinnedMeshRenderer>().Single(r => r.name == "AthleteBody");
+                var rendererAsset = catalog.athletes[0].prefab.GetComponentsInChildren<SkinnedMeshRenderer>().Single(r => r.name == "AthleteBody");
+                var toActor = catalog.athletes[0].prefab.transform.worldToLocalMatrix * rendererAsset.transform.localToWorldMatrix;
+                var mesh = body.sharedMesh;
+                using var meshData = MeshUtility.AcquireReadOnlyMeshData(mesh);
+                using var points = new NativeArray<Vector3>(mesh.vertexCount, Allocator.Persistent);
+                using var indices = new NativeArray<int>((int)mesh.GetIndexCount(0), Allocator.Persistent);
+                meshData[0].GetVertices(points);
+                meshData[0].GetIndices(indices, 0);
+                var face = new List<int>();
+                var axilla = new List<(int a, int b, int c, float area)>();
+                for (int i = 0; i < points.Length; i++)
+                {
+                    var p = toActor.MultiplyPoint3x4(points[i]);
+                    if (p.y > 1.68f && p.y < 1.86f && Mathf.Abs(p.x) < .112f) face.Add(i);
+                }
+                for (int i = 0; i < indices.Length; i += 3)
+                {
+                    int a = indices[i], b = indices[i + 1], c = indices[i + 2];
+                    var p = toActor.MultiplyPoint3x4((points[a] + points[b] + points[c]) / 3f);
+                    float area = Vector3.Cross(points[b] - points[a], points[c] - points[a]).magnitude;
+                    if (area > 1e-8f && p.y > 1.27f && p.y < 1.58f && Mathf.Abs(p.x) is > .135f and < .364f)
+                        axilla.Add((a, b, c, area));
+                }
+                camera.CopyFrom(stage.PreviewCamera);
+                camera.enabled = false;
+                camera.targetTexture = target;
+                camera.aspect = (float)Width / Height;
+                camera.orthographicSize = .46f;
+                var pose = new List<Vector3>();
+                var motionTime = typeof(AthleteStudioStage).GetProperty(nameof(AthleteStudioStage.MotionTime));
+                var dirty = typeof(AthleteStudioStage).GetField("dirty", Private);
+                for (int move = 0; move <= 5; move++)
+                {
+                    if (move is not (0 or 4 or 5)) continue;
+                    stage.SelectMove(move);
+                    stage.Playing = false;
+                    int sampleCount = move == 0 ? 1 : 24;
+                    for (int i = 0; i < sampleCount; i++)
+                    {
+                        motionTime.SetValue(stage, i * catalog.moves[move].clip.length / 24f);
+                        dirty.SetValue(stage, true);
+                        await Awaitable.NextFrameAsync();
+                        await Awaitable.EndOfFrameAsync();
+                        body.BakeMesh(baked);
+                        baked.GetVertices(pose);
+                        float low = float.PositiveInfinity, high = float.NegativeInfinity;
+                        foreach (int vertex in face)
+                        {
+                            float x = actor.transform.InverseTransformPoint(body.transform.TransformPoint(pose[vertex])).x;
+                            low = Mathf.Min(x, low);
+                            high = Mathf.Max(x, high);
+                        }
+                        float shoulders = Mathf.Abs(Vector3.Dot(left.position - right.position, actor.transform.right));
+                        var ratios = axilla.Select(t => Area(pose, t.a, t.b, t.c) / t.area).ToArray();
+                        Vector3 scale = head.lossyScale;
+                        report.Add(FormattableString.Invariant($"{variant},{catalog.moves[move].name},{i},{scale.x:F5},{scale.y:F5},{scale.z:F5},{high - low:F5},{shoulders:F5},{ratios.Count(r => r > 2f)},{ratios.Count(r => r < .35f)}"));
+                        int column = move == 0 ? 0 : move == 4 ? i switch { 3 => 1, 8 => 2, 15 => 3, 21 => 4, _ => -1 }
+                            : i == 9 ? 5 : -1;
+                        if (column < 0) continue;
+                        Vector3 aim = head.position - Vector3.up * .14f;
+                        camera.transform.SetPositionAndRotation(aim + Vector3.forward * 4f, Quaternion.LookRotation(Vector3.back));
+                        camera.Render();
+                        var active = RenderTexture.active;
+                        RenderTexture.active = target;
+                        sheet.ReadPixels(new Rect(0, 0, Width, Height), column * Width, (1 - variant) * Height, false);
+                        RenderTexture.active = active;
+                    }
+                }
+                hub.Show("Lobby");
+            }
+            File.WriteAllBytes(DynamicEvidence + "Matched-Head-and-Shoulders.png", sheet.EncodeToPNG());
+            File.WriteAllLines(DynamicEvidence + "head-and-shoulders.csv", report);
+            return "Compared face and shoulder proportions on the 33A.4 and 33A.4B Studio prefabs at fixed optical scale.";
+        }
+        finally
+        {
+            catalog.athletes = athletes;
+            hub.Show("Lobby");
+            Object.Destroy(baked);
+            Object.Destroy(sheet);
+            Object.Destroy(camera.gameObject);
+            target.Release();
+            Object.Destroy(target);
+        }
+    }
+
+    static async Task<string> Capture(string label, bool dynamic = false)
     {
         if (!Application.isPlaying) throw new InvalidOperationException("Enter Boot Play Mode first.");
         var hub = Object.FindAnyObjectByType<HubView>();
@@ -32,7 +149,7 @@ public static class AthleteLowerBodyVerification
         var catalog = AssetDatabase.LoadAssetAtPath<AthleteStudioCatalog>(AthleteStudioSetup.Folder + "/Athlete Studio Catalog.asset");
         var originalAthletes = catalog.athletes;
         var originalMoves = catalog.moves;
-        if (label == "Before")
+        if (label == "Before" && !dynamic)
         {
             var baseline = AssetDatabase.LoadAssetAtPath<GameObject>(AthleteStudioSetup.Folder + "/Studio Athlete.prefab");
             catalog.athletes = (AthleteStudioCatalog.Athlete[])originalAthletes.Clone();
@@ -42,7 +159,7 @@ public static class AthleteLowerBodyVerification
             catalog.moves[5].clip = ProductionClip("WaterPoloSprint");
             for (int i = 0; i < catalog.moves.Length; i++) catalog.moves[i].legs = default;
         }
-        try { return await CaptureStage(label, hub, catalog); }
+        try { return await CaptureStage(label, hub, catalog, dynamic); }
         finally
         {
             catalog.athletes = originalAthletes;
@@ -54,8 +171,9 @@ public static class AthleteLowerBodyVerification
     static AnimationClip ProductionClip(string name) => AssetDatabase.LoadAllAssetsAtPath(AuthenticAthleteMotionSetup.Root + "/" + name + ".fbx")
         .OfType<AnimationClip>().Single(clip => clip.name == name);
 
-    static async Task<string> CaptureStage(string label, HubView hub, AthleteStudioCatalog catalog)
+    static async Task<string> CaptureStage(string label, HubView hub, AthleteStudioCatalog catalog, bool dynamic)
     {
+        string Evidence = dynamic ? DynamicEvidence : PreviousEvidence;
         hub.Show("Tactics");
         hub.Show("Athlete Studio");
         await Awaitable.NextFrameAsync();
@@ -98,6 +216,11 @@ public static class AthleteLowerBodyVerification
         var rows = new List<string> {"move,phase,hip triangles,hip area > 2x,hip area < .35x,hip max area ratio,knee triangles,knee area > 2x,knee area < .35x,knee max area ratio,left knee deg,right knee deg,left shin to toes deg,right shin to toes deg,left ankle step deg,right ankle step deg"};
         var clipInfo = new List<string> { "move,clip,seconds,fps,isHumanoid,loop,imported bindings" };
         var matrices = new List<string> {"move,phase,bone,m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23"};
+        var shapes = new List<string> { "move,phase,shape,weight" };
+        var joints = new List<string> { "move,phase,joint,x,y,z,w" };
+        var chest = animator.GetBoneTransform(HumanBodyBones.UpperChest);
+        var measuredJoints = new[] { HumanBodyBones.LeftUpperArm, HumanBodyBones.RightUpperArm,
+            HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg };
         var camera = new GameObject("Lower body evidence camera").AddComponent<Camera>();
         camera.CopyFrom(stage.PreviewCamera);
         camera.enabled = false;
@@ -155,10 +278,21 @@ public static class AthleteLowerBodyVerification
                         for (int i = 0; i < bones.Length; i++)
                         {
                             string name = bones[i].name;
-                            if (!(name == "pelvis" || name.StartsWith("thigh") || name.StartsWith("calf") ||
+                            if (!dynamic && !(name == "pelvis" || name.StartsWith("thigh") || name.StartsWith("calf") ||
                                 name.StartsWith("foot") || name.StartsWith("ball") || name.StartsWith("spine"))) continue;
                             var m = body.transform.worldToLocalMatrix * bones[i].localToWorldMatrix * bind[i];
                             matrices.Add(FormattableString.Invariant($"{move.name},{sample},{name},{m.m00:R},{m.m01:R},{m.m02:R},{m.m03:R},{m.m10:R},{m.m11:R},{m.m12:R},{m.m13:R},{m.m20:R},{m.m21:R},{m.m22:R},{m.m23:R}"));
+                        }
+                        if (dynamic)
+                        {
+                            for (int i = 0; i < mesh.blendShapeCount; i++)
+                                shapes.Add(FormattableString.Invariant($"{move.name},{sample},{mesh.GetBlendShapeName(i)},{body.GetBlendShapeWeight(i):R}"));
+                            for (int i = 0; i < measuredJoints.Length; i++)
+                            {
+                                var joint = animator.GetBoneTransform(measuredJoints[i]);
+                                var q = Quaternion.Inverse((i < 2 ? chest : hips).rotation) * joint.rotation;
+                                joints.Add(FormattableString.Invariant($"{move.name},{sample},{measuredJoints[i]},{q.x:R},{q.y:R},{q.z:R},{q.w:R}"));
+                            }
                         }
                         if (image != null && sample % 4 == 0)
                         {
@@ -169,7 +303,8 @@ public static class AthleteLowerBodyVerification
                                 var aim = full ? (head.position + hips.position) * .5f - Vector3.up * .30f
                                     : prone ? (head.position + hips.position) * .5f - root.forward * .28f
                                     : hips.position - Vector3.up * .29f;
-                                float yaw = prone ? (view == 0 ? 90f : 157f) : (view == 0 ? 23f : 155f);
+                                float yaw = prone ? (view == 0 ? (dynamic ? 0f : 90f) : 157f)
+                                    : (view == 0 ? (dynamic && index == 2 ? 90f : 23f) : 155f);
                                 var direction = Quaternion.Euler(prone && view == 1 ? -12f : 0f, yaw, 0) * Vector3.forward;
                                 camera.transform.SetPositionAndRotation(aim + direction * 4f, Quaternion.LookRotation(-direction));
                                 camera.orthographicSize = full ? 1.14f : prone ? .98f : .70f;
@@ -185,9 +320,10 @@ public static class AthleteLowerBodyVerification
                 }
                 finally { if (image != null) Object.Destroy(image); }
             }
-            await Recovery(label, stage, catalog, animator, camera, target, motionTime, dirty);
+            await Recovery(Evidence, label, stage, catalog, animator, camera, target, motionTime, dirty);
             using var cpu = ProfilerRecorder.StartNew(ProfilerCategory.Animation, "Athlete Studio Animation");
             using var legCpu = ProfilerRecorder.StartNew(ProfilerCategory.Animation, "Athlete Aquatic Legs");
+            using var correctiveCpu = ProfilerRecorder.StartNew(ProfilerCategory.Animation, "Athlete Dynamic Correctives");
             using var gc = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame");
             foreach (int move in new[] { 3, 4, 5 })
             {
@@ -196,6 +332,7 @@ public static class AthleteLowerBodyVerification
                 var intervals = new double[180];
                 var anim = new long[intervals.Length];
                 var legs = new long[intervals.Length];
+                var correctives = new long[intervals.Length];
                 var allocation = new long[intervals.Length];
                 long previous = Stopwatch.GetTimestamp();
                 int start = Time.frameCount;
@@ -206,18 +343,26 @@ public static class AthleteLowerBodyVerification
                     intervals[i] = (now - previous) * 1000.0 / Stopwatch.Frequency;
                     anim[i] = cpu.Valid ? cpu.LastValue : 0;
                     legs[i] = legCpu.Valid ? legCpu.LastValue : 0;
+                    correctives[i] = correctiveCpu.Valid ? correctiveCpu.LastValue : 0;
                     allocation[i] = gc.Valid ? gc.LastValue : 0;
                     previous = now;
                 }
                 Array.Sort(intervals);
                 Array.Sort(anim);
                 Array.Sort(legs);
+                Array.Sort(correctives);
                 Array.Sort(allocation);
-                measurements.Add(FormattableString.Invariant($"{catalog.moves[move].name}: frames={Time.frameCount - start}, median={intervals[90]:F3}ms, p95={intervals[170]:F3}ms, max={intervals[^1]:F3}ms, >16.7ms={intervals.Count(x => x > 16.7)}, Animator median/p95={anim[90] / 1000f:F1}/{anim[170] / 1000f:F1}µs, legs median/p95={legs[90] / 1000f:F1}/{legs[170] / 1000f:F1}µs, frame GC median/p95={allocation[90]}/{allocation[170]} bytes"));
+                measurements.Add(FormattableString.Invariant($"{catalog.moves[move].name}: frames={Time.frameCount - start}, median={intervals[90]:F3}ms, p95={intervals[170]:F3}ms, max={intervals[^1]:F3}ms, >16.7ms={intervals.Count(x => x > 16.7)}, Animator median/p95={anim[90] / 1000f:F1}/{anim[170] / 1000f:F1}µs, legs median/p95={legs[90] / 1000f:F1}/{legs[170] / 1000f:F1}µs, corrective driver median/p95={correctives[90] / 1000f:F1}/{correctives[170] / 1000f:F1}µs, frame GC median/p95={allocation[90]}/{allocation[170]} bytes"));
             }
             File.WriteAllLines(Evidence + label + "-pose-diagnostics.csv", rows);
             File.WriteAllLines(Evidence + label + "-clips.csv", clipInfo);
-            if (label == "Before") File.WriteAllLines(Evidence + "Before-skin-matrices.csv", matrices);
+            if (dynamic)
+            {
+                if (label == "Before") File.WriteAllLines(Evidence + "Before-skin-matrices.csv", matrices);
+                File.WriteAllLines(Evidence + label + "-shape-weights.csv", shapes);
+                File.WriteAllLines(Evidence + label + "-joint-rotations.csv", joints);
+            }
+            else if (label == "Before") File.WriteAllLines(Evidence + "Before-skin-matrices.csv", matrices);
             File.WriteAllLines(Evidence + label + "-frame-intervals.txt", measurements);
             return $"{label}: {rows.Count - 1} poses and three 180-frame samples. Avatar valid: {animator.avatar.isValid}.";
         }
@@ -230,7 +375,7 @@ public static class AthleteLowerBodyVerification
         }
     }
 
-    static async Task Recovery(string label, AthleteStudioStage stage, AthleteStudioCatalog catalog, Animator animator,
+    static async Task Recovery(string evidence, string label, AthleteStudioStage stage, AthleteStudioCatalog catalog, Animator animator,
         Camera camera, RenderTexture target, PropertyInfo motionTime, FieldInfo dirty)
     {
         var rows = new List<string> { "move,phase,side,upper step deg,forearm step deg,wrist step deg,elbow travel meters,wrist bend deg,head direction elevation deg" };
@@ -296,11 +441,11 @@ public static class AthleteLowerBodyVerification
                     }
                     tile++;
                 }
-                File.WriteAllBytes(Evidence + label + "-" + move.name + "-Recovery.png", image.EncodeToPNG());
+                File.WriteAllBytes(evidence + label + "-" + move.name + "-Recovery.png", image.EncodeToPNG());
             }
             finally { Object.Destroy(image); }
         }
-        File.WriteAllLines(Evidence + label + "-stroke-diagnostics.csv", rows);
+        File.WriteAllLines(evidence + label + "-stroke-diagnostics.csv", rows);
     }
 
     static float Area(IList<Vector3> p, int a, int b, int c) => Vector3.Cross(p[b] - p[a], p[c] - p[a]).magnitude;

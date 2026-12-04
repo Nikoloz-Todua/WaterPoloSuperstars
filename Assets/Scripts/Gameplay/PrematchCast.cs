@@ -47,6 +47,7 @@ namespace ToduStudios.WaterPolo
             float actionTime, actionWeight, nextTime, nextWeight;
             bool waterPose, previousMaskWasFull;
             readonly ProneFlutterPose flutter;
+            readonly AthleteLegPresentation aquaticLegs;
             WaterPoloThrowPose practicePose;
             public WaterPoloThrowPose PracticePose => practicePose ??= new WaterPoloThrowPose(deckAnimator,Root.forward);
             public void ResetPracticeFingers()
@@ -97,6 +98,12 @@ namespace ToduStudios.WaterPolo
                     deckAnimator.applyRootMotion = false;
                     deckAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                     flutter = new ProneFlutterPose(deckAnimator,modelRoot);
+                    if (visual.TryGetComponent<AthleteLegPresentation>(out var fit) && fit.Body != null &&
+                        bones.TryGetValue(fit.Body.transform, out var body) && body.TryGetComponent<SkinnedMeshRenderer>(out var skin))
+                    {
+                        aquaticLegs = modelRoot.gameObject.AddComponent<AthleteLegPresentation>();
+                        aquaticLegs.Configure(skin);
+                    }
                     if (authored) footPlacement = new DeckFootPlacement(Joint, modelRoot, .065f, .016f);
                     routeDistance = authored ? characterPhase * DeckMotion.Stride : 0f;
                 }
@@ -115,6 +122,8 @@ namespace ToduStudios.WaterPolo
             }
 
             public void ApplyFreestyle(float blend,float phase) => flutter?.Apply(Root.forward,.48f+blend*.47f,phase);
+
+            public void ApplyAquaticThrust(float phase, float seconds) => aquaticLegs?.ApplyCeremony(Root.forward, phase, seconds);
 
             public void StreamlineRopeCrossing(float phase)
             {

@@ -1,0 +1,1 @@
+2340 x 1080: 51 controls within simulated safe insets, with CanvasRenderers and no overlap or text overflow.

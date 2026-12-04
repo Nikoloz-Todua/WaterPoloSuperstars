@@ -16,10 +16,15 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         Transform hips;
         Vector3 pelvisForward, pelvisRight;
         int leftSeated, rightSeated;
+        float effort, strideOffset, boostTime = 1f, boostPower;
+        bool loaded;
 
         public void Configure(SkinnedMeshRenderer renderer) => body = renderer;
+        internal SkinnedMeshRenderer Body => body;
 
-        void Awake()
+        void Awake() => Bind();
+
+        void Bind()
         {
             if (body == null) return;
             var animator = GetComponent<Animator>();
@@ -37,6 +42,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         void LateUpdate()
         {
+            if (body == null) return;
+            // Play Mode script reload restores the renderer reference but discards the derived axes.
+            if (left == null) Bind();
             if (hips == null || leftSeated < 0 && rightSeated < 0) return;
             Vector3 forward = hips.TransformDirection(pelvisForward);
             Vector3 rightward = hips.TransformDirection(pelvisRight);
@@ -51,43 +59,86 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             return -1;
         }
 
-        public void Preview(Motion motion, float phase)
+        public void Preview(Motion motion, float phase, float seconds)
         {
             if (motion == Motion.Authored) return;
-            if (motion == Motion.Jump)
+            float movement = motion == Motion.Sprint ? 2f : motion == Motion.Crawl ? 1f : 0f;
+            float lead = 0f, intensity = 0f;
+            switch (motion)
             {
-                if (left?.Ready != true || right?.Ready != true) return;
-                float preload = Mathf.SmoothStep(36f, 75f, Mathf.InverseLerp(0f, .34f, phase));
-                float extension = Mathf.SmoothStep(preload, 12f, Mathf.InverseLerp(.35f, .60f, phase));
-                float bend = Mathf.SmoothStep(extension, 33f, Mathf.InverseLerp(.70f, 1f, phase));
-                left.ThrustFoot(transform.forward, bend);
-                right.ThrustFoot(transform.forward, bend);
-                return;
+                case Motion.Block: lead = .10f; intensity = .58f; break;
+                case Motion.Save: lead = .07f; intensity = .91f; break;
+                case Motion.Jump: lead = .39f; intensity = 1f; break;
             }
-            float move = motion == Motion.Sprint ? 2f : motion == Motion.Crawl ? 1f : 0f;
-            float press = motion is Motion.Block or Motion.Save
-                ? Mathf.Sin(Mathf.Clamp01(phase) * Mathf.PI) * (motion == Motion.Save ? .84f : .64f)
-                : 0f;
-            // The save clip is short. One fractional kick and a leg press
-            // keep it at a comparable cadence to the standing tread.
-            if (motion == Motion.Save) phase *= .48f;
-            Apply(transform.forward, move, phase, press);
+            if (intensity > 0f) phase = seconds * (.82f + .23f * intensity);
+            Apply(transform.forward, movement, phase, phase, 0f, intensity * .6f,
+                Elevation.Sample(seconds - lead, intensity));
         }
 
-        internal void Apply(Vector3 facing, float movement, float phase, float press)
+        internal void ApplyLive(Vector3 facing, float movement, float phase, float throwPress,
+            float support, float rise, float delta)
+        {
+            effort = Mathf.MoveTowards(effort, support, delta * (support > effort ? 6f : 3.6f));
+            // Accumulate only the extra kick cadence. The authored stroke phase stays intact.
+            strideOffset = Mathf.Repeat(strideOffset + effort * delta * .37f, 1f);
+            if (!loaded && rise > .26f)
+            {
+                loaded = true;
+                boostTime = 0f;
+                boostPower = rise;
+            }
+            else if (loaded && rise < .11f) loaded = false;
+            boostTime = Mathf.Min(1f, boostTime + delta);
+            if (loaded) boostPower = Mathf.Max(boostPower, rise);
+            var boost = Elevation.Sample(boostTime, boostPower);
+            float proneBlend = 1f - Mathf.Max(throwPress, boost.Weight * .46f);
+            Apply(facing, movement * proneBlend, phase, phase + strideOffset, throwPress, effort, boost);
+        }
+
+        internal void ApplyCeremony(Vector3 facing, float phase, float seconds) =>
+            Apply(facing, 0f, phase, phase, 0f, .30f, Elevation.Sample(seconds - .59f, 1f));
+
+        public static float PreviewJumpHeight(float seconds)
+        {
+            float load = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.39f, .54f, seconds));
+            float rise = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.54f, .80f, seconds));
+            float settle = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.80f, 1.37f, seconds));
+            return -.059f * load * (1f - rise) + .36f * rise * (1f - settle);
+        }
+
+        void Apply(Vector3 facing, float movement, float phase, float treadPhase, float press, float support, Elevation boost)
         {
             if (left?.Ready != true || right?.Ready != true) return;
             using var measurement = PoseCost.Auto();
             Vector3 across = Vector3.Cross(Vector3.up, facing).normalized;
-            float cycle = Mathf.Repeat(phase, 1f) * (2f * Mathf.PI);
-            left.Tread(facing, -across, cycle, press);
-            right.Tread(facing, across, cycle + Mathf.PI, press);
-            flutter.Apply(facing, movement, phase);
             float prone = ProneFlutterPose.Weight(movement);
+            if (prone < 1f)
+            {
+                float tread = Mathf.Repeat(treadPhase, 1f) * (2f * Mathf.PI);
+                left.Tread(facing, -across, tread, press, support, boost);
+                right.Tread(facing, across, tread + Mathf.PI, press, support, boost);
+            }
+            flutter.Apply(facing, movement, phase);
             if (prone <= 0f) return;
+            float cycle = Mathf.Repeat(phase, 1f) * (2f * Mathf.PI);
             var anterior = -Vector3.up;
             left.PointFoot(anterior, cycle * 3f, prone);
             right.PointFoot(anterior, cycle * 3f + Mathf.PI, prone);
+        }
+
+        readonly struct Elevation
+        {
+            public readonly float Weight, Extension;
+
+            Elevation(float weight, float extension) => (Weight, Extension) = (weight, extension);
+
+            public static Elevation Sample(float time, float strength)
+            {
+                float tuck = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, .135f, time));
+                float drive = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.13f, .32f, time));
+                float recovery = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.30f, .68f, time));
+                return new Elevation(strength * tuck * (1f - recovery), drive);
+            }
         }
 
         sealed class BindAxes
@@ -142,17 +193,27 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 shinLength = Vector3.Distance(shin.position, foot.position);
             }
 
-            public void Tread(Vector3 forward, Vector3 outside, float phase, float press)
+            public void Tread(Vector3 forward, Vector3 outside, float phase, float press, float support, Elevation boost)
             {
                 float outward = Mathf.Cos(phase);
                 float sweep = Mathf.Sin(phase);
                 // The ankle sweeps a mostly horizontal oval. A forward,
                 // outward knee pole maintains hip turnout while it recovers.
                 float length = femurLength + shinLength;
-                Vector3 ankle = (forward * Mathf.Lerp(.02f + .17f * sweep, -.06f, press) +
-                    outside * Mathf.Lerp(.19f + .16f * outward, .18f, press) -
-                    Vector3.up * Mathf.Lerp(.66f + .035f * outward, .94f, press)) * length;
-                Vector3 pole = forward * (.35f - .05f * sweep) + outside * (.26f + .06f * outward);
+                Vector3 ankle = forward * Mathf.Lerp(.02f + .17f * sweep, -.06f, press) +
+                    outside * Mathf.Lerp(.19f + (.16f - .044f * support) * outward, .18f, press) -
+                    Vector3.up * Mathf.Lerp(.66f + .035f * outward + .052f * support, .94f, press);
+                Vector3 pole = forward * (.35f - .05f * sweep) + outside * (.26f + .06f * outward - .075f * support);
+                if (boost.Weight > 0f)
+                {
+                    float drive = boost.Extension;
+                    float sweepOut = Mathf.Sin(drive * Mathf.PI);
+                    var thrust = forward * Mathf.Lerp(-.055f, -.16f, drive) +
+                        outside * (.13f - .10f * drive + .12f * sweepOut) - Vector3.up * Mathf.Lerp(.60f, .956f, drive);
+                    ankle = Vector3.Lerp(ankle, thrust, boost.Weight);
+                    pole = Vector3.Lerp(pole, forward * .39f + outside * (.20f - .13f * drive), boost.Weight);
+                }
+                ankle *= length;
                 Vector3 axis = ankle.normalized;
                 float distance = Mathf.Clamp(ankle.magnitude, .56f * length, .98f * length);
                 float along = (femurLength * femurLength - shinLength * shinLength + distance * distance) / (2f * distance);
@@ -166,8 +227,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 shin.rotation = Quaternion.LookRotation(shank, shinFront) * shinAxis;
 
                 float spread = Mathf.Clamp(.22f + .22f * Mathf.Cos(phase - .28f), 0f, .44f);
+                spread = Mathf.Lerp(spread, Mathf.Lerp(.37f, .035f, boost.Extension), boost.Weight);
                 Vector3 footFront = Vector3.ProjectOnPlane(shinFront + outside * spread, shank).normalized;
                 float bend = Mathf.Lerp(53f + 20f * Mathf.Sin(phase + .58f), 32f, press);
+                bend = Mathf.Lerp(bend, Mathf.Lerp(68f, 19f, boost.Extension), boost.Weight);
                 AimFoot(shank, footFront, bend, 1f);
             }
 
@@ -179,13 +242,6 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 // Preserve its last resolved ankle orientation in that region.
                 if (front.sqrMagnitude < .12f) return;
                 AimFoot(shank, front.normalized, 10f + 4f * Mathf.Sin(beat - 1.6f), weight * weight);
-            }
-
-            public void ThrustFoot(Vector3 anterior, float bend)
-            {
-                Vector3 shank = (foot.position - shin.position).normalized;
-                Vector3 front = Vector3.ProjectOnPlane(anterior, shank);
-                if (front.sqrMagnitude > .12f) AimFoot(shank, front.normalized, bend, 1f);
             }
 
             public float SeatedWeight(Vector3 forward, Vector3 across)

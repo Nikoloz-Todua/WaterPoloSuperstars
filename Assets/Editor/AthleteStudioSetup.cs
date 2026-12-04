@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using ToduStudios.WaterPolo.Hub;
 using ToduStudios.WaterPolo.WaterVisuals;
@@ -16,8 +17,8 @@ namespace ToduStudios.WaterPolo.Editor
     public static class AthleteStudioSetup
     {
         public const string Folder = NextGenerationAthleteSetup.Folder + "/Studio Pilot";
-        public const string PrefabPath = Folder + "/Studio Athlete 33A4.prefab";
-        const string ModelPath = Folder + "/StudioAthleteLowerBody.fbx";
+        public const string PrefabPath = Folder + "/Studio Athlete 33A4C.prefab";
+        const string ModelPath = Folder + "/StudioAthleteArticulation.fbx";
 
         [MenuItem("Tools/Water Polo/Main Lobby/Set Up Athlete Studio")]
         public static void Build()
@@ -165,13 +166,21 @@ namespace ToduStudios.WaterPolo.Editor
                 var cap = parts.Single(r => r.name == "WaterPoloCap");
                 var number = parts.Single(r => r.name == "CapNumber");
                 body.sharedMaterial = skin;
+                for (int i = 0; i < body.sharedMesh.blendShapeCount; i++)
+                {
+                    string shape = body.sharedMesh.GetBlendShapeName(i);
+                    if (shape.StartsWith("Articulation_", StringComparison.Ordinal))
+                        body.SetBlendShapeWeight(i, 0f);
+                }
                 cap.sharedMaterials = new[] { capMat, trimMat };
                 number.sharedMaterial = historical.blue.Number(false);
                 actor.AddComponent<AthleteStudioKit>().Configure(body, cap, number);
                 actor.AddComponent<AthleteHandPresentation>().Configure(body);
                 actor.AddComponent<AthleteLegPresentation>().Configure(body);
-                actor.AddComponent<AthleteStrokePresentation>().Configure(source, strokes);
-                actor.AddComponent<AthletePoseCorrectives>().SetBody(body);
+                actor.AddComponent<AthleteStrokePresentation>().Configure(source, strokes, refineWrist: true);
+                var anatomy = actor.AddComponent<AthletePoseCorrectives>();
+                anatomy.SetBody(body);
+                anatomy.SetDynamicFit(File.ReadAllText("Tools/Art/Athlete002Articulation.json"));
                 return PrefabUtility.SaveAsPrefabAsset(actor, PrefabPath)
                     ?? throw new InvalidOperationException("Could not save the Studio candidate.");
             }

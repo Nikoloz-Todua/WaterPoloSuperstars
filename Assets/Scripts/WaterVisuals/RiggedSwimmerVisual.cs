@@ -29,7 +29,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         {
             pilotSwimHands = enabled;
             if (!enabled) swimHands = null;
-            else if (animator != null) swimHands ??= new AthleteSwimHands(animator);
+            else if (animator != null) swimHands ??= new AthleteSwimHands(animator, fittedStroke && fittedStroke.AnatomicalWrist);
         }
 
         AthleteSwimHands swimHands;
@@ -100,7 +100,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             // Animator must tick while offscreen too: alignment and hand-entry sampling share its bones.
             animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
             if (TryGetComponent(out fittedStroke)) fittedStroke.Bind(animator);
-            if (pilotSwimHands) swimHands = new AthleteSwimHands(animator);
+            if (pilotSwimHands) swimHands = new AthleteSwimHands(animator, fittedStroke && fittedStroke.AnatomicalWrist);
             head=animator.GetBoneTransform(HumanBodyBones.Head);
             leftHand=animator.GetBoneTransform(HumanBodyBones.LeftHand);rightHand=animator.GetBoneTransform(HumanBodyBones.RightHand);
             leftFoot=animator.GetBoneTransform(HumanBodyBones.LeftFoot);rightFoot=animator.GetBoneTransform(HumanBodyBones.RightFoot);
@@ -276,7 +276,14 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 float movement = animator.GetFloat(Move);
                 float phase = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
                 if (fittedLegs != null)
-                    fittedLegs.Apply(facing, movement * (1f - press), phase, press);
+                {
+                    float throwPress = Mathf.InverseLerp(.08f, .48f, shotLift) * .72f;
+                    float support = Mathf.Max(blockWeight * .75f, Mathf.Max(keeperReadiness * .30f, saveWeight * .66f));
+                    float boost = Mathf.Max(blockWeight * .60f,
+                        Mathf.Max(keeperShot ? Mathf.InverseLerp(.055f, .32f, keeperRise) : 0f,
+                            Mathf.InverseLerp(.09f, .33f, reaction.Lift) * .85f));
+                    fittedLegs.ApplyLive(facing, movement, phase, throwPress, support, boost, Time.deltaTime);
+                }
                 else if (press > 0f)
                     flutter?.PressWater(facing, press);
                 else

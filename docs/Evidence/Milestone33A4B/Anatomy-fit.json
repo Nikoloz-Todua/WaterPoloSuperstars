@@ -1,0 +1,102 @@
+[
+  {
+    "joint": "LeftUpperArm",
+    "affectedVertices": 773,
+    "targetPoses": [
+      [
+        "Swimming",
+        0
+      ],
+      [
+        "Sprint",
+        18
+      ],
+      [
+        "Sprint",
+        8
+      ],
+      [
+        "Sprint",
+        22
+      ],
+      [
+        "Sprint",
+        4
+      ],
+      [
+        "Swimming",
+        20
+      ]
+    ],
+    "maximumTargetDisplacementMeters": 0.0591629549474572
+  },
+  {
+    "joint": "RightUpperArm",
+    "affectedVertices": 701,
+    "targetPoses": [
+      [
+        "Swimming",
+        4
+      ],
+      [
+        "Sprint",
+        18
+      ],
+      [
+        "Swimming",
+        10
+      ],
+      [
+        "Swimming",
+        14
+      ],
+      [
+        "Swimming",
+        8
+      ],
+      [
+        "Swimming",
+        6
+      ]
+    ],
+    "maximumTargetDisplacementMeters": 0.05679684242477805
+  },
+  {
+    "joint": "LeftUpperLeg",
+    "affectedVertices": 331,
+    "targetPoses": [
+      [
+        "Sitting",
+        0
+      ],
+      [
+        "Eggbeater",
+        22
+      ],
+      [
+        "Eggbeater",
+        8
+      ]
+    ],
+    "maximumTargetDisplacementMeters": 0.08447335089418004
+  },
+  {
+    "joint": "RightUpperLeg",
+    "affectedVertices": 332,
+    "targetPoses": [
+      [
+        "Sitting",
+        0
+      ],
+      [
+        "Eggbeater",
+        10
+      ],
+      [
+        "Eggbeater",
+        20
+      ]
+    ],
+    "maximumTargetDisplacementMeters": 0.08277560597447083
+  }
+]

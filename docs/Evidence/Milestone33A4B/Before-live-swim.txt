@@ -1,0 +1,1 @@
+Before: upright tread, normal and sprint swimming, both blend directions, 90.0° turn, deceleration, automatic pickup, physical sprint dribble with 0.320 m head clearance, and automatic gather with 0.0000 m grip gap. 14 arena athletes. Controller Studio Swim.

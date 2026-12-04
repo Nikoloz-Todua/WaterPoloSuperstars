@@ -1,4 +1,5 @@
 using System;
+using Unity.Profiling;
 using UnityEngine;
 
 namespace ToduStudios.WaterPolo.WaterVisuals
@@ -16,6 +17,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             new Vector3(.71f, .45f, -.54f).normalized
         };
         [SerializeField] SkinnedMeshRenderer body;
+        [SerializeField] DynamicFit fit;
+        static readonly ProfilerMarker DynamicCost = new(ProfilerCategory.Animation, "Athlete Dynamic Correctives");
         Transform chest, leftArm, rightArm, leftElbow, rightElbow;
         Quaternion restChest;
         SwimmerIdentity athlete;
@@ -33,6 +36,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             ready = false;
         }
 
+        public void SetDynamicFit(string json) => fit = JsonUtility.FromJson<DynamicFit>(json);
+
         void LateUpdate()
         {
             if (!ready && !Bind()) return;
@@ -42,6 +47,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             SetShoulder(leftArm, leftElbow, leftShapes, 0f);
             SetShoulder(rightArm, rightElbow, rightShapes, contactWeight * .01f);
             if (contact >= 0) body.SetBlendShapeWeight(contact, contactWeight);
+            if (fit?.groups == null) return;
+            using var measurement = DynamicCost.Auto();
+            foreach (var group in fit.groups) group.Apply(body);
         }
 
         bool Bind()
@@ -63,6 +71,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 rightShapes[i] = Shape("Shoulder_R_" + Poses[i]);
             }
             contact = Shape("LoadedWristRelief");
+            if (fit?.groups != null)
+                foreach (var group in fit.groups) group.Bind(animator, chest, body, Shape);
             if (TryGetComponent<RiggedSwimmerVisual>(out var visual)) athlete = visual.identity;
             if (athlete != null)
             {
@@ -97,6 +107,78 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 if (shapes[i] >= 0) body.SetBlendShapeWeight(shapes[i], weights[i] * scale);
             if (shapes[3] >= 0 && loaded > 0f)
                 body.SetBlendShapeWeight(shapes[3], weights[3] * scale + loaded * 100f);
+        }
+
+        [Serializable]
+        sealed class DynamicFit
+        {
+            public JointFit[] groups;
+        }
+
+        [Serializable]
+        sealed class JointFit
+        {
+            public string joint;
+            public string supportJoint;
+            public Quaternion neutral;
+            public float neutralStart, neutralEnd, nearAngle, farAngle;
+            public Channel[] channels;
+            Transform bone, reference, support;
+            float gateStart, gateFull, near, far;
+
+            public void Bind(Animator animator, Transform chest, SkinnedMeshRenderer renderer, Func<string, int> findShape)
+            {
+                if (!Enum.TryParse(joint, out HumanBodyBones humanBone)) return;
+                bone = animator.GetBoneTransform(humanBone);
+                reference = humanBone is HumanBodyBones.LeftUpperArm or HumanBodyBones.RightUpperArm
+                    ? chest : animator.GetBoneTransform(HumanBodyBones.Hips);
+                if (Enum.TryParse(supportJoint, out HumanBodyBones secondary)) support = animator.GetBoneTransform(secondary);
+                gateStart = Mathf.Cos(neutralStart * .5f * Mathf.Deg2Rad);
+                gateFull = Mathf.Cos(neutralEnd * .5f * Mathf.Deg2Rad);
+                near = Mathf.Cos((nearAngle > 0f ? nearAngle : 12f) * .5f * Mathf.Deg2Rad);
+                far = Mathf.Cos((farAngle > 0f ? farAngle : 56f) * .5f * Mathf.Deg2Rad);
+                foreach (var channel in channels)
+                {
+                    channel.index = findShape(channel.shape);
+                    channel.applied = channel.index >= 0 ? renderer.GetBlendShapeWeight(channel.index) : 0f;
+                }
+            }
+
+            public void Apply(SkinnedMeshRenderer renderer)
+            {
+                if (bone == null || reference == null) return;
+                Quaternion inverseReference = Quaternion.Inverse(reference.rotation);
+                Quaternion rotation = inverseReference * bone.rotation;
+                bool useSupport = support != null;
+                Quaternion secondary = useSupport ? inverseReference * support.rotation : Quaternion.identity;
+                float distance = Mathf.Abs(Quaternion.Dot(rotation, neutral));
+                float gate = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(gateFull, gateStart, distance));
+                float total = 0f;
+                foreach (var channel in channels)
+                {
+                    float similarity = Mathf.Abs(Quaternion.Dot(rotation, channel.center));
+                    if (useSupport) similarity = .82f * similarity + .18f * Mathf.Abs(Quaternion.Dot(secondary, channel.supportCenter));
+                    channel.weight = gate > 0f ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(far, near, similarity)) : 0f;
+                    total += channel.weight;
+                }
+                float scale = 100f * gate / Mathf.Max(1f, total);
+                foreach (var channel in channels)
+                {
+                    float weight = channel.weight * scale;
+                    if (channel.index < 0 || weight == channel.applied) continue;
+                    renderer.SetBlendShapeWeight(channel.index, weight);
+                    channel.applied = weight;
+                }
+            }
+        }
+
+        [Serializable]
+        sealed class Channel
+        {
+            public string shape;
+            public Quaternion center, supportCenter;
+            [NonSerialized] public int index;
+            [NonSerialized] public float weight, applied;
         }
     }
 }

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ToduStudios.WaterPolo.Hub.AthleteStudioCatalog
   athletes:
   - name: WPS ATHLETE 002
-    prefab: {fileID: 8494726327634633283, guid: cbb3ffcf651e6d74bbe4f54428552d26, type: 3}
+    prefab: {fileID: 5060325756287921481, guid: a5a7f291dadfc4d4fb8f141992795d96, type: 3}
     height: 1.9
   moves:
   - name: Standing

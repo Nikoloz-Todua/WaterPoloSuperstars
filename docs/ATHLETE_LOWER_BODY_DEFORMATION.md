@@ -1,5 +1,21 @@
 # Athlete 002 lower-body deformation
 
+## 33A.4C seated and aquatic flexion
+
+Deep flexion concentrates the visible crease across the pelvis-to-femur weight transition. Disabling the morphs still reproduces the hinge shape. The fitted joint itself remains at the measured 33A.4B center. The selected variant fairs the deformed gluteal-to-hamstring contour, then projects newly compressed or stretched triangles toward the measured baseline area before baking the local targets. The rig, bind points, weights, topology, UVs and integrated garment are preserved. The knee and foot pose systems retain their existing tracks and cadence.
+
+To rebuild the variant, execute `Tools/Art/FitAthleteArticulation.py` from `NextGenerationPilot_33A4B.blend` in Blender 5.2. It reads the compressed Unity baseline skin matrices, shape weights and joint rotations in `docs/Evidence/Milestone33A4C/` and writes the separate 33A.4C Blender file, FBX and corrective pose profile. Rebind in saved Unity Edit Mode using **Tools > Water Polo > Main Lobby > Set Up Athlete Studio**. Use new local regions and Unity calibration when fitting an additional body. [Evidence](Evidence/Milestone33A4C/) · [Manual guide](MILESTONE_33A4C_MANUAL_TEST_GUIDE.md)
+
+## 33A.4B dynamic fit
+
+The Studio catalog now mounts `Studio Athlete 33A4B.prefab` and `StudioAthleteDynamic.fbx`. `NextGenerationPilot_33A4B.blend` adds body-specific shape keys to the 33A.4 editable source. The bind mesh, original garment, UVs, original skin weights and joint frames are carried forward. The existing 33A.4 fit described below is the preserved baseline.
+
+The visible seated hinge combines a wide pelvis-to-femur blend and compression under deep flexion. The current femoral centers sit inside the fitted hip at ±0.119 m lateral and 0.967 m above the model base. The new fit uses the same pivots. It changes the surface transition under load, with separate targets for narrow seated flexion and wide alternating tread. The rear patch distributes the gluteal-to-hamstring contour over the existing continuous mesh. The anterior patch permits crease compression while the medial saddle is protected. The garment follows the same vertices. Targets are synthesized offline from measured Unity rotations with limited neighboring displacement. Pose weights fade out in relaxed standing. [Matched Unity captures](Evidence/Milestone33A4B/) · [Propulsion](AQUATIC_PROPULSION_AND_ELEVATION.md)
+
+To reproduce the variant, open `SourceAssets/Athletes/WPS_Athlete_002/Blender/NextGenerationPilot_33A4.blend` with Blender 5.2 and execute `Tools/Art/RefineAthleteDynamicAnatomy.py` in background Python. It uses the recorded 33A.4 pose matrices, shape weights and joint quaternions in `docs/Evidence/Milestone33A4B/`. It writes the separate Blender and FBX variants and `Tools/Art/Athlete002DynamicCorrectives.json`. Use **Tools > Water Polo > Main Lobby > Set Up Athlete Studio** in saved Edit Mode to import the targets and rebuild the binding. Fit another body from its own rig landmarks, garment UVs and evaluated motion. The leg motion and interpolator can be shared after each individual fit.
+
+## 33A.4 baseline
+
 `NextGenerationPilot_33A4.blend` derives from the approved 33A.3B editable Studio source. The model and prefab have separate paths from the checkpoint. Blender confirmed equality of all 6,524 bind positions, polygon indices, UVs, 66 bone bind frames, existing shapes and both cap meshes. All 2,183 audited internal hip edges belong to two polygons. The source surface runs continuously across the original suit and adjacent skin. The old asset and its material mask remain available. [Source audit](Evidence/Milestone33A4/Lower-body-source-audit.json)
 
 ## Pelvis, knees and surface

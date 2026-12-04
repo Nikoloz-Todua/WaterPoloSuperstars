@@ -1,6 +1,20 @@
 # Water Polo Superstars — Project Plan and Handoff
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-04.
+
+## Current handoff — Milestone 33A.4C localized shoulder and hip anatomy
+
+Continues the uncommitted 33A.4B working tree at `256ce25062821536693f3f9ea498af9910b7f686`. The active **Boot > Team > Athlete Studio** catalog mounts WPS Athlete 002 through `Studio Athlete 33A4C.prefab` and `StudioAthleteArticulation.fbx`. `NextGenerationPilot_33A4C.blend` derives from the preserved 33A.4B editable candidate. It adds measured shoulder and hip surface targets while keeping the original bind mesh, weights, skeleton, garment and equipment. The tighter head-on Full camera preserves anatomical head scale. Remaining visible folds and personal approval limits are in the report. [Live handoff](docs/MILESTONE_33A4C_LIVE_HANDOFF.md) · [Final report](docs/MILESTONE_33A4C_FINAL_REPORT.md) · [Manual guide](docs/MILESTONE_33A4C_MANUAL_TEST_GUIDE.md)
+
+The existing elbow, wrist, flutter, eggbeater, block, keeper and aquatic jump paths carry forward. No production roster or match-authority change. Stop at 33A.4C. The prior roadmap below remains deferred, including ball sizing and finger contact, ball handling and defense presentation, water interaction and Practice Pool, cap details and land motions, new athlete preparation, roster replacement, cards, attributes and backend work. [Evidence](docs/Evidence/Milestone33A4C/) · [Exact changed paths](docs/MILESTONE_33A4C_FILES.txt)
+
+## Current handoff — Milestone 33A.4B dynamic anatomy and aquatic presentation
+
+Continues human checkpoint `256ce25062821536693f3f9ea498af9910b7f686`. Boot > Team > Athlete Studio mounts WPS Athlete 002 through `Studio Athlete 33A4B.prefab`, `StudioAthleteDynamic.fbx` and the 33A.4 authored normal/sprint Actions. The editable 33A.4B variant adds pose-driven hip and shoulder shapes from Unity samples. The bind silhouette, original integrated garment, skin weights and bone frames carry forward. Exact limits for the remaining seated creases and swimming axilla folds are in the final report. Developer visual acceptance is open. [Live handoff](docs/MILESTONE_33A4B_LIVE_HANDOFF.md) · [Final report](docs/MILESTONE_33A4B_FINAL_REPORT.md) · [Manual guide](docs/MILESTONE_33A4B_MANUAL_TEST_GUIDE.md)
+
+The existing tread underlies the fitted athlete's field block, goalkeeper support and explosive elevation. The short two-leg press blends back into the alternating cycle. Freestyle retains its separate flutter and authored elbow recovery, with a forearm-relative wrist refinement. Dry Studio ball poses remain animation displays. The arena, gameplay authorities, real profile and saved fourteen-athlete production roster retain their existing paths. [Propulsion](docs/AQUATIC_PROPULSION_AND_ELEVATION.md) · [Evidence](docs/Evidence/Milestone33A4B/) · [Exact files](docs/MILESTONE_33A4B_FILES.txt)
+
+Stop at 33A.4B. With later authorization, **33A.5** covers waterline, alternating back and shoulder wash, stroke splashes, localized ripples/wakes and an isolated interactive Practice Pool with the selected athlete and optional keeper. **33A.6** covers physical ball dimensions, palm support, finger wrap, receiving, passing, shooting, release, fake/steal, center play and keeper/block presentation in that context. **33A.7** covers seams, perforated guards, numbers and two tied chin straps, then walking, breathing, sitting/standing, celebrations and deck entry/exit. **33B** fits and verifies each additional athlete individually before production integration. The two reportedly identical unique source exports still need distinct verified inputs. Git writes remain human-only.
 
 ## Current handoff — Milestone 33A.3B Athlete Studio, 2026-12-04
 

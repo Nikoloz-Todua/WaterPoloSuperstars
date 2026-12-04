@@ -1,0 +1,538 @@
+{
+  "LeftUpperArm": [
+    {
+      "motion": "Swimming",
+      "phase": 0,
+      "restRelativeSkinRollDegrees": -22.9,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 147,
+          "stretch": 82,
+          "compression": 42
+        },
+        "target": {
+          "selfContactPairs": 141,
+          "stretch": 58,
+          "compression": 27
+        },
+        "fitted": {
+          "selfContactPairs": 121,
+          "stretch": 77,
+          "compression": 55
+        }
+      }
+    },
+    {
+      "motion": "Goalkeeper",
+      "phase": 12,
+      "restRelativeSkinRollDegrees": -64.5,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 81,
+          "stretch": 40,
+          "compression": 13
+        },
+        "target": {
+          "selfContactPairs": 64,
+          "stretch": 38,
+          "compression": 25
+        },
+        "fitted": {
+          "selfContactPairs": 83,
+          "stretch": 32,
+          "compression": 14
+        }
+      }
+    },
+    {
+      "motion": "Shoot",
+      "phase": 12,
+      "restRelativeSkinRollDegrees": 15.1,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 3,
+          "stretch": 6,
+          "compression": 12
+        },
+        "target": {
+          "selfContactPairs": 0,
+          "stretch": 8,
+          "compression": 10
+        },
+        "fitted": {
+          "selfContactPairs": 0,
+          "stretch": 7,
+          "compression": 10
+        }
+      }
+    },
+    {
+      "motion": "Swimming",
+      "phase": 24,
+      "restRelativeSkinRollDegrees": -44.3,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 279,
+          "stretch": 118,
+          "compression": 35
+        },
+        "target": {
+          "selfContactPairs": 274,
+          "stretch": 101,
+          "compression": 32
+        },
+        "fitted": {
+          "selfContactPairs": 264,
+          "stretch": 86,
+          "compression": 34
+        }
+      }
+    },
+    {
+      "motion": "Swimming",
+      "phase": 28,
+      "restRelativeSkinRollDegrees": -62.4,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 93,
+          "stretch": 103,
+          "compression": 26
+        },
+        "target": {
+          "selfContactPairs": 61,
+          "stretch": 82,
+          "compression": 22
+        },
+        "fitted": {
+          "selfContactPairs": 56,
+          "stretch": 80,
+          "compression": 14
+        }
+      }
+    },
+    {
+      "motion": "Sprint",
+      "phase": 6,
+      "restRelativeSkinRollDegrees": 24.7,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 100,
+          "stretch": 46,
+          "compression": 22
+        },
+        "target": {
+          "selfContactPairs": 135,
+          "stretch": 36,
+          "compression": 24
+        },
+        "fitted": {
+          "selfContactPairs": 130,
+          "stretch": 34,
+          "compression": 20
+        }
+      }
+    },
+    {
+      "motion": "Sprint",
+      "phase": 20,
+      "restRelativeSkinRollDegrees": 14.8,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 92,
+          "stretch": 66,
+          "compression": 47
+        },
+        "target": {
+          "selfContactPairs": 94,
+          "stretch": 54,
+          "compression": 13
+        },
+        "fitted": {
+          "selfContactPairs": 90,
+          "stretch": 48,
+          "compression": 21
+        }
+      }
+    },
+    {
+      "motion": "Swimming",
+      "phase": 18,
+      "restRelativeSkinRollDegrees": 26.4,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 54,
+          "stretch": 28,
+          "compression": 24
+        },
+        "target": {
+          "selfContactPairs": 52,
+          "stretch": 29,
+          "compression": 14
+        },
+        "fitted": {
+          "selfContactPairs": 61,
+          "stretch": 24,
+          "compression": 22
+        }
+      }
+    }
+  ],
+  "RightUpperArm": [
+    {
+      "motion": "Swimming",
+      "phase": 2,
+      "restRelativeSkinRollDegrees": -26.4,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 39,
+          "stretch": 10,
+          "compression": 11
+        },
+        "target": {
+          "selfContactPairs": 26,
+          "stretch": 12,
+          "compression": 11
+        },
+        "fitted": {
+          "selfContactPairs": 37,
+          "stretch": 8,
+          "compression": 10
+        }
+      }
+    },
+    {
+      "motion": "Goalkeeper",
+      "phase": 12,
+      "restRelativeSkinRollDegrees": 62.8,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 91,
+          "stretch": 41,
+          "compression": 8
+        },
+        "target": {
+          "selfContactPairs": 57,
+          "stretch": 31,
+          "compression": 18
+        },
+        "fitted": {
+          "selfContactPairs": 72,
+          "stretch": 32,
+          "compression": 12
+        }
+      }
+    },
+    {
+      "motion": "Swimming",
+      "phase": 8,
+      "restRelativeSkinRollDegrees": 44.3,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 235,
+          "stretch": 86,
+          "compression": 36
+        },
+        "target": {
+          "selfContactPairs": 259,
+          "stretch": 75,
+          "compression": 32
+        },
+        "fitted": {
+          "selfContactPairs": 245,
+          "stretch": 62,
+          "compression": 28
+        }
+      }
+    },
+    {
+      "motion": "Sprint",
+      "phase": 26,
+      "restRelativeSkinRollDegrees": -44.6,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 112,
+          "stretch": 26,
+          "compression": 23
+        },
+        "target": {
+          "selfContactPairs": 81,
+          "stretch": 15,
+          "compression": 22
+        },
+        "fitted": {
+          "selfContactPairs": 90,
+          "stretch": 17,
+          "compression": 20
+        }
+      }
+    },
+    {
+      "motion": "Swimming",
+      "phase": 12,
+      "restRelativeSkinRollDegrees": 62.4,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 84,
+          "stretch": 82,
+          "compression": 22
+        },
+        "target": {
+          "selfContactPairs": 33,
+          "stretch": 66,
+          "compression": 20
+        },
+        "fitted": {
+          "selfContactPairs": 51,
+          "stretch": 63,
+          "compression": 18
+        }
+      }
+    },
+    {
+      "motion": "Shoot",
+      "phase": 0,
+      "restRelativeSkinRollDegrees": -49.8,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 144,
+          "stretch": 15,
+          "compression": 19
+        },
+        "target": {
+          "selfContactPairs": 146,
+          "stretch": 27,
+          "compression": 22
+        },
+        "fitted": {
+          "selfContactPairs": 153,
+          "stretch": 13,
+          "compression": 21
+        }
+      }
+    },
+    {
+      "motion": "Receive",
+      "phase": 8,
+      "restRelativeSkinRollDegrees": -15.9,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 0,
+          "stretch": 11,
+          "compression": 15
+        },
+        "target": {
+          "selfContactPairs": 0,
+          "stretch": 5,
+          "compression": 7
+        },
+        "fitted": {
+          "selfContactPairs": 0,
+          "stretch": 4,
+          "compression": 11
+        }
+      }
+    },
+    {
+      "motion": "Receive",
+      "phase": 28,
+      "restRelativeSkinRollDegrees": -49.7,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 48,
+          "stretch": 40,
+          "compression": 32
+        },
+        "target": {
+          "selfContactPairs": 63,
+          "stretch": 22,
+          "compression": 11
+        },
+        "fitted": {
+          "selfContactPairs": 56,
+          "stretch": 19,
+          "compression": 12
+        }
+      }
+    }
+  ],
+  "LeftUpperLeg": [
+    {
+      "motion": "Sitting",
+      "phase": 0,
+      "restRelativeSkinRollDegrees": 0.0,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 0,
+          "stretch": 2,
+          "compression": 15
+        },
+        "target": {
+          "selfContactPairs": 2,
+          "stretch": 14,
+          "compression": 12
+        },
+        "fitted": {
+          "selfContactPairs": 0,
+          "stretch": 2,
+          "compression": 5
+        }
+      }
+    },
+    {
+      "motion": "Block",
+      "phase": 20,
+      "restRelativeSkinRollDegrees": 0.0,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 0,
+          "stretch": 0,
+          "compression": 1
+        },
+        "target": {
+          "selfContactPairs": 0,
+          "stretch": 3,
+          "compression": 0
+        },
+        "fitted": {
+          "selfContactPairs": 0,
+          "stretch": 0,
+          "compression": 0
+        }
+      }
+    },
+    {
+      "motion": "Eggbeater",
+      "phase": 10,
+      "restRelativeSkinRollDegrees": 0.0,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 0,
+          "stretch": 2,
+          "compression": 17
+        },
+        "target": {
+          "selfContactPairs": 1,
+          "stretch": 5,
+          "compression": 11
+        },
+        "fitted": {
+          "selfContactPairs": 0,
+          "stretch": 1,
+          "compression": 6
+        }
+      }
+    },
+    {
+      "motion": "Jump",
+      "phase": 30,
+      "restRelativeSkinRollDegrees": 0.0,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 0,
+          "stretch": 0,
+          "compression": 0
+        },
+        "target": {
+          "selfContactPairs": 0,
+          "stretch": 2,
+          "compression": 0
+        },
+        "fitted": {
+          "selfContactPairs": 0,
+          "stretch": 0,
+          "compression": 0
+        }
+      }
+    }
+  ],
+  "RightUpperLeg": [
+    {
+      "motion": "Sitting",
+      "phase": 0,
+      "restRelativeSkinRollDegrees": 0.0,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 0,
+          "stretch": 2,
+          "compression": 11
+        },
+        "target": {
+          "selfContactPairs": 11,
+          "stretch": 19,
+          "compression": 12
+        },
+        "fitted": {
+          "selfContactPairs": 1,
+          "stretch": 2,
+          "compression": 4
+        }
+      }
+    },
+    {
+      "motion": "Jump",
+      "phase": 28,
+      "restRelativeSkinRollDegrees": 0.0,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 0,
+          "stretch": 0,
+          "compression": 1
+        },
+        "target": {
+          "selfContactPairs": 0,
+          "stretch": 2,
+          "compression": 1
+        },
+        "fitted": {
+          "selfContactPairs": 0,
+          "stretch": 0,
+          "compression": 1
+        }
+      }
+    },
+    {
+      "motion": "Eggbeater",
+      "phase": 26,
+      "restRelativeSkinRollDegrees": 0.0,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 0,
+          "stretch": 1,
+          "compression": 13
+        },
+        "target": {
+          "selfContactPairs": 19,
+          "stretch": 8,
+          "compression": 8
+        },
+        "fitted": {
+          "selfContactPairs": 0,
+          "stretch": 0,
+          "compression": 11
+        }
+      }
+    },
+    {
+      "motion": "Goalkeeper",
+      "phase": 2,
+      "restRelativeSkinRollDegrees": 0.0,
+      "metrics": {
+        "before": {
+          "selfContactPairs": 0,
+          "stretch": 0,
+          "compression": 0
+        },
+        "target": {
+          "selfContactPairs": 0,
+          "stretch": 3,
+          "compression": 2
+        },
+        "fitted": {
+          "selfContactPairs": 0,
+          "stretch": 0,
+          "compression": 0
+        }
+      }
+    }
+  ]
+}

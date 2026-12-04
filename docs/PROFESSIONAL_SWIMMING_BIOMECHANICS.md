@@ -1,5 +1,11 @@
 # Professional swimming biomechanics
 
+## 33A.4B refinements
+
+The 33A.4 crawl and sprint Actions remain the authored source of stroke cadence, body rotation and recovery. The fitted candidate now carries the free-swim palm with the forearm and limits wrist deviation while keeping the existing finger-curl correction. Hip and deltoid surface correctives are baked per athlete from Unity pose samples. The head and torso retain their 33A.4 proportions and stroke tracks. [Shoulder and wrist fit](ATHLETE_SHOULDER_AND_WRIST_DEFORMATION.md)
+
+The shared visual elevation path keeps the accepted alternate kick for ordinary treading and moves toward a coordinated press for high defense, a keeper boost and aquatic Jump. Horizontal swimming keeps the original flutter and ankle orientation. [Aquatic propulsion](AQUATIC_PROPULSION_AND_ELEVATION.md) · [Verification and waterline limits](MILESTONE_33A4B_FINAL_REPORT.md)
+
 ## Athlete 002
 
 Head-up water polo crawl uses forward gaze, a compact recovery and a continuous flutter kick. The animated hips stay high relative to the shoulders while the torso sits lower in the pool. The normal take is 1.40 seconds per two-arm cycle, and the sprint take is 1.083 seconds. Sprint uses a shorter reach and deeper catch, alongside the more active kick in the existing sprint flutter data. These are visual cadences. The swimmer motor retains its existing speed, stamina and turning inputs. [Water polo front-crawl study](https://pubmed.ncbi.nlm.nih.gov/22409603/)
@@ -16,4 +22,4 @@ The higher, outward eggbeater knee pole keeps a clear bending plane. The two shi
 
 The original movement blend, time-based evaluation, hold states and gameplay transitions still drive the live presentation. The pilot drops its visual head anchor by up to 0.026 m during free strokes. Possession, gather, throw and defensive support keep their existing elevation rules. The new pitch, torso roll and neck compensation come from the Action. Water surface wash and splash synchronization are 33A.5 work.
 
-The arm and kick Actions are reusable, while the bind frame and skinning remain body-specific. Review visible axilla folds during fast forward reach. Device frame pacing and a full steering or contact matrix are still open. [Rendered evidence and measured limits](MILESTONE_33A4_FINAL_REPORT.md)
+The arm and kick Actions are reusable, while the bind frame and skinning remain body-specific. Review visible axilla folds during fast forward reach. Device frame pacing and a full steering or contact matrix are still open. [33A.4 checkpoint and recorded evidence](MILESTONE_33A4_LIVE_HANDOFF.md)

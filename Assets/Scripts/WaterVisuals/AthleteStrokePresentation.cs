@@ -8,9 +8,11 @@ namespace ToduStudios.WaterPolo.WaterVisuals
     {
         [SerializeField] RuntimeAnimatorController source, fitted;
         [SerializeField, Min(0f)] float immersion = .026f;
+        [SerializeField] bool anatomicalWrist;
+        internal bool AnatomicalWrist => anatomicalWrist;
 
-        public void Configure(RuntimeAnimatorController original, RuntimeAnimatorController candidate) =>
-            (source, fitted) = (original, candidate);
+        public void Configure(RuntimeAnimatorController original, RuntimeAnimatorController candidate, bool refineWrist = false) =>
+            (source, fitted, anatomicalWrist) = (original, candidate, refineWrist);
 
         internal void Bind(Animator animator)
         {

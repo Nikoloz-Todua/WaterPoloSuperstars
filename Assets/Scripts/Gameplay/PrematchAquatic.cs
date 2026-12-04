@@ -261,6 +261,7 @@ namespace ToduStudios.WaterPolo
             point.y=pool.Waterline-1.39f+rise;
             actor.Action(eggbeater,treadPhase,1f,true,thrust,Mathf.Clamp01((time-.38f)/1.48f),strength);
             actor.Pose(point,facing,timeline,0f,0f,true);
+            actor.ApplyAquaticThrust(treadPhase, time);
         }
 
         static Vector3 Sole(Athlete actor)
