@@ -43,6 +43,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         SwimmerCombatActions combat;
         Transform head,leftHand,rightHand,leftFoot,rightFoot;
         ProneFlutterPose flutter;
+        AthleteLegPresentation fittedLegs;
+        AthleteStrokePresentation fittedStroke;
         Vector3 lastLeft,lastRight;
         float idleAt,leftAt,rightAt,bubbleAt;
         int previousPreview=-1,saveAttempts;
@@ -97,11 +99,12 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             animator=GetComponent<Animator>();animator.applyRootMotion=false;
             // Animator must tick while offscreen too: alignment and hand-entry sampling share its bones.
             animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+            if (TryGetComponent(out fittedStroke)) fittedStroke.Bind(animator);
             if (pilotSwimHands) swimHands = new AthleteSwimHands(animator);
             head=animator.GetBoneTransform(HumanBodyBones.Head);
             leftHand=animator.GetBoneTransform(HumanBodyBones.LeftHand);rightHand=animator.GetBoneTransform(HumanBodyBones.RightHand);
             leftFoot=animator.GetBoneTransform(HumanBodyBones.LeftFoot);rightFoot=animator.GetBoneTransform(HumanBodyBones.RightFoot);
-            if (useAuthoredWaterline) flutter = new ProneFlutterPose(animator, transform);
+            if (useAuthoredWaterline && !TryGetComponent(out fittedLegs)) flutter = new ProneFlutterPose(animator, transform);
             if(identity!=null)
             {
                 stamina=identity.GetComponent<SwimmerStamina>();keeper=identity.GetComponent<PrototypeGoalkeeper>();
@@ -228,6 +231,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     support = Mathf.Max(support, Mathf.Max(loadedWeight * .66f, ball.HasPendingThrow ? .9f : 0f));
                 elevation = Mathf.Lerp(.15f, professional ? .087f : .12f, moving) + (professional ? .048f : .038f) * support +
                     Mathf.Sin(now * 5.4f) * Mathf.Lerp(.009f, .003f, moving);
+                if (fittedStroke != null && (Preview || professional && FreeSwimHands()))
+                    elevation -= fittedStroke.WaterlineDrop(moving);
                 elevation += keeperRise + blockWeight * .095f + reaction.Lift + motor.CenterContact.Weight * .042f;
                 float high = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(surface + .55f, surface + .79f, reception.Point.y));
                 float receiveTarget = professional ? receiveWeight * Mathf.Lerp(.055f, .41f, high) : 0f;
@@ -264,16 +269,18 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (useAuthoredWaterline)
             {
                 Vector3 facing = identity != null ? identity.transform.forward : alignmentRoot.forward;
-                if (shotLift > .08f)
-                    flutter?.PressWater(facing, Mathf.InverseLerp(.08f, .48f, shotLift) * .72f);
-                else if (blockWeight > .40f)
-                    flutter?.PressWater(facing, blockWeight * .27f);
-                else if (reaction.Lift > .09f)
-                    flutter?.PressWater(facing, Mathf.InverseLerp(.09f, .33f, reaction.Lift) * .64f);
-                else if (keeperShot && keeperRise > .11f)
-                    flutter?.PressWater(facing, Mathf.InverseLerp(.11f, .43f, keeperRise) * .80f);
+                float press = shotLift > .08f ? Mathf.InverseLerp(.08f, .48f, shotLift) * .72f
+                    : blockWeight > .40f ? blockWeight * .27f
+                    : reaction.Lift > .09f ? Mathf.InverseLerp(.09f, .33f, reaction.Lift) * .64f
+                    : keeperShot && keeperRise > .11f ? Mathf.InverseLerp(.11f, .43f, keeperRise) * .80f : 0f;
+                float movement = animator.GetFloat(Move);
+                float phase = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
+                if (fittedLegs != null)
+                    fittedLegs.Apply(facing, movement * (1f - press), phase, press);
+                else if (press > 0f)
+                    flutter?.PressWater(facing, press);
                 else
-                    flutter?.Apply(facing, animator.GetFloat(Move), animator.GetCurrentAnimatorStateInfo(0).normalizedTime);
+                    flutter?.Apply(facing, movement, phase);
             }
             if (ball != null && ball.ProfessionalThrows && SupportsEvaluatedGrip)
             {

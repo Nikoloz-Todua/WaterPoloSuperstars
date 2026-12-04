@@ -1,0 +1,178 @@
+{
+  "tuning": [
+    0.175,
+    0.865,
+    0.025,
+    0.092
+  ],
+  "score": 0.01637863926589489,
+  "maxStandingDisplacementMeters": 0.01436450332403183,
+  "changedVertices": 884,
+  "baselineModel": {
+    "Standing": {
+      "hipTrianglesAbove2xPeak": 0,
+      "hipTrianglesBelow035xPeak": 0,
+      "hipMaxAreaRatio": 1.691,
+      "kneeTrianglesAbove2xPeak": 0
+    },
+    "Walking": {
+      "hipTrianglesAbove2xPeak": 6,
+      "hipTrianglesBelow035xPeak": 1,
+      "hipMaxAreaRatio": 4.476,
+      "kneeTrianglesAbove2xPeak": 1
+    },
+    "Sitting": {
+      "hipTrianglesAbove2xPeak": 52,
+      "hipTrianglesBelow035xPeak": 52,
+      "hipMaxAreaRatio": 7.926,
+      "kneeTrianglesAbove2xPeak": 6
+    },
+    "Eggbeater": {
+      "hipTrianglesAbove2xPeak": 58,
+      "hipTrianglesBelow035xPeak": 30,
+      "hipMaxAreaRatio": 8.808,
+      "kneeTrianglesAbove2xPeak": 8
+    },
+    "Swimming": {
+      "hipTrianglesAbove2xPeak": 1,
+      "hipTrianglesBelow035xPeak": 0,
+      "hipMaxAreaRatio": 2.304,
+      "kneeTrianglesAbove2xPeak": 4
+    },
+    "Sprint": {
+      "hipTrianglesAbove2xPeak": 1,
+      "hipTrianglesBelow035xPeak": 0,
+      "hipMaxAreaRatio": 2.195,
+      "kneeTrianglesAbove2xPeak": 4
+    },
+    "Possession": {
+      "hipTrianglesAbove2xPeak": 59,
+      "hipTrianglesBelow035xPeak": 28,
+      "hipMaxAreaRatio": 8.712,
+      "kneeTrianglesAbove2xPeak": 8
+    },
+    "Block": {
+      "hipTrianglesAbove2xPeak": 60,
+      "hipTrianglesBelow035xPeak": 17,
+      "hipMaxAreaRatio": 8.394,
+      "kneeTrianglesAbove2xPeak": 5
+    },
+    "Goalkeeper": {
+      "hipTrianglesAbove2xPeak": 63,
+      "hipTrianglesBelow035xPeak": 17,
+      "hipMaxAreaRatio": 8.387,
+      "kneeTrianglesAbove2xPeak": 6
+    },
+    "Jump": {
+      "hipTrianglesAbove2xPeak": 73,
+      "hipTrianglesBelow035xPeak": 34,
+      "hipMaxAreaRatio": 9.199,
+      "kneeTrianglesAbove2xPeak": 7
+    }
+  },
+  "candidateModel": {
+    "Standing": {
+      "hipTrianglesAbove2xPeak": 0,
+      "hipTrianglesBelow035xPeak": 0,
+      "hipMaxAreaRatio": 1.14,
+      "kneeTrianglesAbove2xPeak": 0
+    },
+    "Walking": {
+      "hipTrianglesAbove2xPeak": 0,
+      "hipTrianglesBelow035xPeak": 0,
+      "hipMaxAreaRatio": 1.813,
+      "kneeTrianglesAbove2xPeak": 1
+    },
+    "Sitting": {
+      "hipTrianglesAbove2xPeak": 3,
+      "hipTrianglesBelow035xPeak": 73,
+      "hipMaxAreaRatio": 2.552,
+      "kneeTrianglesAbove2xPeak": 6
+    },
+    "Eggbeater": {
+      "hipTrianglesAbove2xPeak": 4,
+      "hipTrianglesBelow035xPeak": 20,
+      "hipMaxAreaRatio": 2.502,
+      "kneeTrianglesAbove2xPeak": 7
+    },
+    "Swimming": {
+      "hipTrianglesAbove2xPeak": 0,
+      "hipTrianglesBelow035xPeak": 0,
+      "hipMaxAreaRatio": 1.377,
+      "kneeTrianglesAbove2xPeak": 2
+    },
+    "Sprint": {
+      "hipTrianglesAbove2xPeak": 0,
+      "hipTrianglesBelow035xPeak": 0,
+      "hipMaxAreaRatio": 1.345,
+      "kneeTrianglesAbove2xPeak": 2
+    },
+    "Possession": {
+      "hipTrianglesAbove2xPeak": 3,
+      "hipTrianglesBelow035xPeak": 15,
+      "hipMaxAreaRatio": 2.478,
+      "kneeTrianglesAbove2xPeak": 7
+    },
+    "Block": {
+      "hipTrianglesAbove2xPeak": 2,
+      "hipTrianglesBelow035xPeak": 5,
+      "hipMaxAreaRatio": 2.243,
+      "kneeTrianglesAbove2xPeak": 3
+    },
+    "Goalkeeper": {
+      "hipTrianglesAbove2xPeak": 1,
+      "hipTrianglesBelow035xPeak": 5,
+      "hipMaxAreaRatio": 2.241,
+      "kneeTrianglesAbove2xPeak": 3
+    },
+    "Jump": {
+      "hipTrianglesAbove2xPeak": 6,
+      "hipTrianglesBelow035xPeak": 10,
+      "hipMaxAreaRatio": 2.662,
+      "kneeTrianglesAbove2xPeak": 6
+    }
+  },
+  "originalHadCrossLegBelow800mm": 0,
+  "boneCenters": {
+    "pelvis": [
+      -8.88178366760566e-16,
+      0.042999982833862305,
+      0.9490999579429626
+    ],
+    "thigh_l": [
+      0.11900000274181366,
+      0.029999999329447746,
+      0.9670000076293945
+    ],
+    "calf_l": [
+      0.16300000250339508,
+      0.03799999877810478,
+      0.5270000100135803
+    ],
+    "foot_l": [
+      0.2029999941587448,
+      0.05400000140070915,
+      0.08900000154972076
+    ],
+    "thigh_r": [
+      -0.11900000274181366,
+      0.029999999329447746,
+      0.9670000076293945
+    ],
+    "calf_r": [
+      -0.16300000250339508,
+      0.03799999877810478,
+      0.5270000100135803
+    ],
+    "foot_r": [
+      -0.2029999941587448,
+      0.05400000140070915,
+      0.08900000154972076
+    ]
+  },
+  "seated": {
+    "strength": 0.65,
+    "hipTrianglesBelow035xPeak": 27,
+    "hipTrianglesAbove2xPeak": 12
+  }
+}

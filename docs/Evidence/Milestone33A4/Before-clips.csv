@@ -1,0 +1,16 @@
+move,clip,seconds,fps,isHumanoid,loop,imported bindings
+Standing,WPSDeckStand,2.50000024,60,True,True,130
+Walking,WPSDeckWalk,1.1,60,True,True,130
+Sitting,Bench_Seated_Relaxed,3.00000024,60,True,True,130
+Eggbeater,WaterPoloEggbeater,1.23333335,60,True,True,130
+Swimming,WaterPoloFreestyle,1.4000001,60,True,True,130
+Sprint,WaterPoloSprint,1.08333337,60,True,True,130
+Shoot,WaterPoloEggbeater,1.23333335,60,True,True,130
+Pass,WaterPoloEggbeater,1.23333335,60,True,True,130
+Receive,WaterPoloEggbeater,1.23333335,60,True,True,130
+Possession,WaterPoloBallTread,1.23333335,60,True,True,130
+Fake,WaterPoloEggbeater,1.23333335,60,True,True,130
+Steal,WaterPoloEggbeater,1.23333335,60,True,True,130
+Block,Block,1.4000001,30,True,True,130
+Goalkeeper,Save,0.533333361,30,True,False,130
+Jump,WPS_Aquatic_VerticalThrust,1.50000012,60,True,False,130

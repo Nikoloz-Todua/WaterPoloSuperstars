@@ -14,7 +14,7 @@ namespace ToduStudios.WaterPolo.Hub
     public sealed class AthleteStudioStage : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IDragHandler,
         IScrollHandler, IInitializePotentialDragHandler
     {
-        public enum Frame { Full, Upper, Cap, Hands, Swimwear }
+        public enum Frame { Full, Upper, Cap, Hands, Swimwear, Legs }
         const int PreviewLayer = 30;
         const float BallRadius = .14f;
         static readonly ProfilerMarker AnimationCost = new(ProfilerCategory.Animation, "Athlete Studio Animation");
@@ -26,6 +26,8 @@ namespace ToduStudios.WaterPolo.Hub
         RenderTexture target;
         Animator animator;
         AthleteHandPresentation hands;
+        AthleteLegPresentation legs;
+        Transform hips, head, chest, wrist, leftFoot, rightFoot;
         AthleteStudioKit equipment;
         WaterPoloThrowPose throwing;
         PlayableGraph graph;
@@ -93,6 +95,13 @@ namespace ToduStudios.WaterPolo.Hub
             equipment = actor.GetComponent<AthleteStudioKit>();
             equipment.Bind(kit);
             hands = actor.GetComponent<AthleteHandPresentation>();
+            legs = actor.GetComponent<AthleteLegPresentation>();
+            hips = animator.GetBoneTransform(HumanBodyBones.Hips);
+            head = animator.GetBoneTransform(HumanBodyBones.Head);
+            chest = animator.GetBoneTransform(HumanBodyBones.Chest);
+            wrist = animator.GetBoneTransform(HumanBodyBones.RightHand);
+            leftFoot = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+            rightFoot = animator.GetBoneTransform(HumanBodyBones.RightFoot);
             throwing = new WaterPoloThrowPose(animator, Vector3.forward);
             graph = PlayableGraph.Create("Athlete Studio Playback");
             graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
@@ -151,10 +160,11 @@ namespace ToduStudios.WaterPolo.Hub
             else if (MotionTime >= duration) { MotionTime = duration; Playing = false; }
             clip.SetTime(Mathf.Min(MotionTime, Mathf.Max(0, move.clip.length - .0001f)));
             using (AnimationCost.Auto()) graph.Evaluate(0);
+            legs?.Preview(move.legs, MotionTime / move.clip.length);
         }
 
         float Duration => move.motion == AthleteStudioCatalog.Motion.Clip
-            ? Mathf.Max(.001f, move.clip.length) : move.motion == AthleteStudioCatalog.Motion.Hold ? 1.2f : 1.45f;
+            || move.motion == AthleteStudioCatalog.Motion.Hold ? Mathf.Max(.001f, move.clip.length) : 1.45f;
 
         // The visual solver runs after the hand fallback, using the same grip
         // geometry as the match while leaving possession and physics out of this stage.
@@ -163,19 +173,23 @@ namespace ToduStudios.WaterPolo.Hub
             if (lens == null || !graph.IsValid()) return;
             PresentAction();
             UpdateTarget();
-            var hips = animator.GetBoneTransform(HumanBodyBones.Hips);
-            var head = animator.GetBoneTransform(HumanBodyBones.Head);
-            var chest = animator.GetBoneTransform(HumanBodyBones.Chest);
-            var wrist = animator.GetBoneTransform(HumanBodyBones.RightHand);
+            bool prone = move.legs is AthleteLegPresentation.Motion.Crawl or AthleteLegPresentation.Motion.Sprint;
+            Vector3 feet = (leftFoot.position + rightFoot.position) * .5f;
             Vector3 aim = framing switch
             {
                 Frame.Upper => chest.position,
                 Frame.Cap => head.position + Vector3.up * .12f,
                 Frame.Hands => wrist.position,
                 Frame.Swimwear => hips.position + Vector3.up * .09f,
+                Frame.Legs => Vector3.Lerp(hips.position, feet, .44f),
+                Frame.Full when prone => (head.position + feet) * .5f + actor.transform.forward * .09f,
                 _ => (head.position + hips.position) * .5f - Vector3.up * height * .16f
             };
-            float size = framing switch { Frame.Upper => .47f, Frame.Cap => .24f, Frame.Hands => .24f, Frame.Swimwear => .33f, _ => height * .64f };
+            float size = framing switch
+            {
+                Frame.Upper => .47f, Frame.Cap => .24f, Frame.Hands => .24f, Frame.Swimwear => .33f,
+                Frame.Legs => .60f, _ => height * .64f
+            };
             var orbit = Quaternion.Euler(pitch, yaw, 0);
             lens.orthographicSize = size * zoom * Mathf.Max(1f, .73f / lens.aspect);
             lens.transform.SetPositionAndRotation(aim + orbit * Vector3.forward * 4f, orbit * Quaternion.Euler(0, 180, 0));

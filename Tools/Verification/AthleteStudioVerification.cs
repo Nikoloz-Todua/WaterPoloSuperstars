@@ -20,7 +20,7 @@ using Object = UnityEngine.Object;
 
 public static class AthleteStudioVerification
 {
-    const string Evidence = "docs/Evidence/Milestone33A3B/";
+    const string Evidence = "docs/Evidence/Milestone33A4/";
 
     sealed class MemoryProfile : IProfileRepository
     {
@@ -172,7 +172,6 @@ public static class AthleteStudioVerification
             Canvas.ForceUpdateCanvases();
             await Click(mouse, hub.home.team);
             Check(hub.Page == "Tactics", "Team pointer navigation");
-            await Shot("Team-Navigation");
             await Click(mouse, Button("OpenAthleteStudio"));
             var stage = Object.FindAnyObjectByType<AthleteStudioStage>();
             Check(hub.Page == "Athlete Studio" && stage != null && stage.PreviewTarget != null, "Studio and render target");
@@ -218,6 +217,9 @@ public static class AthleteStudioVerification
             await Click(mouse, Button("Playback0"));
             await Frames(8);
             Check(stage.MotionTime != start, "Play resumes");
+            await Click(mouse, Button("Motion5"));
+            Check(stage.Playing && Mathf.Approximately(stage.Speed, .25f), "Direct sprint selection retains preview rate");
+            await Shot("Studio-Sprint-Quarter-Speed");
 
             await Click(mouse, Button("FrameReset"));
             point = Point((RectTransform)stage.transform);
@@ -235,25 +237,26 @@ public static class AthleteStudioVerification
             await Click(mouse, Button("Playback2"));
             Check(Mathf.Approximately(stage.Speed, 1), "Normal playback and replay");
             await WaitForTime(stage, .57f);
-            await Shot("Studio-Shooting-Pose");
+            await Click(mouse, Button("Motion2"));
+            await Click(mouse, Button("FrameLegs"));
+            var aim = stage.PreviewCamera.transform.position + stage.PreviewCamera.transform.forward * 4f;
+            var hips = animator.GetBoneTransform(HumanBodyBones.Hips);
+            Check(aim.y < hips.position.y, "Legs frames the lower body");
+            await Shot("Studio-Sitting-Legs");
             await Click(mouse, Button("Motion0"));
             await Click(mouse, Button("FrameSuit"));
             await CaptureKits(mouse, stage, body);
             await Click(mouse, Button("ResetKit"));
             await Click(mouse, Button("FrameCap"));
-            await Shot("Cap-Blue-Front");
             await Click(mouse, Button("CapWhite"));
-            await Shot("Cap-White");
             stage.Equipment.Bind(stage.Kit, true, 12);
             var number = renderers.Single(r => r.name == "CapNumber");
             var printed = new MaterialPropertyBlock();
             number.GetPropertyBlock(printed);
             Check(Mathf.Approximately(printed.GetVector("_BaseMap_ST").z, .5f), "Cap number 12 uses the existing atlas");
-            await Shot("Cap-Keeper-Red");
             stage.Equipment.Bind(stage.Kit);
             await Click(mouse, Button("CapToggle"));
             Check(!stage.Equipment.CapWorn && renderers.Count(r => r.enabled) == 1, "Cap and number removed together");
-            await Shot("Cap-Off");
             await Click(mouse, Button("ResetKit"));
             await Click(mouse, Button("FrameCap"));
             stage.OnPointerDown(new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current)
@@ -263,7 +266,7 @@ public static class AthleteStudioVerification
                 var e = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current)
                     { pointerId = -90, position = Vector2.right * (90f / .38f * i) };
                 stage.OnDrag(e);
-                await Shot(i == 1 ? "Cap-Blue-Side" : "Cap-Blue-Rear");
+                await Frames(5);
             }
             stage.OnPointerUp(new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) { pointerId = -90 });
             VerifyKitPropagation(stage, body);
@@ -315,14 +318,21 @@ public static class AthleteStudioVerification
             await Click(mouse, Button("Primary" + color));
             body.GetPropertyBlock(block);
             Check(block.GetVector("_GarmentOptions").x == (color == "Gray" ? 0 : 1), color + " applied to integrated garment");
-            await Shot("Kit-" + color);
+            if (color == "Red")
+            {
+                await Click(mouse, Button("Motion2"));
+                await Click(mouse, Button("FrameLegs"));
+                await Shot("Studio-Red-Kit-Sitting");
+            }
         }
         await Click(mouse, Button("PrimaryBlue"));
         await Click(mouse, Button("AccentWhite"));
         await Click(mouse, Button("StripePattern"));
         body.GetPropertyBlock(block);
         Check(stage.Kit.Colors.sideStripe && block.GetVector("_GarmentOptions").y == 1, "Stripe enabled");
-        await Shot("Kit-Side-Stripe");
+        await Click(mouse, Button("Motion3"));
+        await Click(mouse, Button("FrameLegs"));
+        await Shot("Studio-Stripe-Eggbeater");
     }
 
     static void VerifyKitPropagation(AthleteStudioStage stage, SkinnedMeshRenderer body)
@@ -353,24 +363,29 @@ public static class AthleteStudioVerification
     {
         var samples = new float[120];
         var animationSamples = new long[samples.Length];
+        var legSamples = new long[samples.Length];
         using var cpu = ProfilerRecorder.StartNew(ProfilerCategory.Animation, "Athlete Studio Animation");
+        using var legs = ProfilerRecorder.StartNew(ProfilerCategory.Animation, "Athlete Aquatic Legs");
         for (int i = 0; i < samples.Length; i++)
         {
             await Awaitable.NextFrameAsync();
             samples[i] = Time.unscaledDeltaTime * 1000;
             animationSamples[i] = cpu.Valid ? cpu.LastValue : 0;
+            legSamples[i] = legs.Valid ? legs.LastValue : 0;
         }
         Array.Sort(samples);
         Array.Sort(animationSamples);
+        Array.Sort(legSamples);
         var rows = renderers.Select(r => $"{r.name}: {Enumerable.Range(0, r.sharedMesh.subMeshCount).Sum(i => (long)r.sharedMesh.GetIndexCount(i) / 3)} triangles");
         await Awaitable.EndOfFrameAsync();
         var animation = AnimatorStats(animator);
         File.WriteAllLines(Evidence + "studio-performance.txt", rows.Concat(new[]
         {
             $"Render target {stage.PreviewTarget.width} x {stage.PreviewTarget.height}, {Profiler.GetRuntimeMemorySizeLong(stage.PreviewTarget)} bytes",
-            $"Materials {renderers.SelectMany(r=>r.sharedMaterials).Distinct().Count()}, renderers {renderers.Length}",
+            $"Materials {renderers.SelectMany(r=>r.sharedMaterials).Distinct().Count()}, renderers {renderers.Length}, bones {renderers.SelectMany(r=>r.bones).Distinct().Count()}, body shapes {renderers.Single(r=>r.name == "AthleteBody").sharedMesh.blendShapeCount}",
             $"Windows Editor frame interval median {samples[59]:F2} ms, p95 {samples[113]:F2} ms",
             $"Studio manual Animator evaluation median {animationSamples[59] / 1000f:F1} µs, p95 {animationSamples[113] / 1000f:F1} µs",
+            $"Studio aquatic legs median {legSamples[59] / 1000f:F1} µs, p95 {legSamples[113] / 1000f:F1} µs",
             animation
         }));
     }

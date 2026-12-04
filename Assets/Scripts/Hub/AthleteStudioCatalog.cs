@@ -22,6 +22,7 @@ namespace ToduStudios.WaterPolo.Hub
             public string name;
             public AnimationClip clip;
             public AthleteHandPresentation.Pose hands;
+            public AthleteLegPresentation.Motion legs;
             public Motion motion;
             public bool loop;
         }

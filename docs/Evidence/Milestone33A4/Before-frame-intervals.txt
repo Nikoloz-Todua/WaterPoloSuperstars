@@ -1,0 +1,3 @@
+Eggbeater: frames=180, median=2.045ms, p95=2.349ms, max=2.710ms, >16.7ms=0, Animator median/p95=50.2/59.1µs, legs median/p95=0.0/0.0µs, frame GC median/p95=8877/9109 bytes
+Swimming: frames=180, median=2.017ms, p95=2.341ms, max=2.786ms, >16.7ms=0, Animator median/p95=51.0/60.5µs, legs median/p95=0.0/0.0µs, frame GC median/p95=8877/9135 bytes
+Sprint: frames=180, median=2.014ms, p95=2.355ms, max=2.680ms, >16.7ms=0, Animator median/p95=50.3/61.5µs, legs median/p95=0.0/0.0µs, frame GC median/p95=8877/9109 bytes

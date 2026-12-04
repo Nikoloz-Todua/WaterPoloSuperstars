@@ -1,0 +1,174 @@
+{
+  "WaterPoloFreestyle": {
+    "originalAction": {
+      "upperArmStepDegrees": {
+        "value": 39.09109,
+        "phase": 0.756,
+        "side": "r"
+      },
+      "forearmStepDegrees": {
+        "value": 3.5058,
+        "phase": 0.946,
+        "side": "l"
+      },
+      "handStepDegrees": {
+        "value": 33.62192,
+        "phase": 0.756,
+        "side": "r"
+      },
+      "elbowTravelMeters": {
+        "value": 0.10376,
+        "phase": 0.756,
+        "side": "r"
+      },
+      "elbowTravelChangeMeters": {
+        "value": 0.04396,
+        "phase": 0.768,
+        "side": "r"
+      },
+      "wristBendDegrees": 127.05
+    },
+    "wristAlignedAction": {
+      "upperArmStepDegrees": {
+        "value": 39.09109,
+        "phase": 0.756,
+        "side": "r"
+      },
+      "forearmStepDegrees": {
+        "value": 3.5058,
+        "phase": 0.946,
+        "side": "l"
+      },
+      "handStepDegrees": {
+        "value": 26.92559,
+        "phase": 0.542,
+        "side": "r"
+      },
+      "elbowTravelMeters": {
+        "value": 0.10376,
+        "phase": 0.756,
+        "side": "r"
+      },
+      "elbowTravelChangeMeters": {
+        "value": 0.04396,
+        "phase": 0.768,
+        "side": "r"
+      },
+      "wristBendDegrees": 19.14
+    },
+    "candidateAction": {
+      "upperArmStepDegrees": {
+        "value": 8.45692,
+        "phase": 0.72,
+        "side": "r"
+      },
+      "forearmStepDegrees": {
+        "value": 5.24423,
+        "phase": 0.946,
+        "side": "l"
+      },
+      "handStepDegrees": {
+        "value": 5.52388,
+        "phase": 0.839,
+        "side": "l"
+      },
+      "elbowTravelMeters": {
+        "value": 0.01799,
+        "phase": 0.595,
+        "side": "r"
+      },
+      "elbowTravelChangeMeters": {
+        "value": 0.00242,
+        "phase": 0.542,
+        "side": "l"
+      },
+      "wristBendDegrees": 6.65
+    }
+  },
+  "WaterPoloSprint": {
+    "originalAction": {
+      "upperArmStepDegrees": {
+        "value": 96.03846,
+        "phase": 0.769,
+        "side": "r"
+      },
+      "forearmStepDegrees": {
+        "value": 4.2937,
+        "phase": 0.554,
+        "side": "l"
+      },
+      "handStepDegrees": {
+        "value": 78.64138,
+        "phase": 0.777,
+        "side": "r"
+      },
+      "elbowTravelMeters": {
+        "value": 0.22907,
+        "phase": 0.769,
+        "side": "r"
+      },
+      "elbowTravelChangeMeters": {
+        "value": 0.1793,
+        "phase": 0.769,
+        "side": "r"
+      },
+      "wristBendDegrees": 125.25
+    },
+    "wristAlignedAction": {
+      "upperArmStepDegrees": {
+        "value": 96.03846,
+        "phase": 0.769,
+        "side": "r"
+      },
+      "forearmStepDegrees": {
+        "value": 4.2937,
+        "phase": 0.554,
+        "side": "l"
+      },
+      "handStepDegrees": {
+        "value": 35.93858,
+        "phase": 0.546,
+        "side": "l"
+      },
+      "elbowTravelMeters": {
+        "value": 0.22907,
+        "phase": 0.769,
+        "side": "r"
+      },
+      "elbowTravelChangeMeters": {
+        "value": 0.1793,
+        "phase": 0.769,
+        "side": "r"
+      },
+      "wristBendDegrees": 19.13
+    },
+    "candidateAction": {
+      "upperArmStepDegrees": {
+        "value": 10.07975,
+        "phase": 0.731,
+        "side": "l"
+      },
+      "forearmStepDegrees": {
+        "value": 6.01205,
+        "phase": 0.562,
+        "side": "l"
+      },
+      "handStepDegrees": {
+        "value": 7.60811,
+        "phase": 0.838,
+        "side": "l"
+      },
+      "elbowTravelMeters": {
+        "value": 0.0236,
+        "phase": 0.592,
+        "side": "r"
+      },
+      "elbowTravelChangeMeters": {
+        "value": 0.00327,
+        "phase": 0.546,
+        "side": "l"
+      },
+      "wristBendDegrees": 6.33
+    }
+  }
+}

@@ -64,7 +64,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         internal void Apply(Vector3 facing, float movement, float phase)
         {
-            float weight = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.48f, .95f, movement));
+            float weight = Weight(movement);
             if (!ready || weight <= 0f) return;
 
             using var measurement = Sampling.Auto();
@@ -98,6 +98,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 bone.localRotation = Quaternion.Slerp(bone.localRotation, desired, weight);
             }
         }
+
+        internal static float Weight(float movement) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.48f, .95f, movement));
 
         private static Quaternion Sample(Cycle cycle, int frame, float blend, int joint)
         {

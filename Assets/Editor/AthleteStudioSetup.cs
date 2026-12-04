@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using ToduStudios.WaterPolo.Hub;
 using ToduStudios.WaterPolo.WaterVisuals;
@@ -7,6 +8,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 using HandPose = ToduStudios.WaterPolo.WaterVisuals.AthleteHandPresentation.Pose;
+using LegMotion = ToduStudios.WaterPolo.WaterVisuals.AthleteLegPresentation.Motion;
 using Motion = ToduStudios.WaterPolo.Hub.AthleteStudioCatalog.Motion;
 
 namespace ToduStudios.WaterPolo.Editor
@@ -14,14 +16,18 @@ namespace ToduStudios.WaterPolo.Editor
     public static class AthleteStudioSetup
     {
         public const string Folder = NextGenerationAthleteSetup.Folder + "/Studio Pilot";
-        public const string PrefabPath = Folder + "/Studio Athlete.prefab";
-        const string ModelPath = Folder + "/StudioAthlete.fbx";
+        public const string PrefabPath = Folder + "/Studio Athlete 33A4.prefab";
+        const string ModelPath = Folder + "/StudioAthleteLowerBody.fbx";
 
         [MenuItem("Tools/Water Polo/Main Lobby/Set Up Athlete Studio")]
         public static void Build()
         {
             BalancedAthleteRefinement.RequireSaved();
-            var catalog = BuildCatalog(BuildAthlete());
+            var source = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(AuthenticAthleteMotionSetup.Controller);
+            var crawl = ImportStudioStroke("StudioHeadUpFreestyle", "WaterPoloFreestyle");
+            var sprint = ImportStudioStroke("StudioSprintFreestyle", "WaterPoloSprint");
+            var strokes = BuildStrokeController(source, crawl, sprint);
+            var catalog = BuildCatalog(BuildAthlete(source, strokes), crawl, sprint);
             var scenes = EditorSceneManager.GetSceneManagerSetup();
             try
             {
@@ -44,7 +50,59 @@ namespace ToduStudios.WaterPolo.Editor
             }
         }
 
-        static GameObject BuildAthlete()
+        static AnimationClip ImportStudioStroke(string name, string original)
+        {
+            string path = Folder + "/" + name + ".fbx";
+            var importer = (ModelImporter)AssetImporter.GetAtPath(path);
+            var template = (ModelImporter)AssetImporter.GetAtPath(AuthenticAthleteMotionSetup.Root + "/" + original + ".fbx");
+            var settings = template.clipAnimations.Single();
+            settings.name = name;
+            settings.takeName = importer.defaultClipAnimations.Single().takeName;
+            importer.animationType = ModelImporterAnimationType.Human;
+            importer.avatarSetup = ModelImporterAvatarSetup.CopyFromOther;
+            importer.sourceAvatar = template.sourceAvatar;
+            importer.importAnimation = true;
+            importer.preserveHierarchy = true;
+            importer.materialImportMode = ModelImporterMaterialImportMode.None;
+            importer.animationCompression = ModelImporterAnimationCompression.Optimal;
+            importer.animationRotationError = .15f;
+            importer.clipAnimations = new[] { settings };
+            importer.SaveAndReimport();
+            var clip = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>()
+                .Single(take => take.name == name);
+            if (!clip.humanMotion || !clip.isLooping)
+                throw new InvalidOperationException("Studio stroke must import as a looping Humanoid take: " + name);
+            return clip;
+        }
+
+        static AnimatorOverrideController BuildStrokeController(AnimatorOverrideController source, AnimationClip crawl, AnimationClip sprint)
+        {
+            var controller = Asset("Studio Swim.overrideController", () => new AnimatorOverrideController(source.runtimeAnimatorController));
+            controller.runtimeAnimatorController = source.runtimeAnimatorController;
+            var clips = new List<KeyValuePair<AnimationClip, AnimationClip>>(source.overridesCount);
+            source.GetOverrides(clips);
+            int changed = 0;
+            for (int i = 0; i < clips.Count; i++)
+            {
+                var item = clips[i];
+                var replacement = item.Value?.name switch
+                {
+                    "WaterPoloFreestyle" => crawl,
+                    "WaterPoloSprint" => sprint,
+                    _ => null
+                };
+                if (replacement == null) continue;
+                clips[i] = new KeyValuePair<AnimationClip, AnimationClip>(item.Key, replacement);
+                changed++;
+            }
+            if (changed != 2) throw new InvalidOperationException("The production controller lost a swimming take.");
+            controller.ApplyOverrides(clips);
+            EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssetIfDirty(controller);
+            return controller;
+        }
+
+        static GameObject BuildAthlete(RuntimeAnimatorController source, RuntimeAnimatorController strokes)
         {
             var baseline = AssetDatabase.LoadAssetAtPath<GameObject>(AnatomicalPilotSetup.PrefabPath);
             var priorAvatar = baseline.GetComponent<Animator>().avatar;
@@ -111,6 +169,8 @@ namespace ToduStudios.WaterPolo.Editor
                 number.sharedMaterial = historical.blue.Number(false);
                 actor.AddComponent<AthleteStudioKit>().Configure(body, cap, number);
                 actor.AddComponent<AthleteHandPresentation>().Configure(body);
+                actor.AddComponent<AthleteLegPresentation>().Configure(body);
+                actor.AddComponent<AthleteStrokePresentation>().Configure(source, strokes);
                 actor.AddComponent<AthletePoseCorrectives>().SetBody(body);
                 return PrefabUtility.SaveAsPrefabAsset(actor, PrefabPath)
                     ?? throw new InvalidOperationException("Could not save the Studio candidate.");
@@ -118,23 +178,32 @@ namespace ToduStudios.WaterPolo.Editor
             finally { Object.DestroyImmediate(actor); }
         }
 
-        static AthleteStudioCatalog BuildCatalog(GameObject pilot)
+        static AthleteStudioCatalog BuildCatalog(GameObject pilot, AnimationClip crawl, AnimationClip sprint)
         {
             var catalog = Asset("Athlete Studio Catalog.asset", ScriptableObject.CreateInstance<AthleteStudioCatalog>);
             var clips = NextGenerationAthleteSetup.LoadReviewMotions();
             AthleteStudioCatalog.Move Move(string name, int clip, bool loop = false, HandPose hands = HandPose.Relaxed,
-                Motion motion = Motion.Clip) => new() { name = name, clip = clips[clip], hands = hands, motion = motion, loop = loop };
+                Motion motion = Motion.Clip, LegMotion legs = LegMotion.Authored) =>
+                new() { name = name, clip = clips[clip], hands = hands, legs = legs, motion = motion, loop = loop };
             catalog.athletes = new[] { new AthleteStudioCatalog.Athlete { name = "WPS ATHLETE 002", prefab = pilot, height = 1.9f } };
             catalog.moves = new[]
             {
-                Move("Standing", 0, true), Move("Walking", 1, true), Move("Sitting", 3, true), Move("Eggbeater", 12, true, HandPose.Open),
-                Move("Swimming", 14, true, HandPose.Stroke), Move("Sprint", 15, true, HandPose.Stroke),
-                Move("Shoot", 12, false, HandPose.Cupped, Motion.Shoot), Move("Pass", 12, false, HandPose.Cupped, Motion.Pass),
-                Move("Receive", 12, false, HandPose.Open, Motion.Receive), Move("Possession", 13, true, HandPose.Cupped, Motion.Hold),
-                Move("Fake", 12, false, HandPose.Cupped, Motion.Fake), Move("Steal", 12, false, HandPose.Open, Motion.Steal),
-                Move("Block", 18, false, HandPose.Open), Move("Goalkeeper", 19, false, HandPose.Open),
-                Move("Jump", 11, false, HandPose.Open), Move("Celebrate", 5, false, HandPose.Open)
+                Move("Standing", 0, true), Move("Walking", 1, true), Move("Sitting", 3, true),
+                Move("Eggbeater", 12, true, HandPose.Open, legs: LegMotion.Tread),
+                Move("Swimming", 14, true, HandPose.Stroke, legs: LegMotion.Crawl),
+                Move("Sprint", 15, true, HandPose.Stroke, legs: LegMotion.Sprint),
+                Move("Shoot", 12, false, HandPose.Cupped, Motion.Shoot, LegMotion.Tread),
+                Move("Pass", 12, false, HandPose.Cupped, Motion.Pass, LegMotion.Tread),
+                Move("Receive", 12, false, HandPose.Open, Motion.Receive, LegMotion.Tread),
+                Move("Possession", 13, true, HandPose.Cupped, Motion.Hold, LegMotion.Tread),
+                Move("Fake", 12, false, HandPose.Cupped, Motion.Fake, LegMotion.Tread),
+                Move("Steal", 12, false, HandPose.Open, Motion.Steal, LegMotion.Tread),
+                Move("Block", 18, false, HandPose.Open, legs: LegMotion.Block),
+                Move("Goalkeeper", 19, false, HandPose.Open, legs: LegMotion.Save),
+                Move("Jump", 11, false, HandPose.Open, legs: LegMotion.Jump), Move("Celebrate", 5, false, HandPose.Open)
             };
+            catalog.moves[4].clip = crawl;
+            catalog.moves[5].clip = sprint;
             catalog.ballMesh = AssetDatabase.LoadAllAssetsAtPath("Assets/Equipment/CompetitionBall/CompetitionBall.fbx").OfType<Mesh>().First();
             catalog.ballMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Equipment/CompetitionBall/Competition Ball Rubber.mat");
             EditorUtility.SetDirty(catalog);

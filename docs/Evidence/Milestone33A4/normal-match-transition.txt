@@ -1,0 +1,1 @@
+After studio exit, visible PLAY > Division 1 > Start Championship launched OlympicMatchArena with fourteen production starters and no preview objects, using an isolated in-memory profile.

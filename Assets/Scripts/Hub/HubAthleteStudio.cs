@@ -36,13 +36,14 @@ namespace ToduStudios.WaterPolo.Hub
             }
             HubWidgets.Text(viewer, "OrbitHint", "Drag to orbit   ·   Wheel / pinch to zoom", .05f, .105f, .90f, .05f, 20,
                 HubWidgets.Muted, TextAlignmentOptions.Center);
-            string[] frames = { "Full", "Upper", "Cap", "Hands", "Suit", "Reset" };
+            string[] frames = { "Full", "Upper", "Cap", "Hands", "Suit", "Legs", "Reset" };
+            float presetWidth = .95f / frames.Length;
             for (int i = 0; i < frames.Length; i++)
             {
                 int preset = i;
-                HubWidgets.Button(viewer, "Frame" + frames[i], frames[i], .025f + i * .159f, .022f, .148f, .069f, () =>
+                HubWidgets.Button(viewer, "Frame" + frames[i], frames[i], .025f + i * presetWidth, .022f, presetWidth - .008f, .069f, () =>
                 {
-                    if (preset == 5) stage.ResetCamera();
+                    if (preset == frames.Length - 1) stage.ResetCamera();
                     else stage.FrameCamera((AthleteStudioStage.Frame)preset);
                 });
             }

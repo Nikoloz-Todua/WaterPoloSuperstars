@@ -1,0 +1,14 @@
+{
+  "bodyVertices": 6524,
+  "identicalBindPositions": true,
+  "identicalPolygons": true,
+  "identicalUVs": true,
+  "identicalBoneBindFrames": true,
+  "boneCount": 66,
+  "identicalExistingShapes": true,
+  "identicalCapAndNumberMeshes": true,
+  "hipRegionInternalEdges": 2183,
+  "hipEdgeFans": {
+    "2": 2183
+  }
+}

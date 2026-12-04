@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Studio Swim
+  m_Controller: {fileID: 9100000, guid: 6355b9c85fb37a140bbb56cb9de3170d, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: -623603649343465320, guid: e49178c0adfbcd14eb966eb01c15ce5f, type: 3}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: -623603649343465320, guid: 28bd0cb65f4f17642bede4aa32af5ed3, type: 3}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: -623603649343465320, guid: b5f1365dc655cef45a5a8c087ef784a2, type: 3}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: -623603649343465320, guid: 62f16d34c568aa943baf6872bd5f7d18, type: 3}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: -623603649343465320, guid: ed7d7213469c36b4eaeb06097c563e8e, type: 3}
+    m_OverrideClip: {fileID: -623603649343465320, guid: 642dfa1d24f918545aecae09cef61c0b, type: 3}
+  - m_OriginalClip: {fileID: -623603649343465320, guid: 356588717e2971f4ca89e17398e845b2, type: 3}
+    m_OverrideClip: {fileID: -623603649343465320, guid: 1e597fb383c21d74489775352d53c414, type: 3}
+  - m_OriginalClip: {fileID: -623603649343465320, guid: d6cd3cfc22316e34c8e5b753a5b9eef9, type: 3}
+    m_OverrideClip: {fileID: -623603649343465320, guid: 14dedc4be221e3c4694eacd8d50c38ae, type: 3}
+  - m_OriginalClip: {fileID: -623603649343465320, guid: a34fdc695a14642499264f003b710460, type: 3}
+    m_OverrideClip: {fileID: -623603649343465320, guid: f4a2749dc45ac654bb4b9d6e4febd5d1, type: 3}
