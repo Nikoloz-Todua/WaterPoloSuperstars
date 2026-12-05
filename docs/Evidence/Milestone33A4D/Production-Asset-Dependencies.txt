@@ -1,0 +1,930 @@
+Assets/Arena/ArenaCrowd.wav
+Assets/Arena/AuthenticField/Materials/Brushed Alloy.mat
+Assets/Arena/AuthenticField/Materials/Competition Green.mat
+Assets/Arena/AuthenticField/Materials/Competition Red.mat
+Assets/Arena/AuthenticField/Materials/Competition White.mat
+Assets/Arena/AuthenticField/Materials/Competition Yellow.mat
+Assets/Arena/AuthenticField/Materials/Sprint Cyan.mat
+Assets/Arena/AuthenticField/Materials/Woven Goal Cord.mat
+Assets/Arena/AuthenticField/Meshes/Blue Designated Sprinter.asset
+Assets/Arena/AuthenticField/Meshes/East Platform Edge Trim and Outer Safety Rail.asset
+Assets/Arena/AuthenticField/Meshes/East Platform Non Slip Walking Deck.asset
+Assets/Arena/AuthenticField/Meshes/Enclosing Woven Net.asset
+Assets/Arena/AuthenticField/Meshes/Float Supports and Stays.asset
+Assets/Arena/AuthenticField/Meshes/Open Cradle and Retracting Stem.asset
+Assets/Arena/AuthenticField/Meshes/Rigid White Frame.asset
+Assets/Arena/AuthenticField/Meshes/Ropes Brushed Alloy.asset
+Assets/Arena/AuthenticField/Meshes/Ropes Competition Green.asset
+Assets/Arena/AuthenticField/Meshes/Ropes Competition Red.asset
+Assets/Arena/AuthenticField/Meshes/Ropes Competition White.asset
+Assets/Arena/AuthenticField/Meshes/Ropes Competition Yellow.asset
+Assets/Arena/AuthenticField/Meshes/West Platform Edge Trim and Outer Safety Rail.asset
+Assets/Arena/AuthenticField/Meshes/West Platform Non Slip Walking Deck.asset
+Assets/Arena/AuthenticField/Meshes/White Designated Sprinter.asset
+Assets/Arena/ChampionshipNight/Materials/Architecturalgraphite.mat
+Assets/Arena/ChampionshipNight/Materials/Brushedaluminum.mat
+Assets/Arena/ChampionshipNight/Materials/Championshipcobalt.mat
+Assets/Arena/ChampionshipNight/Materials/Competitionwhite.mat
+Assets/Arena/ChampionshipNight/Materials/Darkcobaltupholstery.mat
+Assets/Arena/ChampionshipNight/Materials/Digitalmidnight.mat
+Assets/Arena/ChampionshipNight/Materials/Eventrubbercarpet.mat
+Assets/Arena/ChampionshipNight/Materials/Honedbasaltceramic.mat
+Assets/Arena/ChampionshipNight/Materials/Iceblueinlay.mat
+Assets/Arena/ChampionshipNight/Materials/IceLED.mat
+Assets/Arena/ChampionshipNight/Materials/Midnightenamel.mat
+Assets/Arena/ChampionshipNight/Materials/Nightacousticglazing.mat
+Assets/Arena/ChampionshipNight/Materials/Officiallaneslate.mat
+Assets/Arena/ChampionshipNight/Materials/Technicalareaupholstery.mat
+Assets/Arena/ChampionshipNight/Meshes/BLUETeamZoneBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/BLUETeamZoneChampionshipcobalt.asset
+Assets/Arena/ChampionshipNight/Meshes/BLUETeamZoneDarkcobaltupholstery.asset
+Assets/Arena/ChampionshipNight/Meshes/BLUETeamZoneEventrubbercarpet.asset
+Assets/Arena/ChampionshipNight/Meshes/BLUETeamZoneIceLED.asset
+Assets/Arena/ChampionshipNight/Meshes/BLUETeamZoneMidnightenamel.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipBowlArchitecturalgraphite.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipBowlBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipBowlChampionshipcobalt.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipBowlCompetitionwhite.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipBowlIceblueinlay.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipBowlIceLED.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipBowlMidnightenamel.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipBowlOfficiallaneslate.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipJumbotronBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipJumbotronDigitalmidnight.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipJumbotronIceLED.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipJumbotronMidnightenamel.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipWaterSignatureBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/ChampionshipWaterSignatureIceblueinlay.asset
+Assets/Arena/ChampionshipNight/Meshes/CompetitionDeckArchitecturalgraphite.asset
+Assets/Arena/ChampionshipNight/Meshes/CompetitionDeckBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/CompetitionDeckCompetitionwhite.asset
+Assets/Arena/ChampionshipNight/Meshes/CompetitionDeckEventrubbercarpet.asset
+Assets/Arena/ChampionshipNight/Meshes/CompetitionDeckIceblueinlay.asset
+Assets/Arena/ChampionshipNight/Meshes/CompetitionDeckIceLED.asset
+Assets/Arena/ChampionshipNight/Meshes/CompetitionDeckMidnightenamel.asset
+Assets/Arena/ChampionshipNight/Meshes/CompetitionDeckOfficiallaneslate.asset
+Assets/Arena/ChampionshipNight/Meshes/MatchOperationsArchitecturalgraphite.asset
+Assets/Arena/ChampionshipNight/Meshes/MatchOperationsBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/MatchOperationsDarkcobaltupholstery.asset
+Assets/Arena/ChampionshipNight/Meshes/MatchOperationsDigitalmidnight.asset
+Assets/Arena/ChampionshipNight/Meshes/MatchOperationsIceLED.asset
+Assets/Arena/ChampionshipNight/Meshes/MatchOperationsMidnightenamel.asset
+Assets/Arena/ChampionshipNight/Meshes/NorthTimingScreenBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/NorthTimingScreenDigitalmidnight.asset
+Assets/Arena/ChampionshipNight/Meshes/NorthTimingScreenIceLED.asset
+Assets/Arena/ChampionshipNight/Meshes/NorthTimingScreenMidnightenamel.asset
+Assets/Arena/ChampionshipNight/Meshes/OperationsDetailArchitecturalgraphite.asset
+Assets/Arena/ChampionshipNight/Meshes/OperationsDetailBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/OperationsDetailChampionshipcobalt.asset
+Assets/Arena/ChampionshipNight/Meshes/OperationsDetailCompetitionwhite.asset
+Assets/Arena/ChampionshipNight/Meshes/OperationsDetailDigitalmidnight.asset
+Assets/Arena/ChampionshipNight/Meshes/OperationsDetailIceblueinlay.asset
+Assets/Arena/ChampionshipNight/Meshes/OperationsDetailMidnightenamel.asset
+Assets/Arena/ChampionshipNight/Meshes/PerimeterBroadcastRigArchitecturalgraphite.asset
+Assets/Arena/ChampionshipNight/Meshes/PerimeterBroadcastRigBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/PerimeterBroadcastRigIceLED.asset
+Assets/Arena/ChampionshipNight/Meshes/PerimeterBroadcastRigMidnightenamel.asset
+Assets/Arena/ChampionshipNight/Meshes/SeatingArchitecturalgraphite.asset
+Assets/Arena/ChampionshipNight/Meshes/SeatingBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/SeatingChampionshipcobalt.asset
+Assets/Arena/ChampionshipNight/Meshes/SeatingDarkcobaltupholstery.asset
+Assets/Arena/ChampionshipNight/Meshes/SouthTimingScreenBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/SouthTimingScreenDigitalmidnight.asset
+Assets/Arena/ChampionshipNight/Meshes/SouthTimingScreenIceLED.asset
+Assets/Arena/ChampionshipNight/Meshes/SouthTimingScreenMidnightenamel.asset
+Assets/Arena/ChampionshipNight/Meshes/TechnicalLightingArchitecturalgraphite.asset
+Assets/Arena/ChampionshipNight/Meshes/TechnicalLightingBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/TechnicalLightingIceLED.asset
+Assets/Arena/ChampionshipNight/Meshes/WHITETeamZoneBrushedaluminum.asset
+Assets/Arena/ChampionshipNight/Meshes/WHITETeamZoneChampionshipcobalt.asset
+Assets/Arena/ChampionshipNight/Meshes/WHITETeamZoneCompetitionwhite.asset
+Assets/Arena/ChampionshipNight/Meshes/WHITETeamZoneDarkcobaltupholstery.asset
+Assets/Arena/ChampionshipNight/Meshes/WHITETeamZoneEventrubbercarpet.asset
+Assets/Arena/ChampionshipNight/Meshes/WHITETeamZoneIceLED.asset
+Assets/Arena/ChampionshipNight/Meshes/WHITETeamZoneMidnightenamel.asset
+Assets/Arena/ChampionshipNight/Prefabs/ChampionshipNightVenue.prefab
+Assets/Arena/ChampionshipNight/Prefabs/ChampionshipSeatBlock.prefab
+Assets/Arena/ChampionshipNight/Settings/ChampionshipGrade_0.asset
+Assets/Arena/ChampionshipNight/Settings/ChampionshipGrade_1.asset
+Assets/Arena/ChampionshipNight/Settings/ChampionshipGrade_2.asset
+Assets/Arena/ChampionshipNight/Textures/BasaltCeramic.png
+Assets/Arena/ChampionshipNight/Textures/FineRubber.png
+Assets/Arena/ChampionshipNight/Textures/MicroFinishNormal.png
+Assets/Arena/ChampionshipRebuild/Materials/Acoustic Midnight Panels.mat
+Assets/Arena/ChampionshipRebuild/Materials/Brushed Marine Alloy.mat
+Assets/Arena/ChampionshipRebuild/Materials/Championship Gold Trim.mat
+Assets/Arena/ChampionshipRebuild/Materials/Championship Portal Graphic.mat
+Assets/Arena/ChampionshipRebuild/Materials/Cobalt Architectural Enamel.mat
+Assets/Arena/ChampionshipRebuild/Materials/Cobalt Seat Shell.mat
+Assets/Arena/ChampionshipRebuild/Materials/Competition Polymer.mat
+Assets/Arena/ChampionshipRebuild/Materials/Frosted Architectural LEDs.mat
+Assets/Arena/ChampionshipRebuild/Materials/Ice Blue Inlay.mat
+Assets/Arena/ChampionshipRebuild/Materials/Ice Seat Shell.mat
+Assets/Arena/ChampionshipRebuild/Materials/LED Black.mat
+Assets/Arena/ChampionshipRebuild/Materials/Midnight Marine Enamel.mat
+Assets/Arena/ChampionshipRebuild/Materials/Midnight Seat Shell.mat
+Assets/Arena/ChampionshipRebuild/Materials/Navy Event Rubber.mat
+Assets/Arena/ChampionshipRebuild/Materials/Precast Bowl Ceramic.mat
+Assets/Arena/ChampionshipRebuild/Materials/Replaceable Club Crest Artwork.mat
+Assets/Arena/ChampionshipRebuild/Materials/Replaceable Ribbon Graphics.mat
+Assets/Arena/ChampionshipRebuild/Materials/Underwater Anthracite Ceramic.mat
+Assets/Arena/ChampionshipRebuild/Meshes/Anthem Standing Marks Championship Gold Trim.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Anthem Standing Marks Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Arena Shell Roof Catwalks and Competition Rig Acoustic Midnight Panels.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Arena Shell Roof Catwalks and Competition Rig Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Arena Shell Roof Catwalks and Competition Rig Cobalt Architectural Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Arena Shell Roof Catwalks and Competition Rig Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Arena Shell Roof Catwalks and Competition Rig Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/B Water Basin 50m Installation Cobalt Architectural Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/B Water Basin 50m Installation Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/B Water Basin 50m Installation Poolceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Balcony Connections and Corner Infill Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Balcony Connections and Corner Infill Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Balcony Connections and Corner Infill Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/BlueScoringGoal Professional Goal Engineering Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/BlueScoringGoal Professional Goal Engineering Cobalt Architectural Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/BlueScoringGoal Professional Goal Engineering Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Bowl Structure Concourses and Portal Frames Acoustic Midnight Panels.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Bowl Structure Concourses and Portal Frames Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Bowl Structure Concourses and Portal Frames Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Bowl Structure Concourses and Portal Frames Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Bowl Structure Concourses and Portal Frames Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/C Competition Deck Circulation and Coping Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/C Competition Deck Circulation and Coping Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/C Competition Deck Circulation and Coping Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/C Competition Deck Circulation and Coping Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/C Competition Deck Circulation and Coping Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Central Live Display Housing and Suspension Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Central Live Display Housing and Suspension Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Central Live Display Housing and Suspension LED Black.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Central Live Display Housing and Suspension Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Championship Architectural Finish Championship Portal Graphic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Championship Architectural Finish Cobalt Architectural Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Championship Architectural Finish Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Club Crest Unit Panel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Continuous Competition Ropes and Reentry Rectangles Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Continuous Competition Ropes and Reentry Rectangles Competition Green.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Continuous Competition Ropes and Reentry Rectangles Competition Polymer M22.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Continuous Competition Ropes and Reentry Rectangles Competition Red M22.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Continuous Competition Ropes and Reentry Rectangles Competition Yellow M22.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Corner Team Entry Landings Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Corner Team Entry Landings Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Corner Team Entry Landings Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Corner Team Entry Landings Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_11 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_11 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_11 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_11 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_11 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_11 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_12 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_12 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_12 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_12 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_12 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_12 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_9 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_9 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_9 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_9 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_9 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 0_9 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_11 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_11 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_11 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_11 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_11 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_11 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_12 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_12 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_12 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_12 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_12 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_12 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_6 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_6 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_6 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_6 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_6 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_6 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_9 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_9 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_9 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_9 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_9 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 1_9 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_11 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_11 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_11 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_11 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_11 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_11 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_12 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_12 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_12 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_12 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_12 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_12 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_6 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_6 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_6 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_6 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_6 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_6 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_9 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_9 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_9 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_9 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_9 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Detailed Seat Shells 2_9 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/E Athlete Entrance and Anthem Presentation Acoustic Midnight Panels.asset
+Assets/Arena/ChampionshipRebuild/Meshes/E Athlete Entrance and Anthem Presentation Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/E Athlete Entrance and Anthem Presentation Championship Gold Trim.asset
+Assets/Arena/ChampionshipRebuild/Meshes/E Athlete Entrance and Anthem Presentation Cobalt Architectural Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/E Athlete Entrance and Anthem Presentation Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/E Athlete Entrance and Anthem Presentation LED Black.asset
+Assets/Arena/ChampionshipRebuild/Meshes/E Athlete Entrance and Anthem Presentation Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/E Athlete Entrance and Anthem Presentation Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/High Audience Density Audienceskin.asset
+Assets/Arena/ChampionshipRebuild/Meshes/High Audience Density Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/High Audience Density Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/High Audience Density Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Inlaid Swimming Lane T Markings Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Inlaid Swimming Lane T Markings Underwater Anthracite Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Lower Bowl Crowd Core Audienceskin.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Lower Bowl Crowd Core Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Lower Bowl Crowd Core Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Lower Bowl Crowd Core Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Media Platforms Commentary and Officials Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Media Platforms Commentary and Officials Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Media Platforms Commentary and Officials LED Black.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Media Platforms Commentary and Officials Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Media Platforms Commentary and Officials Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Media Platforms Commentary and Officials Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Middle and Upper Audience Audienceskin.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Middle and Upper Audience Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Middle and Upper Audience Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Middle and Upper Audience Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Movable Bulkheads and Competition End Access Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Movable Bulkheads and Competition End Access Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Movable Bulkheads and Competition End Access Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Movable Bulkheads and Competition End Access Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Movable Bulkheads and Competition End Access Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/North Team Facility Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/North Team Facility Championship Gold Trim.asset
+Assets/Arena/ChampionshipRebuild/Meshes/North Team Facility Cobalt Architectural Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/North Team Facility Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/North Team Facility Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/North Team Facility Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/North Team Facility Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Pool Level Modular Advertising with Team Gates Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Pool Level Modular Advertising with Team Gates Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Pool Level Modular Advertising with Team Gates LED Black.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Pool Level Modular Advertising with Team Gates Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Remapped Original Audience High AudienceHigh Arenaturquoise.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Remapped Original Audience High AudienceHigh Audienceskin.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Remapped Original Audience High AudienceHigh Competitionblue.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Remapped Original Audience High AudienceHigh Whiteenamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Remapped Original Audience Medium AudienceMedium Arenaturquoise.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Remapped Original Audience Medium AudienceMedium Audienceskin.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Remapped Original Audience Medium AudienceMedium Competitionblue.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Remapped Original Audience Medium AudienceMedium Whiteenamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_11 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_11 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_11 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_11 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_11 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_12 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_12 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_12 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_12 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_12 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_9 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_9 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_9 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_9 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 0_9 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_11 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_11 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_11 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_11 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_11 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_12 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_12 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_12 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_12 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_12 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_6 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_6 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_6 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_6 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_6 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_9 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_9 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_9 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_9 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 1_9 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_11 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_11 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_11 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_11 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_11 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_12 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_12 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_12 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_12 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_12 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_6 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_6 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_6 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_6 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_6 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_9 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_9 Cobalt Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_9 Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_9 Ice Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Simplified Seat Shells 2_9 Midnight Seat Shell.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Single Extended Water Surface.asset
+Assets/Arena/ChampionshipRebuild/Meshes/South Team Facility Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/South Team Facility Championship Gold Trim.asset
+Assets/Arena/ChampionshipRebuild/Meshes/South Team Facility Cobalt Architectural Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/South Team Facility Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Meshes/South Team Facility Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/South Team Facility Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/South Team Facility Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_11 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_11 Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_11 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_11 Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_11 Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_12 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_12 Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_12 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_12 Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_12 Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_9 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_9 Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_9 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_9 Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 0_9 Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_11 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_11 Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_11 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_11 Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_11 Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_12 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_12 Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_12 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_12 Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_12 Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_6 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_6 Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_6 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_6 Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_6 Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_9 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_9 Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_9 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_9 Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 1_9 Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_11 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_11 Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_11 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_11 Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_11 Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_12 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_12 Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_12 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_12 Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_12 Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_6 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_6 Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_6 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_6 Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_6 Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_9 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_9 Frosted Architectural LEDs.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_9 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_9 Navy Event Rubber.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Stepped Structure and Aisles 2_9 Precast Bowl Ceramic.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Tier Ribbon 1 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Tier Ribbon 1 Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Tier Ribbon 1 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Tier Ribbon 1 Replaceable Ribbon Graphics.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Tier Ribbon 2 Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Tier Ribbon 2 Ice Blue Inlay.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Tier Ribbon 2 Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Tier Ribbon 2 Replaceable Ribbon Graphics.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Upper Commentary Gallery Acoustic Midnight Panels.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Upper Commentary Gallery Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/Upper Commentary Gallery Midnight Marine Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/WhiteScoringGoal Professional Goal Engineering Brushed Marine Alloy.asset
+Assets/Arena/ChampionshipRebuild/Meshes/WhiteScoringGoal Professional Goal Engineering Cobalt Architectural Enamel.asset
+Assets/Arena/ChampionshipRebuild/Meshes/WhiteScoringGoal Professional Goal Engineering Competition Polymer.asset
+Assets/Arena/ChampionshipRebuild/Prefabs/SeatingSection_0_11.prefab
+Assets/Arena/ChampionshipRebuild/Prefabs/SeatingSection_0_12.prefab
+Assets/Arena/ChampionshipRebuild/Prefabs/SeatingSection_0_9.prefab
+Assets/Arena/ChampionshipRebuild/Prefabs/SeatingSection_1_11.prefab
+Assets/Arena/ChampionshipRebuild/Prefabs/SeatingSection_1_12.prefab
+Assets/Arena/ChampionshipRebuild/Prefabs/SeatingSection_1_6.prefab
+Assets/Arena/ChampionshipRebuild/Prefabs/SeatingSection_1_9.prefab
+Assets/Arena/ChampionshipRebuild/Settings/ChampionshipVenue.asset
+Assets/Arena/ChampionshipRebuild/Textures/Championship50mReflection.exr
+Assets/Arena/CinematicPrematch/Championship Sequence.asset
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Acoustic Midnight Panels.asset
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Brushed Marine Alloy.asset
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Cobalt Architectural Enamel.asset
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Competition Polymer.asset
+Assets/Arena/CinematicPrematch/Cinematic Entrance Fitout Frosted Architectural LEDs.asset
+Assets/Arena/CinematicPrematch/Deck Contact.mat
+Assets/Arena/CinematicPrematch/DeckContact.shader
+Assets/Arena/MatchBroadcast/Materials/Active Exclusion Amber.mat
+Assets/Arena/MatchBroadcast/Materials/Arena Text Front Faces.mat
+Assets/Arena/MatchBroadcast/Materials/Cyan Display Edge.mat
+Assets/Arena/MatchBroadcast/Materials/Display Anodized Frame.mat
+Assets/Arena/MatchBroadcast/Materials/LED Screen.mat
+Assets/Arena/MatchBroadcast/Materials/Navy Display Housing.mat
+Assets/Arena/MatchBroadcast/Meshes/Cyan Frame Traces.asset
+Assets/Arena/MatchBroadcast/Meshes/LED Panel Face.asset
+Assets/Arena/MatchBroadcast/Meshes/LED Structural Housing.asset
+Assets/Arena/MatchBroadcast/Meshes/Open Frame and Wall Mounts.asset
+Assets/Arena/Materials/Arenaturquoise.mat
+Assets/Arena/Materials/Audienceskin.mat
+Assets/Arena/Materials/Midfieldgreen.mat
+Assets/Arena/Materials/Sixmetregold.mat
+Assets/Arena/Materials/Teamblue.mat
+Assets/Arena/Materials/Twometrered.mat
+Assets/Arena/Meshes/AudienceHigh_Arenaturquoise.asset
+Assets/Arena/Meshes/AudienceHigh_Audienceskin.asset
+Assets/Arena/Meshes/AudienceHigh_Competitionblue.asset
+Assets/Arena/Meshes/AudienceHigh_Whiteenamel.asset
+Assets/Arena/Meshes/AudienceMedium_Arenaturquoise.asset
+Assets/Arena/Meshes/AudienceMedium_Audienceskin.asset
+Assets/Arena/Meshes/AudienceMedium_Competitionblue.asset
+Assets/Arena/Meshes/AudienceMedium_Whiteenamel.asset
+Assets/Arena/Meshes/BoundaryFloats_Midfieldgreen.asset
+Assets/Arena/Meshes/BoundaryFloats_Sixmetregold.asset
+Assets/Arena/Meshes/BoundaryFloats_Twometrered.asset
+Assets/Arena/Meshes/BoundaryFloats_Whiteenamel.asset
+Assets/Arena/Meshes/CentreRing_Competitionblue.asset
+Assets/Arena/Meshes/Endsafetyconcourse1.asset
+Assets/Arena/Meshes/Endsafetyconcourse-1.asset
+Assets/Arena/Meshes/Endtileddeck1.asset
+Assets/Arena/Meshes/Endtileddeck-1.asset
+Assets/Arena/Meshes/Fartiledwall.asset
+Assets/Arena/Meshes/Lefttiledwall.asset
+Assets/Arena/Meshes/Neartiledwall.asset
+Assets/Arena/Meshes/Righttiledwall.asset
+Assets/Arena/Meshes/RoofStructure_Brushedsteel.asset
+Assets/Arena/Meshes/RoofStructure_Daylightpanels.asset
+Assets/Arena/Meshes/RoofStructure_Whiteenamel.asset
+Assets/Arena/Meshes/Sidetileddeck1.asset
+Assets/Arena/Meshes/Sidetileddeck-1.asset
+Assets/Arena/Meshes/Spectatorconcourse1.asset
+Assets/Arena/Meshes/Spectatorconcourse-1.asset
+Assets/Arena/Meshes/TiledFloor.asset
+Assets/Arena/PoolsideRedevelopment/Materials/Architectural Ice LED.mat
+Assets/Arena/PoolsideRedevelopment/Materials/Championship Cobalt.mat
+Assets/Arena/PoolsideRedevelopment/Materials/Marine Alloy.mat
+Assets/Arena/PoolsideRedevelopment/Materials/Marine Enamel.mat
+Assets/Arena/PoolsideRedevelopment/Materials/Moulded Competition Polymer.mat
+Assets/Arena/PoolsideRedevelopment/Materials/Non Slip Event Rubber.mat
+Assets/Arena/PoolsideRedevelopment/Materials/Ribbon LED Midnight.mat
+Assets/Arena/PoolsideRedevelopment/Meshes/00 Sloped Competition Skirt and Overflow Edge Non Slip Event Rubber.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/01 Sloped Competition Skirt and Overflow Edge Moulded Competition Polymer.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/02 Sloped Competition Skirt and Overflow Edge Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/03 Sloped Competition Skirt and Overflow Edge Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/04 Official Lane Support and Access Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/05 Official Lane Support and Access Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/06 Official Lane Support and Access Non Slip Event Rubber.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/07 West Perimeter Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/08 West Perimeter Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/09 West Perimeter Architectural Ice LED.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/10 West Perimeter Ribbon LED Midnight.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/11 West Perimeter Championship Cobalt.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/12 East Perimeter Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/13 East Perimeter Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/14 East Perimeter Architectural Ice LED.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/15 East Perimeter Ribbon LED Midnight.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/16 East Perimeter Championship Cobalt.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/17 South Goal Backdrop Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/18 South Goal Backdrop Ribbon LED Midnight.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/19 South Goal Backdrop Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/20 North Goal Backdrop Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/21 North Goal Backdrop Ribbon LED Midnight.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/22 North Goal Backdrop Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/23 Blue End Corner Bench Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/24 Blue End Corner Bench Non Slip Event Rubber.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/25 Blue End Corner Bench Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/26 Blue End Corner Bench Championship Cobalt.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/27 Blue End Corner Bench Moulded Competition Polymer.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/28 Blue Bench Equipment Moulded Competition Polymer.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/29 Blue Bench Equipment Championship Cobalt.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/30 Blue Bench Equipment Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/31 Blue Bench Equipment Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/32 Blue Bench Equipment Ribbon LED Midnight.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/33 Blue Bench Equipment Non Slip Event Rubber.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/34 White End Corner Bench Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/35 White End Corner Bench Non Slip Event Rubber.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/36 White End Corner Bench Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/37 White End Corner Bench Championship Cobalt.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/38 White End Corner Bench Moulded Competition Polymer.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/39 White Bench Equipment Moulded Competition Polymer.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/40 White Bench Equipment Championship Cobalt.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/41 White Bench Equipment Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/42 White Bench Equipment Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/43 White Bench Equipment Ribbon LED Midnight.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/44 White Bench Equipment Non Slip Event Rubber.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/45 West Broadcast Platform Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/46 West Broadcast Platform Non Slip Event Rubber.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/47 West Broadcast Platform Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/48 West Broadcast Rig Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/49 West Broadcast Rig Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/50 West Broadcast Rig Ribbon LED Midnight.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/51 West Broadcast Rig Non Slip Event Rubber.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/52 West Broadcast Rig Moulded Competition Polymer.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/53 East Broadcast Platform Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/54 East Broadcast Platform Non Slip Event Rubber.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/55 East Broadcast Platform Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/56 East Broadcast Rig Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/57 East Broadcast Rig Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/58 East Broadcast Rig Ribbon LED Midnight.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/59 East Broadcast Rig Non Slip Event Rubber.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/60 East Broadcast Rig Moulded Competition Polymer.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/61 Grandstand Tier Access and Soffits Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/62 Grandstand Tier Access and Soffits Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/63 Grandstand Tier Access and Soffits Architectural Ice LED.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/64 Grandstand Tier Access and Soffits Championship Cobalt.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/65 Ceiling Display Housing and Suspension Marine Enamel.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/66 Ceiling Display Housing and Suspension Ribbon LED Midnight.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/67 Ceiling Display Housing and Suspension Architectural Ice LED.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/68 Ceiling Display Housing and Suspension Marine Alloy.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/East Platform Markers Competition Green Full Width.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/East Platform Markers Competition Red Full Width.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/East Platform Markers Competition Yellow Full Width.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/West Platform Markers Competition Green Full Width.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/West Platform Markers Competition Red Full Width.asset
+Assets/Arena/PoolsideRedevelopment/Meshes/West Platform Markers Competition Yellow Full Width.asset
+Assets/Arena/Prefabs/BlueFieldVisual.prefab
+Assets/Arena/Prefabs/BlueKeeperVisual.prefab
+Assets/Arena/Prefabs/WhiteFieldVisual.prefab
+Assets/Arena/Prefabs/WhiteKeeperVisual.prefab
+Assets/Arena/Settings/ArenaWater_Balanced.asset
+Assets/Arena/Settings/ArenaWater_High.asset
+Assets/Arena/Settings/ArenaWater_Low.asset
+Assets/Arena/Settings/CompetitionDimensions.asset
+Assets/Arena/SprintPolish/Materials/Anodized Truss.mat
+Assets/Arena/SprintPolish/Materials/Cobalt Architectural Glow.mat
+Assets/Arena/SprintPolish/Materials/Competition Diffusers.mat
+Assets/Arena/SprintPolish/Materials/Ice Blue Edge Glow.mat
+Assets/Arena/SprintPolish/Materials/Luminaires Navy.mat
+Assets/Arena/SprintPolish/Materials/Official Competition Green.mat
+Assets/Arena/SprintPolish/Materials/Official Competition Red.mat
+Assets/Arena/SprintPolish/Materials/Official Competition White.mat
+Assets/Arena/SprintPolish/Materials/Official Competition Yellow.mat
+Assets/Arena/SprintPolish/Materials/Official Navy Walking Surface.mat
+Assets/Arena/SprintPolish/Meshes/Cobalt Section Grazers.asset
+Assets/Arena/SprintPolish/Meshes/Competition Lens Arrays 1.asset
+Assets/Arena/SprintPolish/Meshes/Competition Lens Arrays -1.asset
+Assets/Arena/SprintPolish/Meshes/Diffuser Edge Rings 1.asset
+Assets/Arena/SprintPolish/Meshes/Diffuser Edge Rings -1.asset
+Assets/Arena/SprintPolish/Meshes/East Platform Full Width Competition White.asset
+Assets/Arena/SprintPolish/Meshes/Gallery Frame 1.asset
+Assets/Arena/SprintPolish/Meshes/Gallery Frame -1.asset
+Assets/Arena/SprintPolish/Meshes/Jumbotron Ice Edges.asset
+Assets/Arena/SprintPolish/Meshes/Jumbotron Metal Spine.asset
+Assets/Arena/SprintPolish/Meshes/Luminaire Housings 1.asset
+Assets/Arena/SprintPolish/Meshes/Luminaire Housings -1.asset
+Assets/Arena/SprintPolish/Meshes/Release Jaw 1.asset
+Assets/Arena/SprintPolish/Meshes/Release Jaw -1.asset
+Assets/Arena/SprintPolish/Meshes/Thin Cable and Joint.asset
+Assets/Arena/SprintPolish/Meshes/West Platform Full Width Competition White.asset
+Assets/Arena/SprintPolish/Settings/Championship_0.asset
+Assets/Arena/SprintPolish/Settings/Championship_1.asset
+Assets/Arena/SprintPolish/Settings/Championship_2.asset
+Assets/Arena/SprintPolish/Settings/ChampionshipGrade_0.asset
+Assets/Arena/SprintPolish/Settings/ChampionshipGrade_1.asset
+Assets/Arena/SprintPolish/Settings/ChampionshipGrade_2.asset
+Assets/Art/UI/BattlePass/Backgrounds/bg_battle_pass_purple.png
+Assets/Art/UI/GameModes/Backgrounds/bg_game_modes.png
+Assets/Art/UI/GameModes/Cards/mode_continental_cup.png
+Assets/Art/UI/GameModes/Cards/mode_division_1.png
+Assets/Art/UI/GameModes/Cards/mode_lucky_shot.png
+Assets/Art/UI/GameModes/Cards/mode_premium_league.png
+Assets/Art/UI/GameModes/Cards/mode_training.png
+Assets/Art/UI/GameModes/Cards/mode_world_champions_league.png
+Assets/Art/UI/MainMenu/Backgrounds/bg_main_menu.png
+Assets/Art/UI/MainMenu/Brand/logo_mascot.png
+Assets/Art/UI/MainMenu/Buttons/btn_battle_pass.png
+Assets/Art/UI/MainMenu/Buttons/btn_clubs.png
+Assets/Art/UI/MainMenu/Buttons/btn_friends.png
+Assets/Art/UI/MainMenu/Buttons/btn_missions.png
+Assets/Art/UI/MainMenu/Buttons/btn_play.png
+Assets/Art/UI/MainMenu/Buttons/btn_ranking.png
+Assets/Art/UI/MainMenu/Buttons/btn_shop.png
+Assets/Art/UI/MainMenu/Buttons/btn_team.png
+Assets/Art/UI/MainMenu/Buttons/btn_world_tournament.png
+Assets/Art/UI/MainMenu/Cards/card_common.png
+Assets/Art/UI/MainMenu/Cards/card_epic.png
+Assets/Art/UI/MainMenu/Cards/card_legendary.png
+Assets/Art/UI/MainMenu/Cards/card_rare.png
+Assets/Art/UI/MainMenu/Icons/icon_coin.png
+Assets/Art/UI/MainMenu/Icons/icon_diamond.png
+Assets/Art/UI/MainMenu/Icons/icon_messages.png
+Assets/Art/UI/MainMenu/Icons/icon_plus.png
+Assets/Art/UI/MainMenu/Icons/icon_settings.png
+Assets/Art/UI/MainMenu/Profile/profile_default.png
+Assets/Equipment/CompetitionBall/BallColor.png
+Assets/Equipment/CompetitionBall/BallNormal.png
+Assets/Equipment/CompetitionBall/BallSmoothness.png
+Assets/Equipment/CompetitionBall/Competition Ball Rubber.mat
+Assets/Equipment/CompetitionBall/CompetitionBall.fbx
+Assets/Equipment/ProfessionalCoach/Alternate Coach Polo.mat
+Assets/Equipment/ProfessionalCoach/Alternate Coach.asset
+Assets/Equipment/ProfessionalCoach/CoachColor.png
+Assets/Equipment/ProfessionalCoach/CoachMetalSmooth.png
+Assets/Equipment/ProfessionalCoach/CoachNormal.png
+Assets/Equipment/ProfessionalCoach/CoachPolo.shader
+Assets/Equipment/ProfessionalCoach/Primary Coach Polo.mat
+Assets/Equipment/ProfessionalCoach/Primary Coach.asset
+Assets/Equipment/ProfessionalCoach/WPS_Coach_001.fbx
+Assets/Equipment/ProfessionalReferee/Official Uniform and Skin.mat
+Assets/Equipment/ProfessionalReferee/OfficialColor.png
+Assets/Equipment/ProfessionalReferee/OfficialNormal.png
+Assets/Equipment/ProfessionalReferee/OfficialSmoothness.png
+Assets/Equipment/ProfessionalReferee/PoolsideOfficial.fbx
+Assets/Equipment/ProfessionalReferee/Professional Official.prefab
+Assets/InputSystem_Actions.inputactions
+Assets/Materials/Prototype/BallShadow.mat
+Assets/Materials/Prototype/BlueGoalkeeperCap.mat
+Assets/Materials/Prototype/BlueTeamBody.mat
+Assets/Materials/Prototype/Cap.mat
+Assets/Materials/Prototype/GoalFrame.mat
+Assets/Materials/Prototype/GoalkeeperBody.mat
+Assets/Materials/Prototype/GoalNet.mat
+Assets/Materials/Prototype/OpponentBody.mat
+Assets/Materials/Prototype/OpponentCap.mat
+Assets/Materials/Prototype/PoolEdge.mat
+Assets/Materials/Prototype/ReadableGoalFrame.mat
+Assets/Materials/Prototype/RealismBall.asset
+Assets/Materials/Prototype/RefereeDark.mat
+Assets/Materials/Prototype/RefereeSkin.mat
+Assets/Materials/Prototype/RefereeWhite.mat
+Assets/Materials/Prototype/SelectionRing.mat
+Assets/Materials/Prototype/Skin.mat
+Assets/Materials/Prototype/TeammateCap.mat
+Assets/Materials/Prototype/Water.mat
+Assets/Materials/Prototype/WaterFeedback.mat
+Assets/Materials/Prototype/WhiteGoalkeeperCap.mat
+Assets/ProductionAthletes/AuthenticMotion/Authentic Athlete Preview.overrideController
+Assets/ProductionAthletes/AuthenticMotion/MeshyDeckSource.fbx
+Assets/ProductionAthletes/AuthenticMotion/WaterPoloBallTread.fbx
+Assets/ProductionAthletes/AuthenticMotion/WaterPoloEggbeater.fbx
+Assets/ProductionAthletes/AuthenticMotion/WaterPoloFreestyle.fbx
+Assets/ProductionAthletes/AuthenticMotion/WaterPoloSprint.fbx
+Assets/ProductionAthletes/Materials/Chalk Number.mat
+Assets/ProductionAthletes/Materials/Ink Number.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Fabric Smoothness.png
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinAlbedo.png
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinNormal.png
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Athlete Studio Catalog.asset
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Garment Mask.png
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Cap Fabric.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Cap Trim.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Skin.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Swim.overrideController
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthleteArticulation.fbx
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioHeadUpFreestyle.fbx
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioSprintFreestyle.fbx
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/WPS Athlete 002.prefab
+Assets/ProductionAthletes/Textures/CapNumbers.png
+Assets/Resources/BenchMotion/Bench_Seated_Relaxed.fbx
+Assets/Resources/BenchMotion/Bench_Stand_Cheer.fbx
+Assets/Resources/CeremonialMotion/WPS_Aquatic_VerticalThrust.fbx
+Assets/Resources/WPSDeckStand.fbx
+Assets/Resources/WPSDeckWalk.fbx
+Assets/Scenes/Boot.unity
+Assets/Scenes/MainLobby.unity
+Assets/Scenes/OlympicMatchArena.unity
+Assets/Scripts/Gameplay/ActiveStaminaHUD.cs
+Assets/Scripts/Gameplay/BallController.cs
+Assets/Scripts/Gameplay/BallHeightCue.cs
+Assets/Scripts/Gameplay/BallInteractionInput.cs
+Assets/Scripts/Gameplay/GameplayActionButton.cs
+Assets/Scripts/Gameplay/GameplayCamera.cs
+Assets/Scripts/Gameplay/GamePreferences.cs
+Assets/Scripts/Gameplay/GoalkeeperDistribution.cs
+Assets/Scripts/Gameplay/GoalkeeperInterception.cs
+Assets/Scripts/Gameplay/GoalMouth.cs
+Assets/Scripts/Gameplay/GoalNetReaction.cs
+Assets/Scripts/Gameplay/GoalReplayDirector.cs
+Assets/Scripts/Gameplay/LobPassing.cs
+Assets/Scripts/Gameplay/MatchAtmosphere.cs
+Assets/Scripts/Gameplay/MatchControlPresentation.cs
+Assets/Scripts/Gameplay/MatchHUD.cs
+Assets/Scripts/Gameplay/MatchMenuController.cs
+Assets/Scripts/Gameplay/MatchNotificationBanner.cs
+Assets/Scripts/Gameplay/MatchRules.cs
+Assets/Scripts/Gameplay/MatchSettingsView.cs
+Assets/Scripts/Gameplay/MobileMatchControls.cs
+Assets/Scripts/Gameplay/PenaltyAimIndicator.cs
+Assets/Scripts/Gameplay/PeriodSprintOff.cs
+Assets/Scripts/Gameplay/PlayerSelection.cs
+Assets/Scripts/Gameplay/PlayerSwitchInput.cs
+Assets/Scripts/Gameplay/PoolBounds.cs
+Assets/Scripts/Gameplay/PoolsideReferee.cs
+Assets/Scripts/Gameplay/PossessionShotClock.cs
+Assets/Scripts/Gameplay/PrematchMatchup.cs
+Assets/Scripts/Gameplay/PreMatchPresentation.cs
+Assets/Scripts/Gameplay/PrematchShotList.cs
+Assets/Scripts/Gameplay/PrototypeGoalkeeper.cs
+Assets/Scripts/Gameplay/PrototypeGoalView.cs
+Assets/Scripts/Gameplay/PrototypeMatch.cs
+Assets/Scripts/Gameplay/PrototypeRoster.cs
+Assets/Scripts/Gameplay/PrototypeScoreboard.cs
+Assets/Scripts/Gameplay/PrototypeSwimmerAI.cs
+Assets/Scripts/Gameplay/PrototypeTeamTactics.cs
+Assets/Scripts/Gameplay/RefereeVisual.cs
+Assets/Scripts/Gameplay/RoundedPanelGraphic.cs
+Assets/Scripts/Gameplay/SafeAreaLayout.cs
+Assets/Scripts/Gameplay/ShotCharge.cs
+Assets/Scripts/Gameplay/ShotPowerBar.cs
+Assets/Scripts/Gameplay/SprintBallReleaseVisual.cs
+Assets/Scripts/Gameplay/SprintEffortHUD.cs
+Assets/Scripts/Gameplay/SubstitutionCoachPanel.cs
+Assets/Scripts/Gameplay/SwimmerBallInteraction.cs
+Assets/Scripts/Gameplay/SwimmerCombatActions.cs
+Assets/Scripts/Gameplay/SwimmerIdentity.cs
+Assets/Scripts/Gameplay/SwimmerInput.cs
+Assets/Scripts/Gameplay/SwimmerMotor.cs
+Assets/Scripts/Gameplay/SwimmerPassing.cs
+Assets/Scripts/Gameplay/SwimmerStamina.cs
+Assets/Scripts/Gameplay/SwimmerSteal.cs
+Assets/Scripts/Gameplay/TeamStrategyInput.cs
+Assets/Scripts/Gameplay/VirtualSwimJoystick.cs
+Assets/Scripts/Gameplay/WaterInteractionEffects.cs
+Assets/Scripts/Hub/AthleteStudioCatalog.cs
+Assets/Scripts/Hub/BootScreen.cs
+Assets/Scripts/Hub/FrontendArt.cs
+Assets/Scripts/Hub/FrontendShell.cs
+Assets/Scripts/Hub/HubMatchBridge.cs
+Assets/Scripts/Hub/HubView.cs
+Assets/Scripts/Hub/MainMenuArt.cs
+Assets/Scripts/Hub/MainMenuHomeView.cs
+Assets/Scripts/Hub/MainMenuPackSlot.cs
+Assets/Scripts/Hub/MenuButtonFeedback.cs
+Assets/Scripts/WaterVisuals/ArenaAthleteVisual.cs
+Assets/Scripts/WaterVisuals/ArenaDeveloperCamera.cs
+Assets/Scripts/WaterVisuals/ArenaDimensions.cs
+Assets/Scripts/WaterVisuals/ArenaEventDisplay.cs
+Assets/Scripts/WaterVisuals/ArenaHudReadability.cs
+Assets/Scripts/WaterVisuals/ArenaQualityController.cs
+Assets/Scripts/WaterVisuals/AthleteHandPresentation.cs
+Assets/Scripts/WaterVisuals/AthleteLegPresentation.cs
+Assets/Scripts/WaterVisuals/AthletePoseCorrectives.cs
+Assets/Scripts/WaterVisuals/AthleteStrokePresentation.cs
+Assets/Scripts/WaterVisuals/AthleteStudioKit.cs
+Assets/Scripts/WaterVisuals/BroadcastSightlines.cs
+Assets/Scripts/WaterVisuals/ChampionshipPresentation.cs
+Assets/Scripts/WaterVisuals/ChampionshipVenueLayout.cs
+Assets/Scripts/WaterVisuals/ChampionshipVenuePresentation.cs
+Assets/Scripts/WaterVisuals/CoachAppearance.cs
+Assets/Scripts/WaterVisuals/PoolsideCoaches.cs
+Assets/Scripts/WaterVisuals/PoolsideReserveBenches.cs
+Assets/Scripts/WaterVisuals/PoolWaterQualityProfile.cs
+Assets/Scripts/WaterVisuals/PoolWaterVisuals.cs
+Assets/Scripts/WaterVisuals/ProfessionalRefereePose.cs
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs
+Assets/Scripts/WaterVisuals/VenueCrestDisplay.cs
+Assets/Scripts/WaterVisuals/VenueIntroductionAnchors.cs
+Assets/Scripts/WaterVisuals/VenueSeatingSection.cs
+Assets/Scripts/WaterVisuals/VenueTeamFacility.cs
+Assets/Settings/SampleSceneProfile.asset
+Assets/Shaders/AthleteIntegratedGarment.shader
+Assets/Shaders/ChampionshipRibbon.shader
+Assets/Shaders/PoolContactWater.shader
+Assets/Shaders/Uber Stylized Water/Planner Reflection/PlanarReflectionManager.cs
+Assets/Shaders/Uber Stylized Water/Planner Reflection/PlanarReflectionVolume.cs
+Assets/Shaders/Uber Stylized Water/Shader/UberStylizedWater.shader
+Assets/Shaders/Uber Stylized Water/Textures/Caustic 1.png
+Assets/Shaders/Uber Stylized Water/Textures/Noise 1.png
+Assets/Shaders/Uber Stylized Water/Textures/Normal 1.png
+Assets/SwimmerAnimationPrototype/AnimatedSwimmer.controller
+Assets/SwimmerAnimationPrototype/Animations/Block.fbx
+Assets/SwimmerAnimationPrototype/Animations/HeadUpSwim.fbx
+Assets/SwimmerAnimationPrototype/Animations/Pass.fbx
+Assets/SwimmerAnimationPrototype/Animations/Possession.fbx
+Assets/SwimmerAnimationPrototype/Animations/Save.fbx
+Assets/SwimmerAnimationPrototype/Animations/Shoot.fbx
+Assets/SwimmerAnimationPrototype/Animations/Sprint.fbx
+Assets/SwimmerAnimationPrototype/Animations/TreadWater.fbx
+Assets/SwimmerAnimationPrototype/Materials/Blue team.mat
+Assets/SwimmerAnimationPrototype/Materials/White team.mat
+Assets/SwimmerAnimationPrototype/Models/WaterPoloAthlete.fbx
+Assets/SwimmerAnimationPrototype/UpperBody.mask
+Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset
+Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader
+Assets/UI/MainMenu/FrontendArt.asset
+Assets/UI/MainMenu/MainMenuArt.asset
+Assets/WaterVisuals/Materials/Competitionblue.mat
+Assets/WaterVisuals/Materials/CompetitionPool_Balanced.mat
+Assets/WaterVisuals/Materials/CompetitionPool_High.mat
+Assets/WaterVisuals/Materials/CompetitionPool_Low.mat
+Assets/WaterVisuals/Materials/Poolceramic.mat
+Assets/WaterVisuals/Materials/PoolContactWater.mat
+Assets/WaterVisuals/Materials/Testskinlight.mat
+Assets/WaterVisuals/Materials/Whiteenamel.mat
+Assets/WaterVisuals/Settings/PoolVisual_Renderer.asset
+Assets/WaterVisuals/Textures/PoolTiles.png
+Packages/com.unity.inputsystem/InputSystem/Editor/AssetImporter/InputActionImporter.cs
+Packages/com.unity.inputsystem/InputSystem/Runtime/Actions/InputActionAsset.cs
+Packages/com.unity.inputsystem/InputSystem/Runtime/Actions/InputActionReference.cs
+Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/PlayerInput/DefaultInputActions.inputactions
+Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/UI/InputSystemUIInputModule.cs
+Packages/com.unity.render-pipelines.core/Editor/Icons/Processed/d_Volume Icon.asset
+Packages/com.unity.render-pipelines.core/Runtime/Volume/Volume.cs
+Packages/com.unity.render-pipelines.core/Runtime/Volume/VolumeProfile.cs
+Packages/com.unity.render-pipelines.universal/Editor/AssetVersion.cs
+Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset
+Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.cs
+Packages/com.unity.render-pipelines.universal/Runtime/Data/UniversalRenderPipelineAsset.cs
+Packages/com.unity.render-pipelines.universal/Runtime/Materials/Lit.mat
+Packages/com.unity.render-pipelines.universal/Runtime/Overrides/Bloom.cs
+Packages/com.unity.render-pipelines.universal/Runtime/Overrides/ColorAdjustments.cs
+Packages/com.unity.render-pipelines.universal/Runtime/Overrides/MotionBlur.cs
+Packages/com.unity.render-pipelines.universal/Runtime/Overrides/Tonemapping.cs
+Packages/com.unity.render-pipelines.universal/Runtime/Overrides/Vignette.cs
+Packages/com.unity.render-pipelines.universal/Runtime/UniversalAdditionalCameraData.cs
+Packages/com.unity.render-pipelines.universal/Runtime/UniversalAdditionalLightData.cs
+Packages/com.unity.render-pipelines.universal/Runtime/UniversalRendererData.cs
+Packages/com.unity.render-pipelines.universal/Shaders/Debug/DebugReplacement.shader
+Packages/com.unity.render-pipelines.universal/Shaders/Debug/HDRDebugView.shader
+Packages/com.unity.render-pipelines.universal/Shaders/Debug/ProbeVolumeSamplingDebugPositionNormal.compute
+Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/Bloom.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/BokehDepthOfField.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/CameraMotionBlur.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/EdgeAdaptiveSpatialUpsampling.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/FinalPost.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/GaussianDepthOfField.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/LensFlareDataDriven.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/LensFlareScreenSpace.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/LutBuilderHdr.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/LutBuilderLdr.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/PaniniProjection.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/ScalingSetup.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/StopNaN.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/SubpixelMorphologicalAntialiasing.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/TemporalAA.shader
+Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/UberPost.shader
+Packages/com.unity.render-pipelines.universal/Shaders/Unlit.shader
+Packages/com.unity.render-pipelines.universal/Textures/BayerMatrix.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_0.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_1.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_10.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_11.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_12.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_13.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_14.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_15.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_16.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_17.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_18.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_19.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_2.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_20.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_21.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_22.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_23.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_24.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_25.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_26.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_27.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_28.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_29.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_3.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_30.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_31.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_4.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_5.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_6.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_7.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_8.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_9.png
+Packages/com.unity.render-pipelines.universal/Textures/BlueNoise64/L/LDR_LLL1_0.png
+Packages/com.unity.render-pipelines.universal/Textures/SMAA/AreaTex.tga
+Packages/com.unity.render-pipelines.universal/Textures/SMAA/SearchTex.tga
+Packages/com.unity.ugui/Editor Resources/Gizmos/TMP - Font Asset Icon.psd
+Packages/com.unity.ugui/Editor Resources/Gizmos/TMP - Text Component Icon.psd
+Packages/com.unity.ugui/Runtime/TMP/TextMeshPro.cs
+Packages/com.unity.ugui/Runtime/TMP/TextMeshProUGUI.cs
+Packages/com.unity.ugui/Runtime/TMP/TMP_FontAsset.cs
+Packages/com.unity.ugui/Runtime/UGUI/EventSystem/EventSystem.cs
+Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Button.cs
+Packages/com.unity.ugui/Runtime/UGUI/UI/Core/GraphicRaycaster.cs
+Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Image.cs
+Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/AspectRatioFitter.cs
+Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/CanvasScaler.cs
+Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Slider.cs

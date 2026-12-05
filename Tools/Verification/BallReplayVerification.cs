@@ -15,7 +15,47 @@ using Object=UnityEngine.Object;
 
 public static class BallReplayVerification
 {
-    const string Output="Logs/BallAndGoalReplays/";
+    const string ProductionOutput="docs/Evidence/Milestone33A4D/Replay/";
+    static string Output="Logs/BallAndGoalReplays/";
+
+    public static async Task<object> ProductionReplay()
+    {
+        var previous=Output;
+        Output=ProductionOutput;
+        Directory.CreateDirectory(Output);
+        try
+        {
+            Check(!HubMatchBridge.Active,"Run the profile-free Goal Celebration and Replay fixture");
+            var match=One<PrototypeMatch>();
+            var director=match.GoalPresentation;
+            await Until(()=>director.Active,"Real goal and celebration from the staged shot");
+            Check(match.BlueScore+match.WhiteScore==1,"The swept ball crossed into the scored goal once");
+            var info=director.CurrentGoal;
+            if(director.Phase==GoalPresentationPhase.Celebration) await Shot("Scorer-Celebration");
+            await Until(()=>director.Phase==GoalPresentationPhase.Broadcast,"First recorded replay angle");
+            var roster=One<PrototypeRoster>();
+            var body=roster.Members[0].GetComponentsInChildren<SkinnedMeshRenderer>()
+                .Single(r=>r.name=="AthleteBody").sharedMesh;
+            var stage=GameObject.Find("Goal replay actors (render only)");
+            var skins=stage.GetComponentsInChildren<SkinnedMeshRenderer>();
+            Check(skins.Count(r=>r.sharedMesh==body)==14 &&
+                stage.GetComponentsInChildren<SwimmerIdentity>(true).Length==0,
+                "Replay uses fourteen fitted, render-only production bodies");
+            Check(skins.Where(r=>r.sharedMesh==body).Any(r=>Enumerable.Range(0,body.blendShapeCount)
+                .Any(i=>r.GetBlendShapeWeight(i)>0f)), "Replay applies the sampled deformation weights");
+            float time=director.PlaybackTime, clock=match.Clock.Remaining;
+            await Until(()=>director.PlaybackTime>time+.12f,"Playback advances through recorded poses");
+            await Shot("Replay-Sideline");
+            await Until(()=>director.Phase==GoalPresentationPhase.BehindGoal,"Second recorded replay angle");
+            Check(director.CurrentGoal.Id==info.Id && match.Clock.Remaining==clock && match.BlueScore+match.WhiteScore==1,
+                "Both angles show the same goal without running the match clock");
+            await Shot("Replay-Goal-Line");
+            director.SkipAll();
+            await Until(()=>!director.Active && match.IsCentreRestart,"Restored centre restart after replay");
+            return new { info.ScorerCap, info.ClipSeconds, director.RecordingBytes, fittedActors=14, centreRestart=true };
+        }
+        finally { Output=previous; }
+    }
     static T One<T>() where T:Object => Object.FindAnyObjectByType<T>();
     static void Check(bool condition,string message) { if (!condition) throw new Exception(message); }
     static async Task Until(Func<bool> condition, string message, float timeout=10f)

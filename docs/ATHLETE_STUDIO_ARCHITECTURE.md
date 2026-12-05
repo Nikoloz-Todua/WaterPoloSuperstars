@@ -1,5 +1,9 @@
 # Athlete Studio architecture
 
+## Current 33A.4D binding
+
+The MainLobby Studio catalog points to `WPS Athlete 002.prefab`, the same appearance bound to all fourteen saved arena swimmers. Studio keeps its separate preview camera, manual graph, input handling and scope-local kit draft. Its shared prefab contains the body-specific Animator and visual components. The scene adds the live presentation driver only to arena instances. Earlier pilot descriptions below preserve the development history. Use **Tools > Water Polo > Development > Rebuild Athlete 002 and Studio Binding** for an intentional asset refresh. [Production architecture](PRODUCTION_ATHLETE_ARCHITECTURE.md)
+
 The saved catalog currently mounts `Studio Athlete 33A4B.prefab`. Unity imports the candidate's localized hips and deltoids as blend shapes driven from the evaluated joint rotations. The Studio and profile-free gameplay fixture use the same prefab. The dry Jump includes the visual rise, press and recovery, and the Legs preset frames hips, knees and feet. Dry ball actions still use the shared procedural hand solver and display ball. [Manual review](MILESTONE_33A4B_MANUAL_TEST_GUIDE.md)
 
 `HubView` presents **Athlete Studio** from the Team page and owns its route and Back history. The saved MainLobby points to an `AthleteStudioCatalog`. Each ready athlete entry holds a prefab and height. The initial catalog contains WPS_Athlete_002. The catalog also binds the real source clips, legacy hand-pose modes and the branded ball visual. Unprepared athletes are kept out of the catalog.

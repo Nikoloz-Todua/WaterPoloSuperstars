@@ -1,5 +1,9 @@
 # Professional swimming biomechanics
 
+## Current production workflow
+
+The approved normal and sprint Studio takes now drive all production swimmers. The prematch and physical exchange casts use the fitted crawl when sampling the arena crawl clip. [Current tools](CURRENT_DEVELOPMENT_TOOLS.md) · [Production athlete](PRODUCTION_ATHLETE_ARCHITECTURE.md)
+
 ## 33A.4B refinements
 
 The 33A.4 crawl and sprint Actions remain the authored source of stroke cadence, body rotation and recovery. The fitted candidate now carries the free-swim palm with the forearm and limits wrist deviation while keeping the existing finger-curl correction. Hip and deltoid surface correctives are baked per athlete from Unity pose samples. The head and torso retain their 33A.4 proportions and stroke tracks. [Shoulder and wrist fit](ATHLETE_SHOULDER_AND_WRIST_DEFORMATION.md)

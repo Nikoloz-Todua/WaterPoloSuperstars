@@ -16,13 +16,13 @@ using Object=UnityEngine.Object;
 public static class Milestone30K3BFinalPolishVerification
 {
     const string Folder="docs/Evidence/Milestone30K3BFinalPolish/";
-    const string Lab="Tools/Water Polo/Test Lab/";
+
     const BindingFlags Members=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
     static object Prop(object obj,string name)=>obj.GetType().GetProperty(name,Members).GetValue(obj);
     static object Field(object obj,string name)=>obj.GetType().GetField(name,Members).GetValue(obj);
     static object Call(object obj,string name,params object[] args)=>obj.GetType().GetMethod(name,Members).Invoke(obj,args);
-    public static bool Start()=>UnityEditor.EditorApplication.ExecuteMenuItem(Lab+"Prematch Presentation/Full Current Prematch Presentation");
-    public static bool StartApproach()=>UnityEditor.EditorApplication.ExecuteMenuItem(Lab+"Prematch Presentation/Independent Team Progression");
+    public static void Start()=>ToduStudios.WaterPolo.Editor.Milestone30BPreview.LaunchPrematch("Full");
+    public static void StartApproach()=>ToduStudios.WaterPolo.Editor.Milestone30BPreview.LaunchPrematch("Exchange");
 
     static async Task Until(Func<bool> condition,string label,float timeout=25f)
     {

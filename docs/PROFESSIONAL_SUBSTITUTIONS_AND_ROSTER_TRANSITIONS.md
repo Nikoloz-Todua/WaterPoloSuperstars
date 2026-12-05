@@ -1,5 +1,9 @@
 # Professional substitutions and roster transitions
 
+## Current production workflow
+
+The consolidated fixture is Tools > Water Polo > Test Lab > Presentation and Substitutions > Physical Substitution. The casting path uses the shared production athlete's equipment, cap identity and fitted anatomy. [Current tools](CURRENT_DEVELOPMENT_TOOLS.md) · [Production athlete](PRODUCTION_ATHLETE_ARCHITECTURE.md)
+
 ## Rules used
 
 World Aquatics publishes the **26 November 2026 Competition Regulations** as the current edition. Read Part Six directly from the official PDF. The historical officiating manual and short World Aquatics explainer were consulted for presentation context. The available clips did not establish a frame-by-frame professional substitution and pool-exit reference. [Current edition](https://www.worldaquatics.com/rules/competition-regulations) · [Substitution rules, pp. 223–224](https://resources.fina.org/fina/document/2026/11/26/a63658dd-6078-4ef8-ab2a-2da081347f6b/_2026-11-26_World-Aquatics_CR.pdf#page=223) · [World Aquatics explainer](https://www.worldaquatics.com/videos/4312297/what-is-water-polo-rules-positions-how-the-game-works-world-aquatics-championships-singapore)

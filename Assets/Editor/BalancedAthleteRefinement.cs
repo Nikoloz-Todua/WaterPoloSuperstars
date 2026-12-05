@@ -36,7 +36,6 @@ namespace ToduStudios.WaterPolo.Editor
 
         public static AthleteAppearance Load() => AssetDatabase.LoadAssetAtPath<AthleteAppearance>(Folder + "/" + Appearance);
 
-        [MenuItem(Menu + "Build Refinement Assets")]
         public static void Build()
         {
             RequireSaved();
@@ -77,7 +76,6 @@ namespace ToduStudios.WaterPolo.Editor
             finally { EditorSceneManager.RestoreSceneManagerSetup(previous); }
         }
 
-        [MenuItem(Menu + "Compare Anatomy and Briefs")]
         public static void PlayReview()
         {
             RequireSaved();

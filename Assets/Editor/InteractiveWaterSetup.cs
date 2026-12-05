@@ -13,10 +13,8 @@ namespace ToduStudios.WaterPolo.Editor
         private const string ContactMaterial = "Assets/WaterVisuals/Materials/PoolContactWater.mat";
         private const string Menu = "Tools/Water Polo/Arena/";
 
-        [MenuItem(Menu + "Apply Interactive Water")]
         public static void Apply() => SetProduction(true);
 
-        [MenuItem(Menu + "Restore Previous Water Presentation")]
         public static void Restore() => SetProduction(false);
 
         private static void SetProduction(bool enabled)
@@ -68,13 +66,9 @@ namespace ToduStudios.WaterPolo.Editor
             }
         }
 
-        [MenuItem(Menu + "Water Preview/Off")]
         private static void Off() => Preview(WaterEffectsQuality.Off);
-        [MenuItem(Menu + "Water Preview/Low")]
         private static void Low() => Preview(WaterEffectsQuality.Low);
-        [MenuItem(Menu + "Water Preview/Medium")]
         private static void Medium() => Preview(WaterEffectsQuality.Standard);
-        [MenuItem(Menu + "Water Preview/High")]
         private static void High() => Preview(WaterEffectsQuality.High);
 
         private static void Preview(WaterEffectsQuality quality)

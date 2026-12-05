@@ -10,7 +10,6 @@ namespace ToduStudios.WaterPolo.Editor
 {
     public static class GameplayRealismSetup
     {
-        [MenuItem("Tools/Water Polo/Legacy Prototype Tools/Set Up Gameplay Realism Expansion")]
         public static void SetUp()
         {
             var scene=SceneManager.GetActiveScene();

@@ -33,6 +33,7 @@ namespace ToduStudios.WaterPolo
             public Transform Visual;
             public Animator Animator;
             public Animator OutgoingAnimator;
+            public Renderer Number;
             public bool Flying;
             public bool Contact;
             public bool Arrived;
@@ -88,21 +89,24 @@ namespace ToduStudios.WaterPolo
             var source = slot.GetComponentInChildren<WaterVisuals.RiggedSwimmerVisual>();
             if (source == null) return;
             var station = Gate(slot, flying);
-            var actor = Instantiate(source.gameObject);
-            actor.name = "Reserve " + incoming[slot].Definition.name;
-            // The clone contains only the animated skin. Gameplay stays on the original slot.
-            var driver = actor.GetComponent<WaterVisuals.RiggedSwimmerVisual>();
-            driver.enabled = false;
-            if (actor.TryGetComponent<WaterVisuals.AthleteEquipment>(out var kit)) kit.SetDetachedNumber(staged.Cap);
-            var animator = actor.GetComponent<Animator>();
+            var map = new Dictionary<Transform, Transform>();
+            var actor = PresentationVisualCopy.Create(source.transform, null, map, visibleOnly: true);
+            actor.name = "Reserve " + staged.Definition.name;
+            var animator = actor.gameObject.AddComponent<Animator>();
+            animator.avatar = source.Animator.avatar;
+            animator.runtimeAnimatorController = source.Animator.runtimeAnimatorController;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            PresentationVisualCopy.BindDeformation(source, map, actor.gameObject, manual: false);
+            var label = PresentationVisualCopy.CapNumber(source);
+            var number = label != null && map.TryGetValue(label.transform, out var copy) ? copy.GetComponent<Renderer>() : null;
+            if (number != null) WaterVisuals.AthleteEquipment.SetNumber(number, staged.Cap, new MaterialPropertyBlock());
             var head = animator.GetBoneTransform(HumanBodyBones.Head);
-            actor.transform.localScale = source.transform.lossyScale;
-            actor.transform.rotation = Quaternion.LookRotation(Vector3.left);
+            actor.rotation = Quaternion.LookRotation(Vector3.left);
             var start = station;
             if (flying) start.z = WaitingPoint(slot).z;
             start.y += .26f;
-            actor.transform.position += start - head.position;
-            exchanges[slot] = new Exchange { Visual = actor.transform, Animator = animator, OutgoingAnimator = source.Animator, Flying = flying };
+            actor.position += start - head.position;
+            exchanges[slot] = new Exchange { Visual = actor, Animator = animator, OutgoingAnimator = source.Animator, Flying = flying, Number = number };
         }
 
         bool AdvanceReserve(SwimmerIdentity slot, Vector3 station)
@@ -265,7 +269,8 @@ namespace ToduStudios.WaterPolo
             bench.Add(leaving);
             if (exchanges.Remove(slot, out var exchange))
             {
-                if (exchange.Visual.TryGetComponent<WaterVisuals.AthleteEquipment>(out var kit)) kit.SetDetachedNumber(leaving.Cap);
+                if (exchange.Number != null)
+                    WaterVisuals.AthleteEquipment.SetNumber(exchange.Number, leaving.Cap, new MaterialPropertyBlock());
                 StartCoroutine(ReturnToBench(slot, leaving, exchange));
             }
             occupants[slot] = replacement;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ToduStudios.WaterPolo.WaterVisuals
 {
-    /// <summary>Candidate-only aquatic leg posing from the fitted bind axes.</summary>
+    /// <summary>Aquatic leg posing from the fitted body bind axes.</summary>
     [DefaultExecutionOrder(190), DisallowMultipleComponent, RequireComponent(typeof(Animator))]
     public sealed class AthleteLegPresentation : MonoBehaviour
     {
@@ -19,7 +19,11 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         float effort, strideOffset, boostTime = 1f, boostPower;
         bool loaded;
 
-        public void Configure(SkinnedMeshRenderer renderer) => body = renderer;
+        public void Configure(SkinnedMeshRenderer renderer)
+        {
+            body = renderer;
+            if (isActiveAndEnabled) Bind();
+        }
         internal SkinnedMeshRenderer Body => body;
 
         void Awake() => Bind();
@@ -40,7 +44,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             rightSeated = Shape("Hip_R_Seated");
         }
 
-        void LateUpdate()
+        void LateUpdate() => EvaluateSeatedShape();
+
+        internal void EvaluateSeatedShape()
         {
             if (body == null) return;
             // Play Mode script reload restores the renderer reference but discards the derived axes.

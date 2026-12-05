@@ -1,0 +1,39 @@
+Tracked scenes at entry (31)
+Assets/ProductionAthletes/AthletePreview.unity
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/Anatomical Rig Review.unity
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/AthleteComparison.unity
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Pilot Motion Review.unity
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Anatomy and Briefs.unity
+Assets/Scenes/AnimatedSwimmerLab.unity
+Assets/Scenes/Boot.unity
+Assets/Scenes/MainLobby.unity
+Assets/Scenes/OlympicMatchArena.unity
+Assets/Scenes/PrototypePool.unity
+Assets/Scenes/Recovery/MainLobby_PreAssetHome.unity
+Assets/Scenes/Recovery/MainLobby_PreUnifiedFrontend.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreAnimatedAthlete.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreArenaRedevelopment.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreAuthenticAthletes.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreAuthenticField.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreChampionshipNight.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreMatchBroadcast.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreMatchPresentation.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreMatchUX.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone20.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone22.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone23.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone24.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PrePremiumPolish.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreProductionAthletes.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreSprintPolish.unity
+Assets/Scenes/Recovery/OlympicMatchArena_PreVenuePolish.unity
+Assets/Scenes/Recovery/PrototypePool_PreArena.unity
+Assets/Scenes/SampleScene.unity
+Assets/Scenes/WaterVisualTest.unity
+
+Pre-existing ignored local recovery scenes (5)
+Assets/_Recovery/0 (1).unity
+Assets/_Recovery/0 (2).unity
+Assets/_Recovery/0 (3).unity
+Assets/_Recovery/0 (4).unity
+Assets/_Recovery/0.unity

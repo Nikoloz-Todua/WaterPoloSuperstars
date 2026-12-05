@@ -10,7 +10,6 @@ namespace ToduStudios.WaterPolo.Editor
 {
     public static class Milestone9PrototypeSetup
     {
-        [MenuItem("Tools/Water Polo/Legacy Prototype Tools/Set Up Milestone 9 Match")]
         public static void SetUp()
         {
             if(EditorApplication.isPlayingOrWillChangePlaymode || Enumerable.Range(0,SceneManager.sceneCount).Any(i=>SceneManager.GetSceneAt(i).isDirty))

@@ -44,6 +44,7 @@ Shader "Water Polo/Athlete Integrated Garment"
                 half detail = clamp(.77h + dot(surface.albedo, half3(.2126h, .7152h, .0722h)) * .86h, .78h, 1.14h);
                 half3 textile = lerp(_GarmentColor.rgb, _GarmentSecondary.rgb, regions.g * _GarmentOptions.y);
                 surface.albedo = lerp(surface.albedo, textile * detail, mask);
+                surface.emission += surface.albedo * _GarmentOptions.z;
                 surface.metallic = 0;
                 surface.smoothness = lerp(surface.smoothness, .22h, mask);
             }

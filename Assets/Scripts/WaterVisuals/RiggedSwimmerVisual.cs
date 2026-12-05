@@ -107,6 +107,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (useAuthoredWaterline && !TryGetComponent(out fittedLegs)) flutter = new ProneFlutterPose(animator, transform);
             if(identity!=null)
             {
+                if (TryGetComponent<AthleteStudioKit>(out var kit)) kit.BindMatch(identity);
                 stamina=identity.GetComponent<SwimmerStamina>();keeper=identity.GetComponent<PrototypeGoalkeeper>();
                 swimmerAI = identity.GetComponent<PrototypeSwimmerAI>();
                 tactics = swimmerAI?.TacticalTeam;

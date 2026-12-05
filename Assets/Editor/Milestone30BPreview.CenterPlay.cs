@@ -13,66 +13,6 @@ namespace ToduStudios.WaterPolo.Editor
     public static partial class Milestone30BPreview
     {
         public static string Active30K2Fixture { get; private set; }
-        [MenuItem(Lab + "Center Play/Establishing Position")]
-        private static void ShowCenterPosition() => Launch(Scenario.CenterPosition);
-        [MenuItem(Lab + "Center Play/Center versus Rear Defender")]
-        private static void ShowCenterRear() => Launch(Scenario.CenterRear);
-        [MenuItem(Lab + "Center Play/Left and Right Side Defense")]
-        private static void ShowCenterShade() => Launch(Scenario.CenterShade);
-        [MenuItem(Lab + "Center Play/Center Defender Fronting")]
-        private static void ShowCenterFront() => Launch(Scenario.CenterFront);
-        [MenuItem(Lab + "Center Play/Center Regaining Position")]
-        private static void ShowCenterRegain() => Launch(Scenario.CenterRegain);
-        [MenuItem(Lab + "Center Play/Center Wet Entry Pass")]
-        private static void ShowCenterWet() => Launch(Scenario.CenterWet);
-        [MenuItem(Lab + "Center Play/Step-Out and Immediate Shot")]
-        private static void ShowCenterStep() => Launch(Scenario.CenterStep);
-        [MenuItem(Lab + "Center Play/Backhand Center Shot")]
-        private static void ShowCenterBackhand() => Launch(Scenario.CenterBackhand);
-        [MenuItem(Lab + "Center Play/Turning Center Shot")]
-        private static void ShowCenterTurn() => Launch(Scenario.CenterTurn);
-        [MenuItem(Lab + "Center Play/Defender Winning Entry Pass")]
-        private static void ShowCenterDefWin() => Launch(Scenario.CenterDefWin);
-        [MenuItem(Lab + "Center Play/Center Offensive Foul")]
-        private static void ShowCenterOffensive() => Launch(Scenario.CenterOffensive);
-        [MenuItem(Lab + "Center Play/Defender Exclusion")]
-        private static void ShowCenterExclusion() => Launch(Scenario.CenterExclusion);
-        [MenuItem(Lab + "Center Play/Center Penalty Situation")]
-        private static void ShowCenterPenalty() => Launch(Scenario.CenterPenalty);
-        [MenuItem(Lab + "Center Play/Legal Contact Without Foul")]
-        private static void ShowCenterLegal() => Launch(Scenario.CenterLegal);
-        [MenuItem(Lab + "Professional Exclusions/Physical Defensive Exclusion and Re-entry")]
-        private static void ShowProfessionalExclusion() => Launch(Scenario.CenterExclusion);
-        [MenuItem(Lab + "Professional Exclusions/Legal Center Contact")]
-        private static void ShowProfessionalLegal() => Launch(Scenario.CenterLegal);
-        [MenuItem(Lab + "Professional Exclusions/Ordinary Foul")]
-        private static void ShowProfessionalOrdinary() => Launch(Scenario.OrdinaryFoul);
-        [MenuItem(Lab + "Professional Exclusions/Center Penalty Situation")]
-        private static void ShowProfessionalPenalty() => Launch(Scenario.CenterPenalty);
-        [MenuItem(Lab + "Numerical Advantage/4–2 Attack and Compact Defense")]
-        private static void ShowFourTwo() => Launch(Scenario.NumericalFourTwo);
-        [MenuItem(Lab + "Numerical Advantage/3–3 Attack and Cross-Pass Shift")]
-        private static void ShowThreeThree() => Launch(Scenario.NumericalThreeThree);
-        [MenuItem(Lab + "Center Play/Center Disengagement and Recovery")]
-        private static void ShowCenterDisengage() => Launch(Scenario.CenterDisengage);
-        [MenuItem(Lab + "Advanced Team Tactics/Perimeter Center Support")]
-        private static void ShowCenterPerimeter() => Launch(Scenario.CenterPerimeter);
-        [MenuItem(Lab + "Advanced Team Tactics/Blocked Entry and Ball Circulation")]
-        private static void ShowCenterCirculate() => Launch(Scenario.CenterCirculate);
-        [MenuItem(Lab + "Advanced Team Tactics/Intelligent Wet Entry Targeting")]
-        private static void ShowCenterTarget() => Launch(Scenario.CenterTarget);
-        [MenuItem(Lab + "Advanced Team Tactics/Center Kick-Out Pass")]
-        private static void ShowCenterOutlet() => Launch(Scenario.CenterOutlet);
-        [MenuItem(Lab + "Advanced Team Tactics/Wing Drive and Center Rotation")]
-        private static void ShowCenterDrive() => Launch(Scenario.CenterDrive);
-        [MenuItem(Lab + "Advanced Team Tactics/Double-Center Attack")]
-        private static void ShowCenterDouble() => Launch(Scenario.CenterDouble);
-        [MenuItem(Lab + "Advanced Team Tactics/Defensive Assignment Switching")]
-        private static void ShowCenterSwitch() => Launch(Scenario.CenterSwitch);
-        [MenuItem(Lab + "Advanced Team Tactics/Press and Zone Help Defense")]
-        private static void ShowCenterHelp() => Launch(Scenario.CenterHelp);
-        [MenuItem(Lab + "Advanced Team Tactics/Failed Drive and Formation Recovery")]
-        private static void ShowCenterRecovery() => Launch(Scenario.CenterRecovery);
 
         private static async Task StageCenterLab(Scenario scenario, PrototypeMatch match, PrototypeRoster roster,
             BallController ball, PlayerSelection selection, ArenaDeveloperCamera camera)

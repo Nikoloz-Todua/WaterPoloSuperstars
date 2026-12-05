@@ -13,7 +13,6 @@ namespace ToduStudios.WaterPolo.Editor
     {
         public const string PremiumName = "Championship Arena Premium Finish";
         public const string PremiumRecovery = "Assets/Scenes/Recovery/OlympicMatchArena_PrePremiumPolish.unity";
-        [MenuItem("Tools/Water Polo/Arena/Apply Premium Championship Finish")]
         public static void PremiumFinish()
         {
             RequireSaved();

@@ -487,6 +487,7 @@ namespace ToduStudios.WaterPolo
                 deckShadows.Flush();
             }
             if (!FrameShot(t)) FrameCamera(t);
+            cast.EvaluateDeformation();
             matchup?.Present(currentShot?.matchup == true, delta);
             lastPresented=time;
         }

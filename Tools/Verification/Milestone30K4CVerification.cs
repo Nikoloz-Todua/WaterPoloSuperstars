@@ -14,7 +14,56 @@ using Object = UnityEngine.Object;
 
 public static partial class Milestone30K4CVerification
 {
-    const string Evidence = "docs/Evidence/Milestone30K4C/";
+    static string Evidence = "docs/Evidence/Milestone30K4C/";
+
+    public static async Task<string> ProductionSubstitution()
+    {
+        var previous = Evidence;
+        Evidence = "docs/Evidence/Milestone33A4D/Substitution/";
+        Directory.CreateDirectory(Evidence);
+        try { return await ManualFlying(); }
+        finally { Evidence = previous; }
+    }
+
+    public static async Task<string> ProductionKeeperSubstitution()
+    {
+        await Until(() => Milestone30BPreview.Active30K2Fixture == "CenterRear", 20f, "Start the physical substitution fixture.");
+        var match = Find<PrototypeMatch>();
+        var selection = Find<PlayerSelection>();
+        var benches = Find<PoolsideReserveBenches>();
+        var keeper = Object.FindObjectsByType<PrototypeGoalkeeper>().Single(k => k.Identity.Team == selection.HumanTeam);
+        var slot = keeper.Identity;
+        var visual = slot.GetComponentInChildren<RiggedSwimmerVisual>();
+        int oldCap = slot.CapNumber;
+        var reserve = benches.Members.Single(member => member.Team == slot.Team && member.Goalkeeper);
+        var option = match.Rules.Replacements(slot).Single();
+        Check(match.Rules.RequestSubstitution(slot, option), "Request physical keeper substitution.");
+        await Until(() => slot.EligibleForPlay && slot.CapNumber == reserve.CapNumber, 45f, "Reserve keeper did not enter the field.");
+        await For(.2f);
+        Check(slot.GetComponent<PrototypeGoalkeeper>() == keeper &&
+            slot.GetComponentInChildren<RiggedSwimmerVisual>() == visual && visual.GetComponent<AthletePoseCorrectives>() != null,
+            "The current appearance and keeper behavior stay on the active slot.");
+        return $"Reserve keeper #{slot.CapNumber} replaced #{oldCap} in the original goalkeeper slot.";
+    }
+
+    public static async Task<string> ProductionMandatoryReplacement()
+    {
+        var previous = Evidence;
+        Evidence = "docs/Evidence/Milestone33A4D/Substitution/";
+        Directory.CreateDirectory(Evidence);
+        var settings = InputSystem.settings;
+        var input = settings.editorInputBehaviorInPlayMode;
+        var background = settings.backgroundBehavior;
+        settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+        settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+        try { return await MandatoryFallback(); }
+        finally
+        {
+            settings.editorInputBehaviorInPlayMode = input;
+            settings.backgroundBehavior = background;
+            Evidence = previous;
+        }
+    }
     const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
     static T Find<T>() where T : Object => Object.FindAnyObjectByType<T>();
 

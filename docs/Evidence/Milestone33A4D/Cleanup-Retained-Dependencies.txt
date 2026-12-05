@@ -1,0 +1,42 @@
+Assets/ProductionAthletes/AuthenticEquipment/Blue Briefs.mat <- Assets/ProductionAthletes/AuthenticEquipment/Blue Premium Kit.asset
+Assets/ProductionAthletes/AuthenticEquipment/Blue Cap.mat <- Assets/ProductionAthletes/AuthenticEquipment/Blue Premium Kit.asset
+Assets/ProductionAthletes/AuthenticEquipment/Blue Guards.mat <- Assets/ProductionAthletes/AuthenticEquipment/Blue Premium Kit.asset
+Assets/ProductionAthletes/AuthenticEquipment/Blue Premium Kit.asset <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/AuthenticEquipment/PremiumHeadgear.fbx <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/AuthenticEquipment/Red Keeper Cap.mat <- Assets/ProductionAthletes/AuthenticEquipment/Blue Premium Kit.asset | Assets/ProductionAthletes/AuthenticEquipment/White Premium Kit.asset
+Assets/ProductionAthletes/AuthenticEquipment/Red Keeper Guards.mat <- Assets/ProductionAthletes/AuthenticEquipment/Blue Premium Kit.asset | Assets/ProductionAthletes/AuthenticEquipment/White Premium Kit.asset
+Assets/ProductionAthletes/AuthenticEquipment/Textures/BlueBriefsFabric.png <- Assets/ProductionAthletes/AuthenticEquipment/Blue Briefs.mat
+Assets/ProductionAthletes/AuthenticEquipment/Textures/BriefsNormal.png <- Assets/ProductionAthletes/AuthenticEquipment/White Briefs.mat | Assets/ProductionAthletes/AuthenticEquipment/Blue Briefs.mat
+Assets/ProductionAthletes/AuthenticEquipment/Textures/BriefsSmoothness.png <- Assets/ProductionAthletes/AuthenticEquipment/White Briefs.mat | Assets/ProductionAthletes/AuthenticEquipment/Blue Briefs.mat
+Assets/ProductionAthletes/AuthenticEquipment/Textures/CapNeutral.png <- Assets/ProductionAthletes/AuthenticEquipment/Blue Cap.mat | Assets/ProductionAthletes/AuthenticEquipment/Red Keeper Guards.mat | Assets/ProductionAthletes/AuthenticEquipment/Blue Guards.mat | Assets/ProductionAthletes/AuthenticEquipment/White Cap.mat | Assets/ProductionAthletes/AuthenticEquipment/Red Keeper Cap.mat | Assets/ProductionAthletes/AuthenticEquipment/White Guards.mat
+Assets/ProductionAthletes/AuthenticEquipment/Textures/CapNormal.png <- Assets/ProductionAthletes/AuthenticEquipment/Blue Cap.mat | Assets/ProductionAthletes/AuthenticEquipment/Red Keeper Guards.mat | Assets/ProductionAthletes/AuthenticEquipment/Blue Guards.mat | Assets/ProductionAthletes/AuthenticEquipment/White Cap.mat | Assets/ProductionAthletes/AuthenticEquipment/Red Keeper Cap.mat | Assets/ProductionAthletes/AuthenticEquipment/White Guards.mat
+Assets/ProductionAthletes/AuthenticEquipment/Textures/CapSmoothness.png <- Assets/ProductionAthletes/AuthenticEquipment/Blue Cap.mat | Assets/ProductionAthletes/AuthenticEquipment/Red Keeper Guards.mat | Assets/ProductionAthletes/AuthenticEquipment/Blue Guards.mat | Assets/ProductionAthletes/AuthenticEquipment/White Cap.mat | Assets/ProductionAthletes/AuthenticEquipment/Red Keeper Cap.mat | Assets/ProductionAthletes/AuthenticEquipment/White Guards.mat
+Assets/ProductionAthletes/AuthenticEquipment/Textures/WhiteBriefsFabric.png <- Assets/ProductionAthletes/AuthenticEquipment/White Briefs.mat
+Assets/ProductionAthletes/AuthenticEquipment/White Briefs.mat <- Assets/ProductionAthletes/AuthenticEquipment/White Premium Kit.asset
+Assets/ProductionAthletes/AuthenticEquipment/White Cap.mat <- Assets/ProductionAthletes/AuthenticEquipment/White Premium Kit.asset
+Assets/ProductionAthletes/AuthenticEquipment/White Guards.mat <- Assets/ProductionAthletes/AuthenticEquipment/White Premium Kit.asset
+Assets/ProductionAthletes/AuthenticEquipment/White Premium Kit.asset <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Candidate/AtlasCompetitionBriefs.fbx <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Materials/Atlas Skin.mat <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Materials/Blue Binding and Guards.mat <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Materials/Blue Cap Fabric.mat <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Materials/Blue Competition Briefs.mat <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Materials/Chalk Number.mat <- Assets/ProductionAthletes/AuthenticEquipment/Blue Premium Kit.asset | Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/WPS Athlete 002.prefab | Assets/ProductionAthletes/AuthenticEquipment/White Premium Kit.asset | Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Materials/Ink Number.mat <- Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/WPS Athlete 002.prefab | Assets/ProductionAthletes/AuthenticEquipment/White Premium Kit.asset | Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Materials/Keeper Red Fabric.mat <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Materials/White Binding and Guards.mat <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Materials/White Cap Fabric.mat <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Materials/White Competition Briefs.mat <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/Models/Athlete001.fbx <- Assets/_Recovery/0 (4).unity
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Fabric Smoothness.png <- Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Skin.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinAlbedo.png <- Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Skin.mat
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinNormal.png <- Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Skin.mat
+Assets/ProductionAthletes/Textures/CapNumbers.png <- Assets/ProductionAthletes/Materials/Chalk Number.mat | Assets/ProductionAthletes/Materials/Ink Number.mat
+Assets/ProductionAthletes/Textures/SkinAlbedo.png <- Assets/ProductionAthletes/Materials/Atlas Skin.mat
+Assets/ProductionAthletes/Textures/SkinMetallicSmoothness.png <- Assets/ProductionAthletes/Materials/Atlas Skin.mat
+Assets/ProductionAthletes/Textures/SkinNormal.png <- Assets/ProductionAthletes/Materials/Atlas Skin.mat
+Assets/SwimmerAnimationPrototype/Materials/Athlete skin.mat <- Assets/SwimmerAnimationPrototype/Prefabs/AnimatedWaterPoloAthlete.prefab
+Assets/SwimmerAnimationPrototype/Materials/Blue team.mat <- Assets/SwimmerAnimationPrototype/Prefabs/AnimatedWaterPoloAthlete.prefab | Assets/_Recovery/0 (4).unity | Assets/Scenes/OlympicMatchArena.unity
+Assets/SwimmerAnimationPrototype/Materials/Goalkeeper cap.mat <- Assets/_Recovery/0 (4).unity
+Assets/SwimmerAnimationPrototype/Materials/White team.mat <- Assets/_Recovery/0 (4).unity | Assets/Scenes/OlympicMatchArena.unity
+Assets/SwimmerAnimationPrototype/Prefabs/AnimatedWaterPoloAthlete.prefab <- Assets/_Recovery/0 (4).unity

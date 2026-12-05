@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ToduStudios.WaterPolo.WaterVisuals;
 using UnityEngine;
 
 namespace ToduStudios.WaterPolo
@@ -29,6 +30,8 @@ namespace ToduStudios.WaterPolo
                     if (skin.rootBone!=null && map.TryGetValue(skin.rootBone,out var bone)) mesh.rootBone=bone;
                     mesh.localBounds=skin.localBounds;
                     mesh.quality=skin.quality;
+                    for (int i = 0; i < skin.sharedMesh.blendShapeCount; i++)
+                        mesh.SetBlendShapeWeight(i, skin.GetBlendShapeWeight(i));
                     copy=mesh;
                 }
                 else if (live is MeshRenderer && live.TryGetComponent<MeshFilter>(out var filter))
@@ -47,10 +50,54 @@ namespace ToduStudios.WaterPolo
                     properties ??= new MaterialPropertyBlock();
                     live.GetPropertyBlock(properties);
                     copy.SetPropertyBlock(properties);
+                    for (int i = 0; i < live.sharedMaterials.Length; i++)
+                    {
+                        live.GetPropertyBlock(properties, i);
+                        if (!properties.isEmpty) copy.SetPropertyBlock(properties, i);
+                    }
                 }
                 observe?.Invoke(live);
             }
             return root;
+        }
+
+        internal static Renderer CapNumber(RiggedSwimmerVisual source) =>
+            source.TryGetComponent<AthleteStudioKit>(out var fitted) ? fitted.NumberRenderer
+                : source.GetComponent<AthleteEquipment>()?.NumberRenderer;
+
+        internal readonly struct Deformation
+        {
+            readonly AthletePoseCorrectives correctives;
+            internal AthleteLegPresentation Legs { get; }
+
+            internal Deformation(AthletePoseCorrectives correctives, AthleteLegPresentation legs) =>
+                (this.correctives, Legs) = (correctives, legs);
+
+            internal void Evaluate()
+            {
+                Legs?.EvaluateSeatedShape();
+                correctives?.Evaluate();
+            }
+        }
+
+        internal static Deformation BindDeformation(RiggedSwimmerVisual source,
+            Dictionary<Transform, Transform> map, GameObject copy, bool manual = true)
+        {
+            if (!source.TryGetComponent<AthletePoseCorrectives>(out var fit) || fit.Body == null ||
+                !map.TryGetValue(fit.Body.transform, out var body)) return default;
+            var skin = body.GetComponent<SkinnedMeshRenderer>();
+            var correctives = copy.AddComponent<AthletePoseCorrectives>();
+            correctives.SetBody(skin);
+            fit.CopyFitTo(correctives);
+            correctives.enabled = !manual;
+            AthleteLegPresentation legs = null;
+            if (source.TryGetComponent<AthleteLegPresentation>(out _))
+            {
+                legs = copy.AddComponent<AthleteLegPresentation>();
+                legs.Configure(skin);
+                legs.enabled = !manual;
+            }
+            return new Deformation(correctives, legs);
         }
 
         private static Transform CopyHierarchy(Transform live, Transform parent, Dictionary<Transform,Transform> map,

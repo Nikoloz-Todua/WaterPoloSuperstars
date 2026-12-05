@@ -19,7 +19,6 @@ namespace ToduStudios.WaterPolo.Editor
             "WaterPoloFreestyle", "WaterPoloSprint", "WaterPoloEggbeater", "WaterPoloBallTread"
         };
 
-        [MenuItem("Tools/Water Polo/Athletes/Configure Authentic Motion Preview")]
         public static void ConfigurePreview()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

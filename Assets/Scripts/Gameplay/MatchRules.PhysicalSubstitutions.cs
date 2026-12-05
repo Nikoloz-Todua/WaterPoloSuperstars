@@ -398,17 +398,22 @@ namespace ToduStudios.WaterPolo
 
         internal void SampleExchangeContacts()
         {
-            if (match.IsPaused || match.GoalPresentationActive || IsPenalty || physicalExchanges.Count == 0) return;
+            if (match.IsPaused || match.GoalPresentationActive || physicalExchanges.Count == 0) return;
             foreach (var item in physicalExchanges)
             {
                 var change = item.Value;
-                if (change.Stage != SubstitutionStageKind.Contact) continue;
+                if (IsPenalty || change.Stage != SubstitutionStageKind.Contact)
+                {
+                    change.Actor?.EvaluateDeformation();
+                    continue;
+                }
                 Vector3 separation = Planar(change.Waiting - change.Gate).normalized;
                 float weight = Mathf.SmoothStep(0f, 1f, change.StageElapsed / .24f);
                 var incomingPalm = change.Actor.RightPalm;
                 var outgoingPalm = change.FieldPalm;
                 incomingPalm.Align(change.ContactPoint, -separation, Vector3.up, Vector3.down, weight, .70f);
                 outgoingPalm.Align(change.ContactPoint, separation, Vector3.up, Vector3.down, weight, .70f);
+                change.Actor.EvaluateDeformation();
                 float gap = Vector3.Distance(incomingPalm.Position, outgoingPalm.Position);
                 if (weight > .9f && gap <= .13f && incomingPalm.Position.y > pool.Waterline + .07f &&
                     outgoingPalm.Position.y > pool.Waterline + .07f)
@@ -437,6 +442,7 @@ namespace ToduStudios.WaterPolo
             float phase = Mathf.Repeat(match.PresentationTime / (moving ? 1.36f : 1.15f), 1f);
             SampleAction(change, clip, phase, at - Vector3.up, facing);
             if (crossing) change.Actor.StreamlineRopeCrossing(phase);
+            else if (moving) change.Actor.ApplyFreestyle(1f, phase);
             var actorRoot = change.Actor.Root;
             float highest = change.Actor.Head.position.y;
             if (crossing && depth > .02f)

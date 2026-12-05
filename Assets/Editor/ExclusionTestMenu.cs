@@ -22,11 +22,6 @@ namespace ToduStudios.WaterPolo.Editor
 
         static ExclusionTestMenu() => EditorApplication.playModeStateChanged+=PlayModeChanged;
 
-        [MenuItem(Menu+"Blue - Full Countdown",false,410)] private static void Blue() => Launch(Scenario.Blue);
-        [MenuItem(Menu+"White - Full Countdown",false,411)] private static void White() => Launch(Scenario.White);
-        [MenuItem(Menu+"Blue - Early Return",false,412)] private static void Early() => Launch(Scenario.Early);
-        [MenuItem(Menu+"White - Third Personal and Replacement",false,413)] private static void Replacement() => Launch(Scenario.Replacement);
-        [MenuItem(Menu+"Blue - After Halftime",false,414)] private static void Halftime() => Launch(Scenario.Halftime);
 
         private static void Launch(Scenario scenario)
         {

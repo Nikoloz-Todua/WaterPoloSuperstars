@@ -17,7 +17,6 @@ namespace ToduStudios.WaterPolo.Editor
         public const string Root="Assets/Arena/AuthenticField",Name="Competition Field Equipment",Recovery="Assets/Scenes/Recovery/OlympicMatchArena_PreAuthenticField.unity";
         static PoolBounds pool;
         static Material white,red,yellow,green,navy,metal,net,cyan;
-        [MenuItem("Tools/Water Polo/Recovery/Arena/Earlier Arena Passes/Set Up Authentic Field and Period Sprint-Offs")]
         public static void SetUp()
         {
             var scene=SceneManager.GetActiveScene();
@@ -166,9 +165,8 @@ namespace ToduStudios.WaterPolo.Editor
             Transform Cue(string name,Material color){var m=new MeshData();for(int i=0;i<32;i++){float a=i*Mathf.PI*2/32,b=(i+1)*Mathf.PI*2/32;m.Bar(new Vector3(Mathf.Cos(a)*.58f,0,Mathf.Sin(a)*.58f),new Vector3(Mathf.Cos(b)*.58f,0,Mathf.Sin(b)*.58f),.018f,6);}return Geometry(parent,name,m,color);}
             var view=parent.gameObject.AddComponent<SprintBallReleaseVisual>();Assign(view,"match",match);Assign(view,"cradle",cradle);Assign(view,"blueCue",Cue("Blue Designated Sprinter",cyan));Assign(view,"whiteCue",Cue("White Designated Sprinter",yellow));cradle.gameObject.SetActive(false);
         }
-        [MenuItem("Tools/Water Polo/Verification/Audit Current Production Field")]
+        [MenuItem("Tools/Water Polo/Verification/Audit Production Field")]
         public static void Validate(){var p=Object.FindAnyObjectByType<PoolBounds>();var r=Object.FindAnyObjectByType<PrototypeRoster>();Debug.Log($"Field {p.Width} x {p.Length} m; water {p.Waterline}; {r.Members.Count} athletes; {Object.FindObjectsByType<GoalMouth>().Length} original goal detectors; equipment {GameObject.Find(Name)!=null}.");}
-        [MenuItem("Tools/Water Polo/Recovery/Open Pre-M17 Arena Scene")]
         public static void OpenRecovery()
         {
             if(EditorApplication.isPlayingOrWillChangePlaymode||SceneManager.GetActiveScene().isDirty){Debug.LogWarning("Stop Play Mode and save intended edits before opening recovery.");return;}

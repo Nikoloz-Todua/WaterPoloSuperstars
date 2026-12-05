@@ -14,7 +14,6 @@ namespace ToduStudios.WaterPolo.Editor
     {
         const string PrematchArt = "Assets/Arena/CinematicPrematch";
 
-        [MenuItem("Tools/Water Polo/Match UX/Set Up Cinematic Pre-Match")]
         public static void SetUpCinematicPrematch()
         {
             var scene = SceneManager.GetActiveScene();

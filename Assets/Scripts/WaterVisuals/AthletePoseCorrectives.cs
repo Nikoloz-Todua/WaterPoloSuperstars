@@ -38,7 +38,16 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         public void SetDynamicFit(string json) => fit = JsonUtility.FromJson<DynamicFit>(json);
 
-        void LateUpdate()
+        internal SkinnedMeshRenderer Body => body;
+
+        internal void CopyFitTo(AthletePoseCorrectives copy)
+        {
+            if (fit != null) copy.SetDynamicFit(JsonUtility.ToJson(fit));
+        }
+
+        void LateUpdate() => Evaluate();
+
+        internal void Evaluate()
         {
             if (!ready && !Bind()) return;
             bool loaded = charge != null && athlete.IsFieldPlayer && charge.IsCharging && athlete.Interaction.HasBall &&

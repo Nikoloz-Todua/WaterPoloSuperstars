@@ -1,0 +1,9 @@
+AthleteBody: 13044 triangles
+CapNumber: 128 triangles
+WaterPoloCap: 2960 triangles
+Render target 832 x 640, 6390816 bytes
+Materials 4, renderers 3, bones 66, body shapes 53
+Windows Editor frame interval median 6.50 ms, p95 8.05 ms
+Studio manual Animator evaluation median 183.2 µs, p95 276.0 µs
+Studio aquatic legs median 14.9 µs, p95 23.2 µs
+Actual runtime prefab, right index proximal offset from bind: 2.10 deg.

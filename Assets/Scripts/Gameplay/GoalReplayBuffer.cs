@@ -32,6 +32,8 @@ namespace ToduStudios.WaterPolo
             public SwimmerIdentity Player;
             public Transform LiveHead;
             public Renderer Number;
+            public SkinnedMeshRenderer LiveSkin, CopySkin;
+            public int ShapeOffset, ShapeCount;
             public int LastDisplayedCap = -1;
         }
 
@@ -45,12 +47,14 @@ namespace ToduStudios.WaterPolo
         readonly Pose[] poses;
         readonly Frame[] frames;
         readonly ushort[] appearances;
+        readonly byte[] shapes;
+        int shapesPerFrame;
         MaterialPropertyBlock numberProperties;
         int next, count;
         bool showing;
         public int Count => count;
         public int PoseCount => sources.Count;
-        public int BufferBytes => poses.Length * 28 + frames.Length * 24 + appearances.Length * 2;
+        public int BufferBytes => poses.Length * 28 + frames.Length * 24 + appearances.Length * 2 + shapes.Length;
         int Index(int index) => (next - count + index + frames.Length) % frames.Length;
         public float Start => count == 0 ? 0f : frames[Index(0)].Time;
         public float End => count == 0 ? 0f : frames[Index(count-1)].Time;
@@ -70,7 +74,7 @@ namespace ToduStudios.WaterPolo
                 var visual=player.GetComponentInChildren<WaterVisuals.RiggedSwimmerVisual>();
                 if (visual == null || visual.alignmentRoot == null) continue;
                 int slot=actors.Count;
-                var actor=AddActor(visual.alignmentRoot,player);
+                var actor=AddActor(visual.alignmentRoot,player,visual);
                 slots.Add(player.Interaction,slot);
                 foreach(var source in player.GetComponentsInChildren<Renderer>(true))
                     if(!source.transform.IsChildOf(visual.alignmentRoot))
@@ -87,20 +91,34 @@ namespace ToduStudios.WaterPolo
             poses = new Pose[sources.Count * capacity];
             frames = new Frame[capacity];
             appearances = new ushort[capacity * actors.Count];
+            shapes = new byte[capacity * shapesPerFrame];
         }
 
-        Actor AddActor(Transform root, SwimmerIdentity player)
+        Actor AddActor(Transform root, SwimmerIdentity player, RiggedSwimmerVisual visual = null)
         {
             var actor = new Actor { Root = root, Player = player, RootIndex = sources.Count };
             var map=new Dictionary<Transform,Transform>();
             actor.Copy=PresentationVisualCopy.Create(root,stage.transform,map,
                 (source,copy)=>{sources.Add(source);copies.Add(copy);},
                 source=>{originals.Add(source);hidden.Add(false);});
-            var kit=root.GetComponentInChildren<AthleteEquipment>();
-            if (kit != null && kit.NumberRenderer != null && map.TryGetValue(kit.NumberRenderer.transform,out var label))
-                actor.Number=label.GetComponent<Renderer>();
+            if (visual != null) BindAthleteAppearance(actor, visual, map);
             actors.Add(actor);
             return actor;
+        }
+
+        void BindAthleteAppearance(Actor actor, RiggedSwimmerVisual visual, Dictionary<Transform, Transform> map)
+        {
+            var number = PresentationVisualCopy.CapNumber(visual);
+            if (number != null && map.TryGetValue(number.transform, out var label))
+                actor.Number = label.GetComponent<Renderer>();
+            if (!visual.TryGetComponent<AthletePoseCorrectives>(out var fit) || fit.Body == null ||
+                !map.TryGetValue(fit.Body.transform, out var skin)) return;
+            actor.LiveSkin = fit.Body;
+            actor.CopySkin = skin.GetComponent<SkinnedMeshRenderer>();
+            if (actor.CopySkin == null) return;
+            actor.ShapeCount = fit.Body.sharedMesh.blendShapeCount;
+            actor.ShapeOffset = shapesPerFrame;
+            shapesPerFrame += actor.ShapeCount;
         }
 
         public int Slot(SwimmerBallInteraction player) => player != null && slots.TryGetValue(player,out var index) ? index : -1;
@@ -127,6 +145,9 @@ namespace ToduStudios.WaterPolo
                 if (i==0 && final) position=ball.PhysicsPosition;
                 poses[offset+index]=new Pose{Position=position,Rotation=actor.Root.rotation};
                 appearances[next*actors.Count+i]=(ushort)(actor.Root.gameObject.activeInHierarchy ? actor.Player != null ? actor.Player.CapNumber : 1 : 0);
+                int shapeOffset = next * shapesPerFrame + actor.ShapeOffset;
+                for (int shape = 0; shape < actor.ShapeCount; shape++)
+                    shapes[shapeOffset + shape] = (byte)Mathf.RoundToInt(Mathf.Clamp01(actor.LiveSkin.GetBlendShapeWeight(shape) * .01f) * 255f);
             }
             frames[next]=new Frame{Time=time,Owner=Slot(ball.Owner),Shot=ball.ShotSequence,State=ball.State,Release=ball.ReleaseKind,Delivery=ball.Delivery};
             next=(next+1)%frames.Length;
@@ -169,6 +190,14 @@ namespace ToduStudios.WaterPolo
                 ushort oldCap=appearances[first*actors.Count+i], newCap=appearances[second*actors.Count+i];
                 int cap=weight>=.999f?newCap:oldCap;
                 actor.Copy.gameObject.SetActive(cap>0);
+                if (cap > 0)
+                {
+                    int firstShape = first * shapesPerFrame + actor.ShapeOffset;
+                    int secondShape = second * shapesPerFrame + actor.ShapeOffset;
+                    float shapeBlend = oldCap == newCap ? weight : weight >= .999f ? 1f : 0f;
+                    for (int shape = 0; shape < actor.ShapeCount; shape++)
+                        actor.CopySkin.SetBlendShapeWeight(shape, Mathf.Lerp(shapes[firstShape + shape], shapes[secondShape + shape], shapeBlend) * (100f / 255f));
+                }
                 if (cap>0 && actor.Number!=null && actor.LastDisplayedCap!=cap)
                 {
                     numberProperties ??= new MaterialPropertyBlock();

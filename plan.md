@@ -1,5 +1,15 @@
 # Water Polo Superstars — Project Plan and Handoff
 
+## Current handoff — Milestone 33A.4D production athlete and project cleanup
+
+Boot > MainLobby > Play > Quick Match runs the accepted WPS Athlete 002 by default. The live arena and Athlete Studio share the renamed 33A.4C visual prefab with GUID a5a7f291dadfc4d4fb8f141992795d96. Its Humanoid Avatar, integrated garment, fitted cap and 53 body shapes carry forward. Twelve field positions and both keepers keep their existing gameplay components and identity. Sixteen reserves, prematch, warm-ups, physical exchanges and replay derive their presentation from the current roster visuals. Replay also samples the body shape weights. Practice Pool remains future work.
+
+Fresh Windows verification passed normal Boot and Quick Match, the isolated four-period accelerated result loop, all Studio controls, swimming, ball handling, fake and steal, block, keeper deflection, warm-up, field and keeper swaps, physical exclusion and return, mandatory replacement, a physical penalty and two replay angles. Android target validation and managed player compilation passed. Saved arena Edit Mode retains Boot. Physical Android testing and remaining anatomy work are deferred.
+
+The Tools menu now groups Play, Test Lab, Verification, Development and Recovery. Current fixtures run inside OlympicMatchArena. The enabled build scenes remain Boot, MainLobby and OlympicMatchArena. Earlier milestone commands and scenes documented below are historical. Use the current tools guide for verification and setup. Preserve the source collection, active Blender file and animation Actions. Keep Git writes human-only and stop after 33A.4D.
+
+[Production athlete architecture](docs/PRODUCTION_ATHLETE_ARCHITECTURE.md) · [Current tools](docs/CURRENT_DEVELOPMENT_TOOLS.md) · [Manual review](docs/MILESTONE_33A4D_MANUAL_TEST_GUIDE.md) · [Final report and verified limits](docs/MILESTONE_33A4D_FINAL_REPORT.md) · [Exact deletions](docs/MILESTONE_33A4D_DELETED_FILES.txt)
+
 Last updated: 2026-12-04.
 
 ## Current handoff — Milestone 33A.4C localized shoulder and hip anatomy

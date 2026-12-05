@@ -1,0 +1,11 @@
+Editor Play entry Boot reached MainLobby.
+Studio: 16,132 triangles, 3 skinned renderers, 3 shared meshes, 4 shared materials, 5 textures and 26,568,800 texture bytes.
+Studio: Windows Editor frame interval median/p95/max 1.93/2.42/69.38 ms, Athlete Studio Animation 58.9/71.5 µs, correctives 4.3/4.9 µs.
+Live starters: 225,848 triangles, 42 skinned renderers, 3 shared meshes, 5 shared materials, 5 textures and 26,568,800 texture bytes.
+Reserve benches: 258,112 triangles, 48 skinned renderers, 3 shared meshes, 5 shared materials, 5 textures and 26,568,800 texture bytes.
+Staff present: 2 poolside officials, 1 bench staff presentation controller.
+Prematch cast: 242,480 triangles, 44 skinned renderers, 4 shared meshes, 6 shared materials, 8 textures and 45,082,016 texture bytes.
+Prematch: Windows Editor frame interval median/p95/max 8.27/9.85/19.10 ms, Animators.Update 385.1/886.6 µs, correctives 91.2/182.5 µs.
+Gameplay: Windows Editor frame interval median/p95/max 8.41/9.97/116.69 ms, Animators.Update 511.0/635.8 µs, correctives 73.3/94.1 µs.
+C switched to a fitted human-team swimmer after opening possession.
+Skip Intro, four accelerated periods, one halftime reversal, isolated receipt and pointer return through Result to MainLobby.

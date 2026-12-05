@@ -1,5 +1,9 @@
 # Reusable athlete production pipeline
 
+## Current 33A.4D authoring entry
+
+Use the original Meshy source and the fitted body's editable Blender source. Export body, masks, cap and printing together for the fitted appearance. Athlete 002's active source is `NextGenerationPilot_33A4C.blend`. Its current body export is `StudioAthleteArticulation.fbx`, and the current shared Unity definition is `WPS Athlete 002.prefab`. The existing saved prefab connection updates both the arena and the Studio. Use **Tools > Water Polo > Development > Rebuild Athlete 002 and Studio Binding** after an intentional compatible export. The comparison scenes and rejected generated variants described below are historical. [Production architecture](PRODUCTION_ATHLETE_ARCHITECTURE.md)
+
 ## Inputs and build
 
 Treat each original Meshy FBX and its same-stem PBR companions as read-only. Place candidate files together beneath their stable source directory in `SourceAssets/Athletes`. `InspectAthleteSources.py` recursively enumerates each candidate, resolves companions and fingerprints them. This catches identical exports with different folder IDs as well as one-off scale errors. It measures the original export before placing a temporary, normalized display copy in the gallery.

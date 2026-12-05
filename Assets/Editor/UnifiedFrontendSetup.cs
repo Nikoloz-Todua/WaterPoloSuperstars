@@ -25,7 +25,7 @@ namespace ToduStudios.WaterPolo.Editor
             {"training","Assets/Art/UI/GameModes/Cards/mode_training.png"},
             {"gameModesBackground","Assets/Art/UI/GameModes/Backgrounds/bg_game_modes.png"},
             {"battlePassBackground","Assets/Art/UI/BattlePass/Backgrounds/bg_battle_pass_purple.png"}};
-        [MenuItem("Tools/Water Polo/Recovery/Frontend/Set Up Unified Frontend")]
+        [MenuItem("Tools/Water Polo/Development/Refresh Frontend Wiring")]
         public static void SetUp()
         {
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Stop Play Mode before frontend setup.");
@@ -44,7 +44,6 @@ namespace ToduStudios.WaterPolo.Editor
                 var paths=new[]{MainMenuSetup.ScenePath,"Assets/Scenes/Boot.unity","Assets/Scenes/OlympicMatchArena.unity","Assets/Resources/HubCatalog.asset","ProjectSettings/EditorBuildSettings.asset"}.Concat(Directory.GetFiles("Assets/Art/UI","*.png",SearchOption.AllDirectories).Select(p=>p.Replace('\\','/')));
                 File.WriteAllText("Logs/Frontend/Preservation-before.json",Newtonsoft.Json.JsonConvert.SerializeObject(paths.Select(p=>new{path=p,hash=Hash(p),guid=AssetDatabase.AssetPathToGUID(p)}),Newtonsoft.Json.Formatting.Indented));
             }
-            if(!File.Exists(RecoveryPath)&&!AssetDatabase.CopyAsset(MainMenuSetup.ScenePath,RecoveryPath))throw new IOException("Frontend recovery copy failed.");
             var art=ImportArt();
             if(AssetDatabase.LoadAssetAtPath<DivisionCatalog>("Assets/Resources/DivisionCatalog.asset")==null)AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<DivisionCatalog>(),"Assets/Resources/DivisionCatalog.asset");
             var safe=(RectTransform)hub.transform;var canvas=hub.GetComponentInParent<Canvas>();

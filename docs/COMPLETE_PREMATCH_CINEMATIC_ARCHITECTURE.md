@@ -1,4 +1,8 @@
-﻿# Complete pre-match cinematic architecture
+# Complete pre-match cinematic architecture
+
+## Current production workflow
+
+The persisted arena uses the shared WPS Athlete 002 for every starter and the copied prematch cast. The consolidated presentation fixtures are under Tools > Water Polo > Test Lab > Presentation and Substitutions. [Current tools](CURRENT_DEVELOPMENT_TOOLS.md) · [Production athlete](PRODUCTION_ATHLETE_ARCHITECTURE.md)
 
 ## Practice actors and props
 

@@ -1,0 +1,218 @@
+﻿command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":872,"executeMs":29,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_661a3dfc731e4c95a83eebd68e500ccb","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	false	{"diagnostics":[{"severity":"warning","message":"Because this call is not awaited, execution of the current method continues before the call is completed. Consider applying the 'await' operator to the result of the call.","line":62,"column":12,"id":"CS4014","source":"SceneManager.LoadSceneAsync(HubApplication.Boot);"}],"compileMs":862,"executeMs":25590,"assemblyName":"PipelineRunScript_AthleteStudioVerification_ff24f3f76c844457b70d55b94ef6bbd7","success":false,"error":"Runtime Error","errorDetails":"InvalidOperationException: Accelerated Quick Match finished four periods, reversed once and persisted a receipt\n  at AthleteStudioVerification.Production () [0x017b1] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Tools\\Verification\\AthleteStudioVerification.cs:167 \r\n  at Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand.RunEphemeral (System.String file, System.String entry, Newtonsoft.Json.Linq.JArray args, System.String[] references, System.String[] defines, System.Boolean pdb, System.Boolean dryRun, System.TimeSpan timeout, System.Diagnostics.Stopwatch total) [0x004c9] in .\\Library\\PackageCache\\com.unity.pipeline@363b8bb9e91d\\Editor\\Commands\\Scripts\\RunScriptCommand.cs:253 "}	{"file":"Tools/Verification/AthleteStudioVerification.cs","entry":"AthleteStudioVerification.Production"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":56,"executeMs":240,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_5be29822b8d248538ce954b5e43c7e1f","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":276,"executeMs":1958,"assemblyName":"PipelineRunScript_AthleteStudioGameplayVerification_b22dae81f12345d8a3f0617ebcc2f8bf","success":true,"result":"The manual block command reached full presentation weight, ownership remained with the opposing carrier, and block recovered to tread after release."}	{"file":"Tools/Verification/AthleteStudioGameplayVerification.cs","entry":"AthleteStudioGameplayVerification.Production","args":"[3]"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":40,"executeMs":260,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_efeaed973e49447db51c77fb81105810","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":54,"executeMs":99,"assemblyName":"PipelineRunScript_Wps33A4DBench_b6bad4b3e27f4ca1b7d9bf371ecefc1d","success":true,"result":"Saved actual bench camera with 16 reserves."}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DBench.cs","entry":"Wps33A4DBench.Run"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":42,"executeMs":256,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_09a47ac0e7b44b55b61a5017efe49ecc","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":229,"executeMs":27391,"assemblyName":"PipelineRunScript_Milestone30K3CVerification_05ffb9dda450452cac4f749f98de8895","success":true,"result":{"maximum":10,"counts":{"Collections":13,"Passes":27,"Catches":19,"KeeperCatches":1,"Shots":4,"Saves":3,"Goals":1,"Recoveries":5,"Frames":0},"frames":2146,"duplicates":0,"illegal":0,"pauseChecked":true,"frozen":true,"clean":true,"official":true,"oneSprint":1,"restored":true}}	{"file":"Tools/Verification/Milestone30K3CVerification.cs","entry":"Milestone30K3CVerification.ProductionWarmup"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":27,"executeMs":267,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_6011aee212bf47e6ae35f0c58e8a902e","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":129,"executeMs":21432,"assemblyName":"PipelineRunScript_Milestone30K4BVerification_5ba9dc7c36d048189cd7ba485f629e39","success":true,"result":"Physical hold on Blue #3. 18s configured. Submerged, reached gate (9.63, 0.00, -13.18), returned by TimeServed. Stopped and paused clocks held, selection and ball eligibility passed. Current phase Playing, owner WhiteField3."}	{"file":"Tools/Verification/Milestone30K4BVerification.cs","entry":"Milestone30K4BVerification.ProductionExclusion"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":28,"executeMs":265,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_2f7b29d4c2e54754b683211021276241","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	false	{"diagnostics":[],"compileMs":253,"executeMs":18211,"assemblyName":"PipelineRunScript_BallReplayVerification_18d15be746da4eada2e31c890064db3c","success":false,"error":"Runtime Error","errorDetails":"Exception: Goal celebration begins\n  at BallReplayVerification.Until (System.Func`1[TResult] condition, System.String message, System.Single timeout) [0x00025] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Tools\\Verification\\BallReplayVerification.cs:36 \r\n  at BallReplayVerification.Score (ToduStudios.WaterPolo.PrototypeMatch match, System.Boolean blue) [0x0044c] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Tools\\Verification\\BallReplayVerification.cs:209 \r\n  at BallReplayVerification.Replay () [0x001b6] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Tools\\Verification\\BallReplayVerification.cs:221 \r\n  at BallReplayVerification.ProductionReplay () [0x00043] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Tools\\Verification\\BallReplayVerification.cs:26 \r\n  at Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand.RunEphemeral (System.String file, System.String entry, Newtonsoft.Json.Linq.JArray args, System.String[] references, System.String[] defines, System.Boolean pdb, System.Boolean dryRun, System.TimeSpan timeout, System.Diagnostics.Stopwatch total) [0x004c9] in .\\Library\\PackageCache\\com.unity.pipeline@363b8bb9e91d\\Editor\\Commands\\Scripts\\RunScriptCommand.cs:253 "}	{"file":"Tools/Verification/BallReplayVerification.cs","entry":"BallReplayVerification.ProductionReplay"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":38,"executeMs":306,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_b17fed989e8344d882f9901eb1e685a1","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":180,"executeMs":19001,"assemblyName":"PipelineRunScript_Milestone30K4CVerification_8963145aad0a4204932eb6977129cc56","success":true,"result":"Manual flying substitution #1 to #6 admitted one athlete after an above-water palm gap of 0.055 m."}	{"file":"Tools/Verification/Milestone30K4CVerification.cs","entry":"Milestone30K4CVerification.ProductionSubstitution"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":62,"executeMs":27,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_8f40b1e8f53a4e0fbffba6028ecbbacb","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":751,"executeMs":39728,"assemblyName":"PipelineRunScript_AthleteStudioVerification_b1e5f0a6dfcc449da5d568c47de0f85c","success":true,"result":"Editor Play entry Boot reached MainLobby.\r\nStudio: 16,132 triangles, 3 skinned renderers, 3 shared meshes, 4 shared materials, 5 textures and 26,568,800 texture bytes.\r\nStudio: Windows Editor frame interval median/p95/max 1.93/2.42/69.38 ms, Athlete Studio Animation 58.9/71.5 µs, correctives 4.3/4.9 µs.\r\nLive starters: 225,848 triangles, 42 skinned renderers, 3 shared meshes, 5 shared materials, 5 textures and 26,568,800 texture bytes.\r\nReserve benches: 258,112 triangles, 48 skinned renderers, 3 shared meshes, 5 shared materials, 5 textures and 26,568,800 texture bytes.\r\nStaff present: 2 poolside officials, 1 bench staff presentation controller.\r\nPrematch cast: 242,480 triangles, 44 skinned renderers, 4 shared meshes, 6 shared materials, 8 textures and 45,082,016 texture bytes.\r\nPrematch: Windows Editor frame interval median/p95/max 8.27/9.85/19.10 ms, Animators.Update 385.1/886.6 µs, correctives 91.2/182.5 µs.\r\nGameplay: Windows Editor frame interval median/p95/max 8.41/9.97/116.69 ms, Animators.Update 511.0/635.8 µs, correctives 73.3/94.1 µs.\r\nC switched to a fitted human-team swimmer after opening possession.\r\nSkip Intro, four accelerated periods, one halftime reversal, isolated receipt and pointer return through Result to MainLobby."}	{"file":"Tools/Verification/AthleteStudioVerification.cs","entry":"AthleteStudioVerification.Production"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":50,"executeMs":251,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_77458ac4eecc45b28172b0b7611d16b3","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":374,"executeMs":8893,"assemblyName":"PipelineRunScript_BallReplayVerification_aa5bc087654a4d8da0534c9c404d2720","success":true,"result":{"ScorerCap":1,"ClipSeconds":3.23305821,"RecordingBytes":5873352,"fittedActors":14,"centreRestart":true}}	{"file":"Tools/Verification/BallReplayVerification.cs","entry":"BallReplayVerification.ProductionReplay"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":27,"executeMs":277,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_277c7d6981dc4ba9ad2a22cbad7bb54b","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":174,"executeMs":2850,"assemblyName":"PipelineRunScript_AthleteStudioGameplayVerification_25e8e0fa122b4676aad08f92f739fa0c","success":true,"result":"Candidate keeper rig True, save attempts 1, catches 0, deflections 1, score 0-0."}	{"file":"Tools/Verification/AthleteStudioGameplayVerification.cs","entry":"AthleteStudioGameplayVerification.Production","args":"[4]"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":13,"executeMs":10,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_8afa6ec4efa44f43bbad81904a50a402","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	false	{"diagnostics":[],"compileMs":248,"executeMs":6454,"assemblyName":"PipelineRunScript_AthleteStudioVerification_dd1581c83d6a4c9888f4b2a837a64ada","success":false,"error":"Runtime Error","errorDetails":"InvalidOperationException: Cap number 12 uses the existing atlas\n  at AthleteStudioVerification.Run () [0x01e27] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Tools\\Verification\\AthleteStudioVerification.cs:465 \r\n  at AthleteStudioVerification.ProductionStudioControls () [0x00044] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Tools\\Verification\\AthleteStudioVerification.cs:205 \r\n  at Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand.RunEphemeral (System.String file, System.String entry, Newtonsoft.Json.Linq.JArray args, System.String[] references, System.String[] defines, System.Boolean pdb, System.Boolean dryRun, System.TimeSpan timeout, System.Diagnostics.Stopwatch total) [0x004c9] in .\\Library\\PackageCache\\com.unity.pipeline@363b8bb9e91d\\Editor\\Commands\\Scripts\\RunScriptCommand.cs:253 "}	{"file":"Tools/Verification/AthleteStudioVerification.cs","entry":"AthleteStudioVerification.ProductionStudioControls"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":39,"executeMs":266,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_250dc726d2a94202bfec6f61177c97b8","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":188,"executeMs":14742,"assemblyName":"PipelineRunScript_Milestone30K4CVerification_bdaae0df6b754c519b17a8fc259abc49","success":true,"result":"Reserve keeper #8 replaced #13 in the original goalkeeper slot."}	{"file":"Tools/Verification/Milestone30K4CVerification.cs","entry":"Milestone30K4CVerification.ProductionKeeperSubstitution"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+build run	true	{"status":"dry_run","valid":true,"validationErrors":[]}	{"target":"Android","dry_run":"true","outputPath":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4D-Android.apk"}
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":109,"executeMs":17,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_bf06276a4b6443a59c255a05ae89f122","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":652,"executeMs":17350,"assemblyName":"PipelineRunScript_AthleteStudioVerification_1fbedad1c7c14470beb5c26971206ca3","success":true,"result":"Bodies use the original single integrated garment. No separate briefs renderer. Mouse drag, wheel, two-touch pinch, ½×, ¼×, pause, resume passed. Six garment colors, stripe, blue/white/keeper-red cap, cap removal and two-instance team draft passed. All sixteen visible movement previews advance. Three opens/closes via Escape and X released the camera, target and athlete. 2340 x 1080: 51 controls within simulated safe insets, with CanvasRenderers and no overlap or text overflow."}	{"file":"Tools/Verification/AthleteStudioVerification.cs","entry":"AthleteStudioVerification.ProductionStudioControls"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":75,"executeMs":505,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_0b856853f9a7489c869fe8c6b1e305d8","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":364,"executeMs":21071,"assemblyName":"PipelineRunScript_Milestone30K4CVerification_3ffae43c6a4d445cb828dc8a0faa715f","success":true,"result":"Mandatory offer auto-selected one reserve. #3 remains disqualified and #6 is eligible after TimeServed."}	{"file":"Tools/Verification/Milestone30K4CVerification.cs","entry":"Milestone30K4CVerification.ProductionMandatoryReplacement"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":88,"executeMs":480,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_5ddab2719ff44f0289adc6aa7ce9e3dc","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":291,"executeMs":3313,"assemblyName":"PipelineRunScript_Wps33A4DCenter_f55d42ebee27435eb6d85df0731aea0b","success":true,"result":"Approach. Closest separation 0.78 m, largest rendered root step 0.05 m, defender travelled 2.20 m. Front time remaining 0.00s. No whistle."}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DCenter.cs","entry":"Milestone30K2Verification.ProductionCenter"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":40,"executeMs":283,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_72115c7947c54d0e85b935d441bec657","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	false	{"diagnostics":[],"compileMs":197,"executeMs":2879,"assemblyName":"PipelineRunScript_Wps33A4DPenalty_ad372c177800498aa3ad00be28229441","success":false,"error":"Runtime Error","errorDetails":"InvalidOperationException: The wide shot did not overlap a genuine foul and pending decision.\n  at Milestone30K4CVerification.Until (System.Func`1[TResult] condition, System.Single seconds, System.String message) [0x00027] in C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DPenalty.cs:372 \r\n  at Milestone30K4CVerification.MissedAdvantage () [0x003ce] in C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DPenalty.cs:188 \r\n  at Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand.RunEphemeral (System.String file, System.String entry, Newtonsoft.Json.Linq.JArray args, System.String[] references, System.String[] defines, System.Boolean pdb, System.Boolean dryRun, System.TimeSpan timeout, System.Diagnostics.Stopwatch total) [0x004c9] in .\\Library\\PackageCache\\com.unity.pipeline@363b8bb9e91d\\Editor\\Commands\\Scripts\\RunScriptCommand.cs:253 "}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DPenalty.cs","entry":"Milestone30K4CVerification.MissedAdvantage"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+Error: Invalid arguments for editor set_auto_tick:
+  editor set_auto_tick has no parameter --enabled. Did you mean --enable?
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":188,"executeMs":4045,"assemblyName":"PipelineRunScript_Wps33A4DFinalUnity_2c561595553d4055b5e88b2e7eeabeea","success":true,"result":{"validation":"Three build scenes, no missing scripts, fourteen shared athlete instances and 16 Studio moves. Android module available: True.","scene":"Assets/Scenes/OlympicMatchArena.unity","saved":true,"playing":false,"boot":"Assets/Scenes/Boot.unity","visibleScenes":10,"menuCount":28,"deps":930,"profilePreserved":true,"recovered":true,"field":true}}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DFinalUnity.cs","entry":"Wps33A4DFinalUnity.Audit"}
+command	success	result	parameters
+console status	true	{"entries":[],"cursor":44,"session":"ba972e4825d44687aeea7f000ef4712f","returned":0,"dropped":false,"reset":false,"counts":{"error":3,"warn":9,"log":32},"groundTruth":{"sampledUtc":"2026-12-05T04:44:46.9477044Z","ageMs":18,"compilationFailed":false,"compiling":false,"consoleErrors":0,"consoleWarnings":0,"consoleLogs":1,"seeded":true}}	
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick already enabled (interval updated to 16ms)	
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":61,"executeMs":514,"assemblyName":"PipelineRunScript_Wps33A4DLaunch_d9412e9cbbc24bc2bcf333c22a2c2ef6","success":true,"result":true}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DLaunch.cs","entry":"Wps33A4DLaunch.Run"}
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":350,"executeMs":3154,"assemblyName":"PipelineRunScript_Wps33A4DPenalty_8839c4a9268048c0a65368f83f45d86e","success":true,"result":"One physical foul, a pending penalty, a missed shot and one penalty taken by #3. Phase GoalRestart."}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DPenalty.cs","entry":"Milestone30K4CVerification.MissedAdvantage"}
+command	success	result	parameters
+editor.playmode stop	true	Exited play mode	
+port	state	project	version	pid
+7801	ready	C:\Users\todua\UnityProjects\WaterPoloSuperstars	6000.6.7f1	32880
+command	success	result	parameters
+editor set_auto_tick	true	Auto-tick disabled	{"enable":"false"}
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":243,"executeMs":3885,"assemblyName":"PipelineRunScript_Wps33A4DFinalUnity_8f04d26534624ec1b52b770eee6fcb63","success":true,"result":{"validation":"Three build scenes, no missing scripts, fourteen shared athlete instances and 16 Studio moves. Android module available: True.","scene":"Assets/Scenes/OlympicMatchArena.unity","saved":true,"playing":false,"boot":"Assets/Scenes/Boot.unity","visibleScenes":10,"menuCount":28,"deps":930,"profilePreserved":true,"recovered":true,"field":true}}	{"file":"C:\\Users\\todua\\AppData\\Local\\Temp\\Wps33A4DFinalUnity.cs","entry":"Wps33A4DFinalUnity.Audit"}
+command	success	result	parameters
+console status	true	{"entries":[],"cursor":45,"session":"ba972e4825d44687aeea7f000ef4712f","returned":0,"dropped":false,"reset":false,"counts":{"error":3,"warn":9,"log":33},"groundTruth":{"sampledUtc":"2026-12-05T04:45:37.4938948Z","ageMs":222,"compilationFailed":false,"compiling":false,"consoleErrors":0,"consoleWarnings":0,"consoleLogs":1,"seeded":true}}	

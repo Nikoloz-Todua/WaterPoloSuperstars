@@ -10,7 +10,7 @@ namespace ToduStudios.WaterPolo.Hub
         {
             string[] ids={"division_1","premium_league","continental_cup","world_champions_league","lucky_shot","training"};
             // Independent hit regions preserve the source art's tall/wide proportions.
-            Rect[] bounds={new Rect(.005f,.055f,.285f,.89f),new Rect(.295f,.055f,.215f,.89f),new Rect(.525f,.515f,.23f,.43f),new Rect(.765f,.515f,.23f,.43f),new Rect(.525f,.055f,.23f,.43f),new Rect(.765f,.055f,.23f,.43f)};
+            Rect[] bounds={new Rect(.005f,.135f,.285f,.81f),new Rect(.295f,.135f,.215f,.81f),new Rect(.525f,.55f,.23f,.395f),new Rect(.765f,.55f,.23f,.395f),new Rect(.525f,.135f,.23f,.395f),new Rect(.765f,.135f,.23f,.395f)};
             for(int i=0;i<ids.Length;i++)
             {
                 string id=ids[i];var r=bounds[i];bool locked=i<4&&!service.DivisionUnlocked(id);
@@ -22,7 +22,9 @@ namespace ToduStudios.WaterPolo.Hub
                     HubWidgets.Text(badge,"State","LOCKED",0,0,1,1,23,HubWidgets.Gold,TextAlignmentOptions.Center);
                 }
             }
-            HubWidgets.Text(content,"ModeHint","OFFLINE CHAMPIONSHIPS  •  Win the preceding division to advance",.02f,0,.96f,.045f,22,HubWidgets.Muted,TextAlignmentOptions.Center);
+            HubWidgets.Button(content,"Mode_quick","QUICK MATCH",.02f,.015f,.27f,.10f,
+                ()=>HubApplication.Instance.Launch("quick"),HubWidgets.Palette[0]);
+            HubWidgets.Text(content,"ModeHint","OFFLINE CHAMPIONSHIPS  •  Win the preceding division to advance",.31f,.015f,.67f,.10f,22,HubWidgets.Muted,TextAlignmentOptions.Center);
         }
         void SelectMode(string id)
         {

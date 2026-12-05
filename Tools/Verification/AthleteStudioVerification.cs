@@ -9,6 +9,7 @@ using ToduStudios.WaterPolo.Editor;
 using ToduStudios.WaterPolo.Hub;
 using ToduStudios.WaterPolo.WaterVisuals;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -21,6 +22,7 @@ using Object = UnityEngine.Object;
 public static class AthleteStudioVerification
 {
     const string ArticulationEvidence = "docs/Evidence/Milestone33A4C/";
+    const string ProductionEvidence = "docs/Evidence/Milestone33A4D/";
     static string Evidence = "docs/Evidence/Milestone33A4B/";
 
     public static async Task<string> Articulation()
@@ -36,6 +38,203 @@ public static class AthleteStudioVerification
         string json;
         public LocalProfile Load() => json == null ? null : LocalProfileCodec.FromJson(json);
         public void Save(LocalProfile profile) => json = JsonUtility.ToJson(profile);
+    }
+
+    public static async Task<string> Production()
+    {
+        var priorEvidence = Evidence;
+        Evidence = ProductionEvidence;
+        Directory.CreateDirectory(Evidence);
+        var app = HubApplication.Instance;
+        var original = app.Progression;
+        var settings = InputSystem.settings;
+        var priorInput = settings.editorInputBehaviorInPlayMode;
+        var priorBackground = settings.backgroundBehavior;
+        settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+        settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+        var mouse = InputSystem.AddDevice<Mouse>();
+        var keys = InputSystem.AddDevice<Keyboard>();
+        var trace = new List<string>();
+        try
+        {
+            app.UseVerificationProfile(new HubProgression(original.Catalog, new MemoryProfile(), divisions: original.Divisions));
+            await Until(() => Object.FindAnyObjectByType<HubView>() is HubView view && view.Page == "Lobby");
+            Check(AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene) == Milestone12HubSetup.BootPath,
+                "Normal Editor Play is configured to enter Boot");
+            _ = SceneManager.LoadSceneAsync(HubApplication.Boot);
+            await Until(() => SceneManager.GetActiveScene().name == HubApplication.Boot);
+            await Shot("Boot", 0);
+            await Until(() => Object.FindAnyObjectByType<HubView>() is HubView view && view.Page == "Lobby");
+            var hub = Object.FindAnyObjectByType<HubView>();
+            await Shot("Boot-to-MainLobby");
+            trace.Add("Editor Play entry Boot reached MainLobby.");
+            await Click(mouse, hub.home.team);
+            await Click(mouse, Button("OpenAthleteStudio"));
+            var stage = Object.FindAnyObjectByType<AthleteStudioStage>();
+            var athlete = stage.PreviewAthlete;
+            var studioRenderers = athlete.GetComponentsInChildren<SkinnedMeshRenderer>();
+            var body = studioRenderers.Single(r => r.name == "AthleteBody").sharedMesh;
+            var avatar = athlete.GetComponent<Animator>().avatar;
+            trace.Add(MeshSummary("Studio", studioRenderers));
+            await Shot("Athlete-Studio");
+            await ProfileProduction("Studio", trace, "Athlete Studio Animation");
+            await Click(mouse, hub.shell.close);
+            await Click(mouse, hub.shell.close);
+            Check(hub.Page == "Lobby", "Studio returned to MainLobby");
+            await Click(mouse, hub.home.play);
+            await Shot("Play-Quick-Match");
+            await Click(mouse, Button("Mode_quick"));
+            await Until(() => SceneManager.GetActiveScene().name == "OlympicMatchArena" &&
+                Object.FindAnyObjectByType<PreMatchPresentation>() is PreMatchPresentation intro && intro.CastCount == 14);
+            Check(app.Progression.Snapshot.activeMatch.mode == "quick", "Visible Quick Match launched the quick mode");
+            var roster = Object.FindAnyObjectByType<PrototypeRoster>();
+            var prematch = Object.FindAnyObjectByType<PreMatchPresentation>();
+            var cast = SceneManager.GetActiveScene().GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true))
+                .Single(node => node.name == "Prematch visual cast");
+            var live = roster.Members.Select(p => p.GetComponentInChildren<RiggedSwimmerVisual>(true)).ToArray();
+            Check(live.Length == 14 && live.All(rig => rig != null), "Fourteen live rigs");
+            var liveSkins = new List<SkinnedMeshRenderer>();
+            var properties = new MaterialPropertyBlock();
+            var capColor = Shader.PropertyToID("_BaseColor");
+            var numberCell = Shader.PropertyToID("_BaseMap_ST");
+            foreach (var group in live.GroupBy(rig => rig.identity.Team))
+            {
+                Check(group.Count(rig => rig.identity.IsFieldPlayer) == 6 && group.Count(rig => !rig.identity.IsFieldPlayer) == 1,
+                    "Six fields and one keeper for " + group.Key);
+                foreach (var rig in group)
+                {
+                    var skins = rig.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+                    Check(skins.Length == 3 && skins.Single(r => r.name == "AthleteBody").sharedMesh == body &&
+                        rig.Animator.avatar == avatar && rig.Animator.runtimeAnimatorController.name == "Studio Swim" &&
+                        rig.GetComponent<AthletePoseCorrectives>() != null && rig.GetComponent<AthleteLegPresentation>() != null,
+                        "Shared production rig, garment, strokes and correctives on " + rig.identity.name);
+                    skins.Single(r => r.name == "WaterPoloCap").GetPropertyBlock(properties, 0);
+                    var color = properties.GetColor(capColor);
+                    Check(rig.identity.IsFieldPlayer ? (group.Key == PrototypeTeam.Blue ? color.b > color.r + .5f : color.r > .9f)
+                        : color.r > color.b + .5f, "Team and keeper cap " + rig.identity.name);
+                    skins.Single(r => r.name == "CapNumber").GetPropertyBlock(properties);
+                    var cell = properties.GetVector(numberCell);
+                    int cap = rig.identity.CapNumber;
+                    Check(Mathf.Approximately(cell.x, -.125f) && Mathf.Approximately(cell.z, (cap % 8 + 1) / 8f) &&
+                        Mathf.Approximately(cell.w, (7 - cap / 8) / 8f),
+                        "Correct number atlas cell for " + rig.identity.name);
+                    liveSkins.AddRange(skins);
+                }
+            }
+            trace.Add(MeshSummary("Live starters", liveSkins.ToArray()));
+            Check(cast.GetComponentsInChildren<SkinnedMeshRenderer>(true).Count(r => r.sharedMesh == body) == 14,
+                "All ceremony bodies share Studio mesh");
+            Check(cast.GetComponentsInChildren<SwimmerIdentity>(true).Length == 0, "Ceremony cast is presentation-only");
+            var benches = Object.FindAnyObjectByType<PoolsideReserveBenches>();
+            await Until(() => benches.Count == 16);
+            Check(benches.Members.GroupBy(member => member.Team).Count(team => team.Count() == 8 && team.Count(m => m.Goalkeeper) == 1) == 2,
+                "Eight reserves including one keeper per side");
+            var benchSkins = benches.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            Check(benchSkins.Count(r => r.sharedMesh == body) == 16, "All reserve bodies share Studio mesh");
+            trace.Add(MeshSummary("Reserve benches", benchSkins));
+            trace.Add($"Staff present: {Object.FindObjectsByType<PoolsideReferee>().Length} poolside officials, " +
+                $"{Object.FindObjectsByType<PoolsideCoaches>().Length} bench staff presentation controller.");
+            trace.Add(MeshSummary("Prematch cast", cast.GetComponentsInChildren<SkinnedMeshRenderer>(true)));
+            await ProfileProduction("Prematch", trace, "Animators.Update");
+            float deadline = Time.realtimeSinceStartup + 28f;
+            while (prematch.Stage != PreMatchStage.FormalLineup && Time.realtimeSinceStartup < deadline)
+                await Awaitable.NextFrameAsync();
+            Check(prematch.Stage == PreMatchStage.FormalLineup, "Natural prematch reached lineup");
+            await Shot("Prematch-Lineup");
+            await Click(mouse, Button("SkipIntro"));
+            var match = Object.FindAnyObjectByType<PrototypeMatch>();
+            await Until(() => match.IsPlaying && !prematch.Active);
+            Check(Object.FindAnyObjectByType<AthleteStudioStage>() == null && GameObject.Find("Prematch visual cast") == null,
+                "Studio and prematch cast are gone after Skip Intro");
+            Check(live.All(r => r.SupportsEvaluatedGrip), "All arena athletes retain evaluated gameplay grip");
+            await Shot("Quick-Match-Gameplay");
+            await ProfileProduction("Gameplay", trace, "Animators.Update");
+            var selection = Object.FindAnyObjectByType<PlayerSelection>();
+            await Until(() => match.IsPlaying && !match.AwaitingOpeningPossession);
+            var selected = selection.ActivePlayer;
+            InputSystem.QueueStateEvent(keys, new KeyboardState(Key.C));
+            await Frames(4);
+            InputSystem.QueueStateEvent(keys, new KeyboardState());
+            Check(selection.ActivePlayer != selected && selection.ActivePlayer.Team == selection.HumanTeam &&
+                selection.ActivePlayer.GetComponentInChildren<RiggedSwimmerVisual>().Animator.avatar == avatar, "Keyboard C switched to a fitted teammate");
+            trace.Add("C switched to a fitted human-team swimmer after opening possession.");
+            var ball = Object.FindAnyObjectByType<BallController>();
+            for (int period = 0; period < 4; period++)
+            {
+                await Until(() => match.IsPlaying && !match.AwaitingOpeningPossession);
+                ball.ResetForRestart(Vector3.zero);
+                // Keep the production sprint handoff and advance only through the match clock API.
+                for (int step = 0; step < 8 && match.IsPlaying; step++)
+                {
+                    match.ShotClock.ResetPossession();
+                    match.AdvanceLiveTime(match.Clock.RealDuration);
+                }
+                Check(match.Phase is MatchPhase.QuarterBreak or MatchPhase.HalfTime or MatchPhase.FullTime,
+                    $"Accelerated period {period + 1} finished in phase {match.Phase}");
+                if (period < 3) match.ContinueMatch();
+            }
+            Check(match.Phase == MatchPhase.FullTime && match.EndSwitchCount == 1 &&
+                app.Progression.Snapshot.pendingResult != null && app.Progression.Snapshot.activeMatch == null,
+                "Accelerated Quick Match finished four periods, reversed once and persisted a receipt");
+            await Click(mouse, Object.FindObjectsByType<Button>().Single(b => b.name == "Continue" && b.transform.parent.name == "TransitionPanel"));
+            await Until(() => SceneManager.GetActiveScene().name == "MainLobby" && Object.FindAnyObjectByType<HubView>() != null);
+            var results = Object.FindAnyObjectByType<HubView>();
+            Check(results.Page == "Result", "Full-time continued to the hub result");
+            await Shot("Quick-Match-Result");
+            await Click(mouse, Button("Continue"));
+            Check(results.Page == "Lobby", "Result returned to MainLobby");
+            trace.Add("Skip Intro, four accelerated periods, one halftime reversal, isolated receipt and pointer return through Result to MainLobby.");
+            return string.Join(Environment.NewLine, trace);
+        }
+        finally
+        {
+            File.WriteAllLines(Evidence + "Boot-Quick-Match-verification.txt", trace);
+            Evidence = priorEvidence;
+            InputSystem.RemoveDevice(mouse);
+            InputSystem.RemoveDevice(keys);
+            settings.editorInputBehaviorInPlayMode = priorInput;
+            settings.backgroundBehavior = priorBackground;
+            app.UseVerificationProfile(original);
+        }
+    }
+
+    public static async Task<string> ProductionStudioControls()
+    {
+        var previous = Evidence;
+        Evidence = ProductionEvidence;
+        try { return await Run() + " " + await Landscape(); }
+        finally { Evidence = previous; }
+    }
+
+    static string MeshSummary(string name, SkinnedMeshRenderer[] renderers)
+    {
+        var meshes = renderers.Select(r => r.sharedMesh).Where(m => m != null).ToArray();
+        var materials = renderers.SelectMany(r => r.sharedMaterials).Where(m => m != null).Distinct().ToArray();
+        var textures = materials.SelectMany(m => m.GetTexturePropertyNames().Select(m.GetTexture)).Where(t => t != null).Distinct().ToArray();
+        long triangles = meshes.Sum(m => Enumerable.Range(0, m.subMeshCount).Sum(i => (long)m.GetIndexCount(i) / 3));
+        return $"{name}: {triangles:N0} triangles, {renderers.Length} skinned renderers, {meshes.Distinct().Count()} shared meshes, " +
+            $"{materials.Length} shared materials, {textures.Length} textures and {textures.Sum(Profiler.GetRuntimeMemorySizeLong):N0} texture bytes.";
+    }
+
+    static async Task ProfileProduction(string name, List<string> trace, string animationMarker)
+    {
+        using var animation = ProfilerRecorder.StartNew(ProfilerCategory.Animation, animationMarker);
+        using var corrective = ProfilerRecorder.StartNew(ProfilerCategory.Animation, "Athlete Dynamic Correctives");
+        var frames = new float[120];
+        var motion = new long[frames.Length];
+        var fit = new long[frames.Length];
+        for (int i = 0; i < frames.Length; i++)
+        {
+            await Awaitable.NextFrameAsync();
+            frames[i] = Time.unscaledDeltaTime * 1000f;
+            motion[i] = animation.Valid ? animation.LastValue : 0;
+            fit[i] = corrective.Valid ? corrective.LastValue : 0;
+        }
+        Array.Sort(frames);
+        Array.Sort(motion);
+        Array.Sort(fit);
+        trace.Add($"{name}: Windows Editor frame interval median/p95/max {frames[59]:F2}/{frames[113]:F2}/{frames[119]:F2} ms, " +
+            $"{animationMarker} {motion[59] / 1000f:F1}/{motion[113] / 1000f:F1} µs, correctives {fit[59] / 1000f:F1}/{fit[113] / 1000f:F1} µs.");
     }
 
     public static async Task<string> NormalMatch()
@@ -263,7 +462,9 @@ public static class AthleteStudioVerification
             var number = renderers.Single(r => r.name == "CapNumber");
             var printed = new MaterialPropertyBlock();
             number.GetPropertyBlock(printed);
-            Check(Mathf.Approximately(printed.GetVector("_BaseMap_ST").z, .5f), "Cap number 12 uses the existing atlas");
+            Vector4 atlas = printed.GetVector("_BaseMap_ST");
+            Check(Mathf.Approximately(Mathf.Min(atlas.z, atlas.z + atlas.x), .5f),
+                "Cap number 12 uses the existing atlas");
             stage.Equipment.Bind(stage.Kit);
             await Click(mouse, Button("CapToggle"));
             Check(!stage.Equipment.CapWorn && renderers.Count(r => r.enabled) == 1, "Cap and number removed together");
@@ -441,9 +642,11 @@ public static class AthleteStudioVerification
     {
         for (int i = 0; i < count; i++) await Awaitable.NextFrameAsync();
     }
-    static async Task Shot(string name)
+    static async Task Shot(string name, int frames = 5)
     {
-        await Frames(5);
+        if (Evidence == ProductionEvidence && name.StartsWith("Studio-", StringComparison.Ordinal) &&
+            name is not ("Studio-Sitting-Legs" or "Studio-Swimming-Rear" or "Studio-Landscape-2340x1080")) return;
+        await Frames(frames);
         await Awaitable.EndOfFrameAsync();
         var img = ScreenCapture.CaptureScreenshotAsTexture();
         File.WriteAllBytes(Evidence + name + ".png", img.EncodeToPNG());

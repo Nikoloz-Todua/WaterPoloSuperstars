@@ -15,13 +15,8 @@ namespace ToduStudios.WaterPolo.Editor
     [InitializeOnLoad]
     public static partial class Milestone30BPreview
     {
-        private const string Lab = "Tools/Water Polo/Test Lab/";
         private const string Pending = "WaterPolo.M30B.Preview";
-        private const string DeckPreview = "WaterPolo.DeckPreview";
-        private const string PilotPreview = "WaterPolo.M33A.LiveSlot";
-        private const string RefinedPilotPreview = "WaterPolo.M33A1.LiveSlot";
-        private const string IntegratedPilotPreview = "WaterPolo.M33A2.LiveSlot";
-        private enum Scenario
+        public enum Scenario
         {
             Carry, Passing, Underwater, Drop, Skip, Defense, KeeperLeft, KeeperRight, KeeperHigh,
             Match, FreeSwim, FreeSwimUnderwater, LongPassAway, PowerShot, QuickShot, OrdinaryFoul, DirectionalPassing,
@@ -41,258 +36,30 @@ namespace ToduStudios.WaterPolo.Editor
 
         static Milestone30BPreview() => EditorApplication.playModeStateChanged += PlayChanged;
 
-        [MenuItem("Tools/Water Polo/Play/Play Full Game", false, 1)]
-        private static void PlayFullGame() => Milestone12HubSetup.PlayHub();
-        [MenuItem("Tools/Water Polo/Play/Play Match", false, 2)]
-        private static void PlayMatch() => Launch(Scenario.Match);
-        [MenuItem(Lab + "Core Gameplay Integration/Play Short Match")]
-        private static void PlayShortMatch() => Launch(Scenario.CoreMatch);
-        [MenuItem(Lab + "Ceremony and Walking/Arena Walkout and Pennants", false, 410)]
-        private static void Ceremony() => Launch(Scenario.Match);
-        [MenuItem(Lab + "Ceremony and Walking/Natural Athlete Walk", false, 411)]
-        private static void NaturalWalk() => LaunchDeckPreview(false);
-        [MenuItem(Lab + "Ceremony and Walking/Standing and Foot Placement", false, 412)]
-        private static void NaturalStand() => LaunchDeckPreview(true);
-        [MenuItem(Lab + "Ceremony and Walking/Referee Walking", false, 413)]
-        private static void RefereeWalk() => Launch(Scenario.RefereeWalk);
-        [MenuItem(Lab + "Athlete and Equipment/Play Athlete Preview", false, 411)]
-        private static void Equipment() => ProductionAthleteSetup.PlayPreview();
-        [MenuItem(Lab + "Athlete and Equipment/Competition Swimwear Inspection", false, 412)]
-        private static void CompetitionBriefs() => ProductionAthleteSetup.PlayPreview();
-        [MenuItem(Lab + "Athlete and Equipment/Underwater Swimwear Inspection", false, 413)]
-        private static void UnderwaterBriefs() => Launch(Scenario.FreestyleSide);
-        [MenuItem(Lab + "Ball Control and Player Switching/Possession and Throwing", false, 410)]
-        private static void Carry() => Launch(Scenario.Carry);
-        [MenuItem(Lab + "Ball Control and Player Switching/Directional Aim and Held Rotation", false, 411)]
-        private static void AimAndRotate() => Launch(Scenario.Carry);
-        [MenuItem(Lab + "Shooting and Passing/Directional Passing", false, 410)]
-        private static void DirectionalPassing() => Launch(Scenario.DirectionalPassing);
-        [MenuItem(Lab + "Shooting and Passing/Passing and Switching", false, 411)]
-        private static void Passing() => Launch(Scenario.Passing);
-        [MenuItem(Lab + "Shooting and Passing/Long Pass to Receiver Facing Away", false, 412)]
-        private static void LongPassAway() => Launch(Scenario.LongPassAway);
-        [MenuItem(Lab + "Team Tactics/Intelligent Team Support", false, 410)]
-        private static void IntelligentSupport() => Launch(Scenario.IntelligentSupport);
-        [MenuItem(Lab + "Shooting and Passing/Stationary Dry Pass", false, 417)]
-        private static void StationaryDryPass() => Launch(Scenario.Passing);
-        [MenuItem(Lab + "Shooting and Passing/Moving Receiver", false, 418)]
-        private static void MovingReceiver() => Launch(Scenario.MovingReceiver);
-        [MenuItem(Lab + "Shooting and Passing/Lateral Receiving", false, 419)]
-        private static void LateralReceiving() => Launch(Scenario.LateralReceiving);
-        [MenuItem(Lab + "Shooting and Passing/High Receiving", false, 420)]
-        private static void HighReceiving() => Launch(Scenario.HighReceiving);
-        [MenuItem(Lab + "Shooting and Passing/Missed Pass and Recovery", false, 421)]
-        private static void MissedPass() => Launch(Scenario.MissedPass);
-        [MenuItem(Lab + "Shooting and Passing/Full Power Shooting Elevation", false, 415)]
-        private static void PowerShot() => Launch(Scenario.PowerShot);
-        [MenuItem(Lab + "Shooting and Passing/Quick Shooting Elevation", false, 416)]
-        private static void QuickShot() => Launch(Scenario.QuickShot);
-        [MenuItem(Lab + "Referees and Match Rules/Ordinary Foul Repositioning", false, 410)]
-        private static void OrdinaryFoul() => Launch(Scenario.OrdinaryFoul);
-        [MenuItem(Lab + "Swimming and Floating/Underwater Ball Leading", false, 412)]
-        private static void Underwater() => Launch(Scenario.Underwater);
-        [MenuItem(Lab + "Swimming and Floating/Freestyle and Floating", false, 410)]
-        private static void FreeSwim() => Launch(Scenario.FreeSwim);
-        [MenuItem(Lab + "Swimming and Floating/Underwater Freestyle", false, 411)]
-        private static void FreeSwimUnderwater() => Launch(Scenario.FreeSwimUnderwater);
-        [MenuItem(Lab + "Swimming and Floating/Underwater Sprint Freestyle", false, 413)]
-        private static void SprintFreestyle() => Launch(Scenario.FreeSwimUnderwater);
-        [MenuItem(Lab + "Swimming and Floating/Freestyle Side View", false, 414)]
-        private static void FreestyleSide() => Launch(Scenario.FreestyleSide);
-        [MenuItem(Lab + "Swimming and Floating/Freestyle Rear View", false, 415)]
-        private static void FreestyleRear() => Launch(Scenario.FreestyleRear);
-        [MenuItem(Lab + "Swimming and Floating/Eggbeater Comparison", false, 416)]
-        private static void Eggbeater() => Launch(Scenario.Eggbeater);
-        [MenuItem(Lab + "Arena and Water/Ordinary Ball Drop", false, 413)]
-        private static void Drop() => Launch(Scenario.Drop);
-        [MenuItem(Lab + "Shooting and Passing/Skip Shot", false, 414)]
-        private static void Skip() => Launch(Scenario.Skip);
-        [MenuItem(Lab + "Player Contact and Defense/Centre Defense and Shot Block", false, 415)]
-        private static void Defense() => Launch(Scenario.Defense);
-        [MenuItem(Lab + "Player Contact and Defense/Head-On Centre Players", false, 410)]
-        private static void HeadOn() => Launch(Scenario.HeadOn);
-        [MenuItem(Lab + "Player Contact and Defense/Shoulder Slide", false, 411)]
-        private static void Shoulder() => Launch(Scenario.Shoulder);
-        [MenuItem(Lab + "Player Contact and Defense/Sprint into Stationary Defender", false, 412)]
-        private static void SprintContact() => Launch(Scenario.SprintContact);
-        [MenuItem(Lab + "Player Contact and Defense/Contested Loose Ball", false, 413)]
-        private static void ContestedPickup() => Launch(Scenario.ContestedPickup);
-        [MenuItem(Lab + "Goalkeeper and Penalties/Keeper Save Left", false, 416)]
-        private static void KeeperLeft() => Launch(Scenario.KeeperLeft);
-        [MenuItem(Lab + "Goalkeeper and Penalties/Keeper Save Right", false, 417)]
-        private static void KeeperRight() => Launch(Scenario.KeeperRight);
-        [MenuItem(Lab + "Goalkeeper and Penalties/Keeper Save High", false, 418)]
-        private static void KeeperHigh() => Launch(Scenario.KeeperHigh);
-        [MenuItem(Lab + "Goalkeeper and Penalties/Goalkeeper Neutral and Ball Tracking", false, 419)]
-        private static void KeeperNeutral() => Launch(Scenario.KeeperNeutral);
-        [MenuItem(Lab + "Goalkeeper and Penalties/Ordinary Goalkeeper Catch", false, 420)]
-        private static void KeeperCatch() => Launch(Scenario.KeeperCatch);
-        [MenuItem(Lab + "Goalkeeper and Penalties/Goalkeeper Miss and Recovery", false, 421)]
-        private static void KeeperMiss() => Launch(Scenario.KeeperMiss);
-        [MenuItem(Lab + "Boundaries and Ball Physics/Sideline Movement Freedom")]
-        private static void SidelineFreedom() => Launch(Scenario.SidelineFreedom);
-        [MenuItem(Lab + "Boundaries and Ball Physics/Goal-Line and Goal-Mouth Movement")]
-        private static void MouthFreedom() => Launch(Scenario.MouthFreedom);
-        [MenuItem(Lab + "Boundaries and Ball Physics/Goalkeeper Loose Ball Behind Keeper")]
-        private static void KeeperBehind() => Launch(Scenario.KeeperBehind);
-        [MenuItem(Lab + "Boundaries and Ball Physics/Ball Partially Across Goal Line")]
-        private static void PartialLine() => Launch(Scenario.PartialLine);
-        [MenuItem(Lab + "Boundaries and Ball Physics/Wide Shot - Visible Trajectory")]
-        private static void WideMiss() => Launch(Scenario.WideMiss);
-        [MenuItem(Lab + "Boundaries and Ball Physics/High Miss - Visible Trajectory")]
-        private static void HighMiss() => Launch(Scenario.HighMiss);
-        [MenuItem(Lab + "Boundaries and Ball Physics/Goalkeeper Deflection Out of Play")]
-        private static void KeeperExit() => Launch(Scenario.KeeperExit);
-        [MenuItem(Lab + "Boundaries and Ball Physics/Post Rebound - Live Ball")]
-        private static void PostRebound() => Launch(Scenario.PostRebound);
-        [MenuItem(Lab + "Boundaries and Ball Physics/Sideline Exit - Throw In")]
-        private static void SidelineExit() => Launch(Scenario.SidelineExit);
-        [MenuItem(Lab + "Boundaries and Ball Physics/Defender Deflection Out of Play")]
-        private static void DefenderExit() => Launch(Scenario.DefenderExit);
-        [MenuItem(Lab + "Match Continuity/Ordinary Foul - Legal Repositioning")]
-        private static void FoulContinuity() => Launch(Scenario.OrdinaryFoul);
-        [MenuItem(Lab + "Match Continuity/Goal Reactions and Centre Restart")]
-        private static void GoalFlow() => Launch(Scenario.GoalFlow);
-        [MenuItem(Lab + "Match Continuity/Goal Celebration Preview")]
-        private static void LateGoal() => Launch(Scenario.LateGoal);
-        [MenuItem(Lab + "Match Continuity/Goalkeeper Conceding Reaction")]
-        private static void KeeperConceding() => Launch(Scenario.KeeperConceding);
-
-        [MenuItem(Lab + "Shooting and Passing/Professional Pump Fake")]
-        private static void ProfessionalPumpFake() => Launch(Scenario.Pump);
-        [MenuItem(Lab + "Shooting and Passing/Repeated Pump Fake")]
-        private static void RepeatedPumpFake() => Launch(Scenario.Pump);
-        [MenuItem(Lab + "Shooting and Passing/Fake Into Powerful Shot")]
-        private static void FakeIntoPowerfulShot() => Launch(Scenario.Pump);
-        [MenuItem(Lab + "Shooting and Passing/Fake Into Pass")]
-        private static void FakeIntoPass() => Launch(Scenario.Pump);
-        [MenuItem(Lab + "Shooting and Passing/Fake Against Goalkeeper")]
-        private static void FakeAgainstGoalkeeper() => Launch(Scenario.PumpKeeper);
-        [MenuItem(Lab + "Shooting and Passing/Lateral Lean Shot")]
-        private static void LateralLeanShot() => Launch(Scenario.LeanShot);
-        [MenuItem(Lab + "Shooting and Passing/Quick Catch and Shoot")]
-        private static void QuickCatchandShoot() => Launch(Scenario.CatchShoot);
-        [MenuItem(Lab + "Player Contact and Defense/Manual Steal")]
-        private static void ManualSteal() => Launch(Scenario.ManualSteal);
-        [MenuItem(Lab + "Player Contact and Defense/Protected Ball Steal Attempt")]
-        private static void ProtectedBallStealAttempt() => Launch(Scenario.ProtectedSteal);
-        [MenuItem(Lab + "Player Contact and Defense/Manual Shot Block")]
-        private static void ManualShotBlock() => Launch(Scenario.ManualBlock);
-        [MenuItem(Lab + "Player Contact and Defense/Mistimed Block")]
-        private static void MistimedBlock() => Launch(Scenario.ManualBlock);
-        [MenuItem(Lab + "Player Contact and Defense/Contextual Foul Challenge")]
-        private static void ContextualFoulChallenge() => Launch(Scenario.ContactChallenge);
-        [MenuItem(Lab + "Player Contact and Defense/Center Forward and Center Defender")]
-        private static void CenterForwardandCenterDefender() => Launch(Scenario.CentreDefense);
-        [MenuItem(Lab + "Player Contact and Defense/Defensive Pass Interception")]
-        private static void DefensivePassInterception() => Launch(Scenario.Interception);
-        [MenuItem(Lab + "Player Contact and Defense/Defender Reaction to Pump Fake")]
-        private static void DefenderReactiontoPumpFake() => Launch(Scenario.DefenderPump);
-        [MenuItem(Lab + "Controls/Contextual Attack and Defense Controls")]
-        private static void ContextualAttackandDefenseControls() => Launch(Scenario.ContextualControls);
-        [MenuItem(Lab + "Controls/Possession Change During Held Input")]
-        private static void PossessionChangeDuringHeldInput() => Launch(Scenario.ContextualControls);
-
-        [MenuItem(Lab + "Fake and Steal/Practice Fake and Steal")]
-        private static void PracticeFakeAndSteal() => Launch(Scenario.FakeStealPractice);
-        [MenuItem(Lab + "Fake and Steal/Steal Against Sprint Dribble")]
-        private static void StealAgainstSprintDribble() => Launch(Scenario.StealDribble);
-
-        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Swimming and Eggbeater")]
-        private static void PilotSwim() => Launch(Scenario.FreestyleSide, true);
-        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Ball Grip and Throwing")]
-        private static void PilotGrip() => Launch(Scenario.Carry, true);
-        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Fake and Steal")]
-        private static void PilotFakeSteal() => Launch(Scenario.FakeStealPractice, true);
-        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Production Gameplay")]
-        private static void PilotMatch() => Launch(Scenario.CoreMatch, true);
-        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Goalkeeper Catch")]
-        private static void PilotKeeper() => Launch(Scenario.KeeperCatch, true);
-        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Center Backhand")]
-        private static void PilotCenterBackhand() => Launch(Scenario.CenterBackhand, true);
-        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Exclusion Departure")]
-        private static void PilotExclusion() => Launch(Scenario.CenterExclusion, true);
-        [MenuItem(NextGenerationAthleteSetup.Menu + "Pilot Production Ceremony")]
-        private static void PilotCeremony() => Launch(Scenario.Match, true);
-
-        [MenuItem(BalancedAthleteRefinement.Menu + "Ball Grip and Shooting")]
-        private static void RefinedGrip() => Launch(Scenario.Carry, true, true);
-        [MenuItem(BalancedAthleteRefinement.Menu + "Fake and Steal")]
-        private static void RefinedFakeSteal() => Launch(Scenario.FakeStealPractice, true, true);
-        [MenuItem(BalancedAthleteRefinement.Menu + "Swimming and Eggbeater")]
-        private static void RefinedSwim() => Launch(Scenario.FreestyleSide, true, true);
-        [MenuItem(BalancedAthleteRefinement.Menu + "Goalkeeper Elevation")]
-        private static void RefinedKeeper() => Launch(Scenario.KeeperHigh, true, true);
-
-        [MenuItem(PilotAnimationRefinementSetup.Menu + "Shooting and Ball Grip")]
-        private static void IntegratedGrip() => Launch(Scenario.Carry, pilot: true, integrated: true);
-        [MenuItem(PilotAnimationRefinementSetup.Menu + "Swimming Transitions")]
-        private static void IntegratedSwim() => Launch(Scenario.FreestyleSide, pilot: true, integrated: true);
-        [MenuItem(PilotAnimationRefinementSetup.Menu + "Live Pilot Gameplay")]
-        private static void IntegratedMatch() => Launch(Scenario.CoreMatch, pilot: true, integrated: true);
-        [MenuItem(PilotAnimationRefinementSetup.Menu + "Animation Performance Comparison")]
-        private static void OriginalSwimPerformance() => Launch(Scenario.FreestyleSide);
-        [MenuItem(PilotAnimationRefinementSetup.Menu + "Fake and Steal")]
-        private static void IntegratedFakeSteal() => Launch(Scenario.FakeStealPractice, pilot: true, integrated: true);
-        [MenuItem(PilotAnimationRefinementSetup.Menu + "Goalkeeper Elevation")]
-        private static void IntegratedKeeper() => Launch(Scenario.KeeperHigh, pilot: true, integrated: true);
-        [MenuItem(PilotAnimationRefinementSetup.Menu + "Center Backhand")]
-        private static void IntegratedCenter() => Launch(Scenario.CenterBackhand, pilot: true, integrated: true);
-        [MenuItem(PilotAnimationRefinementSetup.Menu + "Exclusion Departure")]
-        private static void IntegratedExclusion() => Launch(Scenario.CenterExclusion, pilot: true, integrated: true);
-        [MenuItem(PilotAnimationRefinementSetup.Menu + "Ceremony and Pool Entry")]
-        private static void IntegratedCeremony() => Launch(Scenario.Match, pilot: true, integrated: true);
-
-        private static AthleteAppearance PreviewAppearance(bool refined, bool integrated) =>
-            integrated ? PilotAnimationRefinementSetup.Load() :
-            refined ? BalancedAthleteRefinement.Load() : NextGenerationAthleteSetup.LoadPilot();
-
-        private static void Launch(Scenario scenario, bool pilot = false, bool refined = false, bool integrated = false)
+        public static void Launch(Scenario scenario)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
             {
                 Debug.LogWarning("Stop Play Mode before starting a Water Polo Test Lab preview.");
                 return;
             }
-            if (pilot && PreviewAppearance(refined, integrated) == null)
-                throw new InvalidOperationException("Build the next-generation pilot assets first.");
             OlympicArenaSetup.Open();
             SessionState.SetInt(Pending, (int)scenario);
-            SessionState.SetBool(PilotPreview, pilot);
-            SessionState.SetBool(RefinedPilotPreview, refined);
-            SessionState.SetBool(IntegratedPilotPreview, integrated);
             EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(OlympicArenaSetup.ScenePath);
             EditorApplication.isPlaying = true;
         }
 
         private static void PlayChanged(PlayModeStateChange state)
         {
-            int deckPreview = SessionState.GetInt(DeckPreview, -1);
-            if (deckPreview >= 0 && state == PlayModeStateChange.EnteredPlayMode)
-            {
-                Object.FindAnyObjectByType<AthletePreviewCamera>()?.ShowProfessionalDeck(deckPreview == 1);
-                EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView")).Focus();
-                SessionState.EraseInt(DeckPreview);
-            }
             int scenario = SessionState.GetInt(Pending, -1);
             if (scenario < 0) return;
             if (state == PlayModeStateChange.EnteredPlayMode) _ = SetUpLogged((Scenario)scenario);
             if (state != PlayModeStateChange.EnteredEditMode) return;
             SessionState.EraseInt(Pending);
-            SessionState.EraseBool(PilotPreview);
-            SessionState.EraseBool(RefinedPilotPreview);
-            SessionState.EraseBool(IntegratedPilotPreview);
             ClearPrematchFixture();
             Active30KFixture = null;
             Active30K2Fixture = null;
             Milestone12HubSetup.SetBootEntry();
-        }
-
-        private static void LaunchDeckPreview(bool standing)
-        {
-            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) return;
-            SessionState.SetInt(DeckPreview, standing ? 1 : 0);
-            ProductionAthleteSetup.PlayPreview();
         }
 
         private static async Task SetUpLogged(Scenario scenario)
@@ -304,8 +71,7 @@ namespace ToduStudios.WaterPolo.Editor
 
         private static async Task SetUp(Scenario scenario)
         {
-            bool usingPilot = SessionState.GetBool(PilotPreview, false);
-            if (scenario == Scenario.Match && !usingPilot)
+            if (scenario == Scenario.Match)
             {
                 await StagePrematchFixture();
                 return;
@@ -318,23 +84,7 @@ namespace ToduStudios.WaterPolo.Editor
             var intro = Object.FindAnyObjectByType<PreMatchPresentation>();
             if (match == null || roster == null || ball == null || selection == null || camera == null || HubMatchBridge.Active)
                 throw new InvalidOperationException("The preview requires the saved production arena.");
-            if (usingPilot)
-            {
-                bool refined = SessionState.GetBool(RefinedPilotPreview, false);
-                var athlete = scenario switch
-                {
-                    Scenario.KeeperCatch or Scenario.KeeperHigh => roster.Members.Single(player => player.Team != selection.HumanTeam && !player.IsFieldPlayer),
-                    Scenario.CenterBackhand => roster.FieldPlayers.Single(player =>
-                        player.Team == selection.HumanTeam && player.FieldPosition == FieldPositionRole.CentreForward),
-                    Scenario.CenterExclusion => roster.FieldPlayers.Single(player =>
-                        player.Team == selection.HumanTeam && player.FieldPosition == FieldPositionRole.CentreBack),
-                    _ => roster.FieldPlayers.First(player => player.Team == selection.HumanTeam)
-                };
-                NextGenerationAthleteSetup.Apply(athlete.GetComponentInChildren<RiggedSwimmerVisual>(),
-                    PreviewAppearance(refined, SessionState.GetBool(IntegratedPilotPreview, false)));
-            }
             EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView")).Focus();
-            if (scenario == Scenario.Match) return;
             await Awaitable.NextFrameAsync();
             if (scenario == Scenario.CoreMatch)
             {

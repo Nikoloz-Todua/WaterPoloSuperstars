@@ -17,7 +17,6 @@ namespace ToduStudios.WaterPolo.Editor
         public const string Recovery="Assets/Scenes/Recovery/OlympicMatchArena_PreMatchUX.unity";
         static readonly Color Navy=new Color(.018f,.043f,.082f,.95f),Card=new Color(.045f,.1f,.17f,.96f),Cyan=new Color(.22f,.85f,1f),Muted=new Color(.65f,.76f,.85f),Blue=new Color(.035f,.36f,.57f,.96f),Gold=new Color(1f,.78f,.3f);
 
-        [MenuItem("Tools/Water Polo/Arena/Set Up Contextual Gameplay Controls")]
         public static void SetUpContextualControls()
         {
             var scene = SceneManager.GetActiveScene();
@@ -100,7 +99,6 @@ namespace ToduStudios.WaterPolo.Editor
             button.gameObject.SetActive(true);
             return button;
         }
-        [MenuItem("Tools/Water Polo/Recovery/Match UX/Set Up Milestone 16 Match Interface")]
         public static void SetUp()
         {
             var scene=SceneManager.GetActiveScene();
@@ -225,7 +223,6 @@ namespace ToduStudios.WaterPolo.Editor
             var area=Rect(rect,"HandleArea",Vector2.one*.5f,Vector2.zero,new Vector2(446,44));var handle=Panel(area,"Handle",Vector2.one*.5f,Vector2.zero,new Vector2(30,38),Cyan);
             var slider=Get<UnityEngine.UI.Slider>(rect.gameObject);slider.minValue=.4f;slider.maxValue=1;slider.handleRect=handle;slider.targetGraphic=handle.GetComponent<RoundedPanelGraphic>();slider.navigation=new UnityEngine.UI.Navigation{mode=UnityEngine.UI.Navigation.Mode.None};return slider;
         }
-        [MenuItem("Tools/Water Polo/Match UX/Set Up Milestone 22 Substitutions")]
         public static void SetUpSubstitutions()
         {
             var scene = SceneManager.GetActiveScene();
@@ -281,7 +278,6 @@ namespace ToduStudios.WaterPolo.Editor
             EditorSceneManager.SaveScene(scene);
         }
 
-        [MenuItem("Tools/Water Polo/Match UX/Set Up Milestone 23 Goal Replays")]
         public static void SetUpGoalReplays()
         {
             var scene=SceneManager.GetActiveScene();

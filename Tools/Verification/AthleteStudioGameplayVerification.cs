@@ -16,59 +16,41 @@ using Object = UnityEngine.Object;
 
 public static class AthleteStudioGameplayVerification
 {
-    const string HistoricalEvidence = "docs/Evidence/Milestone33A4/";
-    const string DynamicEvidence = "docs/Evidence/Milestone33A4B/";
-    const string ArticulationEvidence = "docs/Evidence/Milestone33A4C/";
-    static string Evidence = DynamicEvidence;
-    const string Menu = "Tools/Water Polo/Test Lab/";
+    const string Evidence = "docs/Evidence/Milestone33A4D/";
     const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
 
-    public static bool StartGripFixture() => EditorApplication.ExecuteMenuItem(
-        NextGenerationAthleteSetup.Menu + "Pilot Ball Grip and Throwing");
-    public static bool StartStealFixture() => EditorApplication.ExecuteMenuItem(Menu + "Fake and Steal/Practice Fake and Steal");
-    public static bool StartKeeperFixture() => EditorApplication.ExecuteMenuItem(Menu + "Goalkeeper and Penalties/Keeper Save High");
-    public static bool StartThrustFixture() => EditorApplication.ExecuteMenuItem(Menu + "Aquatic Transitions/Explosive Vertical Thrust");
-    public static string MountSelected() => Mount(Find<PlayerSelection>().ActivePlayer).name;
-    public static string MountOpposingKeeper()
-    {
-        var team = Find<PlayerSelection>().HumanTeam;
-        var keeper = Object.FindObjectsByType<PrototypeGoalkeeper>().Single(k => k.Identity.Team != team);
-        return Mount(keeper.Identity).name;
-    }
-    public static Task<string> MovementBefore() => SwimTransitions("Before", true, HistoricalEvidence);
-    public static Task<string> MovementAfter() => SwimTransitions("After", false);
-    public static Task<string> DynamicMovementBefore() => SwimTransitions("Before", false, DynamicEvidence,
-        AthleteStudioSetup.Folder + "/Studio Athlete 33A4.prefab");
+    public static void StartGripFixture() => Milestone30BPreview.Launch(Milestone30BPreview.Scenario.Carry);
+    public static void StartStealFixture() => Milestone30BPreview.Launch(Milestone30BPreview.Scenario.FakeStealPractice);
+    public static void StartKeeperFixture() => Milestone30BPreview.Launch(Milestone30BPreview.Scenario.KeeperHigh);
+    public static void StartThrustFixture() => Milestone30BPreview.LaunchPrematch("Thrust");
+    public static void StartBlockFixture() => Milestone30BPreview.Launch(Milestone30BPreview.Scenario.ManualBlock);
 
-    public static async Task<string> Articulation(int scenario)
+    public static Task<string> Production(int scenario)
     {
-        var original = Evidence;
-        Evidence = ArticulationEvidence;
-        try
+        Directory.CreateDirectory(Evidence);
+        return scenario switch
         {
-            return await (scenario switch
-            {
-                0 => SwimTransitions("After", false, Evidence),
-                1 => GripAndMovement(),
-                2 => FakeAndSteal(),
-                3 => Block(),
-                4 => Keeper(),
-                5 => Thrust(),
-                _ => throw new ArgumentOutOfRangeException(nameof(scenario))
-            });
-        }
-        finally { Evidence = original; }
+            0 => SwimTransitions(),
+            1 => GripAndMovement(),
+            2 => FakeAndSteal(),
+            3 => Block(),
+            4 => Keeper(),
+            5 => Thrust(),
+            _ => throw new ArgumentOutOfRangeException(nameof(scenario))
+        };
     }
 
-    static async Task<string> SwimTransitions(string label, bool baseline, string evidence = DynamicEvidence, string prefabPath = null)
+    static async Task<string> SwimTransitions()
     {
+        const string label = "Production";
+        const string evidence = Evidence;
         var match = Find<PrototypeMatch>();
         var ball = Find<BallController>();
         var selection = Find<PlayerSelection>();
         await Until(() => match.IsPlaying && selection.ActivePlayer != null &&
             ball.Owner == selection.ActivePlayer.Interaction && !ball.IsGathering, 28f, "Grip fixture settle");
         var player = selection.ActivePlayer;
-        var visual = Mount(player, baseline, prefabPath);
+        var visual = Current(player);
         var input = player.GetComponent<SwimmerInput>();
         var stamina = player.GetComponent<SwimmerStamina>();
         var origin = player.Motor.Position;
@@ -90,8 +72,6 @@ public static class AthleteStudioGameplayVerification
         var data = new List<MovementSample>(1000);
         try
         {
-            if (!baseline)
-                Check(visual.Animator.runtimeAnimatorController.name == "Studio Swim", "Live candidate stroke override is active");
             input.enabled = false;
             stamina.RequestSprint(false);
             player.Motor.SetMoveInput(Vector2.zero);
@@ -183,7 +163,7 @@ public static class AthleteStudioGameplayVerification
         await Until(() => match.IsPlaying && selection.ActivePlayer != null &&
             ball.Owner == selection.ActivePlayer.Interaction, 20f, "Carry fixture ready");
         var player = selection.ActivePlayer;
-        var visual = Mount(player);
+        var visual = Current(player);
         var input = player.GetComponent<SwimmerInput>();
         var stamina = player.GetComponent<SwimmerStamina>();
         var developerCamera = Find<ArenaDeveloperCamera>();
@@ -289,7 +269,7 @@ public static class AthleteStudioGameplayVerification
         await Until(() => match.IsPlaying && selection.ActivePlayer != null &&
             ball.Owner == selection.ActivePlayer.Interaction && !ball.IsGathering, 28f, "Grip fixture settle");
         var player = selection.ActivePlayer;
-        var visual = Mount(player);
+        var visual = Current(player);
         var origin = player.Motor.Position;
         var facing = player.Motor.Facing;
         await Collect(player, ball);
@@ -313,7 +293,7 @@ public static class AthleteStudioGameplayVerification
             Check(ball.Owner == player.Interaction, "Physical possession maintained during charge");
             float gap = Vector3.Distance(visual.EvaluatedBallGrip, ball.transform.position);
             Check(gap < .035f, $"Evaluated grip gap {gap:F4} m");
-            await Screen("Live-Candidate-Possession");
+            await Screen("Production-Possession");
             Check(charge.ReleaseCharge(), "Production release accepted");
             await Until(() => shots == 1, 2f, "Authoritative physical shot");
             Check(releaseError < .025f, $"Release origin gap {releaseError:F4} m");
@@ -342,7 +322,7 @@ public static class AthleteStudioGameplayVerification
             await Until(() => Vector3.Distance(origin, player.Motor.Position) > .8f, 1.2f,
                 "Sprint advanced the original motor");
             float distance = Vector3.Distance(origin, player.Motor.Position);
-            await Screen("Live-Candidate-Sprint");
+            await Screen("Production-Sprint");
             report += FormattableString.Invariant($" Normal swim {swimSpeed:F2} m/s, sprint locomotion {sprintBlend:F2}, travel {distance:F2} m.");
             File.WriteAllText(Evidence + "live-grip-and-movement.txt", report);
         }
@@ -363,7 +343,7 @@ public static class AthleteStudioGameplayVerification
         var ball = Find<BallController>();
         var combat = player.GetComponent<SwimmerCombatActions>();
         var steal = player.GetComponent<SwimmerSteal>();
-        Mount(player);
+        Current(player);
         await Collect(player, ball);
         var pump = typeof(SwimmerCombatActions).GetProperty("Pump", Private);
         var side = pump.PropertyType.GetField("Lateral", Private);
@@ -375,7 +355,7 @@ public static class AthleteStudioGameplayVerification
             Check(combat.BeginFake(trigger), "Candidate production fake");
             await Until(() => Lateral() > .94f, 1.2f, "Lateral fake reached outward apex");
             outward = player.transform.InverseTransformPoint(ball.transform.position).x;
-            await Screen("Live-Candidate-Fake");
+            await Screen("Production-Fake");
             Check(ball.Owner == player.Interaction, "Fake retains authoritative ball ownership");
         }
         finally { combat.EndFake(trigger, true); }
@@ -390,7 +370,7 @@ public static class AthleteStudioGameplayVerification
         Check(combat.BeginChallenge(false), "Candidate production steal");
         await Until(() => steal.LastResult is StealResult.Success or StealResult.Dislodged, 1f, "Swept physical steal contact");
         Check(ball.Owner != rival.Interaction, "Physical steal changes ownership");
-        await Screen("Live-Candidate-Steal");
+        await Screen("Production-Steal");
         var result = FormattableString.Invariant($"Lateral fake outward position {outward:F3} m with unchanged ownership. Swept steal {steal.LastResult} changed ball ownership.");
         File.WriteAllText(Evidence + "live-fake-and-steal.txt", result);
         return result;
@@ -400,14 +380,14 @@ public static class AthleteStudioGameplayVerification
     {
         var selection = Find<PlayerSelection>();
         var keeper = Object.FindObjectsByType<PrototypeGoalkeeper>().Single(k => k.Identity.Team != selection.HumanTeam);
-        var visual = Mount(keeper.Identity);
+        var visual = Current(keeper.Identity);
         var match = Find<PrototypeMatch>();
         await Until(() => match.IsPlaying && !match.AwaitingOpeningPossession && keeper.enabled, 30f, "Keeper fixture settle");
         var pool = Find<PoolBounds>();
         await Until(() => keeper.ThreateningShot || keeper.SaveAttempts > 0, 8f, "Incoming keeper threat");
         await ElevationSheet("Live-Keeper-Elevation", keeper.Identity.transform, visual.Animator, pool, .09f, 12);
         await Until(() => keeper.Deflections > 0 || keeper.Catches > 0, 8f, "Physical keeper contact");
-        await Screen("Live-Candidate-Keeper");
+        await Screen("Production-Keeper");
         await Seconds(.45f);
         var result = $"Candidate keeper rig {visual.SupportsEvaluatedGrip}, save attempts {keeper.SaveAttempts}, catches {keeper.Catches}, deflections {keeper.Deflections}, score {match.BlueScore}-{match.WhiteScore}.";
         File.WriteAllText(Evidence + "live-keeper.txt", result);
@@ -416,10 +396,10 @@ public static class AthleteStudioGameplayVerification
 
     public static async Task<string> Block()
     {
-        await Until(() => Milestone30BPreview.Active30KFixture == "FakeStealPractice", 25f, "Defense fixture");
+        await Until(() => Milestone30BPreview.Active30KFixture is "ManualBlock" or "FakeStealPractice", 25f, "Defense fixture");
         var player = Find<PlayerSelection>().ActivePlayer;
         var ball = Find<BallController>();
-        var visual = Mount(player);
+        var visual = Current(player);
         var combat = player.GetComponent<SwimmerCombatActions>();
         var opponent = Find<PrototypeRoster>().FieldPlayers.First(p => p.Team != player.Team && p.EligibleForPlay);
         var forward = player.Motor.Facing;
@@ -451,52 +431,28 @@ public static class AthleteStudioGameplayVerification
             14f, "Existing pool thrust fixture");
         var cast = typeof(PreMatchPresentation).GetField("cast", Private).GetValue(intro);
         var aquatic = cast.GetType().GetProperty("Aquatic").GetValue(cast);
-        var feature = aquatic.GetType().GetField("feature", Private);
-        var original = feature.GetValue(aquatic);
-        var type = original.GetType();
-        var player = (SwimmerIdentity)type.GetField("Identity").GetValue(original);
-        var root = (Transform)type.GetField("Root").GetValue(original);
-        var visual = Mount(player);
-        var staging = new GameObject("Temporary fitted ceremony setup");
-        staging.SetActive(false);
-        staging.transform.SetParent(root.parent, false);
-        staging.transform.position = (Vector3)type.GetField("Mark").GetValue(original);
-        var candidate = Activator.CreateInstance(type, player, staging.transform, staging.transform,
-            type.GetField("Entry").GetValue(original), false, null, true, 0);
-        var candidateRoot = (Transform)type.GetField("Root").GetValue(candidate);
-        foreach (var renderer in visual.GetComponentsInChildren<Renderer>()) renderer.forceRenderingOff = true;
-        root.gameObject.SetActive(false);
-        feature.SetValue(aquatic, candidate);
-        staging.SetActive(true);
-        var animator = candidateRoot.GetComponentInChildren<Animator>();
-        Check(animator.GetComponent<AthleteLegPresentation>() != null, "Fitted ceremony cast uses the shared aquatic legs");
-        var enter = typeof(PreMatchPresentation).GetMethod("Enter", Private);
-        enter.Invoke(intro, new object[] { PreMatchStage.VerticalThrust });
+        Check(aquatic != null, "The arena provides the aquatic cast");
+        var feature = aquatic.GetType().GetField("feature", Private).GetValue(aquatic);
+        var candidateRoot = (Transform)feature.GetType().GetField("Root").GetValue(feature);
+        var animator = candidateRoot.GetComponentInChildren<Animator>(true);
+        Check(animator.GetComponent<AthleteLegPresentation>() != null &&
+            animator.GetComponent<AthletePoseCorrectives>() != null, "The ordinary ceremony uses fitted deformation");
+        typeof(PreMatchPresentation).GetMethod("Enter", Private).Invoke(intro, new object[] { PreMatchStage.VerticalThrust });
         await Awaitable.EndOfFrameAsync();
         float baseline = candidateRoot.position.y;
         var capture = ElevationSheet("Live-Aquatic-Thrust", candidateRoot, animator, Find<PoolBounds>(), .16f, 12);
         float peak = baseline;
-        try
+        while (!capture.IsCompleted)
         {
-            while (!capture.IsCompleted)
-            {
-                await Awaitable.NextFrameAsync();
-                peak = Mathf.Max(peak, candidateRoot.position.y);
-            }
-            await capture;
-            Check(peak - baseline > .30f && Mathf.Abs(candidateRoot.position.y - baseline) < .10f,
-                "Existing in-water elevation rose and recovered");
-            string result = FormattableString.Invariant($"Fitted ceremony cast rose {peak - baseline:F3} m and recovered in the production pool. The original fixture drove the rise and timing.");
-            File.WriteAllText(Evidence + "live-aquatic-thrust.txt", result);
-            return result;
+            await Awaitable.NextFrameAsync();
+            peak = Mathf.Max(peak, candidateRoot.position.y);
         }
-        finally
-        {
-            feature.SetValue(aquatic, original);
-            root.gameObject.SetActive(true);
-            type.GetMethod("Dispose").Invoke(candidate, null);
-            Object.Destroy(staging);
-        }
+        await capture;
+        Check(peak - baseline > .30f && Mathf.Abs(candidateRoot.position.y - baseline) < .10f,
+            "Existing in-water elevation rose and recovered");
+        string result = FormattableString.Invariant($"Production ceremony cast rose {peak - baseline:F3} m and recovered in the production pool.");
+        File.WriteAllText(Evidence + "live-aquatic-thrust.txt", result);
+        return result;
     }
 
     static async Task ElevationSheet(string name, Transform root, Animator animator, PoolBounds pool, float interval, int samples)
@@ -547,44 +503,13 @@ public static class AthleteStudioGameplayVerification
         }
     }
 
-    static RiggedSwimmerVisual Mount(SwimmerIdentity player, bool baseline = false, string prefabPath = null)
+    static RiggedSwimmerVisual Current(SwimmerIdentity player)
     {
-        Check(!HubMatchBridge.Active, "The candidate can only be mounted in the profile-free fixture.");
-        var old = player.GetComponentInChildren<RiggedSwimmerVisual>();
-        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath ?? (baseline
-            ? AthleteStudioSetup.Folder + "/Studio Athlete.prefab" : AthleteStudioSetup.PrefabPath));
-        var staging = new GameObject("Temporary rig setup");
-        staging.SetActive(false);
-        var candidate = Object.Instantiate(prefab, staging.transform);
-        candidate.name = "Studio Candidate Live Fixture";
-        var animator = candidate.GetComponent<Animator>();
-        animator.runtimeAnimatorController = old.GetComponent<Animator>().runtimeAnimatorController;
-        var visual = candidate.AddComponent<RiggedSwimmerVisual>();
-        visual.identity = player;
-        visual.motor = old.motor;
-        visual.ball = old.ball;
-        visual.match = old.match;
-        visual.pool = old.pool;
-        visual.water = old.water;
-        visual.alignmentRoot = old.alignmentRoot == old.transform ? candidate.transform : old.alignmentRoot;
-        visual.headHeight = old.headHeight;
-        visual.useAuthoredWaterline = old.useAuthoredWaterline;
-        visual.deckWalk = old.deckWalk;
-        visual.UseRearLoadedGrip(true);
-        visual.UsePilotSwimPose(true);
-        candidate.GetComponent<AthleteStudioKit>().Bind(new AthleteTeamKit(AthleteKitColors.Source), !player.IsFieldPlayer, player.CapNumber);
-
-        // Rebind only the existing presentation endpoint of this live instance.
-        // The arena, motor, collider, swimmer identity, match and ball are unmodified.
-        candidate.SetActive(false);
-        candidate.transform.SetParent(old.transform.parent, false);
-        candidate.transform.SetLocalPositionAndRotation(old.transform.localPosition, old.transform.localRotation);
-        candidate.transform.localScale = old.transform.localScale;
-        old.gameObject.SetActive(false);
-        candidate.SetActive(true);
-        Object.Destroy(staging);
-        typeof(SwimmerBallInteraction).GetProperty("Visual", Private).SetValue(player.Interaction, visual);
-        Check(visual.SupportsEvaluatedGrip, "The candidate uses the existing evaluated gameplay grip path");
+        Check(!HubMatchBridge.Active, "Use a profile-free production arena fixture.");
+        var visual = player.GetComponentInChildren<RiggedSwimmerVisual>();
+        Check(visual != null && visual.SupportsEvaluatedGrip &&
+            visual.GetComponent<AthletePoseCorrectives>() != null &&
+            visual.Animator.runtimeAnimatorController.name == "Studio Swim", "The saved production athlete has the fitted runtime rig.");
         return visual;
     }
 

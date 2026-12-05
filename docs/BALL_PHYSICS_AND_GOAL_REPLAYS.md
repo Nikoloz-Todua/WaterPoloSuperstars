@@ -1,4 +1,8 @@
-﻿# Ball physics and goal replays
+# Ball physics and goal replays
+
+## Current production workflow
+
+The consolidated fixture is Tools > Water Polo > Test Lab > Presentation and Substitutions > Goal Celebration and Replay. The replay tracks the production athlete's body blend weights alongside transforms and cap history. Its render copies share the underlying meshes, materials and textures. [Current tools](CURRENT_DEVELOPMENT_TOOLS.md) · [Production athlete](PRODUCTION_ATHLETE_ARCHITECTURE.md)
 
 Milestone 23 runs in OlympicMatchArena on Unity 6000.6.7f1. The recovery scene OlympicMatchArena_PreMilestone23 matched the production scene byte-for-byte before authoring and sits outside the build list. Both scenes share gameplay scripts.
 

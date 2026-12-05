@@ -7,25 +7,17 @@ namespace ToduStudios.WaterPolo.Editor
 {
     public static partial class Milestone30BPreview
     {
-        private const string ExclusionLab = Lab + "Exclusion Final Corrections/";
-        private const string ExchangeLab = Lab + "Professional Substitutions/";
 
-        [MenuItem(ExclusionLab + "Departure, Crossing and Resurfacing")]
         public static void ExclusionCrossing() => Launch(Scenario.CenterExclusion);
 
-        [MenuItem(ExclusionLab + "Same-whistle and Improper Entry Fixture")]
         public static void ExclusionSpecialCases() => Launch(Scenario.CenterExclusion);
 
-        [MenuItem(ExclusionLab + "Center Penalty - Missed Advantage Setup")]
         public static void CenterPenaltyMissedAdvantage() => Launch(Scenario.CenterPenalty);
 
-        [MenuItem(ExchangeLab + "Substitution During Active Exclusion")]
         public static void ActiveExclusionExchange() => Launch(Scenario.CenterExclusion);
 
-        [MenuItem(ExchangeLab + "Manual and Coach Substitution")]
         public static void ManualExchange() => Launch(Scenario.CenterRear);
 
-        [MenuItem("Tools/Water Polo/Match UX/Set Up Professional Substitution Prompts")]
         public static void SetUpSubstitutionPrompts()
         {
             var scene = SceneManager.GetActiveScene();

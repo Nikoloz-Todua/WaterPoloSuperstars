@@ -16,7 +16,6 @@ namespace ToduStudios.WaterPolo.Editor
         const string RigName = "Professional Official";
         const string Menu = "Tools/Water Polo/Arena/";
 
-        [MenuItem(Menu + "Apply Professional Officials")]
         public static void Apply()
         {
             var scene = OpenArena();
@@ -45,7 +44,6 @@ namespace ToduStudios.WaterPolo.Editor
             foreach (Transform model in original.transform) model.gameObject.SetActive(model == child);
         }
 
-        [MenuItem(Menu + "Restore Previous Officials")]
         public static void Restore()
         {
             var scene = OpenArena();
@@ -55,10 +53,8 @@ namespace ToduStudios.WaterPolo.Editor
             Save(scene);
         }
 
-        [MenuItem(Menu + "Apply Milestone 30 Deck Presentation")]
         public static void ApplyDeckPresentation() => SetDeckPresentation(true);
 
-        [MenuItem(Menu + "Restore Milestone 29 Deck Presentation")]
         public static void RestoreDeckPresentation() => SetDeckPresentation(false);
 
         static void SetDeckPresentation(bool enabled)

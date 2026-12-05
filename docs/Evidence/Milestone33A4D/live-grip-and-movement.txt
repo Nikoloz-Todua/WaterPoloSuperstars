@@ -1,0 +1,1 @@
+Candidate pickup and settled ownership. Charged grip gap 0.0000 m. One physical shot, release origin delta 0.0000 m. One physical pass. Normal swim 3.60 m/s, sprint locomotion 1.02, travel 0.84 m.

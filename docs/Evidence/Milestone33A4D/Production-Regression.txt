@@ -1,0 +1,29 @@
+﻿Milestone 33A.4D representative Windows Unity runtime checks
+
+The detailed final verifier results are in Final-Verification.txt. All gameplay
+fixtures used the saved OlympicMatchArena and default production character.
+
+- Boot, Studio, Quick Match, Skip Intro and keyboard C passed. Four accelerated
+  periods and a single halftime field reversal completed. The isolated receipt
+  opened the result page and returned to MainLobby through the real buttons.
+- 14 starters, 16 reserves and 14 ceremony bodies point to the fitted Athlete 002
+  mesh. Both field kits, red keeper caps and atlas numbers passed. The keeper
+  close-up shows the corrected #13 orientation.
+- Normal crawl, sprint, 90-degree turn, tread, pickup, sprint dribbling and gather
+  passed. Charged grip and release delta measured 0.0000 m in the staged case.
+- Physical pass and receiving, lateral fake, swept steal, field block and one
+  opposing high keeper deflection passed.
+- Center contact retained 0.78 m minimum root separation in the staged check.
+  One physical foul delayed a penalty during the shot. The miss awarded the
+  penalty and #3 took it in physical flight.
+- Warm-up used up to 10 practice balls. 27 passes, 19 catches and 3 saves were
+  measured in one run. The match clock and official ball stayed isolated.
+- One ordinary flying substitution admitted #6 for #1 with a 0.055 m palm gap.
+  A reserve goalkeeper entered the original role as #8 for #13.
+- Blue #3 served an 18-second exclusion with physical departure, gate arrival
+  and legal return. In a separate third-foul case #3 stayed disqualified and #6
+  entered after mandatory replacement.
+- A physical goal and both replay angles displayed the fitted roster, recorded
+  blend weights and returned to centre. The buffered clip measured 3.23 seconds.
+- Studio tested all 16 moves, equipment, camera and input controls, cleanup, and
+  51 controls at simulated 2340 x 1080 safe insets.

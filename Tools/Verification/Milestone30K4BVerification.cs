@@ -13,7 +13,26 @@ using Object = UnityEngine.Object;
 
 public static class Milestone30K4BVerification
 {
-    const string Evidence = "docs/Evidence/Milestone30K4B/";
+    static string Evidence = "docs/Evidence/Milestone30K4B/";
+
+    public static async Task<string> ProductionExclusion()
+    {
+        var previous = Evidence;
+        Evidence = "docs/Evidence/Milestone33A4D/Exclusion/";
+        Directory.CreateDirectory(Evidence);
+        var settings = InputSystem.settings;
+        var input = settings.editorInputBehaviorInPlayMode;
+        var background = settings.backgroundBehavior;
+        settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+        settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+        try { return await PhysicalExclusion(); }
+        finally
+        {
+            settings.editorInputBehaviorInPlayMode = input;
+            settings.backgroundBehavior = background;
+            Evidence = previous;
+        }
+    }
 
     enum ExclusionCheck { Timer, Third, Early, Goal, Halftime, Multiple }
     public static Task<string> PhysicalExclusion() => RunExclusion(ExclusionCheck.Timer);
@@ -50,7 +69,7 @@ public static class Milestone30K4BVerification
         {
             if (timer) await Capture("01-Center-contact");
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.G));
-            await Awaitable.NextFrameAsync();
+            await Advance(.08f);
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());
             await Until(() => rules.Exclusions.Count == 1, 1.4f, "No physical exclusion award.");
             var record = rules.Exclusions[0];

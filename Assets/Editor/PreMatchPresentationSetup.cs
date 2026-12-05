@@ -13,7 +13,6 @@ namespace ToduStudios.WaterPolo.Editor
 {
     public static partial class MatchUxSetup
     {
-        [MenuItem("Tools/Water Polo/Match UX/Set Up Pre-Match Presentation")]
         public static void SetUpPreMatchPresentation()
         {
             var scene=SceneManager.GetActiveScene();

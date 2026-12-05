@@ -1,5 +1,9 @@
 # Professional reserve roster architecture
 
+## Current production workflow
+
+The current reserve bench copies the production mesh, Avatar, team kit and cap materials. Its pose samples use the fitted body deformation. Use Development > Refresh Reserve Bench Wiring for Edit Mode maintenance and Test Lab > Presentation and Substitutions > Reserve Benches for visual review. [Current tools](CURRENT_DEVELOPMENT_TOOLS.md) · [Production athlete](PRODUCTION_ATHLETE_ARCHITECTURE.md)
+
 ## Match roster and facilities
 
 `PrototypeRoster` retains the fourteen starting scene slots. `MatchRules.SeatedReserveCandidates` projects the existing match candidates and their cap numbers. Those candidates include the hub's eligible owned athletes for the bound team and catalog choices for the prototype opponent. `ReserveRoster` resolves the requested field and goalkeeper counts against the existing seats. It takes a keeper from the eligible role pool first, then field candidates, then fills gaps with neutral guests. A guest has team, cap, role and a deterministic team/role/ordinal key. Guest ratings, faces and persistent ownership are absent. Catalog keys are scoped to the team for these match representations, so the direct-arena prototype can use a catalog template on both sides.

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using ToduStudios.WaterPolo.WaterVisuals;
@@ -10,32 +10,6 @@ namespace ToduStudios.WaterPolo.Editor
 {
     public static partial class Milestone30BPreview
     {
-        const string BenchLab = Lab + "Reserve Athletes and Benches/";
-
-        [MenuItem(BenchLab + "Both Populated Team Benches")]
-        static void PopulatedBenches() => LaunchPrematch("ReserveBenchBoth");
-        [MenuItem(BenchLab + "Reserve Goalkeeper")]
-        static void ReserveKeepers() => LaunchPrematch("ReserveBenchClose");
-        [MenuItem(BenchLab + "Natural Seated Animation")]
-        static void ReserveSeated() => LaunchPrematch("ReserveBenchClose");
-        [MenuItem(BenchLab + "Individual Bench Idle Variations")]
-        static void ReserveVaried() => LaunchPrematch("ReserveBenchBoth");
-        [MenuItem(BenchLab + "Reserve Standing Up")]
-        static void ReserveUp() => LaunchPrematch("ReserveBenchTransition");
-        [MenuItem(BenchLab + "Reserve Sitting Down")]
-        static void ReserveDown() => LaunchPrematch("ReserveBenchTransition");
-        [MenuItem(BenchLab + "Reserve Gameplay Isolation")]
-        static void ReserveIsolation() => LaunchPrematch("ReserveBenchIsolation");
-        [MenuItem(BenchLab + "Human Team Goal Reaction")]
-        static void HumanBenchGoal() => LaunchPrematch("ReserveBenchGoalHuman");
-        [MenuItem(BenchLab + "Opponent Team Goal Reaction")]
-        static void OpponentBenchGoal() => LaunchPrematch("ReserveBenchGoalOpponent");
-        [MenuItem(BenchLab + "Coach Goal Reaction")]
-        static void CoachBenchGoal() => LaunchPrematch("ReserveBenchGoalHuman");
-        [MenuItem(BenchLab + "Conceding Team Reaction")]
-        static void BenchConceding() => LaunchPrematch("ReserveBenchGoalOpponent");
-        [MenuItem(BenchLab + "Complete Bench Reaction and Recovery")]
-        static void BenchRecovery() => LaunchPrematch("ReserveBenchGoalHuman");
 
         static async Task StageReserveBench(string fixture, PrototypeMatch match)
         {

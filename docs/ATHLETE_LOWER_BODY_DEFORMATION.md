@@ -1,5 +1,9 @@
 # Athlete 002 lower-body deformation
 
+## Current production workflow
+
+Athlete 002's integrated 33A.4C body now drives the full production roster. Use the current Unity authoring command and source path in the production architecture. Earlier Studio prefab names and menu paths document prior checkpoints. [Current tools](CURRENT_DEVELOPMENT_TOOLS.md) · [Production athlete](PRODUCTION_ATHLETE_ARCHITECTURE.md)
+
 ## 33A.4C seated and aquatic flexion
 
 Deep flexion concentrates the visible crease across the pelvis-to-femur weight transition. Disabling the morphs still reproduces the hinge shape. The fitted joint itself remains at the measured 33A.4B center. The selected variant fairs the deformed gluteal-to-hamstring contour, then projects newly compressed or stretched triangles toward the measured baseline area before baking the local targets. The rig, bind points, weights, topology, UVs and integrated garment are preserved. The knee and foot pose systems retain their existing tracks and cadence.

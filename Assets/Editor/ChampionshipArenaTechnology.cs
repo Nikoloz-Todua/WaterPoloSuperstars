@@ -73,7 +73,6 @@ namespace ToduStudios.WaterPolo.Editor
             var dev=Object.FindAnyObjectByType<ArenaDeveloperCamera>();var p=new[]{new Vector3(46,36,-58),new Vector3(14,4,-29),new Vector3(18.5f,4,-12),new Vector3(31,10,-18),new Vector3(14,20,-17)};var at=new[]{new Vector3(0,5,0),new Vector3(0,0,9),new Vector3(18.5f,1.5f,-18),new Vector3(35,11,0),new Vector3(0,25,0)};
             for(int i=0;i<Mathf.Min(dev.viewpoints.Length,p.Length);i++)dev.viewpoints[i].SetPositionAndRotation(p[i],Quaternion.LookRotation(at[i]-p[i]));
         }
-        [MenuItem("Tools/Water Polo/Arena/Refresh Milestone 20 Venue Reflection")]
         public static void RefreshReflection()
         {
             RequireSaved();var env=Object.FindAnyObjectByType<ArenaQualityController>();if(env.transform.Find(Name)==null)throw new InvalidOperationException("Build M20 first.");var probe=env.GetComponentInChildren<ReflectionProbe>();bool visible=env.water.waterSurface.enabled;var pipeline=QualitySettings.renderPipeline;int aa=QualitySettings.antiAliasing;env.water.waterSurface.enabled=false;QualitySettings.renderPipeline=env.pipelines[2];

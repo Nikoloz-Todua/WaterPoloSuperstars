@@ -1,0 +1,13 @@
+Tracked scenes after cleanup (5)
+Assets/Scenes/Boot.unity
+Assets/Scenes/MainLobby.unity
+Assets/Scenes/OlympicMatchArena.unity
+Assets/Scenes/SampleScene.unity
+Assets/Scenes/WaterVisualTest.unity
+
+Pre-existing ignored local recovery scenes (5)
+Assets/_Recovery/0 (1).unity
+Assets/_Recovery/0 (2).unity
+Assets/_Recovery/0 (3).unity
+Assets/_Recovery/0 (4).unity
+Assets/_Recovery/0.unity

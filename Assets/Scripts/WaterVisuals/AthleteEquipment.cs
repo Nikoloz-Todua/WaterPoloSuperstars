@@ -129,12 +129,15 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             printedNumber = capNumber;
         }
 
-        internal static void SetNumber(Renderer renderer, int capNumber, MaterialPropertyBlock block)
+        internal static void SetNumber(Renderer renderer, int capNumber, MaterialPropertyBlock block, bool? reverseHorizontal = null)
         {
             int cell = capNumber is >= 1 and <= 63 ? capNumber : 0;
             const float step = 1f / 8f;
             renderer.GetPropertyBlock(block);
-            block.SetVector(BaseMapTransform, new Vector4(step, step, (cell % 8) * step, (7 - cell / 8) * step));
+            // Render-only copies keep the fitting's U direction when their roster number changes.
+            bool reverse = reverseHorizontal ?? block.GetVector(BaseMapTransform).x < 0f;
+            block.SetVector(BaseMapTransform, new Vector4(reverse ? -step : step, step,
+                (cell % 8 + (reverse ? 1 : 0)) * step, (7 - cell / 8) * step));
             renderer.SetPropertyBlock(block);
         }
     }

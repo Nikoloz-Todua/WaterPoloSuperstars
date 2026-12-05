@@ -1,0 +1,16 @@
+﻿Unity 6000.6.7f1 and Unity CLI 1.3.0
+
+Editor
+- OlympicMatchArena open in saved Edit Mode. Play entry is Assets/Scenes/Boot.unity. Temporary auto-tick disabled.
+- Fresh strict Editor compilation passed. Final Unity Console showed 0 errors and 0 warnings.
+- Production validator opened Boot, MainLobby and OlympicMatchArena. It found no missing script components, 14 instances of the shared athlete prefab, valid Humanoid wiring and 16 resolved Studio moves.
+- Arena GUID 5c4d3741df6b7f54e8cfd34d391d78d1. Production closure 930 resolved paths.
+- 28 registered Water Polo commands. The recovery entry and Production Field audit menus executed successfully.
+- Five tracked and five pre-existing ignored local recovery scenes are visible to Unity.
+
+Android
+- Pipeline Android build dry run returned valid=true and no validation errors for the configured scene list.
+- Android managed player compilation produced 35 assemblies, including Assembly-CSharp.dll. The active target stayed Android. Temporary compiler output is outside the project.
+
+Profile
+- Primary and backup SHA-256 matched the intake fingerprints. Ordinary Quick Match verification used an in-memory repository.

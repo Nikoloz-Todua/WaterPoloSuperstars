@@ -10,7 +10,6 @@ namespace ToduStudios.WaterPolo.Editor
 {
     public static class CameraBallPrototypeSetup
     {
-        [MenuItem("Tools/Water Polo/Legacy Prototype Tools/Set Up Camera and Ball Prototype")]
         public static void SetUp()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode ||

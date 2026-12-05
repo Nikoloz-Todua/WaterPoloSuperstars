@@ -1,0 +1,182 @@
+Milestone 33A.4D deleted tracked files (HEAD bytes, tab-separated)
+178 files, 134,699,726 bytes total, of which 134,631,246 bytes were under Assets/.
+Prefab and .meta moved with their GUID are recorded separately in the changed-file manifest.
+
+5592	Assets/Editor/AnatomicalPilotSetup.cs
+59	Assets/Editor/AnatomicalPilotSetup.cs.meta
+3323	Assets/Editor/AuthenticAthleteRollout.cs
+59	Assets/Editor/AuthenticAthleteRollout.cs.meta
+8264	Assets/Editor/RebuiltBriefsPreview.cs
+59	Assets/Editor/RebuiltBriefsPreview.cs.meta
+49594	Assets/ProductionAthletes/AthletePreview.unity
+155	Assets/ProductionAthletes/AthletePreview.unity.meta
+142712	Assets/ProductionAthletes/AuthenticEquipment/Textures/BriefsNeutral.png
+3425	Assets/ProductionAthletes/AuthenticEquipment/Textures/BriefsNeutral.png.meta
+1023	Assets/ProductionAthletes/Materials/Blue Team Kit.asset
+189	Assets/ProductionAthletes/Materials/Blue Team Kit.asset.meta
+1024	Assets/ProductionAthletes/Materials/White Team Kit.asset
+189	Assets/ProductionAthletes/Materials/White Team Kit.asset.meta
+172	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot.meta
+74669	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/Anatomical Pilot.prefab
+154	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/Anatomical Pilot.prefab.meta
+14970	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/Anatomical Rig Review.unity
+155	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/Anatomical Rig Review.unity.meta
+735228	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/AnatomicalAthlete.fbx
+7479	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Anatomical Pilot/AnatomicalAthlete.fbx.meta
+119909	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/AthleteComparison.unity
+155	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/AthleteComparison.unity.meta
+878	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Appearance.asset
+189	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Appearance.asset.meta
+111706	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Pilot.prefab
+154	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Pilot.prefab.meta
+4156	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Skin.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Balanced Skin.mat.meta
+3930	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Binding.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Binding.mat.meta
+4197	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Briefs.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Briefs.mat.meta
+1105	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Kit.asset
+189	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Blue Pilot Kit.asset.meta
+950380	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/EquippedAthlete.fbx
+3063	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/EquippedAthlete.fbx.meta
+4143	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Black.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Black.mat.meta
+6382956	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Black.png
+3426	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Black.png.meta
+1110	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Blue Integrated Kit.asset
+189	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Blue Integrated Kit.asset.meta
+904	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Integrated Appearance.asset
+189	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Integrated Appearance.asset.meta
+109861	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Integrated Pilot.prefab
+154	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Integrated Pilot.prefab.meta
+1011580	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/IntegratedAthlete.fbx
+3063	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/IntegratedAthlete.fbx.meta
+828764	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/IntegratedReference.fbx
+3063	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/IntegratedReference.fbx.meta
+4142	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Navy.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Navy.mat.meta
+6416909	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Navy.png
+3426	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Navy.png.meta
+249687	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Pilot Motion Review.unity
+155	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Pilot Motion Review.unity.meta
+4141	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Red.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Red.mat.meta
+6429411	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Red.png
+3426	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Red.png.meta
+4150	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Source Gray.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Source Gray.mat.meta
+4146	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Stripes.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Stripes.mat.meta
+6429369	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Stripes.png
+3426	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Stripes.png.meta
+4146	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Two Tone.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Two Tone.mat.meta
+6412663	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Two Tone.png
+3426	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Two Tone.png.meta
+4143	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Wave.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Wave.mat.meta
+6431284	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Wave.png
+3426	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/Wave.png.meta
+1111	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/White Integrated Kit.asset
+189	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/White Integrated Kit.asset.meta
+4143	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/White.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/White.mat.meta
+6440587	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/White.png
+3426	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Integrated Pilot/White.png.meta
+172	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement.meta
+383011	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Anatomy and Briefs.unity
+155	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Anatomy and Briefs.unity.meta
+2207004	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/AnatomyReference.fbx
+3063	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/AnatomyReference.fbx.meta
+3937	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Matte Navy Briefs.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Matte Navy Briefs.mat.meta
+3917	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Matte White Briefs.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Matte White Briefs.mat.meta
+1055	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Navy Refinement Kit.asset
+189	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Navy Refinement Kit.asset.meta
+4156	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Reference Skin.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Reference Skin.mat.meta
+877	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Appearance.asset
+189	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Appearance.asset.meta
+112099	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Pilot.prefab
+154	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Pilot.prefab.meta
+4154	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Skin.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/Refined Skin.mat.meta
+2658092	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RefinedAthlete.fbx
+3063	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RefinedAthlete.fbx.meta
+7175073	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RepairedAlbedo.png
+3426	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RepairedAlbedo.png.meta
+6227545	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RepairedNormal.png
+3426	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/RepairedNormal.png.meta
+345503	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/SkinSmoothness.png
+3426	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/SkinSmoothness.png.meta
+1056	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/White Refinement Kit.asset
+189	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Refinement/White Refinement Kit.asset.meta
+1269979	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinMetallicSmoothness.png
+3426	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/SkinMetallicSmoothness.png.meta
+86970	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Athlete 33A4.prefab
+154	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Athlete 33A4.prefab.meta
+89649	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Athlete 33A4B.prefab
+154	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Athlete 33A4B.prefab.meta
+85733	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Athlete.prefab
+154	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Studio Athlete.prefab.meta
+943532	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthlete.fbx
+13910	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthlete.fbx.meta
+1226844	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthleteDynamic.fbx
+13910	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthleteDynamic.fbx.meta
+963580	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthleteLowerBody.fbx
+13910	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthleteLowerBody.fbx.meta
+3937	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Binding.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Binding.mat.meta
+4248	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Briefs.mat
+188	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Briefs.mat.meta
+1106	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Kit.asset
+189	Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/White Pilot Kit.asset.meta
+18332	Assets/Scenes/AnimatedSwimmerLab.unity
+155	Assets/Scenes/AnimatedSwimmerLab.unity.meta
+1215081	Assets/Scenes/PrototypePool.unity
+155	Assets/Scenes/PrototypePool.unity.meta
+172	Assets/Scenes/Recovery.meta
+181177	Assets/Scenes/Recovery/MainLobby_PreAssetHome.unity
+155	Assets/Scenes/Recovery/MainLobby_PreAssetHome.unity.meta
+405385	Assets/Scenes/Recovery/MainLobby_PreUnifiedFrontend.unity
+155	Assets/Scenes/Recovery/MainLobby_PreUnifiedFrontend.unity.meta
+1814352	Assets/Scenes/Recovery/OlympicMatchArena_PreAnimatedAthlete.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreAnimatedAthlete.unity.meta
+2417210	Assets/Scenes/Recovery/OlympicMatchArena_PreArenaRedevelopment.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreArenaRedevelopment.unity.meta
+6138317	Assets/Scenes/Recovery/OlympicMatchArena_PreAuthenticAthletes.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreAuthenticAthletes.unity.meta
+2045021	Assets/Scenes/Recovery/OlympicMatchArena_PreAuthenticField.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreAuthenticField.unity.meta
+1876451	Assets/Scenes/Recovery/OlympicMatchArena_PreChampionshipNight.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreChampionshipNight.unity.meta
+2208312	Assets/Scenes/Recovery/OlympicMatchArena_PreMatchBroadcast.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreMatchBroadcast.unity.meta
+5576685	Assets/Scenes/Recovery/OlympicMatchArena_PreMatchPresentation.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreMatchPresentation.unity.meta
+1869327	Assets/Scenes/Recovery/OlympicMatchArena_PreMatchUX.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreMatchUX.unity.meta
+2837538	Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone20.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone20.unity.meta
+5451111	Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone22.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone22.unity.meta
+5524962	Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone23.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone23.unity.meta
+5576685	Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone24.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreMilestone24.unity.meta
+5372569	Assets/Scenes/Recovery/OlympicMatchArena_PrePremiumPolish.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PrePremiumPolish.unity.meta
+5646076	Assets/Scenes/Recovery/OlympicMatchArena_PreProductionAthletes.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreProductionAthletes.unity.meta
+2134225	Assets/Scenes/Recovery/OlympicMatchArena_PreSprintPolish.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreSprintPolish.unity.meta
+1775571	Assets/Scenes/Recovery/OlympicMatchArena_PreVenuePolish.unity
+155	Assets/Scenes/Recovery/OlympicMatchArena_PreVenuePolish.unity.meta
+1215081	Assets/Scenes/Recovery/PrototypePool_PreArena.unity
+155	Assets/Scenes/Recovery/PrototypePool_PreArena.unity.meta
+22881	Tools/Verification/AnatomicalPilotVerification.cs
+23012	Tools/Verification/AnimatedAthleteVerification.cs
+10931	Tools/Verification/AthleteStudioAnatomyVerification.cs
+6606	Tools/Verification/Milestone30EditorVerification.cs
+5050	Tools/Verification/RebuiltBriefsVerification.cs

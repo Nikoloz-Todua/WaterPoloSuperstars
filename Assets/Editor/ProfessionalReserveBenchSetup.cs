@@ -8,7 +8,7 @@ namespace ToduStudios.WaterPolo.Editor
 {
     public static class ProfessionalReserveBenchSetup
     {
-        [MenuItem("Tools/Water Polo/Set Up Professional Reserve Benches")]
+        [MenuItem("Tools/Water Polo/Development/Refresh Reserve Bench Wiring")]
         public static void Apply()
         {
             var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();

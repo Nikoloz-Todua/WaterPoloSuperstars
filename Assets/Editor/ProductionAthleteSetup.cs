@@ -21,7 +21,6 @@ namespace ToduStudios.WaterPolo.Editor
         const string Model = Root + "/Models/Athlete001.fbx";
         const string Menu = "Tools/Water Polo/Athletes/";
 
-        [MenuItem(Menu + "Open Athlete Preview")]
         public static void OpenPreview()
         {
             RequireSaved();
@@ -29,7 +28,6 @@ namespace ToduStudios.WaterPolo.Editor
             else EditorSceneManager.OpenScene(Preview);
         }
 
-        [MenuItem(Menu + "Play Athlete Preview")]
         public static void PlayPreview()
         {
             OpenPreview();
@@ -51,7 +49,6 @@ namespace ToduStudios.WaterPolo.Editor
             };
         }
 
-        [MenuItem(Menu + "Apply Production Athlete Visuals")]
         public static void ApplyToArena()
         {
             RequireSaved();
@@ -73,7 +70,6 @@ namespace ToduStudios.WaterPolo.Editor
             }
         }
 
-        [MenuItem(Menu + "Restore Previous Athlete Visuals")]
         public static void RestoreArena()
         {
             RequireSaved();

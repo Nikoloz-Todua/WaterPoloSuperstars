@@ -35,6 +35,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             internal ReserveRosterMember Member;
             internal Transform Root, Chair;
             internal ReserveBenchPose Pose;
+            internal PresentationVisualCopy.Deformation Deformation;
             internal bool NeedsPose;
         }
 
@@ -236,14 +237,15 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 copy.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
                 var animator = map[source.transform].gameObject.AddComponent<Animator>();
                 animator.avatar = source.Animator.avatar;
-                var equipment = source.GetComponent<AthleteEquipment>();
-                if (equipment != null && equipment.NumberRenderer != null &&
-                    map.TryGetValue(equipment.NumberRenderer.transform, out var surface) &&
+                var deformation = PresentationVisualCopy.BindDeformation(source, map, animator.gameObject);
+                var label = PresentationVisualCopy.CapNumber(source);
+                if (label != null && map.TryGetValue(label.transform, out var surface) &&
                     surface.TryGetComponent<Renderer>(out var number))
                     AthleteEquipment.SetNumber(number, member.CapNumber, new MaterialPropertyBlock());
                 var pose = new ReserveBenchPose(animator, root, index, member.Team);
                 pose.Sample(match.PresentationTime, Vector3.zero, 0f);
-                actors.Add(new Actor { Member = member, Root = root, Chair = chair, Pose = pose });
+                deformation.Evaluate();
+                actors.Add(new Actor { Member = member, Root = root, Chair = chair, Pose = pose, Deformation = deformation });
                 return true;
         }
 
@@ -271,6 +273,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 if (actor.NeedsPose || GeometryUtility.TestPlanesAABB(viewPlanes, bounds))
                 {
                     actor.Pose.Sample(now, focus, 1f / 30f);
+                    actor.Deformation.Evaluate();
                     actor.NeedsPose = false;
                 }
             }

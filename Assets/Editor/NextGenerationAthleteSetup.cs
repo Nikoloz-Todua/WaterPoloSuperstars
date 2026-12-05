@@ -62,7 +62,6 @@ namespace ToduStudios.WaterPolo.Editor
             };
         }
 
-        [MenuItem(Menu + "Build Pilot Assets")]
         public static void Prepare()
         {
             RequireSaved();
@@ -89,16 +88,12 @@ namespace ToduStudios.WaterPolo.Editor
             }
         }
 
-        [MenuItem(Menu + "Old vs New Athlete Comparison")]
         public static void PlayComparison() => PlayReview(0);
 
-        [MenuItem(Menu + "Pilot Walking and Bench Animations")]
         public static void PlayDeck() => PlayReview(1);
 
-        [MenuItem(Menu + "Pilot Pool Entry and Exit")]
         public static void PlayTransitions() => PlayReview(9);
 
-        [MenuItem(Menu + "Pilot Equipment and Cap Customization")]
         public static void PlayEquipment() => PlayReview(0, 5);
 
         static void PlayReview(int motion, int view = 0)

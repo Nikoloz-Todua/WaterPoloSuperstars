@@ -13,7 +13,6 @@ namespace ToduStudios.WaterPolo.Editor
     {
         const string Root = "Assets/Equipment/ProfessionalCoach/";
 
-        [MenuItem("Tools/Water Polo/Arena/Set Up Professional Coaches")]
         public static void Apply()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode ||

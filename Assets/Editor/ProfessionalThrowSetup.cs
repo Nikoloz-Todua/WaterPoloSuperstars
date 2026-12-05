@@ -11,10 +11,8 @@ namespace ToduStudios.WaterPolo.Editor
         private const string Menu = "Tools/Water Polo/Arena/";
         private const string Arena = "Assets/Scenes/OlympicMatchArena.unity";
 
-        [MenuItem(Menu + "Apply Professional Throwing")]
         public static void Apply() => SetEnabled(true);
 
-        [MenuItem(Menu + "Restore Previous Throwing")]
         public static void Restore() => SetEnabled(false);
 
         private static void SetEnabled(bool enable)

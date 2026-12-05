@@ -12,7 +12,6 @@ namespace ToduStudios.WaterPolo.Editor
         const string Root = ProductionAthleteSetup.Root + "/AuthenticEquipment";
         const string Headgear = Root + "/PremiumHeadgear.fbx";
 
-        [MenuItem("Tools/Water Polo/Athletes/Configure Premium Equipment Preview")]
         public static void ConfigurePreview()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

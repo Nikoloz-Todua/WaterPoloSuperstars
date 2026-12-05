@@ -47,7 +47,6 @@ namespace ToduStudios.WaterPolo.Editor
 
         public static AthleteAppearance Load() => AssetDatabase.LoadAssetAtPath<AthleteAppearance>(Folder + "/Integrated Appearance.asset");
 
-        [MenuItem(Menu + "Build Integrated Pilot Assets")]
         public static void Build()
         {
             BalancedAthleteRefinement.RequireSaved();
@@ -146,17 +145,11 @@ namespace ToduStudios.WaterPolo.Editor
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Could not save the pilot review.");
         }
 
-        [MenuItem(Menu + "Original vs Corrected Athlete")]
         public static void Comparison() => Play(0);
-        [MenuItem(Menu + "Single Athlete - Shoulder Deformation")]
         static void Shoulders() => Play(1);
-        [MenuItem(Menu + "Original Swimwear Customization")]
         static void Swimwear() => Play(2);
-        [MenuItem(Menu + "Cap Fitting and Hair")]
         static void Cap() => Play(3);
-        [MenuItem(Menu + "Continuous Freestyle")]
         static void Freestyle() => Play(4);
-        [MenuItem(Menu + "Sprint Swimming")]
         static void Sprint() => Play(5);
 
         static void Play(int scenario)

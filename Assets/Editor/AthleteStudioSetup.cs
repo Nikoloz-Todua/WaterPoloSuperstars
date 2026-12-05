@@ -17,10 +17,10 @@ namespace ToduStudios.WaterPolo.Editor
     public static class AthleteStudioSetup
     {
         public const string Folder = NextGenerationAthleteSetup.Folder + "/Studio Pilot";
-        public const string PrefabPath = Folder + "/Studio Athlete 33A4C.prefab";
+        public const string PrefabPath = Folder + "/WPS Athlete 002.prefab";
         const string ModelPath = Folder + "/StudioAthleteArticulation.fbx";
 
-        [MenuItem("Tools/Water Polo/Main Lobby/Set Up Athlete Studio")]
+        [MenuItem("Tools/Water Polo/Development/Rebuild Athlete 002 and Studio Binding")]
         public static void Build()
         {
             BalancedAthleteRefinement.RequireSaved();
@@ -28,7 +28,7 @@ namespace ToduStudios.WaterPolo.Editor
             var crawl = ImportStudioStroke("StudioHeadUpFreestyle", "WaterPoloFreestyle");
             var sprint = ImportStudioStroke("StudioSprintFreestyle", "WaterPoloSprint");
             var strokes = BuildStrokeController(source, crawl, sprint);
-            var catalog = BuildCatalog(BuildAthlete(source, strokes), crawl, sprint);
+            var catalog = BuildCatalog(BuildAthlete(source, strokes, crawl), crawl, sprint);
             var scenes = EditorSceneManager.GetSceneManagerSetup();
             try
             {
@@ -103,12 +103,10 @@ namespace ToduStudios.WaterPolo.Editor
             return controller;
         }
 
-        static GameObject BuildAthlete(RuntimeAnimatorController source, RuntimeAnimatorController strokes)
+        static GameObject BuildAthlete(RuntimeAnimatorController source, RuntimeAnimatorController strokes, AnimationClip crawl)
         {
-            var baseline = AssetDatabase.LoadAssetAtPath<GameObject>(AnatomicalPilotSetup.PrefabPath);
-            var priorAvatar = baseline.GetComponent<Animator>().avatar;
             var importer = (ModelImporter)AssetImporter.GetAtPath(ModelPath);
-            var description = priorAvatar.humanDescription;
+            var description = importer.humanDescription;
             description.skeleton = Array.Empty<SkeletonBone>();
             importer.animationType = ModelImporterAnimationType.Human;
             importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
@@ -135,12 +133,11 @@ namespace ToduStudios.WaterPolo.Editor
             garment.SetPlatformTextureSettings(mobile);
             garment.wrapMode = TextureWrapMode.Clamp;
             garment.SaveAndReimport();
-            var historical = PilotAnimationRefinementSetup.Load();
             var shader = Shader.Find("Water Polo/Athlete Integrated Garment");
             if (shader == null) throw new InvalidOperationException("The integrated garment shader must import first.");
-            var skin = Asset("Studio Skin.mat", () => new Material(shader));
-            foreach (string property in new[] { "_BaseMap", "_BumpMap", "_MetallicGlossMap" })
-                skin.SetTexture(property, historical.skin.GetTexture(property));
+            var skin = AssetDatabase.LoadAssetAtPath<Material>(Folder + "/Studio Skin.mat");
+            if (skin == null || skin.shader != shader)
+                throw new InvalidOperationException("The production skin material and its fitted source maps must be present.");
             skin.SetTexture("_GarmentMask", AssetDatabase.LoadAssetAtPath<Texture2D>(garment.assetPath));
             EditorUtility.SetDirty(skin);
             AssetDatabase.SaveAssetIfDirty(skin);
@@ -155,12 +152,13 @@ namespace ToduStudios.WaterPolo.Editor
             var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath));
             try
             {
-                actor.name = "WPS Athlete 002 Studio";
+                actor.name = "WPS Athlete 002";
                 var animator = actor.GetComponent<Animator>();
                 if (animator == null || animator.avatar == null || !animator.avatar.isHuman || !animator.avatar.isValid)
                     throw new InvalidOperationException("Studio Avatar failed Humanoid validation.");
                 animator.applyRootMotion = false;
                 animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                animator.runtimeAnimatorController = source;
                 var parts = actor.GetComponentsInChildren<SkinnedMeshRenderer>();
                 var body = parts.Single(r => r.name == "AthleteBody");
                 var cap = parts.Single(r => r.name == "WaterPoloCap");
@@ -173,11 +171,13 @@ namespace ToduStudios.WaterPolo.Editor
                         body.SetBlendShapeWeight(i, 0f);
                 }
                 cap.sharedMaterials = new[] { capMat, trimMat };
-                number.sharedMaterial = historical.blue.Number(false);
-                actor.AddComponent<AthleteStudioKit>().Configure(body, cap, number);
+                number.sharedMaterial = NumberMaterial("Chalk Number");
+                actor.AddComponent<AthleteStudioKit>().Configure(body, cap, number, NumberMaterial("Ink Number"), reversePrinting: true);
                 actor.AddComponent<AthleteHandPresentation>().Configure(body);
                 actor.AddComponent<AthleteLegPresentation>().Configure(body);
-                actor.AddComponent<AthleteStrokePresentation>().Configure(source, strokes, refineWrist: true);
+                var stroke = actor.AddComponent<AthleteStrokePresentation>();
+                stroke.Configure(source, strokes, refineWrist: true);
+                stroke.SetPrematchCrawl(crawl);
                 var anatomy = actor.AddComponent<AthletePoseCorrectives>();
                 anatomy.SetBody(body);
                 anatomy.SetDynamicFit(File.ReadAllText("Tools/Art/Athlete002Articulation.json"));
@@ -186,6 +186,9 @@ namespace ToduStudios.WaterPolo.Editor
             }
             finally { Object.DestroyImmediate(actor); }
         }
+
+        static Material NumberMaterial(string name) =>
+            AssetDatabase.LoadAssetAtPath<Material>("Assets/ProductionAthletes/Materials/" + name + ".mat");
 
         static AthleteStudioCatalog BuildCatalog(GameObject pilot, AnimationClip crawl, AnimationClip sprint)
         {

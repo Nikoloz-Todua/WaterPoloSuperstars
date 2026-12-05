@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Reflection;
@@ -171,10 +171,10 @@ public static class Milestone30K4AVerification
  }
 
  const BindingFlags Lookup=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
- const string Lab="Tools/Water Polo/Test Lab/";
- public static bool LaunchFull()=>EditorApplication.ExecuteMenuItem(Lab+"Team Huddles and Formation/Complete Professional Prematch");
- public static bool LaunchHumanGoal()=>EditorApplication.ExecuteMenuItem(Lab+"Reserve Athletes and Benches/Human Team Goal Reaction");
- public static bool LaunchOpponentGoal()=>EditorApplication.ExecuteMenuItem(Lab+"Reserve Athletes and Benches/Opponent Team Goal Reaction");
+
+ public static void LaunchFull()=>ToduStudios.WaterPolo.Editor.Milestone30BPreview.LaunchPrematch("Full");
+ public static void LaunchHumanGoal()=>ToduStudios.WaterPolo.Editor.Milestone30BPreview.LaunchPrematch("ReserveBenchGoalHuman");
+ public static void LaunchOpponentGoal()=>ToduStudios.WaterPolo.Editor.Milestone30BPreview.LaunchPrematch("ReserveBenchGoalOpponent");
 
  public static async Task<object> NormalOpeningPractice()
  {

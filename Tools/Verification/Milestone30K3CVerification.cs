@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -13,10 +13,11 @@ using Object=UnityEngine.Object;
 
 public static class Milestone30K3CVerification
 {
-    const string Lab="Tools/Water Polo/Test Lab/";
-    const string Evidence="docs/Evidence/Milestone30K3C/";
+
+    const string ProductionEvidence="docs/Evidence/Milestone33A4D/Warmup/";
+    static string Evidence="docs/Evidence/Milestone30K3C/";
     const BindingFlags Flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
-    public static bool Start()=>UnityEditor.EditorApplication.ExecuteMenuItem(Lab+"Aquatic Transitions/Competition Field Long-Side Entry");
+    public static void Start()=>ToduStudios.WaterPolo.Editor.Milestone30BPreview.LaunchPrematch("PoolEntry");
     static T Find<T>() where T:Object => Object.FindAnyObjectByType<T>();
     static object Field(object obj,string name)=>obj.GetType().GetField(name,Flags).GetValue(obj);
     static T Read<T>(object obj,string name)=>(T)obj.GetType().GetProperty(name,Flags).GetValue(obj);
@@ -31,8 +32,17 @@ public static class Milestone30K3CVerification
     }
     static void Shot(string name)
     {
+        if(Evidence==ProductionEvidence && name is not ("Warmup-Water-level-freestyle" or "Warmup-First-Passes" or "Warmup-First-Saves")) return;
         Directory.CreateDirectory(Evidence);
         ScreenCapture.CaptureScreenshot(Path.GetFullPath(Evidence+name+".png"));
+    }
+
+    public static async Task<object> ProductionWarmup()
+    {
+        var previous=Evidence;
+        Evidence=ProductionEvidence;
+        try { return await Practice(); }
+        finally { Evidence=previous; }
     }
 
     public static async Task<object> Practice()

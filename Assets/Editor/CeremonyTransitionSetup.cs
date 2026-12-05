@@ -12,7 +12,6 @@ namespace ToduStudios.WaterPolo.Editor
 {
     public static class CeremonyTransitionSetup
     {
-        [MenuItem("Tools/Water Polo/Match UX/Set Up Ceremonial Interactions and Aquatic Transitions")]
         public static void Apply()
         {
             var scene=SceneManager.GetActiveScene();

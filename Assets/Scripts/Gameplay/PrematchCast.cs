@@ -48,6 +48,9 @@ namespace ToduStudios.WaterPolo
             bool waterPose, previousMaskWasFull;
             readonly ProneFlutterPose flutter;
             readonly AthleteLegPresentation aquaticLegs;
+            readonly AthleteStrokePresentation fittedStroke;
+            readonly AthleteSwimHands fittedHands;
+            readonly PresentationVisualCopy.Deformation deformation;
             WaterPoloThrowPose practicePose;
             public WaterPoloThrowPose PracticePose => practicePose ??= new WaterPoloThrowPose(deckAnimator,Root.forward);
             public void ResetPracticeFingers()
@@ -69,10 +72,11 @@ namespace ToduStudios.WaterPolo
                 var visual=player.GetComponentInChildren<RiggedSwimmerVisual>();
                 var bones=new Dictionary<Transform,Transform>();
                 Root=PresentationVisualCopy.Create(visual.alignmentRoot,parent,bones);
-                if (capOverride > 0 && visual.TryGetComponent<AthleteEquipment>(out var kit) &&
-                    kit.NumberRenderer != null && bones.TryGetValue(kit.NumberRenderer.transform, out var label) &&
+                var number = PresentationVisualCopy.CapNumber(visual);
+                if (capOverride > 0 && number != null && bones.TryGetValue(number.transform, out var label) &&
                     label.TryGetComponent<Renderer>(out var renderer))
                     AthleteEquipment.SetNumber(renderer, capOverride, new MaterialPropertyBlock());
+                visual.TryGetComponent(out fittedStroke);
                 for(int i=0;i<joints.Length;i++)
                 {
                     var key=visual.Animator.GetBoneTransform((HumanBodyBones)i);
@@ -97,13 +101,10 @@ namespace ToduStudios.WaterPolo
                     deckAnimator.avatar = visual.Animator.avatar;
                     deckAnimator.applyRootMotion = false;
                     deckAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-                    flutter = new ProneFlutterPose(deckAnimator,modelRoot);
-                    if (visual.TryGetComponent<AthleteLegPresentation>(out var fit) && fit.Body != null &&
-                        bones.TryGetValue(fit.Body.transform, out var body) && body.TryGetComponent<SkinnedMeshRenderer>(out var skin))
-                    {
-                        aquaticLegs = modelRoot.gameObject.AddComponent<AthleteLegPresentation>();
-                        aquaticLegs.Configure(skin);
-                    }
+                    deformation = PresentationVisualCopy.BindDeformation(visual, bones, modelRoot.gameObject);
+                    aquaticLegs = deformation.Legs;
+                    if (aquaticLegs == null) flutter = new ProneFlutterPose(deckAnimator,modelRoot);
+                    if (fittedStroke != null) fittedHands = new AthleteSwimHands(deckAnimator, fittedStroke.AnatomicalWrist);
                     if (authored) footPlacement = new DeckFootPlacement(Joint, modelRoot, .065f, .016f);
                     routeDistance = authored ? characterPhase * DeckMotion.Stride : 0f;
                 }
@@ -112,18 +113,26 @@ namespace ToduStudios.WaterPolo
             public void Action(AnimationClip clip,float progress,float weight=1f,bool fullBody=false,
                 AnimationClip next=null,float nextProgress=0f,float crossfade=0f)
             {
-                requestedAction=clip;
+                requestedAction=fittedStroke != null ? fittedStroke.PrematchClip(clip) : clip;
                 actionTime=Mathf.Clamp01(progress);
                 actionWeight=Mathf.Clamp01(weight);
                 waterPose=fullBody;
-                nextAction=next;
+                nextAction=fittedStroke != null ? fittedStroke.PrematchClip(next) : next;
                 nextTime=nextProgress;
                 nextWeight=crossfade;
             }
 
-            public void ApplyFreestyle(float blend,float phase) => flutter?.Apply(Root.forward,.48f+blend*.47f,phase);
+            public void ApplyFreestyle(float blend,float phase)
+            {
+                float movement = .48f + blend * .47f;
+                if (aquaticLegs != null) aquaticLegs.ApplyLive(Root.forward, movement, phase, 0f, 0f, 0f, 0f);
+                else flutter?.Apply(Root.forward, movement, phase);
+                fittedHands?.Apply(blend);
+            }
 
             public void ApplyAquaticThrust(float phase, float seconds) => aquaticLegs?.ApplyCeremony(Root.forward, phase, seconds);
+
+            internal void EvaluateDeformation() => deformation.Evaluate();
 
             public void StreamlineRopeCrossing(float phase)
             {
@@ -396,6 +405,13 @@ namespace ToduStudios.WaterPolo
         public PrematchAquatic Aquatic => aquatic;
         public Transform PresentationRoot => stage.transform;
 
+        internal void EvaluateDeformation()
+        {
+            if (!stage.activeSelf) return;
+            foreach (var team in teams)
+                foreach (var athlete in team) athlete.EvaluateDeformation();
+        }
+
         public void SetUpAquatic(PrototypeTeam human,PoolBounds pool,WaterInteractionEffects effects,
             AnimationClip crawl,AnimationClip tread,float deck,float depth)
         {
@@ -535,9 +551,19 @@ namespace ToduStudios.WaterPolo
 
         void SetCastExposure(Transform root)
         {
+            var properties = new MaterialPropertyBlock();
             foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
             {
                 var materials = renderer.sharedMaterials;
+                if (materials.Length == 1 && materials[0] != null && materials[0].HasProperty("_GarmentOptions"))
+                {
+                    renderer.GetPropertyBlock(properties);
+                    var options = properties.GetVector("_GarmentOptions");
+                    options.z = .22f;
+                    properties.SetVector("_GarmentOptions", options);
+                    renderer.SetPropertyBlock(properties);
+                    continue;
+                }
                 for (int i = 0; i < materials.Length; i++)
                 {
                     var material = materials[i];
@@ -559,7 +585,19 @@ namespace ToduStudios.WaterPolo
                     }
                     materials[i] = exposure;
                 }
+                var overrides = new MaterialPropertyBlock[materials.Length];
+                for (int i = 0; i < overrides.Length; i++)
+                {
+                    renderer.GetPropertyBlock(properties, i);
+                    if (properties.isEmpty) continue;
+                    overrides[i] = new MaterialPropertyBlock();
+                    renderer.GetPropertyBlock(overrides[i], i);
+                    if (materials[i] != null && materials[i].HasProperty("_EmissionColor") && properties.HasColor("_BaseColor"))
+                        overrides[i].SetColor("_EmissionColor", properties.GetColor("_BaseColor") * .25f);
+                }
                 renderer.sharedMaterials = materials;
+                for (int i = 0; i < overrides.Length; i++)
+                    if (overrides[i] != null) renderer.SetPropertyBlock(overrides[i], i);
             }
         }
 

@@ -14,7 +14,6 @@ namespace ToduStudios.WaterPolo.Editor
         const string Root = "Assets/Equipment/CompetitionBall/";
         const string Menu = "Tools/Water Polo/Arena/";
 
-        [MenuItem(Menu + "Apply Competition Ball and Dribbling")]
         public static void Apply()
         {
             var (ball, view) = Open();
@@ -23,7 +22,6 @@ namespace ToduStudios.WaterPolo.Editor
             ApplyVisual(ball, view, mesh, material, true);
         }
 
-        [MenuItem(Menu + "Restore Previous Ball and Carry")]
         public static void Restore()
         {
             var (ball, view) = Open();

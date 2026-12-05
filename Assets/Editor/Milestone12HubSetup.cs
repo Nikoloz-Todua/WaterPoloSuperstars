@@ -14,8 +14,18 @@ namespace ToduStudios.WaterPolo.Editor
 {
     public static class Milestone12HubSetup
     {
-        public const string BootPath="Assets/Scenes/Boot.unity",LobbyPath="Assets/Scenes/MainLobby.unity",MatchPath="Assets/Scenes/PrototypePool.unity";
-        [MenuItem("Tools/Water Polo/Recovery/Frontend/Set Up Milestone 12 Hub")]
+        public const string BootPath="Assets/Scenes/Boot.unity",LobbyPath="Assets/Scenes/MainLobby.unity",MatchPath=OlympicArenaSetup.ScenePath;
+
+        [InitializeOnLoadMethod]
+        static void RestoreDefaultEntryOnLoad()
+        {
+            EditorApplication.delayCall += () =>
+            {
+                if (!EditorApplication.isPlayingOrWillChangePlaymode && EditorSceneManager.playModeStartScene == null)
+                    SetBootEntry();
+            };
+        }
+        [MenuItem("Tools/Water Polo/Recovery/Repair Boot and Lobby Wiring")]
         public static void SetUp()
         {
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Stop Play Mode before hub setup.");
@@ -31,10 +41,10 @@ namespace ToduStudios.WaterPolo.Editor
                 var matchScene=EditorSceneManager.OpenScene(productionMatchPath,OpenSceneMode.Single);var match=UnityEngine.Object.FindAnyObjectByType<PrototypeMatch>();
                 if(match==null||UnityEngine.Object.FindAnyObjectByType<PrototypeRoster>().Members.Count!=14)throw new InvalidOperationException("Existing full-team match required.");
                 if(match.GetComponent<HubMatchBridge>()==null){match.gameObject.AddComponent<HubMatchBridge>();EditorSceneManager.MarkSceneDirty(matchScene);EditorSceneManager.SaveScene(matchScene);}
-                var paths=new[]{BootPath,LobbyPath,productionMatchPath};var extras=EditorBuildSettings.scenes.Where(x=>!paths.Contains(x.path) && (productionMatchPath==MatchPath || x.path!=MatchPath)).ToArray();
+                var paths=new[]{BootPath,LobbyPath,productionMatchPath};var extras=EditorBuildSettings.scenes.Where(x=>!paths.Contains(x.path) && AssetDatabase.LoadAssetAtPath<SceneAsset>(x.path)!=null).ToArray();
                 EditorBuildSettings.scenes=paths.Select(x=>new EditorBuildSettingsScene(x,true)).Concat(extras).ToArray();
                 EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(BootPath);
-                AssetDatabase.SaveAssets();Debug.Log("M12 hub configured. Boot is Editor entry; direct match testing remains available from Tools > Water Polo > Play PrototypePool Directly.");
+                AssetDatabase.SaveAssets();Debug.Log("Boot and lobby wiring checked. Boot is the Editor Play entry.");
             }
             finally{EditorSceneManager.RestoreSceneManagerSetup(original);}
         }
@@ -80,15 +90,7 @@ namespace ToduStudios.WaterPolo.Editor
             safe.gameObject.AddComponent<GamePreferences>();var view=safe.gameObject.AddComponent<HubView>();view.content=content;view.modal=modal;view.header=header;view.toast=toast;view.pageFade=fade;
             EditorSceneManager.SaveScene(scene,LobbyPath);
         }
-        [MenuItem("Tools/Water Polo/Play Hub Entry")]
         public static void PlayHub(){EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(BootPath);EditorApplication.isPlaying=true;}
-        [MenuItem("Tools/Water Polo/Legacy Prototype Tools/Play PrototypePool Directly")]
-        public static void PlayMatchDirectly()
-        {
-            if(EditorApplication.isPlayingOrWillChangePlaymode)return;
-            for(int i=0;i<SceneManager.sceneCount;i++)if(SceneManager.GetSceneAt(i).isDirty){Debug.LogWarning("Save intended edits before direct match verification.");return;}
-            EditorSceneManager.playModeStartScene=null;EditorSceneManager.OpenScene(MatchPath);EditorApplication.isPlaying=true;
-        }
         [MenuItem("Tools/Water Polo/Recovery/Use Boot as Editor Play Entry")]
         public static void SetBootEntry()=>EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(BootPath);
         static bool RepairTypography(string path)
