@@ -1,0 +1,31 @@
+{
+  "upper": {
+    "vertices": 721,
+    "samples": 43,
+    "shapes": 7,
+    "before_stretch_p95": 1.413,
+    "after_stretch_p95": 1.42,
+    "before_compression_p05": 0.756,
+    "after_compression_p05": 0.764,
+    "before_crossing_pairs": 1584,
+    "after_crossing_pairs": 1458
+  },
+  "lower": {
+    "vertices": 195,
+    "samples": 43,
+    "shapes": 5,
+    "before_stretch_p95": 1.464,
+    "after_stretch_p95": 1.449,
+    "before_compression_p05": 0.692,
+    "after_compression_p05": 0.715
+  },
+  "hand": {
+    "vertices": 100,
+    "samples": 43,
+    "shapes": 5,
+    "before_stretch_p95": 1.162,
+    "after_stretch_p95": 1.163,
+    "before_compression_p05": 0.854,
+    "after_compression_p05": 0.853
+  }
+}

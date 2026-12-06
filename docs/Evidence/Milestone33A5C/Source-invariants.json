@@ -1,0 +1,42 @@
+{
+  "unchanged_rig_bones": 66,
+  "AthleteBody": {
+    "unchanged_vertices": 6524,
+    "unchanged_polygons": 13044,
+    "unchanged_preexisting_shapes": 52,
+    "added_shapes": [
+      "FieldArm_hand_1",
+      "FieldArm_hand_2",
+      "FieldArm_hand_3",
+      "FieldArm_hand_4",
+      "FieldArm_hand_5",
+      "FieldArm_lower_1",
+      "FieldArm_lower_2",
+      "FieldArm_lower_3",
+      "FieldArm_lower_4",
+      "FieldArm_lower_5",
+      "FieldArm_upper_1",
+      "FieldArm_upper_2",
+      "FieldArm_upper_3",
+      "FieldArm_upper_4",
+      "FieldArm_upper_5",
+      "FieldArm_upper_6",
+      "FieldArm_upper_7"
+    ],
+    "vertex_weights_changed": 760
+  },
+  "WaterPoloCap": {
+    "unchanged_vertices": 1547,
+    "unchanged_polygons": 1536,
+    "unchanged_preexisting_shapes": 0,
+    "added_shapes": [],
+    "vertex_weights_changed": 0
+  },
+  "CapNumber": {
+    "unchanged_vertices": 90,
+    "unchanged_polygons": 64,
+    "unchanged_preexisting_shapes": 0,
+    "added_shapes": [],
+    "vertex_weights_changed": 0
+  }
+}

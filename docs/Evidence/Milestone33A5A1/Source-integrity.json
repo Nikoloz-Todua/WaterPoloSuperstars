@@ -1,0 +1,47 @@
+{
+  "bind_positions_topology_and_uvs_equal_for_body_cap_and_number": true,
+  "rest_bone_frames_and_parents_equal": true,
+  "original_shape_coordinates_equal_for_retained_keys": true,
+  "equipment_weights_equal": true,
+  "source_vertices": 6524,
+  "bones": 66,
+  "shape_count_before": 55,
+  "shape_count_after": 51,
+  "normalized_error_max": 1.1920928955078125e-07,
+  "max_skin_influences": 4,
+  "changed_vertex_count": 217,
+  "changed_weight_groups": [
+    "thigh_r",
+    "pelvis",
+    "thigh_l"
+  ],
+  "removed_shapes": [
+    "Articulation_LeftUpperLeg_5",
+    "Articulation_RightUpperLeg_5",
+    "HipFlex_L_1",
+    "HipFlex_L_2",
+    "HipFlex_L_3",
+    "HipFlex_R_1",
+    "HipFlex_R_2",
+    "HipFlex_R_3"
+  ],
+  "added_shapes": [
+    "HipContour_L_Aquatic",
+    "HipContour_L_Deep",
+    "HipContour_R_Aquatic",
+    "HipContour_R_Deep"
+  ],
+  "changed_bind_height_mm_min_max": [
+    746.4,
+    1018.9
+  ],
+  "lower_mask_boundary_edges": 118,
+  "mask_boundary_cloth_to_skin_pelvis_mean_before_pct": [
+    94.4,
+    90.0
+  ],
+  "mask_boundary_cloth_to_skin_pelvis_mean_after_pct": [
+    94.2,
+    89.4
+  ]
+}

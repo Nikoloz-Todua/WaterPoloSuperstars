@@ -1,0 +1,23 @@
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthleteArticulation.fbx | Exports the two new shapes on the in-place production mesh.
+Assets/Scripts/WaterVisuals/AthleteLegPresentation.cs | Drives each hip shape from a smooth pelvis-relative forward flexion range.
+SourceAssets/Athletes/WPS_Athlete_002/Blender/NextGenerationPilot_33A4C.blend | Saves the two editable shapes on the existing athlete body.
+Tools/Art/FitAthleteDeepHip.py | Reproduces the fitted shapes and compares skinning alternatives.
+Tools/Verification/AthleteDeepHipVerification.cs | Samples Studio poses, renders the close views and verifies ordinary Quick Match.
+docs/Evidence/Milestone33A5A/After-pose-samples.csv | Records final flexion, blend weights and triangle areas at each pose sample.
+docs/Evidence/Milestone33A5A/Before-pose-samples.csv | Records baseline flexion and triangle areas at matching samples.
+docs/Evidence/Milestone33A5A/Eggbeater.png | Compares the Eggbeater hip and suit from four angles.
+docs/Evidence/Milestone33A5A/Flexion-Sweep.png | Compares the hip silhouette at nine measured sweep angles.
+docs/Evidence/Milestone33A5A/Motion-verification.txt | Records the matching pose and mesh fingerprints and production validation.
+docs/Evidence/Milestone33A5A/Pass.png | Compares the Pass hip and suit from four angles.
+docs/Evidence/Milestone33A5A/Possession.png | Compares the Possession hip and suit from four angles.
+docs/Evidence/Milestone33A5A/Quick-Match-verification.txt | Records live roster, corrective activation, swimming, sprint and save checks.
+docs/Evidence/Milestone33A5A/Quick-Match.png | Shows the updated athlete in advancing production gameplay.
+docs/Evidence/Milestone33A5A/Receive.png | Compares the Receive hip and suit from four angles.
+docs/Evidence/Milestone33A5A/Shoot.png | Compares the Shoot hip and suit from four angles.
+docs/Evidence/Milestone33A5A/Sitting.png | Compares the deep seated hip and suit from four angles.
+docs/Evidence/Milestone33A5A/Standing.png | Captures the standing baseline with the same four camera angles.
+docs/Evidence/Milestone33A5A/fit-analysis.json | Records authoring results and the alternate weighting diagnostics.
+docs/MILESTONE_33A5A_FILES.txt | Lists each changed project file and its purpose for manual review.
+docs/MILESTONE_33A5A_FINAL_REPORT.md | Records the change, rationale, measurements and links for sign-off.
+docs/MILESTONE_33A5A_MANUAL_TEST_GUIDE.md | Provides Studio, Quick Match and verification steps.
+plan.md | Records the new hip corrective behavior and the pending visual sign-off.

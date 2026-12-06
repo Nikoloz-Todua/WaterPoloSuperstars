@@ -2,7 +2,9 @@
 
 ## Current production workflow
 
-Athlete 002's integrated 33A.4C body now drives the full production roster. Use the current Unity authoring command and source path in the production architecture. Earlier Studio prefab names and menu paths document prior checkpoints. [Current tools](CURRENT_DEVELOPMENT_TOOLS.md) · [Production athlete](PRODUCTION_ATHLETE_ARCHITECTURE.md)
+Athlete 002's integrated body drives the production roster and Athlete Studio through the same prefab. The active 33A.5A.1 FBX uses a 217-vertex pelvis-to-thigh weight transfer and two crossfading hip contour keys per side. See the current report for the retained channels, sampled stress limits and visual review steps. [Current report](MILESTONE_33A5A1_FINAL_REPORT.md) · [Structural diagnostics](HIP_DEFORMATION_STRUCTURAL_DIAGNOSTICS.md) · [Production athlete](PRODUCTION_ATHLETE_ARCHITECTURE.md)
+
+To reproduce the 33A.5A.1 fit, capture the original 33A.5A Studio rig through `AthleteStructuralHipVerification.Before`. Use Blender 5.2 with that editable baseline and run `Tools/Art/FitAthleteStructuralHip.py -- --candidate`. The fitter reads the captured Unity skin frames and stages the Blend and FBX under `Temp/Wps33A5A1`. The exact mesh, shared prefab and retuned shape profile are documented in the handoff. Earlier Studio prefab names and menu paths below document prior checkpoints.
 
 ## 33A.4C seated and aquatic flexion
 

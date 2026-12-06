@@ -1,0 +1,5 @@
+Receive ran at 0.250x.
+Pass ran at 0.250x.
+Shoot ran at 0.250x.
+Fake ran at 0.250x.
+Pause, replay, half-speed selection, kit swatches, stripe, cap and reset passed.

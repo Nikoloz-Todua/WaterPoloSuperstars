@@ -48,6 +48,7 @@ namespace ToduStudios.WaterPolo.Editor
             if (mesh == null || material == null) throw new InvalidOperationException("Missing ball visual asset.");
             view.sharedMesh = mesh;
             view.GetComponent<MeshRenderer>().sharedMaterial = material;
+            if (enabled) SetCompetitionScale(ball, view);
             var state = new SerializedObject(ball);
             state.FindProperty("automaticPickup").boolValue = enabled;
             state.FindProperty("swimDribbling").boolValue = enabled;
@@ -61,6 +62,18 @@ namespace ToduStudios.WaterPolo.Editor
             if (!EditorSceneManager.SaveScene(ball.gameObject.scene))
                 throw new InvalidOperationException("Could not save the arena ball binding.");
             AssetDatabase.SaveAssets();
+        }
+
+        public static void SetCompetitionScale(BallController ball, MeshFilter view)
+        {
+            var collider = ball.GetComponent<SphereCollider>();
+            collider.radius = BallController.CompetitionRadius;
+            float diameter = 2f * collider.radius;
+            // The model is slightly tessellated. Match its largest authored extent to the sphere.
+            var bounds = view.sharedMesh.bounds.size;
+            view.transform.localScale = Vector3.one * (diameter / Mathf.Max(bounds.x, Mathf.Max(bounds.y, bounds.z)));
+            EditorUtility.SetDirty(collider);
+            EditorUtility.SetDirty(view.transform);
         }
 
         static Mesh ReadMesh()

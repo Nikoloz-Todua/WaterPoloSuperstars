@@ -1,0 +1,24 @@
+{
+  "unchanged_rig_bones": 66,
+  "AthleteBody": {
+    "unchanged_vertices": 6524,
+    "unchanged_faces": 13044,
+    "unchanged_blend_keys": 52,
+    "refitted_field_arm_shapes": 17,
+    "same_uvs_materials_and_skin_weights": true
+  },
+  "WaterPoloCap": {
+    "unchanged_vertices": 1547,
+    "unchanged_faces": 1536,
+    "unchanged_blend_keys": 0,
+    "refitted_field_arm_shapes": 0,
+    "same_uvs_materials_and_skin_weights": true
+  },
+  "CapNumber": {
+    "unchanged_vertices": 90,
+    "unchanged_faces": 64,
+    "unchanged_blend_keys": 0,
+    "refitted_field_arm_shapes": 0,
+    "same_uvs_materials_and_skin_weights": true
+  }
+}

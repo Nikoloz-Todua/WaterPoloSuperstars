@@ -10,11 +10,14 @@ namespace ToduStudios.WaterPolo.WaterVisuals
     {
         public enum Pose { Relaxed, Stroke, Open, Cupped, Authored }
         [SerializeField] SkinnedMeshRenderer body;
+        [SerializeField] AthleteBallGripCalibration ballGrip;
         readonly List<Joint> joints = new(30);
         AthleteSwimHands stroke;
         public Pose Mode { get; set; }
 
         public void Configure(SkinnedMeshRenderer renderer) => body = renderer;
+        public void ConfigureBallGrip(string json) => ballGrip = JsonUtility.FromJson<AthleteBallGripCalibration>(json);
+        internal AthleteBallGripCalibration.Hand RightBallGrip => ballGrip?.right;
 
         void Awake()
         {
@@ -69,6 +72,29 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
             public Joint(Transform bone, Quaternion bind, Vector3 axis, float flex) =>
                 (Bone, Bind, Axis, Flex) = (bone, bind, axis, flex);
+        }
+    }
+
+    [Serializable]
+    internal sealed class AthleteBallGripCalibration
+    {
+        public Hand left, right;
+
+        [Serializable]
+        internal sealed class Hand
+        {
+            public Vector3 palm;
+            public Vector3 palmNormal, fingerDirection, thumbSide;
+            public Finger[] joints;
+        }
+
+        [Serializable]
+        internal sealed class Finger
+        {
+            public string bone;
+            public Quaternion rest;
+            public Vector3 curlAxis, spreadAxis;
+            public float curl, spread, openSpread;
         }
     }
 }

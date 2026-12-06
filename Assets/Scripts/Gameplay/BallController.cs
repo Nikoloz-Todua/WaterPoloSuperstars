@@ -166,6 +166,7 @@ namespace ToduStudios.WaterPolo
         public float SurfaceHeight => poolBounds.Waterline + surfaceOffset;
         // Legacy tactical range budget for airborne shot selection. Floating motion uses FloatDrag.
         public float EstimateFlatTravelRange(float speed) => waterDrag>0f?Mathf.Max(0f,speed)/waterDrag:Mathf.Infinity;
+        public const float CompetitionRadius = .110f;
         public float Radius => ballCollider.radius * Mathf.Max(transform.lossyScale.x, transform.lossyScale.z);
         public Vector3 PhysicsPosition => body != null ? body.position : transform.position;
 
@@ -1355,6 +1356,7 @@ namespace ToduStudios.WaterPolo
             CancelPendingThrow();
             gatherUntil = 0f;
             firstCatchPose = false;
+            surfaceGather = false;
             gripSampled = false;
             IsDribbling = false;
             swimmingTime = 0f;

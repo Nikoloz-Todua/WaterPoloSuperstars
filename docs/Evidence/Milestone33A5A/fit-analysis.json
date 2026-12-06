@@ -1,0 +1,141 @@
+{
+  "onset_degrees": 52.0,
+  "full_degrees": 90.0,
+  "fit_samples": 76,
+  "selected_regions": {
+    "Sitting": {
+      "baseline": [
+        8,
+        4
+      ],
+      "weights_trial": [
+        18,
+        8
+      ],
+      "dq_diagnostic": [
+        22,
+        45
+      ],
+      "fitted": [
+        9,
+        4
+      ]
+    },
+    "Eggbeater": {
+      "baseline": [
+        13,
+        2
+      ],
+      "weights_trial": [
+        15,
+        8
+      ],
+      "dq_diagnostic": [
+        4,
+        7
+      ],
+      "fitted": [
+        10,
+        2
+      ]
+    },
+    "Possession": {
+      "baseline": [
+        9,
+        2
+      ],
+      "weights_trial": [
+        13,
+        8
+      ],
+      "dq_diagnostic": [
+        4,
+        6
+      ],
+      "fitted": [
+        11,
+        2
+      ]
+    },
+    "Receive": {
+      "baseline": [
+        12,
+        2
+      ],
+      "weights_trial": [
+        16,
+        8
+      ],
+      "dq_diagnostic": [
+        4,
+        7
+      ],
+      "fitted": [
+        10,
+        2
+      ]
+    },
+    "Pass": {
+      "baseline": [
+        12,
+        2
+      ],
+      "weights_trial": [
+        16,
+        8
+      ],
+      "dq_diagnostic": [
+        4,
+        7
+      ],
+      "fitted": [
+        10,
+        2
+      ]
+    },
+    "Shoot": {
+      "baseline": [
+        12,
+        2
+      ],
+      "weights_trial": [
+        16,
+        8
+      ],
+      "dq_diagnostic": [
+        4,
+        7
+      ],
+      "fitted": [
+        10,
+        2
+      ]
+    },
+    "Sweep": {
+      "baseline": [
+        53,
+        17
+      ],
+      "weights_trial": [
+        55,
+        17
+      ],
+      "dq_diagnostic": [
+        22,
+        82
+      ],
+      "fitted": [
+        48,
+        18
+      ]
+    }
+  },
+  "max_bind_delta_mm": [
+    37.35,
+    36.05
+  ],
+  "changed_vertices": [
+    226,
+    221
+  ]
+}

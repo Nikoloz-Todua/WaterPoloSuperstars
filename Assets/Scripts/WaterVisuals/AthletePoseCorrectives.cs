@@ -27,7 +27,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         readonly int[] leftShapes = new int[4], rightShapes = new int[4];
         readonly float[] weights = new float[4];
         int contact = -1;
-        float contactWeight;
+        float contactWeight, fieldContactWeight;
         bool ready;
 
         public void SetBody(SkinnedMeshRenderer target)
@@ -39,6 +39,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         public void SetDynamicFit(string json) => fit = JsonUtility.FromJson<DynamicFit>(json);
 
         internal SkinnedMeshRenderer Body => body;
+        internal void SetFieldContactWeight(float weight) => fieldContactWeight = weight;
 
         internal void CopyFitTo(AthletePoseCorrectives copy)
         {
@@ -53,12 +54,13 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             bool loaded = charge != null && athlete.IsFieldPlayer && charge.IsCharging && athlete.Interaction.HasBall &&
                 (combat == null || combat.Pump.Load <= .01f);
             contactWeight = Mathf.MoveTowards(contactWeight, loaded ? 100f : 0f, Time.deltaTime * 850f);
-            SetShoulder(leftArm, leftElbow, leftShapes, 0f);
-            SetShoulder(rightArm, rightElbow, rightShapes, contactWeight * .01f);
-            if (contact >= 0) body.SetBlendShapeWeight(contact, contactWeight);
+            float legacyContact = contactWeight * (1f - fieldContactWeight);
+            SetShoulder(leftArm, leftElbow, leftShapes, 0f, 1f);
+            SetShoulder(rightArm, rightElbow, rightShapes, legacyContact * .01f, 1f - .50f * fieldContactWeight);
+            if (contact >= 0) body.SetBlendShapeWeight(contact, legacyContact);
             if (fit?.groups == null) return;
             using var measurement = DynamicCost.Auto();
-            foreach (var group in fit.groups) group.Apply(body);
+            foreach (var group in fit.groups) group.Apply(body, fieldContactWeight);
         }
 
         bool Bind()
@@ -99,7 +101,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             return -1;
         }
 
-        void SetShoulder(Transform arm, Transform elbow, int[] shapes, float loaded)
+        void SetShoulder(Transform arm, Transform elbow, int[] shapes, float loaded, float layer)
         {
             Vector3 direction = restChest * chest.InverseTransformDirection(elbow.position - arm.position).normalized;
             direction.x = Mathf.Abs(direction.x);
@@ -111,7 +113,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 weights[i] = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(onset, .98f, dot));
                 total += weights[i];
             }
-            float scale = 100f * (1f - loaded) / Mathf.Max(1f, total);
+            float scale = 100f * layer * (1f - loaded) / Mathf.Max(1f, total);
             for (int i = 0; i < shapes.Length; i++)
                 if (shapes[i] >= 0) body.SetBlendShapeWeight(shapes[i], weights[i] * scale);
             if (shapes[3] >= 0 && loaded > 0f)
@@ -129,18 +131,24 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         {
             public string joint;
             public string supportJoint;
+            public string referenceJoint;
+            public bool fieldContact;
             public Quaternion neutral;
             public float neutralStart, neutralEnd, nearAngle, farAngle;
             public Channel[] channels;
             Transform bone, reference, support;
             float gateStart, gateFull, near, far;
+            bool fieldActive;
+            bool generalRightShoulder;
 
             public void Bind(Animator animator, Transform chest, SkinnedMeshRenderer renderer, Func<string, int> findShape)
             {
                 if (!Enum.TryParse(joint, out HumanBodyBones humanBone)) return;
                 bone = animator.GetBoneTransform(humanBone);
+                generalRightShoulder = !fieldContact && humanBone == HumanBodyBones.RightUpperArm;
                 reference = humanBone is HumanBodyBones.LeftUpperArm or HumanBodyBones.RightUpperArm
                     ? chest : animator.GetBoneTransform(HumanBodyBones.Hips);
+                if (Enum.TryParse(referenceJoint, out HumanBodyBones anchor)) reference = animator.GetBoneTransform(anchor);
                 if (Enum.TryParse(supportJoint, out HumanBodyBones secondary)) support = animator.GetBoneTransform(secondary);
                 gateStart = Mathf.Cos(neutralStart * .5f * Mathf.Deg2Rad);
                 gateFull = Mathf.Cos(neutralEnd * .5f * Mathf.Deg2Rad);
@@ -153,15 +161,22 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 }
             }
 
-            public void Apply(SkinnedMeshRenderer renderer)
+            public void Apply(SkinnedMeshRenderer renderer, float fieldWeight)
             {
                 if (bone == null || reference == null) return;
+                if (fieldContact)
+                {
+                    bool active = fieldWeight > .001f;
+                    if (!active && !fieldActive) return;
+                    fieldActive = active;
+                }
                 Quaternion inverseReference = Quaternion.Inverse(reference.rotation);
                 Quaternion rotation = inverseReference * bone.rotation;
                 bool useSupport = support != null;
                 Quaternion secondary = useSupport ? inverseReference * support.rotation : Quaternion.identity;
-                float distance = Mathf.Abs(Quaternion.Dot(rotation, neutral));
-                float gate = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(gateFull, gateStart, distance));
+                float gate = fieldContact ? fieldWeight : 1f - Mathf.SmoothStep(0f, 1f,
+                    Mathf.InverseLerp(gateFull, gateStart, Mathf.Abs(Quaternion.Dot(rotation, neutral))));
+                if (generalRightShoulder) gate *= 1f - .50f * fieldWeight;
                 float total = 0f;
                 foreach (var channel in channels)
                 {

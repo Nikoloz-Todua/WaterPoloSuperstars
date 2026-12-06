@@ -1,0 +1,320 @@
+pose,time_s,diameter_m,region,min_signed_mm,within_3mm,region_vertices
+Short-Pass-launch-contact,3.5214,0.22000,palm,0.93,3,127
+Short-Pass-launch-contact,3.5214,0.22000,thumb,-0.95,6,88
+Short-Pass-launch-contact,3.5214,0.22000,thumb_tip,0.85,1,25
+Short-Pass-launch-contact,3.5214,0.22000,index,-0.08,6,101
+Short-Pass-launch-contact,3.5214,0.22000,index_tip,-0.08,6,31
+Short-Pass-launch-contact,3.5214,0.22000,middle,0.20,9,122
+Short-Pass-launch-contact,3.5214,0.22000,middle_tip,0.20,9,35
+Short-Pass-launch-contact,3.5214,0.22000,ring,-0.57,5,107
+Short-Pass-launch-contact,3.5214,0.22000,ring_tip,-0.52,4,31
+Short-Pass-launch-contact,3.5214,0.22000,pinky,0.10,6,105
+Short-Pass-launch-contact,3.5214,0.22000,pinky_tip,0.10,6,31
+Short-Pass-first-observed-flight,3.5414,0.22000,palm,51.30,0,127
+Short-Pass-first-observed-flight,3.5414,0.22000,thumb,26.58,0,88
+Short-Pass-first-observed-flight,3.5414,0.22000,thumb_tip,26.58,0,25
+Short-Pass-first-observed-flight,3.5414,0.22000,index,-1.82,9,101
+Short-Pass-first-observed-flight,3.5414,0.22000,index_tip,-1.82,9,31
+Short-Pass-first-observed-flight,3.5414,0.22000,middle,-13.64,7,122
+Short-Pass-first-observed-flight,3.5414,0.22000,middle_tip,-13.64,4,35
+Short-Pass-first-observed-flight,3.5414,0.22000,ring,-12.91,10,107
+Short-Pass-first-observed-flight,3.5414,0.22000,ring_tip,-12.91,4,31
+Short-Pass-first-observed-flight,3.5414,0.22000,pinky,1.05,6,105
+Short-Pass-first-observed-flight,3.5414,0.22000,pinky_tip,1.05,6,31
+Short-Pass-catch,3.8414,0.22000,palm,0.93,3,127
+Short-Pass-catch,3.8414,0.22000,thumb,4.90,0,88
+Short-Pass-catch,3.8414,0.22000,thumb_tip,9.06,0,25
+Short-Pass-catch,3.8414,0.22000,index,29.06,0,101
+Short-Pass-catch,3.8414,0.22000,index_tip,53.72,0,31
+Short-Pass-catch,3.8414,0.22000,middle,35.55,0,122
+Short-Pass-catch,3.8414,0.22000,middle_tip,52.27,0,35
+Short-Pass-catch,3.8414,0.22000,ring,30.34,0,107
+Short-Pass-catch,3.8414,0.22000,ring_tip,50.96,0,31
+Short-Pass-catch,3.8414,0.22000,pinky,25.76,0,105
+Short-Pass-catch,3.8414,0.22000,pinky_tip,43.08,0,31
+Pass after receive-launch-contact,4.1014,0.22000,palm,0.93,3,127
+Pass after receive-launch-contact,4.1014,0.22000,thumb,-0.95,6,88
+Pass after receive-launch-contact,4.1014,0.22000,thumb_tip,0.85,1,25
+Pass after receive-launch-contact,4.1014,0.22000,index,-0.08,6,101
+Pass after receive-launch-contact,4.1014,0.22000,index_tip,-0.08,6,31
+Pass after receive-launch-contact,4.1014,0.22000,middle,0.20,9,122
+Pass after receive-launch-contact,4.1014,0.22000,middle_tip,0.20,9,35
+Pass after receive-launch-contact,4.1014,0.22000,ring,-0.57,5,107
+Pass after receive-launch-contact,4.1014,0.22000,ring_tip,-0.52,4,31
+Pass after receive-launch-contact,4.1014,0.22000,pinky,0.10,6,105
+Pass after receive-launch-contact,4.1014,0.22000,pinky_tip,0.10,6,31
+Pass after receive-first-observed-flight,4.1214,0.22000,palm,55.71,0,127
+Pass after receive-first-observed-flight,4.1214,0.22000,thumb,30.46,0,88
+Pass after receive-first-observed-flight,4.1214,0.22000,thumb_tip,30.46,0,25
+Pass after receive-first-observed-flight,4.1214,0.22000,index,-0.32,4,101
+Pass after receive-first-observed-flight,4.1214,0.22000,index_tip,-0.32,4,31
+Pass after receive-first-observed-flight,4.1214,0.22000,middle,-16.11,5,122
+Pass after receive-first-observed-flight,4.1214,0.22000,middle_tip,-16.11,2,35
+Pass after receive-first-observed-flight,4.1214,0.22000,ring,-18.33,14,107
+Pass after receive-first-observed-flight,4.1214,0.22000,ring_tip,-18.33,11,31
+Pass after receive-first-observed-flight,4.1214,0.22000,pinky,-3.92,16,105
+Pass after receive-first-observed-flight,4.1214,0.22000,pinky_tip,-3.92,16,31
+Long-Pass-launch-contact,4.7348,0.22000,palm,0.93,3,127
+Long-Pass-launch-contact,4.7348,0.22000,thumb,-0.95,6,88
+Long-Pass-launch-contact,4.7348,0.22000,thumb_tip,0.85,1,25
+Long-Pass-launch-contact,4.7348,0.22000,index,-0.08,6,101
+Long-Pass-launch-contact,4.7348,0.22000,index_tip,-0.08,6,31
+Long-Pass-launch-contact,4.7348,0.22000,middle,0.20,9,122
+Long-Pass-launch-contact,4.7348,0.22000,middle_tip,0.20,9,35
+Long-Pass-launch-contact,4.7348,0.22000,ring,-0.57,5,107
+Long-Pass-launch-contact,4.7348,0.22000,ring_tip,-0.52,4,31
+Long-Pass-launch-contact,4.7348,0.22000,pinky,0.10,6,105
+Long-Pass-launch-contact,4.7348,0.22000,pinky_tip,0.10,6,31
+Long-Pass-first-observed-flight,4.7548,0.22000,palm,201.34,0,127
+Long-Pass-first-observed-flight,4.7548,0.22000,thumb,156.06,0,88
+Long-Pass-first-observed-flight,4.7548,0.22000,thumb_tip,156.06,0,25
+Long-Pass-first-observed-flight,4.7548,0.22000,index,111.02,0,101
+Long-Pass-first-observed-flight,4.7548,0.22000,index_tip,111.02,0,31
+Long-Pass-first-observed-flight,4.7548,0.22000,middle,100.26,0,122
+Long-Pass-first-observed-flight,4.7548,0.22000,middle_tip,100.26,0,35
+Long-Pass-first-observed-flight,4.7548,0.22000,ring,111.22,0,107
+Long-Pass-first-observed-flight,4.7548,0.22000,ring_tip,111.22,0,31
+Long-Pass-first-observed-flight,4.7548,0.22000,pinky,139.29,0,105
+Long-Pass-first-observed-flight,4.7548,0.22000,pinky_tip,139.29,0,31
+Long-Pass-catch,5.4748,0.22000,palm,0.93,3,127
+Long-Pass-catch,5.4748,0.22000,thumb,4.90,0,88
+Long-Pass-catch,5.4748,0.22000,thumb_tip,9.06,0,25
+Long-Pass-catch,5.4748,0.22000,index,29.06,0,101
+Long-Pass-catch,5.4748,0.22000,index_tip,53.73,0,31
+Long-Pass-catch,5.4748,0.22000,middle,35.55,0,122
+Long-Pass-catch,5.4748,0.22000,middle_tip,52.27,0,35
+Long-Pass-catch,5.4748,0.22000,ring,30.34,0,107
+Long-Pass-catch,5.4748,0.22000,ring_tip,50.96,0,31
+Long-Pass-catch,5.4748,0.22000,pinky,25.76,0,105
+Long-Pass-catch,5.4748,0.22000,pinky_tip,43.09,0,31
+Shot after receive-launch-contact,5.7948,0.22000,palm,0.93,3,127
+Shot after receive-launch-contact,5.7948,0.22000,thumb,-0.95,6,88
+Shot after receive-launch-contact,5.7948,0.22000,thumb_tip,0.85,1,25
+Shot after receive-launch-contact,5.7948,0.22000,index,-0.08,6,101
+Shot after receive-launch-contact,5.7948,0.22000,index_tip,-0.08,6,31
+Shot after receive-launch-contact,5.7948,0.22000,middle,0.20,9,122
+Shot after receive-launch-contact,5.7948,0.22000,middle_tip,0.20,9,35
+Shot after receive-launch-contact,5.7948,0.22000,ring,-0.57,5,107
+Shot after receive-launch-contact,5.7948,0.22000,ring_tip,-0.52,4,31
+Shot after receive-launch-contact,5.7948,0.22000,pinky,0.10,6,105
+Shot after receive-launch-contact,5.7948,0.22000,pinky_tip,0.10,6,31
+Shot after receive-first-observed-flight,5.8148,0.22000,palm,227.26,0,127
+Shot after receive-first-observed-flight,5.8148,0.22000,thumb,189.91,0,88
+Shot after receive-first-observed-flight,5.8148,0.22000,thumb_tip,189.91,0,25
+Shot after receive-first-observed-flight,5.8148,0.22000,index,148.49,0,101
+Shot after receive-first-observed-flight,5.8148,0.22000,index_tip,148.49,0,31
+Shot after receive-first-observed-flight,5.8148,0.22000,middle,139.03,0,122
+Shot after receive-first-observed-flight,5.8148,0.22000,middle_tip,139.03,0,35
+Shot after receive-first-observed-flight,5.8148,0.22000,ring,148.32,0,107
+Shot after receive-first-observed-flight,5.8148,0.22000,ring_tip,148.32,0,31
+Shot after receive-first-observed-flight,5.8148,0.22000,pinky,172.63,0,105
+Shot after receive-first-observed-flight,5.8148,0.22000,pinky_tip,172.63,0,31
+AI pass-launch-contact,6.3881,0.22000,palm,0.93,3,127
+AI pass-launch-contact,6.3881,0.22000,thumb,-0.95,6,88
+AI pass-launch-contact,6.3881,0.22000,thumb_tip,0.85,1,25
+AI pass-launch-contact,6.3881,0.22000,index,-0.08,6,101
+AI pass-launch-contact,6.3881,0.22000,index_tip,-0.08,6,31
+AI pass-launch-contact,6.3881,0.22000,middle,0.20,9,122
+AI pass-launch-contact,6.3881,0.22000,middle_tip,0.20,9,35
+AI pass-launch-contact,6.3881,0.22000,ring,-0.57,5,107
+AI pass-launch-contact,6.3881,0.22000,ring_tip,-0.52,4,31
+AI pass-launch-contact,6.3881,0.22000,pinky,0.10,6,105
+AI pass-launch-contact,6.3881,0.22000,pinky_tip,0.10,6,31
+AI pass-first-observed-flight,6.4081,0.22000,palm,119.51,0,127
+AI pass-first-observed-flight,6.4081,0.22000,thumb,89.01,0,88
+AI pass-first-observed-flight,6.4081,0.22000,thumb_tip,89.01,0,25
+AI pass-first-observed-flight,6.4081,0.22000,index,52.65,0,101
+AI pass-first-observed-flight,6.4081,0.22000,index_tip,52.65,0,31
+AI pass-first-observed-flight,6.4081,0.22000,middle,41.85,0,122
+AI pass-first-observed-flight,6.4081,0.22000,middle_tip,41.85,0,35
+AI pass-first-observed-flight,6.4081,0.22000,ring,47.72,0,107
+AI pass-first-observed-flight,6.4081,0.22000,ring_tip,47.72,0,31
+AI pass-first-observed-flight,6.4081,0.22000,pinky,67.73,0,105
+AI pass-first-observed-flight,6.4081,0.22000,pinky_tip,67.73,0,31
+AI pass-catch,6.9281,0.22000,palm,0.93,3,127
+AI pass-catch,6.9281,0.22000,thumb,4.90,0,88
+AI pass-catch,6.9281,0.22000,thumb_tip,9.06,0,25
+AI pass-catch,6.9281,0.22000,index,29.06,0,101
+AI pass-catch,6.9281,0.22000,index_tip,53.73,0,31
+AI pass-catch,6.9281,0.22000,middle,35.55,0,122
+AI pass-catch,6.9281,0.22000,middle_tip,52.27,0,35
+AI pass-catch,6.9281,0.22000,ring,30.34,0,107
+AI pass-catch,6.9281,0.22000,ring_tip,50.96,0,31
+AI pass-catch,6.9281,0.22000,pinky,25.76,0,105
+AI pass-catch,6.9281,0.22000,pinky_tip,43.08,0,31
+Quick shot-charge,7.7348,0.22000,palm,0.93,3,127
+Quick shot-charge,7.7348,0.22000,thumb,-0.45,6,88
+Quick shot-charge,7.7348,0.22000,thumb_tip,1.37,1,25
+Quick shot-charge,7.7348,0.22000,index,0.30,5,101
+Quick shot-charge,7.7348,0.22000,index_tip,0.30,5,31
+Quick shot-charge,7.7348,0.22000,middle,0.65,8,122
+Quick shot-charge,7.7348,0.22000,middle_tip,0.65,8,35
+Quick shot-charge,7.7348,0.22000,ring,-0.13,4,107
+Quick shot-charge,7.7348,0.22000,ring_tip,-0.09,3,31
+Quick shot-charge,7.7348,0.22000,pinky,0.50,6,105
+Quick shot-charge,7.7348,0.22000,pinky_tip,0.50,6,31
+Quick shot-launch-contact,8.0681,0.22000,palm,0.93,3,127
+Quick shot-launch-contact,8.0681,0.22000,thumb,-0.95,6,88
+Quick shot-launch-contact,8.0681,0.22000,thumb_tip,0.85,1,25
+Quick shot-launch-contact,8.0681,0.22000,index,-0.08,6,101
+Quick shot-launch-contact,8.0681,0.22000,index_tip,-0.08,6,31
+Quick shot-launch-contact,8.0681,0.22000,middle,0.20,9,122
+Quick shot-launch-contact,8.0681,0.22000,middle_tip,0.20,9,35
+Quick shot-launch-contact,8.0681,0.22000,ring,-0.57,5,107
+Quick shot-launch-contact,8.0681,0.22000,ring_tip,-0.52,4,31
+Quick shot-launch-contact,8.0681,0.22000,pinky,0.10,6,105
+Quick shot-launch-contact,8.0681,0.22000,pinky_tip,0.10,6,31
+Quick shot-first-observed-flight,8.3714,0.22000,palm,4938.80,0,127
+Quick shot-first-observed-flight,8.3714,0.22000,thumb,4892.97,0,88
+Quick shot-first-observed-flight,8.3714,0.22000,thumb_tip,4892.97,0,25
+Quick shot-first-observed-flight,8.3714,0.22000,index,4865.47,0,101
+Quick shot-first-observed-flight,8.3714,0.22000,index_tip,4865.47,0,31
+Quick shot-first-observed-flight,8.3714,0.22000,middle,4881.92,0,122
+Quick shot-first-observed-flight,8.3714,0.22000,middle_tip,4881.92,0,35
+Quick shot-first-observed-flight,8.3714,0.22000,ring,4916.79,0,107
+Quick shot-first-observed-flight,8.3714,0.22000,ring_tip,4916.79,0,31
+Quick shot-first-observed-flight,8.3714,0.22000,pinky,4954.15,0,105
+Quick shot-first-observed-flight,8.3714,0.22000,pinky_tip,4954.15,0,31
+Medium charge-charge,9.6001,0.22000,palm,0.93,3,127
+Medium charge-charge,9.6001,0.22000,thumb,-0.17,5,88
+Medium charge-charge,9.6001,0.22000,thumb_tip,1.65,1,25
+Medium charge-charge,9.6001,0.22000,index,0.52,3,101
+Medium charge-charge,9.6001,0.22000,index_tip,0.52,3,31
+Medium charge-charge,9.6001,0.22000,middle,0.89,6,122
+Medium charge-charge,9.6001,0.22000,middle_tip,0.89,6,35
+Medium charge-charge,9.6001,0.22000,ring,0.10,4,107
+Medium charge-charge,9.6001,0.22000,ring_tip,0.15,3,31
+Medium charge-charge,9.6001,0.22000,pinky,0.72,4,105
+Medium charge-charge,9.6001,0.22000,pinky_tip,0.72,4,31
+Medium charge-launch-contact,9.8583,0.22000,palm,0.93,3,127
+Medium charge-launch-contact,9.8583,0.22000,thumb,-0.95,6,88
+Medium charge-launch-contact,9.8583,0.22000,thumb_tip,0.85,1,25
+Medium charge-launch-contact,9.8583,0.22000,index,-0.08,6,101
+Medium charge-launch-contact,9.8583,0.22000,index_tip,-0.08,6,31
+Medium charge-launch-contact,9.8583,0.22000,middle,0.20,9,122
+Medium charge-launch-contact,9.8583,0.22000,middle_tip,0.20,9,35
+Medium charge-launch-contact,9.8583,0.22000,ring,-0.57,5,107
+Medium charge-launch-contact,9.8583,0.22000,ring_tip,-0.52,4,31
+Medium charge-launch-contact,9.8583,0.22000,pinky,0.10,6,105
+Medium charge-launch-contact,9.8583,0.22000,pinky_tip,0.10,6,31
+Medium charge-first-observed-flight,10.1916,0.22000,palm,6907.96,0,127
+Medium charge-first-observed-flight,10.1916,0.22000,thumb,6884.00,0,88
+Medium charge-first-observed-flight,10.1916,0.22000,thumb_tip,6884.00,0,25
+Medium charge-first-observed-flight,10.1916,0.22000,index,6812.34,0,101
+Medium charge-first-observed-flight,10.1916,0.22000,index_tip,6812.34,0,31
+Medium charge-first-observed-flight,10.1916,0.22000,middle,6802.41,0,122
+Medium charge-first-observed-flight,10.1916,0.22000,middle_tip,6802.41,0,35
+Medium charge-first-observed-flight,10.1916,0.22000,ring,6817.45,0,107
+Medium charge-first-observed-flight,10.1916,0.22000,ring_tip,6817.45,0,31
+Medium charge-first-observed-flight,10.1916,0.22000,pinky,6850.61,0,105
+Medium charge-first-observed-flight,10.1916,0.22000,pinky_tip,6850.61,0,31
+High charge-charge,11.7372,0.22000,palm,0.93,3,127
+High charge-charge,11.7372,0.22000,thumb,-0.15,5,88
+High charge-charge,11.7372,0.22000,thumb_tip,1.68,1,25
+High charge-charge,11.7372,0.22000,index,0.54,3,101
+High charge-charge,11.7372,0.22000,index_tip,0.54,3,31
+High charge-charge,11.7372,0.22000,middle,0.92,6,122
+High charge-charge,11.7372,0.22000,middle_tip,0.92,6,35
+High charge-charge,11.7372,0.22000,ring,0.12,4,107
+High charge-charge,11.7372,0.22000,ring_tip,0.17,3,31
+High charge-charge,11.7372,0.22000,pinky,0.74,4,105
+High charge-charge,11.7372,0.22000,pinky_tip,0.74,4,31
+High charge-launch-contact,12.0706,0.22000,palm,0.93,3,127
+High charge-launch-contact,12.0706,0.22000,thumb,-0.95,6,88
+High charge-launch-contact,12.0706,0.22000,thumb_tip,0.85,1,25
+High charge-launch-contact,12.0706,0.22000,index,-0.08,6,101
+High charge-launch-contact,12.0706,0.22000,index_tip,-0.08,6,31
+High charge-launch-contact,12.0706,0.22000,middle,0.20,9,122
+High charge-launch-contact,12.0706,0.22000,middle_tip,0.20,9,35
+High charge-launch-contact,12.0706,0.22000,ring,-0.57,5,107
+High charge-launch-contact,12.0706,0.22000,ring_tip,-0.52,4,31
+High charge-launch-contact,12.0706,0.22000,pinky,0.10,6,105
+High charge-launch-contact,12.0706,0.22000,pinky_tip,0.10,6,31
+High charge-first-observed-flight,12.4039,0.22000,palm,7172.09,0,127
+High charge-first-observed-flight,12.4039,0.22000,thumb,7113.95,0,88
+High charge-first-observed-flight,12.4039,0.22000,thumb_tip,7113.95,0,25
+High charge-first-observed-flight,12.4039,0.22000,index,7061.51,0,101
+High charge-first-observed-flight,12.4039,0.22000,index_tip,7061.51,0,31
+High charge-first-observed-flight,12.4039,0.22000,middle,7063.42,0,122
+High charge-first-observed-flight,12.4039,0.22000,middle_tip,7063.42,0,35
+High charge-first-observed-flight,12.4039,0.22000,ring,7091.53,0,107
+High charge-first-observed-flight,12.4039,0.22000,ring_tip,7091.53,0,31
+High charge-first-observed-flight,12.4039,0.22000,pinky,7132.91,0,105
+High charge-first-observed-flight,12.4039,0.22000,pinky_tip,7132.91,0,31
+Fake to shot-charge,13.7663,0.22000,palm,0.93,3,127
+Fake to shot-charge,13.7663,0.22000,thumb,-0.15,5,88
+Fake to shot-charge,13.7663,0.22000,thumb_tip,1.68,1,25
+Fake to shot-charge,13.7663,0.22000,index,0.53,3,101
+Fake to shot-charge,13.7663,0.22000,index_tip,0.53,3,31
+Fake to shot-charge,13.7663,0.22000,middle,0.92,6,122
+Fake to shot-charge,13.7663,0.22000,middle_tip,0.92,6,35
+Fake to shot-charge,13.7663,0.22000,ring,0.12,4,107
+Fake to shot-charge,13.7663,0.22000,ring_tip,0.17,3,31
+Fake to shot-charge,13.7663,0.22000,pinky,0.74,4,105
+Fake to shot-charge,13.7663,0.22000,pinky_tip,0.74,4,31
+Fake to shot-launch-contact,14.1267,0.22000,palm,0.93,3,127
+Fake to shot-launch-contact,14.1267,0.22000,thumb,-0.95,6,88
+Fake to shot-launch-contact,14.1267,0.22000,thumb_tip,0.85,1,25
+Fake to shot-launch-contact,14.1267,0.22000,index,-0.08,6,101
+Fake to shot-launch-contact,14.1267,0.22000,index_tip,-0.08,6,31
+Fake to shot-launch-contact,14.1267,0.22000,middle,0.20,9,122
+Fake to shot-launch-contact,14.1267,0.22000,middle_tip,0.20,9,35
+Fake to shot-launch-contact,14.1267,0.22000,ring,-0.57,5,107
+Fake to shot-launch-contact,14.1267,0.22000,ring_tip,-0.52,4,31
+Fake to shot-launch-contact,14.1267,0.22000,pinky,0.10,6,105
+Fake to shot-launch-contact,14.1267,0.22000,pinky_tip,0.10,6,31
+Fake to shot-first-observed-flight,14.4601,0.22000,palm,5389.24,0,127
+Fake to shot-first-observed-flight,14.4601,0.22000,thumb,5348.64,0,88
+Fake to shot-first-observed-flight,14.4601,0.22000,thumb_tip,5348.64,0,25
+Fake to shot-first-observed-flight,14.4601,0.22000,index,5317.99,0,101
+Fake to shot-first-observed-flight,14.4601,0.22000,index_tip,5317.99,0,31
+Fake to shot-first-observed-flight,14.4601,0.22000,middle,5333.25,0,122
+Fake to shot-first-observed-flight,14.4601,0.22000,middle_tip,5333.25,0,35
+Fake to shot-first-observed-flight,14.4601,0.22000,ring,5366.96,0,107
+Fake to shot-first-observed-flight,14.4601,0.22000,ring_tip,5366.96,0,31
+Fake to shot-first-observed-flight,14.4601,0.22000,pinky,5403.43,0,105
+Fake to shot-first-observed-flight,14.4601,0.22000,pinky_tip,5403.43,0,31
+Center wet entry-launch-contact,15.8227,0.22000,palm,0.93,3,127
+Center wet entry-launch-contact,15.8227,0.22000,thumb,-0.95,6,88
+Center wet entry-launch-contact,15.8227,0.22000,thumb_tip,0.85,1,25
+Center wet entry-launch-contact,15.8227,0.22000,index,-0.08,6,101
+Center wet entry-launch-contact,15.8227,0.22000,index_tip,-0.08,6,31
+Center wet entry-launch-contact,15.8227,0.22000,middle,0.20,9,122
+Center wet entry-launch-contact,15.8227,0.22000,middle_tip,0.20,9,35
+Center wet entry-launch-contact,15.8227,0.22000,ring,-0.57,5,107
+Center wet entry-launch-contact,15.8227,0.22000,ring_tip,-0.52,4,31
+Center wet entry-launch-contact,15.8227,0.22000,pinky,0.10,6,105
+Center wet entry-launch-contact,15.8227,0.22000,pinky_tip,0.10,6,31
+Center wet entry-first-observed-flight,16.1560,0.22000,palm,2475.32,0,127
+Center wet entry-first-observed-flight,16.1560,0.22000,thumb,2404.79,0,88
+Center wet entry-first-observed-flight,16.1560,0.22000,thumb_tip,2404.79,0,25
+Center wet entry-first-observed-flight,16.1560,0.22000,index,2380.96,0,101
+Center wet entry-first-observed-flight,16.1560,0.22000,index_tip,2380.96,0,31
+Center wet entry-first-observed-flight,16.1560,0.22000,middle,2397.02,0,122
+Center wet entry-first-observed-flight,16.1560,0.22000,middle_tip,2397.02,0,35
+Center wet entry-first-observed-flight,16.1560,0.22000,ring,2433.75,0,107
+Center wet entry-first-observed-flight,16.1560,0.22000,ring_tip,2433.75,0,31
+Center wet entry-first-observed-flight,16.1560,0.22000,pinky,2475.03,0,105
+Center wet entry-first-observed-flight,16.1560,0.22000,pinky_tip,2475.03,0,31
+Center backhand-launch-contact,18.3432,0.22000,palm,0.93,3,127
+Center backhand-launch-contact,18.3432,0.22000,thumb,-0.95,6,88
+Center backhand-launch-contact,18.3432,0.22000,thumb_tip,0.85,1,25
+Center backhand-launch-contact,18.3432,0.22000,index,-0.08,6,101
+Center backhand-launch-contact,18.3432,0.22000,index_tip,-0.08,6,31
+Center backhand-launch-contact,18.3432,0.22000,middle,0.20,9,122
+Center backhand-launch-contact,18.3432,0.22000,middle_tip,0.20,9,35
+Center backhand-launch-contact,18.3432,0.22000,ring,-0.57,5,107
+Center backhand-launch-contact,18.3432,0.22000,ring_tip,-0.52,4,31
+Center backhand-launch-contact,18.3432,0.22000,pinky,0.10,6,105
+Center backhand-launch-contact,18.3432,0.22000,pinky_tip,0.10,6,31
+Center backhand-first-observed-flight,18.6765,0.22000,palm,4487.64,0,127
+Center backhand-first-observed-flight,18.6765,0.22000,thumb,4559.40,0,88
+Center backhand-first-observed-flight,18.6765,0.22000,thumb_tip,4628.27,0,25
+Center backhand-first-observed-flight,18.6765,0.22000,index,4598.25,0,101
+Center backhand-first-observed-flight,18.6765,0.22000,index_tip,4671.82,0,31
+Center backhand-first-observed-flight,18.6765,0.22000,middle,4596.26,0,122
+Center backhand-first-observed-flight,18.6765,0.22000,middle_tip,4678.45,0,35
+Center backhand-first-observed-flight,18.6765,0.22000,ring,4575.37,0,107
+Center backhand-first-observed-flight,18.6765,0.22000,ring_tip,4667.74,0,31
+Center backhand-first-observed-flight,18.6765,0.22000,pinky,4559.71,0,105
+Center backhand-first-observed-flight,18.6765,0.22000,pinky_tip,4623.88,0,31

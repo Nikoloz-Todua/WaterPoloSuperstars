@@ -1,0 +1,188 @@
+pose,time_s,diameter_m,region,min_signed_mm,within_3mm,region_vertices
+Short-Pass-release,141.8233,0.22000,palm,54.56,0,127
+Short-Pass-release,141.8233,0.22000,thumb,19.31,0,88
+Short-Pass-release,141.8233,0.22000,thumb_tip,19.31,0,25
+Short-Pass-release,141.8233,0.22000,index,-14.72,12,101
+Short-Pass-release,141.8233,0.22000,index_tip,-14.72,8,31
+Short-Pass-release,141.8233,0.22000,middle,-23.27,3,122
+Short-Pass-release,141.8233,0.22000,middle_tip,-23.27,2,35
+Short-Pass-release,141.8233,0.22000,ring,-15.34,13,107
+Short-Pass-release,141.8233,0.22000,ring_tip,-15.34,6,31
+Short-Pass-release,141.8233,0.22000,pinky,5.84,0,105
+Short-Pass-release,141.8233,0.22000,pinky_tip,5.84,0,31
+Short-Pass-catch,142.1233,0.22000,palm,0.93,3,127
+Short-Pass-catch,142.1233,0.22000,thumb,5.55,0,88
+Short-Pass-catch,142.1233,0.22000,thumb_tip,11.55,0,25
+Short-Pass-catch,142.1233,0.22000,index,29.22,0,101
+Short-Pass-catch,142.1233,0.22000,index_tip,58.93,0,31
+Short-Pass-catch,142.1233,0.22000,middle,36.22,0,122
+Short-Pass-catch,142.1233,0.22000,middle_tip,58.33,0,35
+Short-Pass-catch,142.1233,0.22000,ring,30.93,0,107
+Short-Pass-catch,142.1233,0.22000,ring_tip,57.83,0,31
+Short-Pass-catch,142.1233,0.22000,pinky,25.89,0,105
+Short-Pass-catch,142.1233,0.22000,pinky_tip,47.95,0,31
+Long-Pass-release,142.8167,0.22000,palm,204.25,0,127
+Long-Pass-release,142.8167,0.22000,thumb,153.11,0,88
+Long-Pass-release,142.8167,0.22000,thumb_tip,153.11,0,25
+Long-Pass-release,142.8167,0.22000,index,106.06,0,101
+Long-Pass-release,142.8167,0.22000,index_tip,106.06,0,31
+Long-Pass-release,142.8167,0.22000,middle,94.17,0,122
+Long-Pass-release,142.8167,0.22000,middle_tip,94.17,0,35
+Long-Pass-release,142.8167,0.22000,ring,105.96,0,107
+Long-Pass-release,142.8167,0.22000,ring_tip,105.96,0,31
+Long-Pass-release,142.8167,0.22000,pinky,135.94,0,105
+Long-Pass-release,142.8167,0.22000,pinky_tip,135.94,0,31
+Long-Pass-catch,143.5367,0.22000,palm,0.93,3,127
+Long-Pass-catch,143.5367,0.22000,thumb,5.55,0,88
+Long-Pass-catch,143.5367,0.22000,thumb_tip,11.55,0,25
+Long-Pass-catch,143.5367,0.22000,index,29.22,0,101
+Long-Pass-catch,143.5367,0.22000,index_tip,58.93,0,31
+Long-Pass-catch,143.5367,0.22000,middle,36.22,0,122
+Long-Pass-catch,143.5367,0.22000,middle_tip,58.33,0,35
+Long-Pass-catch,143.5367,0.22000,ring,30.93,0,107
+Long-Pass-catch,143.5367,0.22000,ring_tip,57.83,0,31
+Long-Pass-catch,143.5367,0.22000,pinky,25.89,0,105
+Long-Pass-catch,143.5367,0.22000,pinky_tip,47.95,0,31
+Shot after receive-release,143.8767,0.22000,palm,219.92,0,127
+Shot after receive-release,143.8767,0.22000,thumb,178.17,0,88
+Shot after receive-release,143.8767,0.22000,thumb_tip,178.17,0,25
+Shot after receive-release,143.8767,0.22000,index,137.82,0,101
+Shot after receive-release,143.8767,0.22000,index_tip,137.82,0,31
+Shot after receive-release,143.8767,0.22000,middle,131.87,0,122
+Shot after receive-release,143.8767,0.22000,middle_tip,131.87,0,35
+Shot after receive-release,143.8767,0.22000,ring,144.07,0,107
+Shot after receive-release,143.8767,0.22000,ring_tip,144.07,0,31
+Shot after receive-release,143.8767,0.22000,pinky,170.29,0,105
+Shot after receive-release,143.8767,0.22000,pinky_tip,170.29,0,31
+AI pass-release,144.4700,0.22000,palm,131.68,0,127
+AI pass-release,144.4700,0.22000,thumb,89.09,0,88
+AI pass-release,144.4700,0.22000,thumb_tip,89.09,0,25
+AI pass-release,144.4700,0.22000,index,46.13,0,101
+AI pass-release,144.4700,0.22000,index_tip,46.13,0,31
+AI pass-release,144.4700,0.22000,middle,33.84,0,122
+AI pass-release,144.4700,0.22000,middle_tip,33.84,0,35
+AI pass-release,144.4700,0.22000,ring,43.42,0,107
+AI pass-release,144.4700,0.22000,ring_tip,43.42,0,31
+AI pass-release,144.4700,0.22000,pinky,70.11,0,105
+AI pass-release,144.4700,0.22000,pinky_tip,70.11,0,31
+AI pass-catch,144.9900,0.22000,palm,0.93,3,127
+AI pass-catch,144.9900,0.22000,thumb,5.55,0,88
+AI pass-catch,144.9900,0.22000,thumb_tip,11.55,0,25
+AI pass-catch,144.9900,0.22000,index,29.22,0,101
+AI pass-catch,144.9900,0.22000,index_tip,58.93,0,31
+AI pass-catch,144.9900,0.22000,middle,36.22,0,122
+AI pass-catch,144.9900,0.22000,middle_tip,58.33,0,35
+AI pass-catch,144.9900,0.22000,ring,30.93,0,107
+AI pass-catch,144.9900,0.22000,ring_tip,57.83,0,31
+AI pass-catch,144.9900,0.22000,pinky,25.89,0,105
+AI pass-catch,144.9900,0.22000,pinky_tip,47.95,0,31
+Quick shot-charge,145.7967,0.22000,palm,0.93,3,127
+Quick shot-charge,145.7967,0.22000,thumb,-0.45,6,88
+Quick shot-charge,145.7967,0.22000,thumb_tip,1.37,1,25
+Quick shot-charge,145.7967,0.22000,index,0.30,5,101
+Quick shot-charge,145.7967,0.22000,index_tip,0.30,5,31
+Quick shot-charge,145.7967,0.22000,middle,0.65,8,122
+Quick shot-charge,145.7967,0.22000,middle_tip,0.65,8,35
+Quick shot-charge,145.7967,0.22000,ring,-0.13,4,107
+Quick shot-charge,145.7967,0.22000,ring_tip,-0.09,3,31
+Quick shot-charge,145.7967,0.22000,pinky,0.50,6,105
+Quick shot-charge,145.7967,0.22000,pinky_tip,0.50,6,31
+Quick shot-release,146.4633,0.22000,palm,5403.09,0,127
+Quick shot-release,146.4633,0.22000,thumb,5376.04,0,88
+Quick shot-release,146.4633,0.22000,thumb_tip,5376.04,0,25
+Quick shot-release,146.4633,0.22000,index,5322.80,0,101
+Quick shot-release,146.4633,0.22000,index_tip,5322.80,0,31
+Quick shot-release,146.4633,0.22000,middle,5326.40,0,122
+Quick shot-release,146.4633,0.22000,middle_tip,5326.40,0,35
+Quick shot-release,146.4633,0.22000,ring,5352.36,0,107
+Quick shot-release,146.4633,0.22000,ring_tip,5352.36,0,31
+Quick shot-release,146.4633,0.22000,pinky,5386.87,0,105
+Quick shot-release,146.4633,0.22000,pinky_tip,5386.87,0,31
+Medium charge-charge,147.7370,0.22000,palm,0.93,3,127
+Medium charge-charge,147.7370,0.22000,thumb,-0.17,5,88
+Medium charge-charge,147.7370,0.22000,thumb_tip,1.65,1,25
+Medium charge-charge,147.7370,0.22000,index,0.51,3,101
+Medium charge-charge,147.7370,0.22000,index_tip,0.51,3,31
+Medium charge-charge,147.7370,0.22000,middle,0.89,6,122
+Medium charge-charge,147.7370,0.22000,middle_tip,0.89,6,35
+Medium charge-charge,147.7370,0.22000,ring,0.10,4,107
+Medium charge-charge,147.7370,0.22000,ring_tip,0.14,3,31
+Medium charge-charge,147.7370,0.22000,pinky,0.72,4,105
+Medium charge-charge,147.7370,0.22000,pinky_tip,0.72,4,31
+Medium charge-release,148.3483,0.22000,palm,5561.18,0,127
+Medium charge-release,148.3483,0.22000,thumb,5510.60,0,88
+Medium charge-release,148.3483,0.22000,thumb_tip,5510.60,0,25
+Medium charge-release,148.3483,0.22000,index,5455.00,0,101
+Medium charge-release,148.3483,0.22000,index_tip,5455.00,0,31
+Medium charge-release,148.3483,0.22000,middle,5456.30,0,122
+Medium charge-release,148.3483,0.22000,middle_tip,5456.30,0,35
+Medium charge-release,148.3483,0.22000,ring,5483.46,0,107
+Medium charge-release,148.3483,0.22000,ring_tip,5483.46,0,31
+Medium charge-release,148.3483,0.22000,pinky,5523.64,0,105
+Medium charge-release,148.3483,0.22000,pinky_tip,5523.64,0,31
+High charge-charge,150.0150,0.22000,palm,0.93,3,127
+High charge-charge,150.0150,0.22000,thumb,-0.15,5,88
+High charge-charge,150.0150,0.22000,thumb_tip,1.68,1,25
+High charge-charge,150.0150,0.22000,index,0.54,3,101
+High charge-charge,150.0150,0.22000,index_tip,0.54,3,31
+High charge-charge,150.0150,0.22000,middle,0.92,6,122
+High charge-charge,150.0150,0.22000,middle_tip,0.92,6,35
+High charge-charge,150.0150,0.22000,ring,0.12,4,107
+High charge-charge,150.0150,0.22000,ring_tip,0.17,3,31
+High charge-charge,150.0150,0.22000,pinky,0.74,4,105
+High charge-charge,150.0150,0.22000,pinky_tip,0.74,4,31
+High charge-release,150.6817,0.22000,palm,7089.22,0,127
+High charge-release,150.6817,0.22000,thumb,7023.15,0,88
+High charge-release,150.6817,0.22000,thumb_tip,7023.15,0,25
+High charge-release,150.6817,0.22000,index,6984.40,0,101
+High charge-release,150.6817,0.22000,index_tip,6984.40,0,31
+High charge-release,150.6817,0.22000,middle,6993.27,0,122
+High charge-release,150.6817,0.22000,middle_tip,6993.27,0,35
+High charge-release,150.6817,0.22000,ring,7026.27,0,107
+High charge-release,150.6817,0.22000,ring_tip,7026.27,0,31
+High charge-release,150.6817,0.22000,pinky,7068.81,0,105
+High charge-release,150.6817,0.22000,pinky_tip,7068.81,0,31
+Fake to shot-charge,152.0362,0.22000,palm,0.93,3,127
+Fake to shot-charge,152.0362,0.22000,thumb,-0.14,5,88
+Fake to shot-charge,152.0362,0.22000,thumb_tip,1.68,1,25
+Fake to shot-charge,152.0362,0.22000,index,0.54,3,101
+Fake to shot-charge,152.0362,0.22000,index_tip,0.54,3,31
+Fake to shot-charge,152.0362,0.22000,middle,0.92,6,122
+Fake to shot-charge,152.0362,0.22000,middle_tip,0.92,6,35
+Fake to shot-charge,152.0362,0.22000,ring,0.12,4,107
+Fake to shot-charge,152.0362,0.22000,ring_tip,0.17,3,31
+Fake to shot-charge,152.0362,0.22000,pinky,0.74,4,105
+Fake to shot-charge,152.0362,0.22000,pinky_tip,0.74,4,31
+Fake to shot-release,152.7241,0.22000,palm,5446.53,0,127
+Fake to shot-release,152.7241,0.22000,thumb,5415.77,0,88
+Fake to shot-release,152.7241,0.22000,thumb_tip,5415.77,0,25
+Fake to shot-release,152.7241,0.22000,index,5373.33,0,101
+Fake to shot-release,152.7241,0.22000,index_tip,5373.33,0,31
+Fake to shot-release,152.7241,0.22000,middle,5383.36,0,122
+Fake to shot-release,152.7241,0.22000,middle_tip,5383.36,0,35
+Fake to shot-release,152.7241,0.22000,ring,5413.18,0,107
+Fake to shot-release,152.7241,0.22000,ring_tip,5413.18,0,31
+Fake to shot-release,152.7241,0.22000,pinky,5448.32,0,105
+Fake to shot-release,152.7241,0.22000,pinky_tip,5448.32,0,31
+Center wet entry-release,154.4089,0.22000,palm,2531.62,0,127
+Center wet entry-release,154.4089,0.22000,thumb,2468.83,0,88
+Center wet entry-release,154.4089,0.22000,thumb_tip,2468.83,0,25
+Center wet entry-release,154.4089,0.22000,index,2452.19,0,101
+Center wet entry-release,154.4089,0.22000,index_tip,2452.19,0,31
+Center wet entry-release,154.4089,0.22000,middle,2472.13,0,122
+Center wet entry-release,154.4089,0.22000,middle_tip,2472.13,0,35
+Center wet entry-release,154.4089,0.22000,ring,2509.94,0,107
+Center wet entry-release,154.4089,0.22000,ring_tip,2509.94,0,31
+Center wet entry-release,154.4089,0.22000,pinky,2548.82,0,105
+Center wet entry-release,154.4089,0.22000,pinky_tip,2548.82,0,31
+Center backhand-release,157.0596,0.22000,palm,4501.25,0,127
+Center backhand-release,157.0596,0.22000,thumb,4574.21,0,88
+Center backhand-release,157.0596,0.22000,thumb_tip,4643.01,0,25
+Center backhand-release,157.0596,0.22000,index,4611.84,0,101
+Center backhand-release,157.0596,0.22000,index_tip,4685.31,0,31
+Center backhand-release,157.0596,0.22000,middle,4609.46,0,122
+Center backhand-release,157.0596,0.22000,middle_tip,4691.93,0,35
+Center backhand-release,157.0596,0.22000,ring,4588.41,0,107
+Center backhand-release,157.0596,0.22000,ring_tip,4680.86,0,31
+Center backhand-release,157.0596,0.22000,pinky,4572.83,0,105
+Center backhand-release,157.0596,0.22000,pinky_tip,4637.19,0,31

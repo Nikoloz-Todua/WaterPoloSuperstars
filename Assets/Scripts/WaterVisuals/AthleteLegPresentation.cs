@@ -14,8 +14,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         Leg left, right;
         ProneFlutterPose flutter;
         Transform hips;
-        Vector3 pelvisForward, pelvisRight;
+        Vector3 pelvisForward, pelvisRight, pelvisDown;
         int leftSeated, rightSeated;
+        int leftAquatic, rightAquatic, leftDeepHip, rightDeepHip;
         float effort, strideOffset, boostTime = 1f, boostPower;
         bool loaded;
 
@@ -40,8 +41,13 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             var pelvisBind = Quaternion.Inverse(bind.Rotation(hips));
             pelvisForward = pelvisBind * Vector3.forward;
             pelvisRight = pelvisBind * Vector3.right;
+            pelvisDown = pelvisBind * Vector3.down;
             leftSeated = Shape("Hip_L_Seated");
             rightSeated = Shape("Hip_R_Seated");
+            leftAquatic = Shape("HipContour_L_Aquatic");
+            rightAquatic = Shape("HipContour_R_Aquatic");
+            leftDeepHip = Shape("HipContour_L_Deep");
+            rightDeepHip = Shape("HipContour_R_Deep");
         }
 
         void LateUpdate() => EvaluateSeatedShape();
@@ -51,11 +57,25 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (body == null) return;
             // Play Mode script reload restores the renderer reference but discards the derived axes.
             if (left == null) Bind();
-            if (hips == null || leftSeated < 0 && rightSeated < 0) return;
+            if (hips == null) return;
             Vector3 forward = hips.TransformDirection(pelvisForward);
             Vector3 rightward = hips.TransformDirection(pelvisRight);
             if (leftSeated >= 0) body.SetBlendShapeWeight(leftSeated, left.SeatedWeight(forward, rightward));
             if (rightSeated >= 0) body.SetBlendShapeWeight(rightSeated, right.SeatedWeight(forward, rightward));
+            if (leftAquatic < 0 && rightAquatic < 0 && leftDeepHip < 0 && rightDeepHip < 0) return;
+            Vector3 down = hips.TransformDirection(pelvisDown);
+            ApplyHipContour(left, leftAquatic, leftDeepHip, forward, down);
+            ApplyHipContour(right, rightAquatic, rightDeepHip, forward, down);
+        }
+
+        void ApplyHipContour(Leg leg, int aquaticShape, int deepShape, Vector3 forward, Vector3 down)
+        {
+            float angle = leg.ForwardFlexion(forward, down);
+            float aquatic = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(34f, 65f, angle));
+            float deep = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(65f, 88f, angle));
+            // Crossfade the two fits so a seated pose never stacks both corrections.
+            if (aquaticShape >= 0) body.SetBlendShapeWeight(aquaticShape, 100f * aquatic * (1f - deep));
+            if (deepShape >= 0) body.SetBlendShapeWeight(deepShape, 100f * deep);
         }
 
         int Shape(string suffix)
@@ -257,6 +277,13 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 float flexion = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.83f, .98f, Vector3.Dot(femur, forward)));
                 float adduction = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.18f, .46f, Mathf.Abs(Vector3.Dot(femur, across))));
                 return 100f * flexion * adduction;
+            }
+
+            public float ForwardFlexion(Vector3 forward, Vector3 down)
+            {
+                if (!Ready) return 0f;
+                Vector3 femur = shin.position - thigh.position;
+                return Mathf.Atan2(Vector3.Dot(femur, forward), Vector3.Dot(femur, down)) * Mathf.Rad2Deg;
             }
 
             void AimFoot(Vector3 shank, Vector3 anterior, float bend, float weight)

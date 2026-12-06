@@ -1,0 +1,92 @@
+Milestone 33A.5A.1 changes. Paths are relative to the project root.
+
+Production and authoring
+
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthleteArticulation.fbx
+  Shared export of the localized weight and corrective fit.
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/WPS Athlete 002.prefab
+  Removed the two retired HipFlex driver groups from the serialized fit.
+Assets/Scripts/WaterVisuals/AthleteLegPresentation.cs
+  Drives independent two-channel hip contour fades after leg posing.
+SourceAssets/Athletes/WPS_Athlete_002/Blender/NextGenerationPilot_33A4C.blend
+  Editable normalized weights, retained shape keys and fitted contour shapes.
+Tools/Art/Athlete002Articulation.json
+  Removes the six retired HipFlex channel bindings from the shared setup source.
+Tools/Art/FitAthleteStructuralHip.py
+  Reads Unity calibration, compares weight, pivot and skinning variants, fits the contour and stages the export.
+Tools/Verification/AthleteStructuralHipVerification.cs
+  Binds the production mesh/profile, records matched Studio and isolated-corrective views, and exercises Quick Match.
+
+Documentation
+
+plan.md
+  Current production status, verification limits and visual review handoff.
+docs/ATHLETE_LOWER_BODY_DEFORMATION.md
+  Active authoring workflow and reference to the structural fit.
+docs/PRODUCTION_ATHLETE_ARCHITECTURE.md
+  Current shared body shape count and leg presentation role.
+docs/HIP_DEFORMATION_STRUCTURAL_DIAGNOSTICS.md
+  Root-cause investigation, reviewed alternatives and metric definitions.
+docs/MILESTONE_33A5A1_LIVE_HANDOFF.md
+  Active candidate, verification status and next review.
+docs/MILESTONE_33A5A1_FINAL_REPORT.md
+  Implementation, matched results, production verification and limits.
+docs/MILESTONE_33A5A1_MANUAL_TEST_GUIDE.md
+  Exact Studio and Quick Match visual inspection steps.
+docs/MILESTONE_33A5A1_FILES.txt
+  This inventory.
+
+Evidence
+
+docs/Evidence/Milestone33A5A1/Before-pose-samples.csv
+  Unity pose, flexion, weight and triangle trace for 33A.5A.
+docs/Evidence/Milestone33A5A1/After-pose-samples.csv
+  Same Unity trace for the final candidate, including independent hip sweeps.
+docs/Evidence/Milestone33A5A1/Hip-corrective-interference.csv
+  Same-phase isolation of the four historical hip groups.
+docs/Evidence/Milestone33A5A1/Structural-diagnostics.json
+  Anatomical patch survey, axis offset trials, Blender modifier comparisons and fit measurements.
+docs/Evidence/Milestone33A5A1/Source-integrity.json
+  Before/after source comparison and skin-influence audit.
+docs/Evidence/Milestone33A5A1/Motion-verification.txt
+  Bone-pose and baked vertex differences over approved motions.
+docs/Evidence/Milestone33A5A1/Sitting.png
+  Matched seated hip close-ups.
+docs/Evidence/Milestone33A5A1/Eggbeater.png
+  Matched alternating tread hip close-ups.
+docs/Evidence/Milestone33A5A1/Possession.png
+  Matched possession hip close-ups.
+docs/Evidence/Milestone33A5A1/Receive.png
+  Matched reception hip close-ups.
+docs/Evidence/Milestone33A5A1/Pass.png
+  Matched passing hip close-ups.
+docs/Evidence/Milestone33A5A1/Shoot.png
+  Matched shooting hip close-ups.
+docs/Evidence/Milestone33A5A1/Standing.png
+  Matched standing full-body frames.
+docs/Evidence/Milestone33A5A1/Swimming.png
+  Matched normal stroke frames.
+docs/Evidence/Milestone33A5A1/Sprint.png
+  Matched sprint stroke frames.
+docs/Evidence/Milestone33A5A1/Flexion-Sweep.png
+  Matched side elevation across the synthetic flexion range.
+docs/Evidence/Milestone33A5A1/Sitting-Kit-Customization.png
+  Candidate hem with primary color and accent stripe applied.
+docs/Evidence/Milestone33A5A1/Sitting-Corrective-Isolation.png
+  Same-frame seated views with the original shape groups isolated.
+docs/Evidence/Milestone33A5A1/Eggbeater-Corrective-Isolation.png
+  Same-frame tread views with the original shape groups isolated.
+docs/Evidence/Milestone33A5A1/Possession-Corrective-Isolation.png
+  Same-frame possession views with the original shape groups isolated.
+docs/Evidence/Milestone33A5A1/Receive-Corrective-Isolation.png
+  Same-frame reception views with the original shape groups isolated.
+docs/Evidence/Milestone33A5A1/Pass-Corrective-Isolation.png
+  Same-frame passing views with the original shape groups isolated.
+docs/Evidence/Milestone33A5A1/Shoot-Corrective-Isolation.png
+  Same-frame shooting views with the original shape groups isolated.
+docs/Evidence/Milestone33A5A1/Quick-Match.png
+  Actual Game view at live opening play.
+docs/Evidence/Milestone33A5A1/Quick-Match-verification.txt
+  Shared roster, live blend, swim/sprint pointer and profile isolation results.
+
+The pre-existing 33A.5A reports, tooling, and unrelated TextMesh Pro fallback change are outside this milestone.

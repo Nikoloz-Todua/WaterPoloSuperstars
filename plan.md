@@ -1,12 +1,58 @@
 # Water Polo Superstars — Project Plan and Handoff
 
+## Current handoff — Milestone 33A.5C.1 ball contact and throwing mechanics
+
+WPS Athlete 002 remains the shared athlete for ordinary Quick Match and Athlete Studio. The production prefab holds the actual rest-geometry hand frame and updated shoulder, elbow and wrist responses. The existing editable `NextGenerationPilot_33A4C.blend` and `StudioAthleteArticulation.fbx` carry the 17 refitted field-arm shapes. The source comparison confirmed the same rig, weights, mesh, equipment and 52 other body keys, including the hip work. The 0.220 m ball and 0.450 kg Rigidbody carry forward.
+
+`WaterPoloThrowPose` solves loose-ball approach, open dry catch, rear-side carry, distinct pass and shot load, and articulated release. `RiggedSwimmerVisual` submits the evaluated grip before BallController commits the authoritative hold, catch or launch. The physical pickup radius and .13 s command gather carry forward. The wet path has a .22 s visual blend from the recorded world-space pickup. Existing center release paths and throw queues are preserved. `AthleteStrokePresentation` adds subtle upper-back, clavicle and neck motion over existing swimming and sprint strokes.
+
+Windows Editor strict compile and production audit passed. The Studio quarter-speed controls, matched contact sheets, live dry catch and relay, shot variants, wet and sprint gathers, fake and steal, center backhand, keeper save and isolated scored-ball replay were exercised in targeted checks. Read the report for staged setup and measurements. Wet pickup at the edge of the range can still precede visible hand contact. Two compact-pass early-flight samples showed fingertip overlap. Developer visual review is pending. Unity is in saved Edit Mode with Boot as Play entry and the real profile and backup intact. No Git writes.
+
+[Live handoff](docs/MILESTONE_33A5C1_LIVE_HANDOFF.md) · [Final report](docs/MILESTONE_33A5C1_FINAL_REPORT.md) · [Manual review](docs/MILESTONE_33A5C1_MANUAL_TEST_GUIDE.md) · [Biomechanics](docs/WATER_POLO_GRIP_AND_THROWING_BIOMECHANICS.md) · [Evidence](docs/Evidence/Milestone33A5C1/) · [Changed files](docs/MILESTONE_33A5C1_FILES.txt)
+
+## Previous handoff — Milestone 33A.5C hand contact and upper body
+
+WPS Athlete 002 remains the shared production athlete for Athlete Studio and ordinary Quick Match. The active Blender source and FBX reweight 760 hand vertices by connected digit and add 17 localized right-arm correctives. Their existing GUIDs, rig, mesh topology, UVs, equipment and 52 prior body shape keys carry forward. The existing production prefab serializes the refitted 0.220 m field grip and corrective response.
+
+`WaterPoloThrowPose` drives the same fitted palm contact across the live and dry paths. It presents the open hand, solves the reachable catch around the physical ball center, and sequences finger closure through absorption and pressure through the load. The field arm follows a continuous hand frame, distributes axial rotation between the wrist and forearm, leads with the clavicle and evaluates pose-specific shoulder, elbow and wrist corrections. `AthleteStrokePresentation` adds restrained collarbone and neck motion from the live stroke and the Studio clip. BallController still owns possession, catch eligibility, transition timing and release. The shot release is slightly wider and lower in the fitted field pose.
+
+Windows verification covers Studio quarter-speed playback, matched close and three-angle renders, real Quick Match catches and launches, and the existing movement controls. Exact results and open visual points are in the report. Unity was returned to saved Edit Mode with Boot as Play entry. Stop for developer visual review of 33A.5C.
+
+[Final report](docs/MILESTONE_33A5C_FINAL_REPORT.md) · [Manual test guide](docs/MILESTONE_33A5C_MANUAL_TEST_GUIDE.md) · [Evidence](docs/Evidence/Milestone33A5C/) · [Changed files](docs/MILESTONE_33A5C_FILES.txt)
+
+## Previous handoff — Milestone 33A.5B physical ball handling
+
+The shared WPS Athlete 002 now uses a calibrated field grip in Athlete Studio and ordinary Quick Match. The saved arena collider and Studio ball are 0.220 m diameter. The same branded mesh and 0.450 kg Rigidbody carry forward. The production hand data fits each digit and opposing thumb against the original skin. The procedural visual solve uses the existing pickup, gather, charge, pass, shot and catch authority. It holds the physical catch point, opens the hand into reception and release, and preserves the distinct center and keeper paths. The 33A.5A.1 Blend, FBX and hip fit carry forward.
+
+Windows Editor production validation and strict compile passed. The saved match used all fourteen starters and sixteen reserve actors. Focused checks measured 0.71 mm palm clearance, at most 1.72 mm sampled finger intrusion and zero settled ball-to-grip center error across three headings. Short and long dry catches, TacticalAI delivery, post-catch and post-gather shots, fake and steal API regression, wet center entry/backhand, swept keeper deflection and the scored-ball replay passed the recorded fixtures. Manual review remains open for initial wet reach, tight finger silhouettes and the untested conditions in the final report.
+
+Unity is in saved Edit Mode with Boot as Play entry, the arena GUID preserved and zero Console errors or warnings. The isolated match profiles left the real profile and backup intact. Stop at developer visual sign-off. No Git writes.
+
+[Live handoff](docs/MILESTONE_33A5B_LIVE_HANDOFF.md) · [Final report](docs/MILESTONE_33A5B_FINAL_REPORT.md) · [Manual review](docs/MILESTONE_33A5B_MANUAL_TEST_GUIDE.md) · [Ball handling](docs/PROFESSIONAL_BALL_HANDLING.md) · [Motion and authority](docs/PROFESSIONAL_THROWING_AND_RECEIVING.md) · [Evidence](docs/Evidence/Milestone33A5B/) · [Exact paths](docs/MILESTONE_33A5B_FILES.txt)
+
+## Previous handoff — Milestone 33A.5A.1 structural hip deformation
+
+The shared WPS Athlete 002 for Athlete Studio and Quick Match has a localized 217-vertex pelvis-to-thigh weight transfer and two crossfading contour keys per hip. The candidate retains the original source garment, face, hair, bones, topology, cap, UVs and the existing production asset and scene identities. It keeps the 33A.4 seated pair and 33A.4C articulation shapes, and replaces six 33A.4B hip channels and the latest pair. The seeded contour fit reduces the deep anterior notch and triangle crossings while leaving concentrated compression at the deepest angles. Do not treat the correction as developer-approved.
+
+Windows Unity strict compilation, production scene validation, matched poses and bilateral and unilateral sweeps passed. All sampled joint transforms match. The normal Quick Match flow used the mesh on 14 starters, retained 16 reserve actors, exercised swim and sprint through the production pointer handlers and returned to MainLobby with the real profile and backup unchanged. Keyboard and device checks remain open. Unity is in saved Edit Mode with Boot as Play entry. Stop for developer visual sign-off in **Team > Athlete Studio > Sitting > Legs** and the other motions in the manual guide. Git writes remain human-only.
+
+[Live handoff](docs/MILESTONE_33A5A1_LIVE_HANDOFF.md) · [Final report](docs/MILESTONE_33A5A1_FINAL_REPORT.md) · [Manual tests](docs/MILESTONE_33A5A1_MANUAL_TEST_GUIDE.md) · [Structural diagnostics](docs/HIP_DEFORMATION_STRUCTURAL_DIAGNOSTICS.md) · [Evidence](docs/Evidence/Milestone33A5A1/) · [Exact files](docs/MILESTONE_33A5A1_FILES.txt)
+
+## Previous handoff — Milestone 33A.5A hip deformation review
+
+Shared WPS Athlete 002 includes `Articulation_LeftUpperLeg_5` and `Articulation_RightUpperLeg_5` in the active Blender source and production FBX. `AthleteLegPresentation` drives each shape from pelvis-relative forward flexion, with a smooth 52° to 90° ramp. The tested aquatic poses reached 65–67° and Sitting reached 87.51°. The original integrated suit follows the same skinned surface. Bind vertices, weights, skeleton, existing shape keys, prefab and importer references carry forward.
+
+Strict compilation and production scene validation passed. Boot > Play > Quick Match used the updated mesh on all 14 starters, activated a corrective in live play, accepted swim and sprint input and returned to MainLobby. The isolated profile check preserved the real save and backup. Sampled joint transforms and baked Standing, Swimming and Sprint geometry matched. The side and rear crops and area diagnostics are available for developer sign-off. Keep Boot as the normal Play entry. Ball-handling work awaits further authorization and Git writes remain human-only.
+
+[Final report](docs/MILESTONE_33A5A_FINAL_REPORT.md) · [Manual review](docs/MILESTONE_33A5A_MANUAL_TEST_GUIDE.md) · [Evidence](docs/Evidence/Milestone33A5A/) · [Exact changed paths](docs/MILESTONE_33A5A_FILES.txt)
+
 ## Current handoff — Milestone 33A.4D production athlete and project cleanup
 
 Boot > MainLobby > Play > Quick Match runs the accepted WPS Athlete 002 by default. The live arena and Athlete Studio share the renamed 33A.4C visual prefab with GUID a5a7f291dadfc4d4fb8f141992795d96. Its Humanoid Avatar, integrated garment, fitted cap and 53 body shapes carry forward. Twelve field positions and both keepers keep their existing gameplay components and identity. Sixteen reserves, prematch, warm-ups, physical exchanges and replay derive their presentation from the current roster visuals. Replay also samples the body shape weights. Practice Pool remains future work.
 
 Fresh Windows verification passed normal Boot and Quick Match, the isolated four-period accelerated result loop, all Studio controls, swimming, ball handling, fake and steal, block, keeper deflection, warm-up, field and keeper swaps, physical exclusion and return, mandatory replacement, a physical penalty and two replay angles. Android target validation and managed player compilation passed. Saved arena Edit Mode retains Boot. Physical Android testing and remaining anatomy work are deferred.
 
-The Tools menu now groups Play, Test Lab, Verification, Development and Recovery. Current fixtures run inside OlympicMatchArena. The enabled build scenes remain Boot, MainLobby and OlympicMatchArena. Earlier milestone commands and scenes documented below are historical. Use the current tools guide for verification and setup. Preserve the source collection, active Blender file and animation Actions. Keep Git writes human-only and stop after 33A.4D.
+The Tools menu now groups Play, Test Lab, Verification, Development and Recovery. Current fixtures run inside OlympicMatchArena. The enabled build scenes remain Boot, MainLobby and OlympicMatchArena. Earlier milestone commands and scenes documented below are historical. Use the current tools guide for verification and setup. Preserve the source collection, active Blender file and animation Actions. Keep Git writes human-only.
 
 [Production athlete architecture](docs/PRODUCTION_ATHLETE_ARCHITECTURE.md) · [Current tools](docs/CURRENT_DEVELOPMENT_TOOLS.md) · [Manual review](docs/MILESTONE_33A4D_MANUAL_TEST_GUIDE.md) · [Final report and verified limits](docs/MILESTONE_33A4D_FINAL_REPORT.md) · [Exact deletions](docs/MILESTONE_33A4D_DELETED_FILES.txt)
 

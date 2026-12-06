@@ -1,0 +1,58 @@
+Assets/Scripts/Gameplay/BallController.ProfessionalThrows.cs | Retain the original world-space wet pickup point and reconcile the solved surface grip through the existing authority.
+Assets/Scripts/Gameplay/BallController.cs | Clear the transient surface gather alongside existing dribble state.
+Assets/Scripts/WaterVisuals/AthleteHandPresentation.cs | Serialize the palm normal, knuckle direction and thumb axis measured on the production hand.
+Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs | Solve contact, individual finger articulation, wet reach, and coordinated carry, loading, drive and recovery.
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs | Use the existing loose-ball and incoming-pass information to drive the shared arm presentation.
+Assets/Scripts/WaterVisuals/AthletePoseCorrectives.cs | Blend existing shoulder, elbow and wrist responses while avoiding stacked relief at field grip weights.
+Assets/Scripts/WaterVisuals/AthleteStrokePresentation.cs | Add stroke-phase upper-back, collarbone and restrained neck motion.
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/WPS Athlete 002.prefab | Save the shared athlete's measured hand frame and localized upper-body response.
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthleteArticulation.fbx | Import the 17 refitted field-arm shapes from the existing editable source.
+SourceAssets/Athletes/WPS_Athlete_002/Blender/NextGenerationPilot_33A4C.blend | Update only the existing field-arm shape coordinates in the active production source.
+Tools/Art/FitAthleteBallGrip.py | Export anatomical hand axes alongside the existing localized contact and digit fitting.
+Tools/Art/Athlete002BallGrip.json | Store the evaluated anatomy frame and individual joint fit for both hands.
+Tools/Art/FitAthleteArticulation.py | Fit the existing field-arm correction channels from sampled production motion.
+Tools/Art/Athlete002Articulation.json | Record the new 17 shoulder, elbow and wrist shape responses.
+plan.md | Record current implementation, checks and the developer review boundary.
+docs/ATHLETE_STUDIO_ARCHITECTURE.md | Explain the shared grip and corrective evaluation in previews.
+docs/PRODUCTION_ATHLETE_ARCHITECTURE.md | Describe the active production asset, serialized fit and evaluation order.
+docs/PROFESSIONAL_BALL_HANDLING.md | Document the measured contact frame and synchronized wet and dry presentation.
+docs/PROFESSIONAL_THROWING_AND_RECEIVING.md | Document the driven arm chain, catch absorption and physical release.
+docs/PROFESSIONAL_THROWING_AND_CHARACTER_ANIMATION.md | Bring the animation handoff up to the shared 33A.5C.1 pose.
+docs/WATER_POLO_GRIP_AND_THROWING_BIOMECHANICS.md | Document consulted coaching references and their application.
+docs/MILESTONE_33A5C1_LIVE_HANDOFF.md | Record the starting point, Task A checkpoint, completed work and remaining review.
+docs/MILESTONE_33A5C1_FINAL_REPORT.md | Report production changes, measurements, safeguards and limits.
+docs/MILESTONE_33A5C1_MANUAL_TEST_GUIDE.md | Provide exact Studio and Quick Match review steps.
+docs/MILESTONE_33A5C1_FILES.txt | List all persistent paths changed or added for this milestone.
+docs/Evidence/Milestone33A5C1/33A5C-Wet-motion.csv | Record the matched baseline wet approach and gather.
+docs/Evidence/Milestone33A5C1/33A5C1-Studio-contact.csv | Record signed skin-to-ball distances by pose and finger region.
+docs/Evidence/Milestone33A5C1/33A5C1-Studio-motion.csv | Record sample times, arm angles, palm axes and relative ball and elbow height.
+docs/Evidence/Milestone33A5C1/33A5C1-Wet-contact.csv | Record sampled baked skin contact during the advancing wet gather.
+docs/Evidence/Milestone33A5C1/33A5C1-Wet-motion.csv | Record ball displacement, wet ownership and grip-center separation by frame.
+docs/Evidence/Milestone33A5C1/Athlete-Studio-Game-View.png | Show the production athlete and close inspection controls in the actual Studio Game view.
+docs/Evidence/Milestone33A5C1/Baseline-Layers.jpg | Render the separate contributions of five prior arm and hand layers.
+docs/Evidence/Milestone33A5C1/Catch-and-release-contact.csv | Record actual dry catch, load, exact release and first-flight sampled hand contacts.
+docs/Evidence/Milestone33A5C1/Editor-performance.txt | Record aggregate contact solver timings from the Windows Editor fixture.
+docs/Evidence/Milestone33A5C1/Goal-Replay.png | Show the scored-ball replay inside the production Game view.
+docs/Evidence/Milestone33A5C1/Keeper-Deflection.png | Show the verified keeper save fixture in the production arena.
+docs/Evidence/Milestone33A5C1/Live-Charged-Shot.jpg | Render the advancing full-charge shot through first flight and follow-through.
+docs/Evidence/Milestone33A5C1/Live-Dry-Catch.jpg | Render the actual short pass, approaching ball, open hand and physical catch.
+docs/Evidence/Milestone33A5C1/Live-Fake-to-Shot.jpg | Render the advancing fake and following live shot.
+docs/Evidence/Milestone33A5C1/Live-Possession.jpg | Show the settled live palm and finger support in Quick Match.
+docs/Evidence/Milestone33A5C1/Live-Receive-to-Pass.jpg | Render the relay pass that follows a real catch.
+docs/Evidence/Milestone33A5C1/Live-Receive-to-Shot.jpg | Render a long dry pass, its catch and the receiver's physical shot.
+docs/Evidence/Milestone33A5C1/Live-settled-contact.csv | Record sampled hand and ball distances across three live headings.
+docs/Evidence/Milestone33A5C1/Live-Wet-Pickup.jpg | Render matched baseline and updated wet pickup sequences.
+docs/Evidence/Milestone33A5C1/Quick-Match-Game-View.png | Show the shared athletes in the normal production match view.
+docs/Evidence/Milestone33A5C1/Release-trace.csv | Record physical launch events, grip-center alignment and throw velocity.
+docs/Evidence/Milestone33A5C1/Source-invariants.json | Record the editable rig, mesh, skin, cap and historical shape invariants.
+docs/Evidence/Milestone33A5C1/Studio-controls.txt | Record playback speed, pause, replay and customization checks.
+docs/Evidence/Milestone33A5C1/Studio-Fake.jpg | Compare advancing held fake sequences in the Studio.
+docs/Evidence/Milestone33A5C1/Studio-Pass.jpg | Compare pass preparation, acceleration, release and follow-through.
+docs/Evidence/Milestone33A5C1/Studio-Possession.jpg | Compare four close camera views of the settled hand and ball.
+docs/Evidence/Milestone33A5C1/Studio-Receive.jpg | Compare dry preview approach, contact and absorption.
+docs/Evidence/Milestone33A5C1/Studio-Shoot.jpg | Compare elevated shooting load, last contact and recovery.
+docs/Evidence/Milestone33A5C1/Studio-Sprint.jpg | Compare sprint from front, side and rear three-quarter views.
+docs/Evidence/Milestone33A5C1/Studio-Standing.jpg | Compare the production standing silhouette at a matched phase.
+docs/Evidence/Milestone33A5C1/Studio-Swimming.jpg | Compare the upper back and neck at three swim phases and angles.
+docs/Evidence/Milestone33A5C1/Upper-surface-fit.json | Record shoulder crossing and arm edge-length diagnostics across the 43 fitted poses.
+docs/Evidence/Milestone33A5C1/Verification.txt | Preserve the final Studio, Quick Match, compilation and saved Editor verification record.

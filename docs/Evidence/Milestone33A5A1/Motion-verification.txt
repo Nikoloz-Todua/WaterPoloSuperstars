@@ -1,0 +1,5 @@
+All sampled joint transforms at six-decimal precision: match (19008 entries, nine motions).
+Unity SkinnedMeshRenderer.BakeMesh local position deltas in millimeters. Imported vertices include UV and normal splits.
+Standing across 32 matched frames: 9568 vertex-samples above 0.002 mm, max 1.681 mm, 99th percentile 0.294 mm.
+Swimming across 32 matched frames: 9575 vertex-samples above 0.002 mm, max 1.245 mm, 99th percentile 0.165 mm.
+Sprint across 32 matched frames: 9553 vertex-samples above 0.002 mm, max 1.482 mm, 99th percentile 0.193 mm.

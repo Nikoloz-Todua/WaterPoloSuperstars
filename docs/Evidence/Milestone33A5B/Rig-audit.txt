@@ -1,0 +1,3 @@
+Avatar Human mappings 52, mapped phalanges 30. Renderer bones 66.
+Layer Base Layer, IK pass False, mask none.
+Layer Ball and goalkeeper presentation, IK pass True, mask UpperBody.

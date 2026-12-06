@@ -1,0 +1,10 @@
+Unity 6000.6.7f1. 32 samples per Studio pose.
+Root-relative positions and rotations for 66 bones across nine poses, serialized to six decimals.
+Before SHA-256 FD812C524AECFD7CD8C7F491E3BFE791E5CA66D9041C78887AD305B4352B2DC3
+After  SHA-256 FD812C524AECFD7CD8C7F491E3BFE791E5CA66D9041C78887AD305B4352B2DC3
+Baked mesh positions in Standing, Swimming and Sprint, serialized to six decimals.
+Before SHA-256 DDFDABFA4536924DB65BE91FBC71C4B52CB238D0AC31127D4BA89A202FBAB769
+After  SHA-256 DDFDABFA4536924DB65BE91FBC71C4B52CB238D0AC31127D4BA89A202FBAB769
+Production validator passed Boot, MainLobby and OlympicMatchArena, 14 shared athlete prefab instances, valid Humanoid and 16 Studio moves.
+unity recompile --strict passed. Current Unity Console displayed 0 errors and 0 warnings.
+Boot remains the Editor Play entry. OlympicMatchArena remained saved in Edit Mode.

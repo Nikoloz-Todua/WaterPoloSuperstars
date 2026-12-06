@@ -1,0 +1,5 @@
+Windows Unity Editor, controlled live settled field possession. Rendering, debug tools and the fixture contribute to whole-frame data.
+Arm contact marker, aggregate per frame: p50 0.018 ms, p95 0.020 ms, 48 frame samples.
+Calibrated fingers marker, aggregate per frame: p50 0.005 ms, p95 0.007 ms, 48 frame samples.
+Whole-frame GC: p50 11356.000 bytes, p95 11975.000 bytes, 48 frame samples.
+Unscaled frame interval p50 19.47 ms and p95 23.57 ms.

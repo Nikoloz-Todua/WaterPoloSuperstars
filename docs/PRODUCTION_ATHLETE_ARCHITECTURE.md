@@ -6,7 +6,7 @@ The current visual definition is `Assets/ProductionAthletes/NextGeneration/WPS_A
 
 | Asset | Role |
 | --- | --- |
-| `StudioAthleteArticulation.fbx` | 13,044-triangle integrated body, fitted cap and number carrier, 66-bone Humanoid Avatar and 53 body shapes |
+| `StudioAthleteArticulation.fbx` | 13,044-triangle integrated body, fitted cap and number carrier, 66-bone Humanoid Avatar and 69 body shape keys |
 | `Studio Skin.mat`, `Garment Mask.png` | Source maps, fitted garment and optional stripes. The garment mask gates the recolor. |
 | `Studio Cap Fabric.mat`, `Studio Cap Trim.mat` | Shared cap materials. Field team tints and red keeper overrides use indexed renderer property blocks. |
 | `Chalk Number.mat`, `Ink Number.mat`, `CapNumbers.png` | Shared atlas. Blue and keeper caps use chalk. White field caps use ink. The active roster or presentation identity selects the atlas cell. |
@@ -15,7 +15,9 @@ The current visual definition is `Assets/ProductionAthletes/NextGeneration/WPS_A
 | `NextGenerationPilot_33A4C.blend` | Editable body, fitting and correctives |
 | `WPS_AquaticMotion_33A4.blend` | Editable swimming Actions. Deck, bench and ceremony Actions retain their own source libraries. |
 
-The body and art components live on the shared prefab. Each arena instance adds `RiggedSwimmerVisual` with its existing swimmers, ball, pool, and match references. Its local alignment pivot preserves the approved immersion and grip positioning. The existing late-update sequence evaluates the hand fallback at 175, live rig and evaluated ball grip at 180, surface correctives at 190, then replay at 310. The fitted leg component supplies live kicks and seated shapes. Animator root motion stays off. Collection definitions, ratings and roster IDs remain owned by the existing match and offline hub.
+The body and art components live on the shared prefab. Each arena instance adds `RiggedSwimmerVisual` with its existing swimmers, ball, pool, and match references. Its local alignment pivot preserves the approved immersion and grip positioning. The existing late-update sequence evaluates the hand fallback at 175, live rig and evaluated ball grip at 180, surface correctives at 190, then replay at 310. The fitted leg component supplies live kicks, the seated pair and the independent 33A.5A.1 hip contour crossfades. Animator root motion stays off. Collection definitions, ratings and roster IDs remain owned by the existing match and offline hub. [Hip fit](MILESTONE_33A5A1_FINAL_REPORT.md)
+
+The hand skin uses connected-digit weights from 33A.5C. The 33A.5C.1 anatomical grip and higher preparation are shared by field possession, receive, pass, shot and fake. The evaluated right arm drives the refitted shoulder, elbow and wrist channels at 190. The older right shoulder relief fades during calibrated field contact. The stroke driver adds upper-back, collarbone and neck motion in crawl and sprint. BallController maintains the physical grip and receives the surface path only while controlling the existing ball. [Current report](MILESTONE_33A5C1_FINAL_REPORT.md)
 
 ## Presentation
 
@@ -24,6 +26,8 @@ The body and art components live on the shared prefab. Each arena instance adds 
 - **Reserves** copy the appropriate team and role, preserve seating and reaction logic, and print the reserve number. They evaluate fitted hip and shoulder deformation over the bench pose.
 - **Physical exchanges** use the same presentation actors. The match rules continue to own departure, crossing, admission, identity swap and sanction timing. A roster cap change refreshes the live visual. Goalkeepers retain their separate tactical and physical authorities.
 - **Replay** stores sampled transforms, identity cap cells and body blend weights in a bounded history. Blend weights use one byte per shape per sample. Playback uses render-only copies and interpolates weights alongside pose. Coaches, referees, field authorities and the physical ball have no replay duplicates with gameplay behavior.
+
+**33A.5B field ball handling.** `AthleteHandPresentation` serializes Athlete 002's wrist-local palm anchor and per-joint fits for both hands. `WaterPoloThrowPose` uses the right fit for relevant field-player and Studio actions. The live visual driver commits the evaluated ball center to `BallController`. Arcade timing, pickup, catching, scoring and ownership remain under their existing authorities. The normal arena uses a 0.220 m competition sphere and its branded mesh. Replay's existing transform samples include the fitted finger rotations and ball render scale. [Grip and ball dimensions](PROFESSIONAL_BALL_HANDLING.md)
 
 ## Preparing another athlete
 

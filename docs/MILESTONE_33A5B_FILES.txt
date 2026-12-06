@@ -1,0 +1,63 @@
+Milestone 33A.5B changed files, relative to the project root.
+
+Production and authoring
+Assets/Editor/AthleteStudioSetup.cs — Loads the body-specific grip when rebuilding the shared production prefab.
+Assets/Editor/CompetitionBallSetup.cs — Sizes the original branded mesh and collider to the shared competition radius.
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/WPS Athlete 002.prefab — Serializes the fitted left and right hand data on the existing shared visual.
+Assets/Scenes/OlympicMatchArena.unity — Saves the 0.110 m sphere radius and matching uniform scale on the original ball mesh child.
+Assets/Scripts/Gameplay/BallController.ProfessionalThrows.cs — Keeps the first calibrated dry contact point, blends wet attachment, and carries ball art rotation with the settled wrist.
+Assets/Scripts/Gameplay/BallController.cs — Declares the shared competition radius.
+Assets/Scripts/Hub/AthleteStudioStage.cs — Uses the competition scale and correct dry possession, catch, pass, shot and fake phase sampling.
+Assets/Scripts/WaterVisuals/AthleteHandPresentation.cs — Stores the fitted surface anchor and per-joint grip data.
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs — Passes the field-player fit, live charge, aim and wrist rotation through the existing visual driver.
+Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs — Applies the calibrated finger fan and wrap, supported carry, contact reach and coordinated throw motion.
+Tools/Art/Athlete002BallGrip.json — Fitted palm and phalanx parameters for both hands.
+Tools/Art/FitAthleteBallGrip.py — Reproduces weighted-surface and edge-constrained sphere fitting in Blender.
+Tools/Verification/ProfessionalBallHandlingVerification.cs — Binds the production assets and verifies geometry, Studio, live actions, keeper flight, replay and runtime costs.
+
+Documentation
+docs/ATHLETE_STUDIO_ARCHITECTURE.md — Updates the active shared prefab and dry ball-action workflow.
+docs/PRODUCTION_ATHLETE_ARCHITECTURE.md — Documents the field contact fit and its relationship to the physical ball and replay.
+docs/PROFESSIONAL_THROWING_AND_CHARACTER_ANIMATION.md — Points from the historical implementation to the 33A.5B production continuation.
+docs/PROFESSIONAL_BALL_HANDLING.md — Records ball dimensions, grip authority and athlete refitting workflow.
+docs/PROFESSIONAL_THROWING_AND_RECEIVING.md — Documents technique references, action timing and physical release.
+docs/MILESTONE_33A5B_LIVE_HANDOFF.md — Records implementation, verified status and sign-off focus.
+docs/MILESTONE_33A5B_FINAL_REPORT.md — Records the complete milestone, actual measurements, limits and proposed commit message.
+docs/MILESTONE_33A5B_MANUAL_TEST_GUIDE.md — Lists the exact Studio, Quick Match and repeatable Editor review steps.
+docs/MILESTONE_33A5B_FILES.txt — This inventory.
+plan.md — Adds the current technical handoff and preserves the preceding hip checkpoint.
+
+Evidence
+docs/Evidence/Milestone33A5B/After-Live-contact.csv — Evaluated right hand signed distance across three headings and after gather.
+docs/Evidence/Milestone33A5B/After-Live-possession.txt — Production Quick Match, pickup, sprint-leading, gather, post-gather shot and profile results.
+docs/Evidence/Milestone33A5B/After-Quick-Match.png — Actual Game view of advancing Quick Match with the current ball and roster.
+docs/Evidence/Milestone33A5B/After-Studio-contact.csv — Evaluated skin contact in the current dry preview.
+docs/Evidence/Milestone33A5B/Ball-dimensions-after.txt — Current collider, mesh, scale and rigidbody measurements.
+docs/Evidence/Milestone33A5B/Ball-dimensions-before.txt — Recorded production baseline with the 28 cm sphere.
+docs/Evidence/Milestone33A5B/Before-Quick-Match.png — Actual pre-change Game view of the live match.
+docs/Evidence/Milestone33A5B/Before-Studio-contact.csv — Evaluated skin contact in the reproduced old dry preview.
+docs/Evidence/Milestone33A5B/Catch-and-release-contact.csv — Actual selected receive, charge and release hand surface samples.
+docs/Evidence/Milestone33A5B/Charged-Shot-live.png — Advancing live charged-shot sequence.
+docs/Evidence/Milestone33A5B/Editor-performance.txt — Arm, finger, allocation and frame interval samples.
+docs/Evidence/Milestone33A5B/Goal-Replay.png — Actual broadcast Game view of the recorded goal sequence.
+docs/Evidence/Milestone33A5B/Grip-fit.json — Blender surface sample counts, joint angles, strain and fit distances for both hands.
+docs/Evidence/Milestone33A5B/Keeper-Deflection.png — Game view from the existing high-keeper fixture.
+docs/Evidence/Milestone33A5B/Keeper-flight-verification.txt — Current 0.110 m ball and swept keeper deflection result.
+docs/Evidence/Milestone33A5B/Live-actions.txt — Physical dry passes and catches, charge, fake, steal and center action results.
+docs/Evidence/Milestone33A5B/Live-Grip.png — Side-by-side Arena grip and ball comparison.
+docs/Evidence/Milestone33A5B/Live-replay.txt — Scored-ball, render-only replay and profile isolation verification.
+docs/Evidence/Milestone33A5B/Long-Pass-live.png — Advancing live long-pass delivery.
+docs/Evidence/Milestone33A5B/Long-Pass-receive.png — Long-pass approach, catch and absorption.
+docs/Evidence/Milestone33A5B/Production-audit.txt — Final compile, Console, production scene, Boot and protected-file audit.
+docs/Evidence/Milestone33A5B/Release-trace.csv — Live pass and shot event origin, speed and evaluated grip error.
+docs/Evidence/Milestone33A5B/Replay-release-trace.csv — Authoritative origin for the shot used in goal replay.
+docs/Evidence/Milestone33A5B/Rig-audit.txt — Humanoid finger mapping, skin bone count and ball-layer mask.
+docs/Evidence/Milestone33A5B/Short-Pass-live.png — Advancing live short-pass delivery and follow-through.
+docs/Evidence/Milestone33A5B/Short-Pass-receive.png — Short-pass approach, catch and absorption.
+docs/Evidence/Milestone33A5B/Studio-Fake.png — Matched old and new dry fake pose.
+docs/Evidence/Milestone33A5B/Studio-Pass.png — Matched old and new dry pass phases.
+docs/Evidence/Milestone33A5B/Studio-Possession.png — Four matched close-ups of the ball, thumb, palm and finger wrap.
+docs/Evidence/Milestone33A5B/Studio-Receive.png — Matched old and new dry receive phases.
+docs/Evidence/Milestone33A5B/Studio-Shoot.png — Matched old and new dry shot phases.
+
+Previously outstanding 33A.5A and 33A.5A.1 files and the existing TextMesh Pro fallback change remain outside this milestone's inventory.

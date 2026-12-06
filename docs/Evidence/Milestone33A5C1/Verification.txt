@@ -1,0 +1,22 @@
+Milestone 33A.5C.1 Windows Editor checks, 2026-12-06
+
+Unity 6000.6.7f1 (b22767f04f04). Unity CLI strict compilation exited 0 with no diagnostics. The final Editor Console reported zero errors and zero warnings. Retained earlier log entries were checked from the initial cursor, with no warnings added in this milestone run.
+Production audit passed. Three build scenes, no missing scripts, fourteen shared starter instances and sixteen Studio moves. The ordinary Quick Match fixtures also resolved sixteen reserve actors.
+Arena GUID 5c4d3741df6b7f54e8cfd34d391d78d1. Active Edit scene OlympicMatchArena, dirty false, playing false. Play entry Assets/Scenes/Boot.unity.
+The real profile and backup hashes matched after the isolated production fixtures. No Git writes occurred.
+
+Athlete Studio
+Receive, Pass, Shoot and Fake each played at 0.250x. Pause, replay, half-speed selection, kit swatches, stripe, cap and reset passed. The matched screenshots used the same motion phases, scale, lighting and angles before and after.
+
+Quick Match fixtures in ordinary Boot > Play > Quick Match
+Ball mesh axes 0.219552 x 0.220000 x 0.219746 m. Collider diameter 0.220000 m. Rigidbody mass 0.450 kg.
+Settled possession at three headings matched the evaluated grip to measurement precision. Sprint dribble led the hand by 0.783 m and sat 0.032 m above float height. Later gather kept ownership, and a subsequent quick charge launched the same ball.
+Short 3.4 m, long 8.5 m and TacticalAI 6.2 m dry passes caught with 0.0 mm first rendered grip-center delta at the measured precision. In the short sequence the receiver queued a relay during gather. In the long sequence the active receiver caught and issued a quick shot.
+Quick, medium and full charge released once per command. Fake-to-shot released once. Canceled charge retained ownership. The staged legal steal interrupted a second charge and transferred ownership. A staged wet center entry was collected and released through the existing backhand.
+Five passes and six shots released once apiece in the main action suite. The exact release origin was measured in the existing event. A separate primary analysis of first rendered flight sampled the skin after that event and found fingertip overlap on two compact deliveries.
+
+Keeper and replay
+The existing High Keeper Save fixture recorded one attempt, one deflection and no catches. The separate advancing replay probe staged a goalkeeper contact through the existing API before a goal. It sampled 57 replay frames, confirmed the competition ball dimensions, checked 14 replay finger chains and found no replay BallController.
+
+Source and performance
+The Blender fit scripts parsed, and the source audit confirmed matching rig, base mesh, weights, UVs, materials, cap and 52 prior body keys. The 17 localized field arm keys were refitted. The Windows timing covers 48 controlled live possession frames, with 0.027 ms p95 arm contact and 0.008 ms p95 calibrated fingers. Android hardware and extended live pressure were outside this verification.

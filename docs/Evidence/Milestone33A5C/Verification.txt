@@ -1,0 +1,32 @@
+Milestone 33A.5C — Windows Editor verification
+
+Unity 6000.6.7f1 strict compilation completed without diagnostics.
+Production validator found the three intended build scenes, fourteen shared arena athlete instances, sixteen Studio moves and zero missing scripts.
+Final Console ground truth reported zero errors and zero warnings.
+OlympicMatchArena was open, saved and out of Play Mode. Editor Play entry was Assets/Scenes/Boot.unity.
+
+Athlete Studio
+Receive: 1.450 animation seconds, 1052 advancing frames, rate 0.250x.
+Pass: 1.450 animation seconds, 1047 advancing frames, rate 0.250x.
+Shoot: 1.450 animation seconds, 1120 advancing frames, rate 0.250x.
+Fake: 1.450 animation seconds, 1050 advancing frames, rate 0.250x.
+The pointer handlers selected the primary, accent and cap swatches, toggled the stripe and cap, and reset the kit.
+The 29 sampled poses include four close grip views and front, side and rear three-quarter views for crawl and sprint.
+Field-arm corrective weight was zero in the Standing, Swimming and Sprint samples.
+
+Quick Match
+Boot > Play > Quick Match reached live play with 14 shared bodies and 16 reserve actors.
+Ball collider and visual diameter were 0.220 m. Rigidbody mass was 0.450 kg.
+Three settled headings each had 0.00 mm ball-to-grip center separation.
+All sampled settled headings had palm clearance near 0.93 mm. Across those headings the deepest sampled finger intrusion was 0.95 mm.
+The 3.4 m and 8.5 m human dry passes and 6.2 m TacticalAI pass had 0.0 mm center separation in the first evaluated catch frames.
+The 8.5 m receiver issued a physical quick shot. The fake retained possession and the next shot launched once.
+The controlled quick, medium and full charges each released once. The final pass-and-catch run verified four pass launches and six shots with zero sampled release-origin error.
+The staged wet center entry and backhand completed. The canceled charge retained possession, and the staged legal steal transferred that same ball.
+The production joystick and Sprint pointer handlers moved the selected athlete. Sprint activation reached 6.00 m/s in the movement fixture.
+The isolated sessions returned to MainLobby with matching real profile and backup hashes.
+
+Fixture limits
+The match cases stage selected players in the saved production arena and drive the existing action APIs. The pass-and-catch capture used a 20 ms simulation frame step to sample the actual catch during variable Editor frame pacing. Studio uses dry scripted trajectories.
+The ordinary pacing possession fixture verified pickup, sprint leading and a follow-up shot. It missed the short gather window in that final run, so its 0.0 mm transition reading provides no wet-contact measurement.
+The field arm and finger CPU markers each had a 95th percentile below a tenth of a millisecond in the sampled Editor fixture. The Editor frame timing varied substantially. Android performance remains unmeasured.

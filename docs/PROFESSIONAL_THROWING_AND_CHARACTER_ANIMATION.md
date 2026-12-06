@@ -1,5 +1,9 @@
 # Milestone 30 — Professional throwing and athlete presentation
 
+## Current 33A.5C.1 production continuation
+
+The shared WPS Athlete 002 uses the anatomical grip, coordinated shoulder and elbow loading, and the 0.220 m competition ball. The solver reads the authoritative phase, handles the surface gather and physical catch, and sequences finger release into follow-through. The sections below describe earlier checkpoints. [Ball handling](PROFESSIONAL_BALL_HANDLING.md) · [Throwing and receiving](PROFESSIONAL_THROWING_AND_RECEIVING.md) · [Coaching basis and pose chain](WATER_POLO_GRIP_AND_THROWING_BIOMECHANICS.md)
+
 ## Milestone 30D shooting elevation
 
 The pending shot exposes a power-dependent rise to the evaluated visual. The leg chains press down through the rise, the upper body can lean with lateral intent, and the existing water framework receives one bounded rise burst and one recovery burst. The lowered preparation and final upper-body throwing solve use the raised shoulders. The authoritative ball still launches from the final grip and the motor's collision dimensions stay as configured. A short normal input enters the compact shot cycle.

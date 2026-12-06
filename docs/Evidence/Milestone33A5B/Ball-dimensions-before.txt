@@ -1,0 +1,1 @@
+Parent scale (1.000000, 1.000000, 1.000000), ball local scale (1.000000, 1.000000, 1.000000), ball world scale (1.000000, 1.000000, 1.000000), visual world scale (0.280000, 0.280000, 0.280000), mesh diameter (0.279193, 0.279763, 0.279440), collider world diameter 0.280000, rigidbody mass 0.450 kg.

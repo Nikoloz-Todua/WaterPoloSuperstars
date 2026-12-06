@@ -1,0 +1,2 @@
+action,kind,source,latency_ms,start_x,start_y,start_z,speed_m_s,grip_delta_mm
+Goal shot,Shot,HumanInput,242.5,0.36155,1.13474,7.62337,20.0716,0.000

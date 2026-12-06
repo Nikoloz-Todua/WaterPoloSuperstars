@@ -1,0 +1,1 @@
+Boot > Play > Quick Match. Shared mesh on 14 starters including both keepers, 16 reserve actors, live hip shape weight 97.39%, joystick and Sprint pointer handlers, and return to MainLobby. Sprint activation speed 2.45 m/s. Real profile and backup hashes matched.

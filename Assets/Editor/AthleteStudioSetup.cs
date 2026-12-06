@@ -173,7 +173,9 @@ namespace ToduStudios.WaterPolo.Editor
                 cap.sharedMaterials = new[] { capMat, trimMat };
                 number.sharedMaterial = NumberMaterial("Chalk Number");
                 actor.AddComponent<AthleteStudioKit>().Configure(body, cap, number, NumberMaterial("Ink Number"), reversePrinting: true);
-                actor.AddComponent<AthleteHandPresentation>().Configure(body);
+                var hands = actor.AddComponent<AthleteHandPresentation>();
+                hands.Configure(body);
+                hands.ConfigureBallGrip(File.ReadAllText("Tools/Art/Athlete002BallGrip.json"));
                 actor.AddComponent<AthleteLegPresentation>().Configure(body);
                 var stroke = actor.AddComponent<AthleteStrokePresentation>();
                 stroke.Configure(source, strokes, refineWrist: true);

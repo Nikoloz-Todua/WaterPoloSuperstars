@@ -1109,6 +1109,229 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToduStudios.WaterPolo.WaterVisuals.AthleteHandPresentation
   body: {fileID: 9008554683322174882}
+  ballGrip:
+    left:
+      palm: {x: -0.02841083, y: 0.11703899, z: 0.0105256}
+      palmNormal: {x: -0.99806035, y: -0.06222423, z: -0.00192795}
+      fingerDirection: {x: -0.06225336, y: 0.9977196, z: 0.02607961}
+      thumbSide: {x: -0.00030077, y: -0.02614904, z: 0.999658}
+      joints:
+      - bone: thumb_01_l
+        rest: {x: -0.24446231, y: 0.94356775, z: 0.21606159, w: 0.05688112}
+        curlAxis: {x: 0.02559802, y: -0.4384216, z: 0.8984048}
+        spreadAxis: {x: -0.99806035, y: -0.06222427, z: -0.00192795}
+        curl: 1
+        spread: -4
+        openSpread: -0
+      - bone: thumb_02_l
+        rest: {x: 0.00000078576045, y: -0.0000051999614, z: 0.000003896508, w: 1}
+        curlAxis: {x: -0.02223267, y: -0.01619725, z: -0.9996215}
+        spreadAxis: {x: 0.8998975, y: 0.4352609, z: -0.02706741}
+        curl: 11
+        spread: 0
+        openSpread: 0
+      - bone: thumb_03_l
+        rest: {x: 0.00000026807894, y: 0.000030342782, z: -0.0000018545583, w: 1}
+        curlAxis: {x: -0.02225035, y: -0.01618389, z: -0.99962145}
+        spreadAxis: {x: 0.8999006, y: 0.43525374, z: -0.02707744}
+        curl: 9
+        spread: 0
+        openSpread: 0
+      - bone: index_01_l
+        rest: {x: 0.008503646, y: -0.7068125, z: 0.018522978, w: 0.70710737}
+        curlAxis: {x: -0.00306139, y: 0.01812527, z: 0.99983096}
+        spreadAxis: {x: -0.99806035, y: -0.06222427, z: -0.00192795}
+        curl: 23
+        spread: 2.5
+        openSpread: -7
+      - bone: index_02_l
+        rest: {x: 0.0000065468857, y: -0.00004306424, z: 0.0005330685, w: 0.9999999}
+        curlAxis: {x: 0.99998176, y: 0.00519727, z: 0.00308119}
+        spreadAxis: {x: -0.0029556, y: -0.02400295, z: 0.9997079}
+        curl: 22
+        spread: 0
+        openSpread: 0
+      - bone: index_03_l
+        rest: {x: -0.0000040167743, y: 0.0000007171211, z: 0.00018561097, w: 1}
+        curlAxis: {x: 0.9999853, y: 0.00452275, z: 0.00300439}
+        spreadAxis: {x: -0.00289507, y: -0.02398672, z: 0.9997081}
+        curl: 17
+        spread: 0
+        openSpread: 0
+      - bone: middle_01_l
+        rest: {x: 0.0050662165, y: -0.70676345, z: 0.021957232, w: 0.707091}
+        curlAxis: {x: -0.00369926, y: 0.0283639, z: 0.99959075}
+        spreadAxis: {x: -0.99806035, y: -0.06222427, z: -0.00192795}
+        curl: 23
+        spread: 2.5
+        openSpread: -1
+      - bone: middle_02_l
+        rest: {x: 0.0000066351763, y: -0.00007263215, z: -0.0020529598, w: 0.9999979}
+        curlAxis: {x: 0.9999942, y: 0.00027821, z: 0.00342825}
+        spreadAxis: {x: -0.00342059, y: -0.02397644, z: 0.99970686}
+        curl: 13
+        spread: 0
+        openSpread: 0
+      - bone: middle_03_l
+        rest: {x: -0.000012353955, y: 0.000042692413, z: 0.0014200286, w: 0.999999}
+        curlAxis: {x: 0.9999671, y: 0.00738322, z: 0.00335482}
+        spreadAxis: {x: -0.00317692, y: -0.02397667, z: 0.99970746}
+        curl: 17
+        spread: 0
+        openSpread: 0
+      - bone: ring_01_l
+        rest: {x: 0.015322504, y: -0.7069177, z: 0.011712127, w: 0.70703286}
+        curlAxis: {x: -0.00179526, y: -0.00218837, z: 0.99999595}
+        spreadAxis: {x: -0.99806035, y: -0.06222427, z: -0.00192795}
+        curl: 23
+        spread: 1.5
+        openSpread: 4
+      - bone: ring_02_l
+        rest: {x: 0.00000009395293, y: -0.00021448004, z: -0.0023999054, w: 0.9999971}
+        curlAxis: {x: 0.9999961, y: -0.00208001, z: 0.00182086}
+        spreadAxis: {x: -0.00187034, y: -0.02403673, z: 0.9997095}
+        curl: 13
+        spread: 0
+        openSpread: 0
+      - bone: ring_03_l
+        rest: {x: -0.0000015435163, y: 0.00024865623, z: 0.003387599, w: 0.9999943}
+        curlAxis: {x: 0.99994993, y: 0.00987613, z: 0.00156396}
+        spreadAxis: {x: -0.00132611, y: -0.02404424, z: 0.9997101}
+        curl: 8
+        spread: 0
+        openSpread: 0
+      - bone: pinky_01_l
+        rest: {x: 0.0025998782, y: -0.7066829, z: 0.02441372, w: 0.70710427}
+        curlAxis: {x: -0.00415578, y: 0.03569371, z: 0.99935406}
+        spreadAxis: {x: -0.99806035, y: -0.06222427, z: -0.00192795}
+        curl: 14
+        spread: 0.5
+        openSpread: 9
+      - bone: pinky_02_l
+        rest: {x: 0.0000030937697, y: -0.000093255454, z: 0.0015671294, w: 0.9999988}
+        curlAxis: {x: 0.9999574, y: 0.00830955, z: 0.00405327}
+        spreadAxis: {x: -0.00385312, y: -0.02396323, z: 0.99970543}
+        curl: 21.5
+        spread: 0
+        openSpread: 0
+      - bone: pinky_03_l
+        rest: {x: 0.000003871672, y: 0.00013803437, z: -0.0004653515, w: 0.9999999}
+        curlAxis: {x: 0.9999841, y: 0.00419326, z: 0.00384322}
+        spreadAxis: {x: -0.00374174, y: -0.0239451, z: 0.99970627}
+        curl: 9
+        spread: 0
+        openSpread: 0
+    right:
+      palm: {x: 0.0301434, y: 0.11673577, z: 0.01798982}
+      palmNormal: {x: 0.99806064, y: -0.06221964, z: -0.00192587}
+      fingerDirection: {x: 0.06224872, y: 0.9977199, z: 0.02607951}
+      thumbSide: {x: 0.00029882, y: -0.02614881, z: 0.99965805}
+      joints:
+      - bone: thumb_01_r
+        rest: {x: -0.24446166, y: -0.94356793, z: -0.21606168, w: 0.056881588}
+        curlAxis: {x: 0.0255977, y: 0.4384192, z: -0.898406}
+        spreadAxis: {x: 0.99806076, y: -0.06221965, z: -0.00192587}
+        curl: 0
+        spread: -4
+        openSpread: 0
+      - bone: thumb_02_r
+        rest: {x: 0.0000008769078, y: 0.0000034413724, z: -0.0000023774887, w: 1}
+        curlAxis: {x: -0.02223408, y: 0.01619672, z: 0.99962145}
+        spreadAxis: {x: -0.8998954, y: 0.4352645, z: -0.02706842}
+        curl: 2.5
+        spread: 0
+        openSpread: 0
+      - bone: thumb_03_r
+        rest: {x: -0.0000003270502, y: -0.000028262399, z: 0.0000011519949, w: 1}
+        curlAxis: {x: -0.02224218, y: 0.016196, z: 0.9996213}
+        spreadAxis: {x: -0.89989734, y: 0.4352601, z: -0.02707538}
+        curl: 8.5
+        spread: 0
+        openSpread: 0
+      - bone: index_01_r
+        rest: {x: 0.008504205, y: 0.70681256, z: -0.018523287, w: 0.7071072}
+        curlAxis: {x: -0.00305919, y: -0.0181248, z: -0.999831}
+        spreadAxis: {x: 0.99806076, y: -0.06221965, z: -0.00192587}
+        curl: 23
+        spread: 2
+        openSpread: 7
+      - bone: index_02_r
+        rest: {x: 0.000006598847, y: 0.00004284913, z: -0.0005331799, w: 0.9999999}
+        curlAxis: {x: 0.99998164, y: -0.00519739, z: -0.00307865}
+        spreadAxis: {x: 0.00295308, y: -0.0239971, z: 0.9997075}
+        curl: 22
+        spread: 0
+        openSpread: 0
+      - bone: index_03_r
+        rest: {x: -0.0000045935717, y: -0.0000006774345, z: -0.00018568017, w: 1}
+        curlAxis: {x: 0.9999853, y: -0.00452119, z: -0.00300225}
+        spreadAxis: {x: 0.00289299, y: -0.0239808, z: 0.9997081}
+        curl: 17
+        spread: 0
+        openSpread: 0
+      - bone: middle_01_r
+        rest: {x: 0.005066456, y: 0.7067634, z: -0.021957375, w: 0.70709103}
+        curlAxis: {x: -0.00369703, y: -0.02836373, z: -0.9995908}
+        spreadAxis: {x: 0.99806076, y: -0.06221965, z: -0.00192587}
+        curl: 23
+        spread: 0
+        openSpread: 1
+      - bone: middle_02_r
+        rest: {x: 0.0000060986795, y: 0.00007251922, z: 0.0020527786, w: 0.9999979}
+        curlAxis: {x: 0.9999939, y: -0.00027877, z: -0.00342619}
+        spreadAxis: {x: 0.00341853, y: -0.02397125, z: 0.99970657}
+        curl: 13
+        spread: 0
+        openSpread: 0
+      - bone: middle_03_r
+        rest: {x: -0.000011799722, y: -0.000042514435, z: -0.0014197733, w: 0.999999}
+        curlAxis: {x: 0.999967, y: -0.00738175, z: -0.00335295}
+        spreadAxis: {x: 0.00317511, y: -0.02397258, z: 0.99970764}
+        curl: 17
+        spread: 0
+        openSpread: 0
+      - bone: ring_01_r
+        rest: {x: 0.015322266, y: 0.7069178, z: -0.011711876, w: 0.70703274}
+        curlAxis: {x: -0.00179323, y: 0.00218746, z: -0.999996}
+        spreadAxis: {x: 0.99806076, y: -0.06221965, z: -0.00192587}
+        curl: 23
+        spread: 1
+        openSpread: -4
+      - bone: ring_02_r
+        rest: {x: 0.00000013950677, y: 0.00021447966, z: 0.0023996404, w: 0.99999714}
+        curlAxis: {x: 0.9999959, y: 0.00207928, z: -0.0018186}
+        spreadAxis: {x: 0.00186805, y: -0.02403275, z: 0.99970925}
+        curl: 13
+        spread: 0
+        openSpread: 0
+      - bone: ring_03_r
+        rest: {x: -0.0000008272241, y: -0.0002487103, z: -0.0033871636, w: 0.9999943}
+        curlAxis: {x: 0.99994963, y: -0.00987668, z: -0.00156168}
+        spreadAxis: {x: 0.00132386, y: -0.02404017, z: 0.99971}
+        curl: 9
+        spread: 0
+        openSpread: 0
+      - bone: pinky_01_r
+        rest: {x: 0.002600553, y: 0.7066828, z: -0.024414286, w: 0.7071044}
+        curlAxis: {x: -0.00415353, y: -0.0356937, z: -0.9993541}
+        spreadAxis: {x: 0.99806076, y: -0.06221965, z: -0.00192587}
+        curl: 23
+        spread: 0
+        openSpread: -9
+      - bone: pinky_02_r
+        rest: {x: 0.0000029840555, y: 0.0000932588, z: -0.0015675201, w: 0.99999887}
+        curlAxis: {x: 0.9999571, y: -0.00830959, z: -0.00405124}
+        spreadAxis: {x: 0.00385114, y: -0.02395691, z: 0.9997054}
+        curl: 13
+        spread: 0
+        openSpread: 0
+      - bone: pinky_03_r
+        rest: {x: 0.000003086338, y: -0.00013773488, z: 0.00046611554, w: 0.9999999}
+        curlAxis: {x: 0.9999838, y: -0.00419108, z: -0.00384115}
+        spreadAxis: {x: 0.00373976, y: -0.02393905, z: 0.9997063}
+        curl: 7.5
+        spread: 0
+        openSpread: 0
 --- !u!114 &3770478534866284386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1156,6 +1379,8 @@ MonoBehaviour:
     groups:
     - joint: LeftUpperArm
       supportJoint: 
+      referenceJoint:
+      fieldContact: 0
       neutral: {x: 0.18230022, y: -0.11847696, z: 0.9759505, w: 0.015830465}
       neutralStart: 25
       neutralEnd: 59
@@ -1182,6 +1407,8 @@ MonoBehaviour:
         supportCenter: {x: 0, y: 0, z: 0, w: 0}
     - joint: RightUpperArm
       supportJoint: 
+      referenceJoint:
+      fieldContact: 0
       neutral: {x: 0.18448505, y: 0.10734435, z: -0.9768066, w: 0.017075717}
       neutralStart: 25
       neutralEnd: 59
@@ -1206,42 +1433,10 @@ MonoBehaviour:
       - shape: Deltoid_R_6
         center: {x: -0.34068924, y: 0.761579, z: -0.38060555, w: 0.39883408}
         supportCenter: {x: 0, y: 0, z: 0, w: 0}
-    - joint: LeftUpperLeg
-      supportJoint: 
-      neutral: {x: 0.97596306, y: -0.034222305, z: 0.027774742, w: 0.21343115}
-      neutralStart: 32
-      neutralEnd: 57
-      nearAngle: 0
-      farAngle: 0
-      channels:
-      - shape: HipFlex_L_1
-        center: {x: 0.62183875, y: -0.07154071, z: -0.017074171, w: 0.77968407}
-        supportCenter: {x: 0, y: 0, z: 0, w: 0}
-      - shape: HipFlex_L_2
-        center: {x: 0.7711633, y: -0.26525253, z: 0.27858615, w: 0.50728524}
-        supportCenter: {x: 0, y: 0, z: 0, w: 0}
-      - shape: HipFlex_L_3
-        center: {x: 0.680507, y: -0.10156608, z: 0.29498437, w: 0.66300744}
-        supportCenter: {x: 0, y: 0, z: 0, w: 0}
-    - joint: RightUpperLeg
-      supportJoint: 
-      neutral: {x: 0.9770096, y: 0.035321232, z: -0.024333954, w: 0.208835}
-      neutralStart: 32
-      neutralEnd: 57
-      nearAngle: 0
-      farAngle: 0
-      channels:
-      - shape: HipFlex_R_1
-        center: {x: 0.6224186, y: 0.07159117, z: 0.017006533, w: 0.77921814}
-        supportCenter: {x: 0, y: 0, z: 0, w: 0}
-      - shape: HipFlex_R_2
-        center: {x: 0.77116364, y: 0.26525247, z: -0.27858636, w: 0.50728446}
-        supportCenter: {x: 0, y: 0, z: 0, w: 0}
-      - shape: HipFlex_R_3
-        center: {x: 0.68050754, y: 0.10156591, z: -0.29498455, w: 0.6630067}
-        supportCenter: {x: 0, y: 0, z: 0, w: 0}
     - joint: LeftUpperArm
       supportJoint: LeftShoulder
+      referenceJoint:
+      fieldContact: 0
       neutral: {x: 0.18230022, y: -0.11847696, z: 0.9759505, w: 0.015830465}
       neutralStart: 27
       neutralEnd: 62
@@ -1274,6 +1469,8 @@ MonoBehaviour:
         supportCenter: {x: -0.5294256, y: 0.36476496, z: 0.52571315, w: 0.55702835}
     - joint: RightUpperArm
       supportJoint: RightShoulder
+      referenceJoint:
+      fieldContact: 0
       neutral: {x: 0.18448505, y: 0.10734435, z: -0.9768066, w: 0.017075717}
       neutralStart: 27
       neutralEnd: 62
@@ -1306,6 +1503,8 @@ MonoBehaviour:
         supportCenter: {x: -0.5294258, y: -0.36476505, z: -0.5257131, w: 0.5570286}
     - joint: LeftUpperLeg
       supportJoint: 
+      referenceJoint:
+      fieldContact: 0
       neutral: {x: 0.97596306, y: -0.034222305, z: 0.027774742, w: 0.21343115}
       neutralStart: 33
       neutralEnd: 58
@@ -1326,6 +1525,8 @@ MonoBehaviour:
         supportCenter: {x: 0, y: 0, z: 0, w: 0}
     - joint: RightUpperLeg
       supportJoint: 
+      referenceJoint:
+      fieldContact: 0
       neutral: {x: 0.9770096, y: 0.035321232, z: -0.024333954, w: 0.208835}
       neutralStart: 33
       neutralEnd: 58
@@ -1343,6 +1544,87 @@ MonoBehaviour:
         supportCenter: {x: 0, y: 0, z: 0, w: 0}
       - shape: Articulation_RightUpperLeg_4
         center: {x: 0.80804443, y: 0.08888346, z: -0.1905911, w: 0.550308}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+    - joint: RightUpperArm
+      supportJoint:
+      referenceJoint: UpperChest
+      fieldContact: 1
+      neutral: {x: 0, y: 0, z: 0, w: 0}
+      neutralStart: 0
+      neutralEnd: 0
+      nearAngle: 12
+      farAngle: 59
+      channels:
+      - shape: FieldArm_upper_1
+        center: {x: -0.21333013, y: -0.050414093, z: -0.9201282, w: 0.32452074}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_upper_2
+        center: {x: 0.022982942, y: -0.52733773, z: -0.46633217, w: 0.70987433}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_upper_3
+        center: {x: -0.28479254, y: 0.18266165, z: -0.52661914, w: 0.7798723}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_upper_4
+        center: {x: 0.20210409, y: -0.17093381, z: -0.84927267, w: 0.45680624}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_upper_5
+        center: {x: -0.16862422, y: -0.11455115, z: -0.7130117, w: 0.6708641}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_upper_6
+        center: {x: -0.14563526, y: 0.14811772, z: -0.85092807, w: 0.48246613}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_upper_7
+        center: {x: -0.0044040363, y: -0.32906446, z: -0.64751273, w: 0.687332}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+    - joint: RightLowerArm
+      supportJoint:
+      referenceJoint: RightUpperArm
+      fieldContact: 1
+      neutral: {x: 0, y: 0, z: 0, w: 0}
+      neutralStart: 0
+      neutralEnd: 0
+      nearAngle: 12
+      farAngle: 70
+      channels:
+      - shape: FieldArm_lower_1
+        center: {x: 0.71745324, y: 0.024439335, z: 0.24066539, w: 0.6532572}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_lower_2
+        center: {x: 0.09142542, y: -0.66230726, z: 0.5405186, w: 0.51071584}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_lower_3
+        center: {x: 0.5436061, y: -0.31925806, z: 0.6414278, w: 0.43719319}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_lower_4
+        center: {x: 0.34443045, y: -0.11761401, z: 0.00043839295, w: 0.93141544}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_lower_5
+        center: {x: 0.092344485, y: -0.58445305, z: 0.24274236, w: 0.7687415}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+    - joint: RightHand
+      supportJoint:
+      referenceJoint: RightLowerArm
+      fieldContact: 1
+      neutral: {x: 0, y: 0, z: 0, w: 0}
+      neutralStart: 0
+      neutralEnd: 0
+      nearAngle: 12
+      farAngle: 70
+      channels:
+      - shape: FieldArm_hand_1
+        center: {x: 0.0032567545, y: -0.07694377, z: 0.39410394, w: 0.91583407}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_hand_2
+        center: {x: -0.045020483, y: -0.05322464, z: -0.2828885, w: 0.9566164}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_hand_3
+        center: {x: 0.16088681, y: -0.070570335, z: 0.02676306, w: 0.9840832}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_hand_4
+        center: {x: -0.19037615, y: 0.010390678, z: 0.10799961, w: 0.97569805}
+        supportCenter: {x: 0, y: 0, z: 0, w: 0}
+      - shape: FieldArm_hand_5
+        center: {x: 0.13151063, y: -0.15765084, z: -0.19331716, w: 0.95941675}
         supportCenter: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &5115658184088850614
 GameObject:

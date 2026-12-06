@@ -17,8 +17,9 @@ import numpy as np
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from RefineAthleteDynamicAnatomy import angle, limit_offset_gradient, smooth, triangle_areas, weights_for_body
+from RefineAthleteDynamicAnatomy import angle, limit_offset_gradient, shoulder_fit, smooth, triangle_areas, weights_for_body
 from RefineBalancedAthlete import ART, ROOT, export
+from BuildIntegratedPilot import dual_transform
 
 
 EVIDENCE = ROOT / "docs/Evidence/Milestone33A4C"
@@ -230,6 +231,149 @@ def quaternion_json(q):
     return dict(zip("xyzw", map(float, q)))
 
 
+def fit_field_arm(scratch):
+    """Fit only the right-arm surface from the shared evaluated field poses."""
+    body = bpy.data.objects["AthleteBody"]
+    rig = body.find_armature()
+    names, weights = weights_for_body(body)
+    points = np.array([v.co[:] for v in body.data.vertices])
+    keys = list(body.data.shape_keys.key_blocks)
+    retained = [k for k in keys[1:] if not k.name.startswith("FieldArm_")]
+    deltas = np.array([np.array([v.co[:] for v in k.data]) - points for k in retained])
+    poses, active_shapes, rotations = {}, {}, {}
+    name_index = {name: i for i, name in enumerate(names)}
+    shape_index = {k.name: i for i, k in enumerate(retained)}
+
+    def rows(name):
+        with (scratch / f"upper-{name}.csv").open(newline="") as file:
+            yield from csv.DictReader(file)
+
+    for row in rows("matrices"):
+        if row["bone"] not in name_index:
+            continue
+        frame = poses.setdefault(key(row), np.repeat(np.eye(4)[None], len(names), axis=0))
+        matrix = np.eye(4)
+        matrix[:3] = [[float(row[f"m{a}{b}"]) for b in range(4)] for a in range(3)]
+        frame[name_index[row["bone"]]] = REFLECTION @ matrix @ REFLECTION
+    for row in rows("shapes"):
+        target = active_shapes.setdefault(key(row), np.zeros(len(retained)))
+        index = shape_index.get(row["shape"].rsplit(".", 1)[-1])
+        if index is not None:
+            target[index] = float(row["weight"]) * .01
+    for row in rows("joints"):
+        rotations.setdefault(row["joint"], {})[key(row)] = [float(row[axis]) for axis in "xyzw"]
+
+    elbow, wrist = (np.array(rig.data.bones[n].head_local) for n in ("lowerarm_r", "hand_r"))
+    axis = wrist - elbow
+    along = (points - elbow) @ axis / (axis @ axis)
+    arm_weight = weights[:, [name_index[n] for n in ("upperarm_r", "lowerarm_r", "hand_r")]].sum(axis=1)
+    right_arm = smooth(.72, .98, arm_weight) * (points[:, 0] < 0.)
+    guides = (
+        ("upper", "RightUpperArm", "UpperChest", patch_guide(points, -1., True), 7, .040),
+        ("lower", "RightLowerArm", "RightUpperArm",
+         right_arm * smooth(-.49, -.17, along) * (1. - smooth(.39, .70, along)), 5, .025),
+        ("hand", "RightHand", "RightLowerArm",
+         right_arm * smooth(.59, .89, along) * (1. - smooth(1.10, 1.25, along)), 5, .019),
+    )
+    ea, eb = np.array([e.vertices[:] for e in body.data.edges]).T
+    length = np.linalg.norm(points[ea] - points[eb], axis=1)
+    body.data.calc_loop_triangles()
+    triangles = np.array([tri.vertices[:] for tri in body.data.loop_triangles])
+    profiles, authored, measurements = [], {}, {}
+    samples = list(poses)
+    frames = []
+    patch = np.flatnonzero(np.maximum.reduce([guide for _, _, _, guide, _, _ in guides]) > .004)
+    influences = {i: [(names[j], float(weights[i, j])) for j in np.flatnonzero(weights[i])] for i in patch}
+    shoulder_patch, shoulder_weights, _ = shoulder_fit(points.copy(), weights, names, "r", -1.)
+    for sample in samples:
+        posed_rest = points + np.einsum("s,svd->vd", active_shapes[sample], deltas)
+        combined = blended_frame(poses[sample], weights)
+        current = transform(combined, posed_rest)
+        matrices = dict(zip(names, map(Matrix, poses[sample])))
+        volume = current.copy()
+        for i in patch:
+            volume[i] = dual_transform(Vector(posed_rest[i]), influences[i], matrices)
+        shoulder_surface = transform(blended_frame(poses[sample], shoulder_weights), posed_rest)
+        frames.append((current, volume, combined, shoulder_surface))
+
+    for label, joint, reference, guide, count, limit in guides:
+        indices = np.flatnonzero(guide > .004)
+        restricted = (np.maximum(guide[ea], guide[eb]) > .007) & (length > .0007)
+        a, b, rest_length = ea[restricted], eb[restricted], length[restricted]
+        affected_faces = np.any(guide[triangles] > .10, axis=1)
+        sample_rotations = np.array([rotations[label][k] for k in samples])
+        near, far = 12., 59. if label == "upper" else 70.
+        centers = [samples.index(("Possession", 550))]
+        while len(centers) < count:
+            similarity = np.max(np.abs(sample_rotations @ sample_rotations[centers].T), axis=1)
+            if similarity.min() > np.cos(np.radians(11.)):
+                break
+            centers.append(int(similarity.argmin()))
+        basis = smooth(np.cos(np.radians(far * .5)), np.cos(np.radians(near * .5)),
+                       np.abs(sample_rotations @ sample_rotations[centers].T))
+        basis /= np.maximum(1., basis.sum(axis=1, keepdims=True))
+        targets = []
+        for current, volume, skinning, shoulder_surface in frames:
+            relax = current + (.60 * guide[:, None]) * (volume - current)
+            if label == "upper":
+                # Keep the medial chest and lat anchored while letting the outer
+                # cap turn with the humerus. Bake the result as a local residual.
+                relax += (.44 * guide * shoulder_patch)[:, None] * (shoulder_surface - current)
+            relax = fair_ridges(relax, points, guide, a, b, rest_length)
+            relax = stabilize_surface(relax, relax.copy(), guide, a, b, rest_length, True)
+            if label == "upper":
+                relax = ease_contact(relax, points, triangles[affected_faces], guide, a, b)
+            change = (relax - current)[indices]
+            change *= np.minimum(1., limit / np.maximum(1.e-9, np.linalg.norm(change, axis=1)))[:, None]
+            linear = skinning[indices, :, :3]
+            targets.append(np.einsum("vij,vj->vi", np.linalg.pinv(linear, rcond=.20), change))
+        residuals = np.linalg.solve(basis.T @ basis + .14 * np.eye(len(centers)),
+                                    basis.T @ np.array(targets).reshape(len(samples), -1))
+        channels = []
+        offsets = np.zeros((len(centers), len(points), 3))
+        offsets[:, indices] = residuals.reshape(len(centers), len(indices), 3)
+        for i, center in enumerate(centers):
+            offset = offsets[i]
+            offset *= np.minimum(1., (limit * 1.45) / np.maximum(1.e-9, np.linalg.norm(offset, axis=1)))[:, None]
+            limit_offset_gradient(offset, a, b, rest_length, guide, .52)
+            name = f"FieldArm_{label}_{i + 1}"
+            authored[name] = offset
+            channels.append({"shape": name, "center": quaternion_json(sample_rotations[center])})
+        profiles.append({"joint": joint, "referenceJoint": reference, "fieldContact": True,
+                         "nearAngle": near, "farAngle": far, "channels": channels})
+        before, after = [], []
+        original_crossings, fitted_crossings = 0, 0
+        for k, (current, _, frame, _) in enumerate(frames):
+            result = current + np.einsum("vij,vj->vi", frame[:, :, :3], np.einsum("s,svj->vj", basis[k], offsets))
+            before.append(np.linalg.norm(current[a] - current[b], axis=1) / rest_length)
+            after.append(np.linalg.norm(result[a] - result[b], axis=1) / rest_length)
+            if label == "upper":
+                original_crossings += intersections(current, triangles, affected_faces)
+                fitted_crossings += intersections(result, triangles, affected_faces)
+        measurements[label] = {
+            "vertices": len(indices), "samples": len(samples), "shapes": len(centers),
+            "before_stretch_p95": round(float(np.quantile(before, .95)), 3),
+            "after_stretch_p95": round(float(np.quantile(after, .95)), 3),
+            "before_compression_p05": round(float(np.quantile(before, .05)), 3),
+            "after_compression_p05": round(float(np.quantile(after, .05)), 3)
+        }
+        if label == "upper":
+            measurements[label].update(before_crossing_pairs=original_crossings, after_crossing_pairs=fitted_crossings)
+    for old in keys[1:]:
+        if old.name.startswith("FieldArm_"):
+            body.shape_key_remove(old)
+    for name, offset in authored.items():
+        shape = body.shape_key_add(name=name, from_mix=False)
+        shape.data.foreach_set("co", (points + offset).ravel())
+    data = json.loads((ROOT / "Tools/Art/Athlete002Articulation.json").read_text())
+    data["groups"] = [group for group in data["groups"] if not group.get("fieldContact")] + profiles
+    (scratch / "Athlete002Articulation.json").write_text(json.dumps(data, indent=2) + "\n")
+    (scratch / "Upper-surface-fit.json").write_text(json.dumps(measurements, indent=2) + "\n")
+    export(scratch / "StudioAthleteArticulation.fbx", [rig, body, bpy.data.objects["WaterPoloCap"], bpy.data.objects["CapNumber"]])
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(scratch / "UpperSurface.blend"), compress=True)
+
+
 def fit_joint(points, edges, faces, weights, names, prior_offsets, frames, landmarks, side, sign, shoulder):
     matrices, prior_weights, rotations = frames
     label = "Left" if side == "l" else "Right"
@@ -362,4 +506,8 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    if "--field-arm" in sys.argv:
+        scratch = Path(sys.argv[sys.argv.index("--samples") + 1]) if "--samples" in sys.argv else Path("Temp/Wps33A5C")
+        fit_field_arm(ROOT / scratch)
+    else:
+        run()
