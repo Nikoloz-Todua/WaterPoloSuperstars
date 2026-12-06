@@ -5,6 +5,12 @@
       "y": 0.11673577,
       "z": 0.01798982
     },
+    "surfacePalm": {
+      "x": 0.0301434,
+      "y": 0.11673577,
+      "z": 0.01798982
+    },
+    "hasSurfaceFit": true,
     "palmNormal": {
       "x": 0.99806062,
       "y": -0.06221964,
@@ -41,7 +47,14 @@
         },
         "curl": 0.0,
         "spread": -4.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": 0.03598017,
+          "y": 0.03721634,
+          "z": -0.01187442
+        },
+        "surfaceCurl": 0.0,
+        "surfaceSpread": -7.5
       },
       {
         "bone": "thumb_02_r",
@@ -63,7 +76,14 @@
         },
         "curl": 2.5,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": 0.02972585,
+          "y": 0.02686454,
+          "z": 0.00862585
+        },
+        "surfaceCurl": 3.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "thumb_03_r",
@@ -85,7 +105,14 @@
         },
         "curl": 8.5,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": 0.03991792,
+          "y": 0.01976878,
+          "z": 0.00884622
+        },
+        "surfaceCurl": 2.5,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "index_01_r",
@@ -107,7 +134,14 @@
         },
         "curl": 23.0,
         "spread": 2.0,
-        "openSpread": 7.0
+        "openSpread": 7.0,
+        "clearancePoint": {
+          "x": -0.01095641,
+          "y": 0.0178627,
+          "z": -0.00580325
+        },
+        "surfaceCurl": 25.0,
+        "surfaceSpread": 5.5
       },
       {
         "bone": "index_02_r",
@@ -129,7 +163,14 @@
         },
         "curl": 22.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": -0.01738867,
+          "y": 0.02815895,
+          "z": -0.01385547
+        },
+        "surfaceCurl": 22.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "index_03_r",
@@ -151,7 +192,14 @@
         },
         "curl": 17.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": -0.02797583,
+          "y": 0.04305333,
+          "z": -0.00746338
+        },
+        "surfaceCurl": 14.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "middle_01_r",
@@ -173,7 +221,14 @@
         },
         "curl": 23.0,
         "spread": 0.0,
-        "openSpread": 1.0
+        "openSpread": 1.0,
+        "clearancePoint": {
+          "x": -0.02370947,
+          "y": 0.02365542,
+          "z": -0.00922867
+        },
+        "surfaceCurl": 25.0,
+        "surfaceSpread": 0.5
       },
       {
         "bone": "middle_02_r",
@@ -195,7 +250,14 @@
         },
         "curl": 13.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": -0.0280918,
+          "y": 0.0339016,
+          "z": -0.0128569
+        },
+        "surfaceCurl": 13.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "middle_03_r",
@@ -217,7 +279,14 @@
         },
         "curl": 17.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": -0.0221349,
+          "y": 0.04611859,
+          "z": -0.00529594
+        },
+        "surfaceCurl": 12.5,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "ring_01_r",
@@ -239,7 +308,14 @@
         },
         "curl": 23.0,
         "spread": 1.0,
-        "openSpread": -4.0
+        "openSpread": -4.0,
+        "clearancePoint": {
+          "x": -0.02645572,
+          "y": 0.02151149,
+          "z": -0.00613033
+        },
+        "surfaceCurl": 24.5,
+        "surfaceSpread": -6.5
       },
       {
         "bone": "ring_02_r",
@@ -261,7 +337,14 @@
         },
         "curl": 13.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": -0.01396191,
+          "y": 0.03122907,
+          "z": -0.01321159
+        },
+        "surfaceCurl": 13.5,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "ring_03_r",
@@ -283,7 +366,14 @@
         },
         "curl": 9.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": -0.01603908,
+          "y": 0.04396372,
+          "z": -0.00453379
+        },
+        "surfaceCurl": 9.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "pinky_01_r",
@@ -305,7 +395,14 @@
         },
         "curl": 23.0,
         "spread": 0.0,
-        "openSpread": -9.0
+        "openSpread": -9.0,
+        "clearancePoint": {
+          "x": -0.0354618,
+          "y": 0.03565031,
+          "z": -0.00789534
+        },
+        "surfaceCurl": 25.0,
+        "surfaceSpread": -6.5
       },
       {
         "bone": "pinky_02_r",
@@ -327,7 +424,14 @@
         },
         "curl": 13.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": -0.01598732,
+          "y": 0.02788231,
+          "z": -0.00934244
+        },
+        "surfaceCurl": 13.5,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "pinky_03_r",
@@ -349,7 +453,14 @@
         },
         "curl": 7.5,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": -0.01777387,
+          "y": 0.03473417,
+          "z": -0.00543802
+        },
+        "surfaceCurl": 8.5,
+        "surfaceSpread": 0.0
       }
     ]
   },
@@ -359,6 +470,12 @@
       "y": 0.11703899,
       "z": 0.0105256
     },
+    "surfacePalm": {
+      "x": -0.02566234,
+      "y": 0.11740555,
+      "z": 0.00306337
+    },
+    "hasSurfaceFit": true,
     "palmNormal": {
       "x": -0.99806033,
       "y": -0.06222423,
@@ -395,7 +512,14 @@
         },
         "curl": 1.0,
         "spread": -4.0,
-        "openSpread": -0.0
+        "openSpread": -0.0,
+        "clearancePoint": {
+          "x": -0.03404921,
+          "y": 0.03795966,
+          "z": -0.0122558
+        },
+        "surfaceCurl": 0.0,
+        "surfaceSpread": 8.0
       },
       {
         "bone": "thumb_02_l",
@@ -417,7 +541,14 @@
         },
         "curl": 11.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": -0.03414149,
+          "y": 0.02986713,
+          "z": 0.01390452
+        },
+        "surfaceCurl": 2.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "thumb_03_l",
@@ -439,7 +570,14 @@
         },
         "curl": 9.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": -0.04311975,
+          "y": 0.02478791,
+          "z": 0.0125815
+        },
+        "surfaceCurl": 11.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "index_01_l",
@@ -461,7 +599,14 @@
         },
         "curl": 23.0,
         "spread": 2.5,
-        "openSpread": -7.0
+        "openSpread": -7.0,
+        "clearancePoint": {
+          "x": 0.01173889,
+          "y": 0.01810392,
+          "z": -0.0058934
+        },
+        "surfaceCurl": 25.0,
+        "surfaceSpread": -4.5
       },
       {
         "bone": "index_02_l",
@@ -483,7 +628,14 @@
         },
         "curl": 22.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": 0.02447367,
+          "y": 0.03079308,
+          "z": -0.01001372
+        },
+        "surfaceCurl": 22.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "index_03_l",
@@ -505,7 +657,14 @@
         },
         "curl": 17.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": 0.02682529,
+          "y": 0.04052704,
+          "z": -0.00697709
+        },
+        "surfaceCurl": 21.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "middle_01_l",
@@ -526,8 +685,15 @@
           "w": 0.7070909738540649
         },
         "curl": 23.0,
-        "spread": 2.5,
-        "openSpread": -1.0
+        "spread": 2.0,
+        "openSpread": -1.0,
+        "clearancePoint": {
+          "x": 0.01185071,
+          "y": 0.02587531,
+          "z": -0.00983518
+        },
+        "surfaceCurl": 25.0,
+        "surfaceSpread": 0.5
       },
       {
         "bone": "middle_02_l",
@@ -549,7 +715,14 @@
         },
         "curl": 13.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": 0.02782191,
+          "y": 0.0353927,
+          "z": -0.01258478
+        },
+        "surfaceCurl": 13.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "middle_03_l",
@@ -571,7 +744,14 @@
         },
         "curl": 17.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": 0.02571733,
+          "y": 0.04707642,
+          "z": -0.00468075
+        },
+        "surfaceCurl": 13.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "ring_01_l",
@@ -593,7 +773,14 @@
         },
         "curl": 23.0,
         "spread": 1.5,
-        "openSpread": 4.0
+        "openSpread": 4.0,
+        "clearancePoint": {
+          "x": 0.04097223,
+          "y": 0.02149702,
+          "z": -0.00318471
+        },
+        "surfaceCurl": 16.0,
+        "surfaceSpread": 6.5
       },
       {
         "bone": "ring_02_l",
@@ -615,7 +802,14 @@
         },
         "curl": 13.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": 0.02129877,
+          "y": 0.03156061,
+          "z": -0.01297973
+        },
+        "surfaceCurl": 19.5,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "ring_03_l",
@@ -637,7 +831,14 @@
         },
         "curl": 8.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": 0.01495855,
+          "y": 0.05098323,
+          "z": -0.00508788
+        },
+        "surfaceCurl": 11.5,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "pinky_01_l",
@@ -659,7 +860,14 @@
         },
         "curl": 14.0,
         "spread": 0.5,
-        "openSpread": 9.0
+        "openSpread": 9.0,
+        "clearancePoint": {
+          "x": 0.01919932,
+          "y": 0.02156429,
+          "z": -0.00260037
+        },
+        "surfaceCurl": 16.0,
+        "surfaceSpread": 8.5
       },
       {
         "bone": "pinky_02_l",
@@ -681,7 +889,14 @@
         },
         "curl": 21.5,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": 0.01648048,
+          "y": 0.02741364,
+          "z": -0.00910128
+        },
+        "surfaceCurl": 13.0,
+        "surfaceSpread": 0.0
       },
       {
         "bone": "pinky_03_l",
@@ -703,7 +918,14 @@
         },
         "curl": 9.0,
         "spread": 0.0,
-        "openSpread": 0.0
+        "openSpread": 0.0,
+        "clearancePoint": {
+          "x": 0.01955014,
+          "y": 0.03472003,
+          "z": -0.00526896
+        },
+        "surfaceCurl": 18.0,
+        "surfaceSpread": 0.0
       }
     ]
   }

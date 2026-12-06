@@ -1,0 +1,19 @@
+Saved Quick Match: 14 starters, 16 reserves, one 0.220 m ball.
+Field water pickup and hold passed.
+Keeper-Blue Pass launched once after 185.3 ms at 10.500 m/s planar. Expected 0.000. Hand delta 0.000 mm.
+Keeper-Blue passed.
+Keeper-White Pass launched once after 185.3 ms at 10.500 m/s planar. Expected 0.000. Hand delta 0.000 mm.
+Keeper-White passed.
+Quick Shot launched once after 160.7 ms at 10.996 m/s planar. Expected 10.996. Hand delta 0.000 mm.
+Quick command arm p95 0.0282 ms and digits p95 0.0081 ms.
+Quick passed.
+Medium Shot launched once after 246.1 ms at 16.071 m/s planar. Expected 16.071. Hand delta 0.000 mm.
+Medium command arm p95 0.0284 ms and digits p95 0.0103 ms.
+Medium passed.
+Full Shot launched once after 244.7 ms at 22.000 m/s planar. Expected 22.000. Hand delta 0.000 mm.
+Full command arm p95 0.0000 ms and digits p95 0.0000 ms.
+Full passed.
+Hip Shot launched once after 244.9 ms at 22.000 m/s planar. Expected 22.000. Hand delta 0.000 mm.
+Hip command arm p95 0.0000 ms and digits p95 0.0000 ms.
+Hip passed.
+MainLobby restored with both real profile hashes unchanged.

@@ -1,0 +1,14 @@
+Parent scale (1.000000, 1.000000, 1.000000), ball local scale (1.000000, 1.000000, 1.000000), ball world scale (1.000000, 1.000000, 1.000000), visual world scale (0.220187, 0.220187, 0.220187), mesh diameter (0.219552, 0.220000, 0.219746), collider world diameter 0.220000, rigidbody mass 0.450 kg.
+Boot > Play > Quick Match reached live frames with 14 shared bodies and 16 reserve actors.
+Short-Pass: 3.4 m dry pass caught, catch-frame grip-centre delta 0.0 mm.
+Long-Pass: 8.5 m dry pass caught, catch-frame grip-centre delta 0.0 mm.
+The active receiver caught the pass and issued a physical quick shot.
+AI pass: 6.2 m dry pass caught, catch-frame grip-centre delta 0.0 mm.
+Quick shot: charged 0.05 s and launched once. Mode Normal.
+Medium charge: charged 0.34 s and launched once. Mode Normal.
+High charge: charged 0.73 s and launched once. Mode Powerful.
+Fake to shot: charged 0.26 s and launched once. Mode Normal.
+Canceled charge retained possession. Staged legal steal transferred the ball once through the ball API.
+Staged wet entry was picked up by the center and released through the existing backhand motion.
+Verified 4 authoritative pass launches and 6 shot launches. Incomplete probes: none.
+Returned to MainLobby. Real profile and backup hashes match.

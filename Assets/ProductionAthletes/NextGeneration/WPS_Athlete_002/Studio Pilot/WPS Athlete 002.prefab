@@ -1112,6 +1112,8 @@ MonoBehaviour:
   ballGrip:
     left:
       palm: {x: -0.02841083, y: 0.11703899, z: 0.0105256}
+      surfacePalm: {x: -0.02566234, y: 0.11740555, z: 0.00306337}
+      hasSurfaceFit: 1
       palmNormal: {x: -0.99806035, y: -0.06222423, z: -0.00192795}
       fingerDirection: {x: -0.06225336, y: 0.9977196, z: 0.02607961}
       thumbSide: {x: -0.00030077, y: -0.02614904, z: 0.999658}
@@ -1120,109 +1122,156 @@ MonoBehaviour:
         rest: {x: -0.24446231, y: 0.94356775, z: 0.21606159, w: 0.05688112}
         curlAxis: {x: 0.02559802, y: -0.4384216, z: 0.8984048}
         spreadAxis: {x: -0.99806035, y: -0.06222427, z: -0.00192795}
+        clearancePoint: {x: -0.03404921, y: 0.03795966, z: -0.0122558}
         curl: 1
         spread: -4
         openSpread: -0
+        surfaceCurl: 0
+        surfaceSpread: 8
       - bone: thumb_02_l
         rest: {x: 0.00000078576045, y: -0.0000051999614, z: 0.000003896508, w: 1}
         curlAxis: {x: -0.02223267, y: -0.01619725, z: -0.9996215}
         spreadAxis: {x: 0.8998975, y: 0.4352609, z: -0.02706741}
+        clearancePoint: {x: -0.03414149, y: 0.02986713, z: 0.01390452}
         curl: 11
         spread: 0
         openSpread: 0
+        surfaceCurl: 2
+        surfaceSpread: 0
       - bone: thumb_03_l
         rest: {x: 0.00000026807894, y: 0.000030342782, z: -0.0000018545583, w: 1}
         curlAxis: {x: -0.02225035, y: -0.01618389, z: -0.99962145}
         spreadAxis: {x: 0.8999006, y: 0.43525374, z: -0.02707744}
+        clearancePoint: {x: -0.04311975, y: 0.02478791, z: 0.0125815}
         curl: 9
         spread: 0
         openSpread: 0
+        surfaceCurl: 11
+        surfaceSpread: 0
       - bone: index_01_l
         rest: {x: 0.008503646, y: -0.7068125, z: 0.018522978, w: 0.70710737}
         curlAxis: {x: -0.00306139, y: 0.01812527, z: 0.99983096}
         spreadAxis: {x: -0.99806035, y: -0.06222427, z: -0.00192795}
+        clearancePoint: {x: 0.01173889, y: 0.01810392, z: -0.0058934}
         curl: 23
         spread: 2.5
         openSpread: -7
+        surfaceCurl: 25
+        surfaceSpread: -4.5
       - bone: index_02_l
         rest: {x: 0.0000065468857, y: -0.00004306424, z: 0.0005330685, w: 0.9999999}
         curlAxis: {x: 0.99998176, y: 0.00519727, z: 0.00308119}
         spreadAxis: {x: -0.0029556, y: -0.02400295, z: 0.9997079}
+        clearancePoint: {x: 0.02447367, y: 0.03079308, z: -0.01001372}
         curl: 22
         spread: 0
         openSpread: 0
+        surfaceCurl: 22
+        surfaceSpread: 0
       - bone: index_03_l
         rest: {x: -0.0000040167743, y: 0.0000007171211, z: 0.00018561097, w: 1}
         curlAxis: {x: 0.9999853, y: 0.00452275, z: 0.00300439}
         spreadAxis: {x: -0.00289507, y: -0.02398672, z: 0.9997081}
+        clearancePoint: {x: 0.02682529, y: 0.04052704, z: -0.00697709}
         curl: 17
         spread: 0
         openSpread: 0
+        surfaceCurl: 21
+        surfaceSpread: 0
       - bone: middle_01_l
         rest: {x: 0.0050662165, y: -0.70676345, z: 0.021957232, w: 0.707091}
         curlAxis: {x: -0.00369926, y: 0.0283639, z: 0.99959075}
         spreadAxis: {x: -0.99806035, y: -0.06222427, z: -0.00192795}
+        clearancePoint: {x: 0.01185071, y: 0.02587531, z: -0.00983518}
         curl: 23
-        spread: 2.5
+        spread: 2
         openSpread: -1
+        surfaceCurl: 25
+        surfaceSpread: 0.5
       - bone: middle_02_l
         rest: {x: 0.0000066351763, y: -0.00007263215, z: -0.0020529598, w: 0.9999979}
         curlAxis: {x: 0.9999942, y: 0.00027821, z: 0.00342825}
         spreadAxis: {x: -0.00342059, y: -0.02397644, z: 0.99970686}
+        clearancePoint: {x: 0.02782191, y: 0.0353927, z: -0.01258478}
         curl: 13
         spread: 0
         openSpread: 0
+        surfaceCurl: 13
+        surfaceSpread: 0
       - bone: middle_03_l
         rest: {x: -0.000012353955, y: 0.000042692413, z: 0.0014200286, w: 0.999999}
         curlAxis: {x: 0.9999671, y: 0.00738322, z: 0.00335482}
         spreadAxis: {x: -0.00317692, y: -0.02397667, z: 0.99970746}
+        clearancePoint: {x: 0.02571733, y: 0.04707642, z: -0.00468075}
         curl: 17
         spread: 0
         openSpread: 0
+        surfaceCurl: 13
+        surfaceSpread: 0
       - bone: ring_01_l
         rest: {x: 0.015322504, y: -0.7069177, z: 0.011712127, w: 0.70703286}
         curlAxis: {x: -0.00179526, y: -0.00218837, z: 0.99999595}
         spreadAxis: {x: -0.99806035, y: -0.06222427, z: -0.00192795}
+        clearancePoint: {x: 0.04097223, y: 0.02149702, z: -0.00318471}
         curl: 23
         spread: 1.5
         openSpread: 4
+        surfaceCurl: 16
+        surfaceSpread: 6.5
       - bone: ring_02_l
         rest: {x: 0.00000009395293, y: -0.00021448004, z: -0.0023999054, w: 0.9999971}
         curlAxis: {x: 0.9999961, y: -0.00208001, z: 0.00182086}
         spreadAxis: {x: -0.00187034, y: -0.02403673, z: 0.9997095}
+        clearancePoint: {x: 0.02129877, y: 0.03156061, z: -0.01297973}
         curl: 13
         spread: 0
         openSpread: 0
+        surfaceCurl: 19.5
+        surfaceSpread: 0
       - bone: ring_03_l
         rest: {x: -0.0000015435163, y: 0.00024865623, z: 0.003387599, w: 0.9999943}
         curlAxis: {x: 0.99994993, y: 0.00987613, z: 0.00156396}
         spreadAxis: {x: -0.00132611, y: -0.02404424, z: 0.9997101}
+        clearancePoint: {x: 0.01495855, y: 0.05098323, z: -0.00508788}
         curl: 8
         spread: 0
         openSpread: 0
+        surfaceCurl: 11.5
+        surfaceSpread: 0
       - bone: pinky_01_l
         rest: {x: 0.0025998782, y: -0.7066829, z: 0.02441372, w: 0.70710427}
         curlAxis: {x: -0.00415578, y: 0.03569371, z: 0.99935406}
         spreadAxis: {x: -0.99806035, y: -0.06222427, z: -0.00192795}
+        clearancePoint: {x: 0.01919932, y: 0.02156429, z: -0.00260037}
         curl: 14
         spread: 0.5
         openSpread: 9
+        surfaceCurl: 16
+        surfaceSpread: 8.5
       - bone: pinky_02_l
         rest: {x: 0.0000030937697, y: -0.000093255454, z: 0.0015671294, w: 0.9999988}
         curlAxis: {x: 0.9999574, y: 0.00830955, z: 0.00405327}
         spreadAxis: {x: -0.00385312, y: -0.02396323, z: 0.99970543}
+        clearancePoint: {x: 0.01648048, y: 0.02741364, z: -0.00910128}
         curl: 21.5
         spread: 0
         openSpread: 0
+        surfaceCurl: 13
+        surfaceSpread: 0
       - bone: pinky_03_l
         rest: {x: 0.000003871672, y: 0.00013803437, z: -0.0004653515, w: 0.9999999}
         curlAxis: {x: 0.9999841, y: 0.00419326, z: 0.00384322}
         spreadAxis: {x: -0.00374174, y: -0.0239451, z: 0.99970627}
+        clearancePoint: {x: 0.01955014, y: 0.03472003, z: -0.00526896}
         curl: 9
         spread: 0
         openSpread: 0
+        surfaceCurl: 18
+        surfaceSpread: 0
     right:
       palm: {x: 0.0301434, y: 0.11673577, z: 0.01798982}
+      surfacePalm: {x: 0.0301434, y: 0.11673577, z: 0.01798982}
+      hasSurfaceFit: 1
       palmNormal: {x: 0.99806064, y: -0.06221964, z: -0.00192587}
       fingerDirection: {x: 0.06224872, y: 0.9977199, z: 0.02607951}
       thumbSide: {x: 0.00029882, y: -0.02614881, z: 0.99965805}
@@ -1231,107 +1280,152 @@ MonoBehaviour:
         rest: {x: -0.24446166, y: -0.94356793, z: -0.21606168, w: 0.056881588}
         curlAxis: {x: 0.0255977, y: 0.4384192, z: -0.898406}
         spreadAxis: {x: 0.99806076, y: -0.06221965, z: -0.00192587}
+        clearancePoint: {x: 0.03598017, y: 0.03721634, z: -0.01187442}
         curl: 0
         spread: -4
         openSpread: 0
+        surfaceCurl: 0
+        surfaceSpread: -7.5
       - bone: thumb_02_r
         rest: {x: 0.0000008769078, y: 0.0000034413724, z: -0.0000023774887, w: 1}
         curlAxis: {x: -0.02223408, y: 0.01619672, z: 0.99962145}
         spreadAxis: {x: -0.8998954, y: 0.4352645, z: -0.02706842}
+        clearancePoint: {x: 0.02972585, y: 0.02686454, z: 0.00862585}
         curl: 2.5
         spread: 0
         openSpread: 0
+        surfaceCurl: 3
+        surfaceSpread: 0
       - bone: thumb_03_r
         rest: {x: -0.0000003270502, y: -0.000028262399, z: 0.0000011519949, w: 1}
         curlAxis: {x: -0.02224218, y: 0.016196, z: 0.9996213}
         spreadAxis: {x: -0.89989734, y: 0.4352601, z: -0.02707538}
+        clearancePoint: {x: 0.03991792, y: 0.01976878, z: 0.00884622}
         curl: 8.5
         spread: 0
         openSpread: 0
+        surfaceCurl: 2.5
+        surfaceSpread: 0
       - bone: index_01_r
         rest: {x: 0.008504205, y: 0.70681256, z: -0.018523287, w: 0.7071072}
         curlAxis: {x: -0.00305919, y: -0.0181248, z: -0.999831}
         spreadAxis: {x: 0.99806076, y: -0.06221965, z: -0.00192587}
+        clearancePoint: {x: -0.01095641, y: 0.0178627, z: -0.00580325}
         curl: 23
         spread: 2
         openSpread: 7
+        surfaceCurl: 25
+        surfaceSpread: 5.5
       - bone: index_02_r
         rest: {x: 0.000006598847, y: 0.00004284913, z: -0.0005331799, w: 0.9999999}
         curlAxis: {x: 0.99998164, y: -0.00519739, z: -0.00307865}
         spreadAxis: {x: 0.00295308, y: -0.0239971, z: 0.9997075}
+        clearancePoint: {x: -0.01738867, y: 0.02815895, z: -0.01385547}
         curl: 22
         spread: 0
         openSpread: 0
+        surfaceCurl: 22
+        surfaceSpread: 0
       - bone: index_03_r
         rest: {x: -0.0000045935717, y: -0.0000006774345, z: -0.00018568017, w: 1}
         curlAxis: {x: 0.9999853, y: -0.00452119, z: -0.00300225}
         spreadAxis: {x: 0.00289299, y: -0.0239808, z: 0.9997081}
+        clearancePoint: {x: -0.02797583, y: 0.04305333, z: -0.00746338}
         curl: 17
         spread: 0
         openSpread: 0
+        surfaceCurl: 14
+        surfaceSpread: 0
       - bone: middle_01_r
         rest: {x: 0.005066456, y: 0.7067634, z: -0.021957375, w: 0.70709103}
         curlAxis: {x: -0.00369703, y: -0.02836373, z: -0.9995908}
         spreadAxis: {x: 0.99806076, y: -0.06221965, z: -0.00192587}
+        clearancePoint: {x: -0.02370947, y: 0.02365542, z: -0.00922867}
         curl: 23
         spread: 0
         openSpread: 1
+        surfaceCurl: 25
+        surfaceSpread: 0.5
       - bone: middle_02_r
         rest: {x: 0.0000060986795, y: 0.00007251922, z: 0.0020527786, w: 0.9999979}
         curlAxis: {x: 0.9999939, y: -0.00027877, z: -0.00342619}
         spreadAxis: {x: 0.00341853, y: -0.02397125, z: 0.99970657}
+        clearancePoint: {x: -0.0280918, y: 0.0339016, z: -0.0128569}
         curl: 13
         spread: 0
         openSpread: 0
+        surfaceCurl: 13
+        surfaceSpread: 0
       - bone: middle_03_r
         rest: {x: -0.000011799722, y: -0.000042514435, z: -0.0014197733, w: 0.999999}
         curlAxis: {x: 0.999967, y: -0.00738175, z: -0.00335295}
         spreadAxis: {x: 0.00317511, y: -0.02397258, z: 0.99970764}
+        clearancePoint: {x: -0.0221349, y: 0.04611859, z: -0.00529594}
         curl: 17
         spread: 0
         openSpread: 0
+        surfaceCurl: 12.5
+        surfaceSpread: 0
       - bone: ring_01_r
         rest: {x: 0.015322266, y: 0.7069178, z: -0.011711876, w: 0.70703274}
         curlAxis: {x: -0.00179323, y: 0.00218746, z: -0.999996}
         spreadAxis: {x: 0.99806076, y: -0.06221965, z: -0.00192587}
+        clearancePoint: {x: -0.02645572, y: 0.02151149, z: -0.00613033}
         curl: 23
         spread: 1
         openSpread: -4
+        surfaceCurl: 24.5
+        surfaceSpread: -6.5
       - bone: ring_02_r
         rest: {x: 0.00000013950677, y: 0.00021447966, z: 0.0023996404, w: 0.99999714}
         curlAxis: {x: 0.9999959, y: 0.00207928, z: -0.0018186}
         spreadAxis: {x: 0.00186805, y: -0.02403275, z: 0.99970925}
+        clearancePoint: {x: -0.01396191, y: 0.03122907, z: -0.01321159}
         curl: 13
         spread: 0
         openSpread: 0
+        surfaceCurl: 13.5
+        surfaceSpread: 0
       - bone: ring_03_r
         rest: {x: -0.0000008272241, y: -0.0002487103, z: -0.0033871636, w: 0.9999943}
         curlAxis: {x: 0.99994963, y: -0.00987668, z: -0.00156168}
         spreadAxis: {x: 0.00132386, y: -0.02404017, z: 0.99971}
+        clearancePoint: {x: -0.01603908, y: 0.04396372, z: -0.00453379}
         curl: 9
         spread: 0
         openSpread: 0
+        surfaceCurl: 9
+        surfaceSpread: 0
       - bone: pinky_01_r
         rest: {x: 0.002600553, y: 0.7066828, z: -0.024414286, w: 0.7071044}
         curlAxis: {x: -0.00415353, y: -0.0356937, z: -0.9993541}
         spreadAxis: {x: 0.99806076, y: -0.06221965, z: -0.00192587}
+        clearancePoint: {x: -0.0354618, y: 0.03565031, z: -0.00789534}
         curl: 23
         spread: 0
         openSpread: -9
+        surfaceCurl: 25
+        surfaceSpread: -6.5
       - bone: pinky_02_r
         rest: {x: 0.0000029840555, y: 0.0000932588, z: -0.0015675201, w: 0.99999887}
         curlAxis: {x: 0.9999571, y: -0.00830959, z: -0.00405124}
         spreadAxis: {x: 0.00385114, y: -0.02395691, z: 0.9997054}
+        clearancePoint: {x: -0.01598732, y: 0.02788231, z: -0.00934244}
         curl: 13
         spread: 0
         openSpread: 0
+        surfaceCurl: 13.5
+        surfaceSpread: 0
       - bone: pinky_03_r
         rest: {x: 0.000003086338, y: -0.00013773488, z: 0.00046611554, w: 0.9999999}
         curlAxis: {x: 0.9999838, y: -0.00419108, z: -0.00384115}
         spreadAxis: {x: 0.00373976, y: -0.02393905, z: 0.9997063}
+        clearancePoint: {x: -0.01777387, y: 0.03473417, z: -0.00543802}
         curl: 7.5
         spread: 0
         openSpread: 0
+        surfaceCurl: 8.5
+        surfaceSpread: 0
 --- !u!114 &3770478534866284386
 MonoBehaviour:
   m_ObjectHideFlags: 0

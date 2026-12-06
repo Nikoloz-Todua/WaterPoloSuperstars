@@ -1,0 +1,6 @@
+Parent scale (1.000000, 1.000000, 1.000000), ball local scale (1.000000, 1.000000, 1.000000), ball world scale (1.000000, 1.000000, 1.000000), visual world scale (0.220187, 0.220187, 0.220187), mesh diameter (0.219552, 0.220000, 0.219746), collider world diameter 0.220000, rigidbody mass 0.450 kg.
+Boot > Play > Quick Match reached live frames with 14 shared bodies and 16 reserve actors.
+The moving shot was deflected through the keeper contact API. This fixture injects the keeper contact.
+Goal score and moving broadcast replay. Render mesh (0.2196, 0.2200, 0.2197) m, 14 right middle finger chains, 56 sampled frames.
+Verified 0 authoritative pass launches and 1 shot launches. Incomplete probes: none.
+Returned to MainLobby. Real profile and backup hashes match.

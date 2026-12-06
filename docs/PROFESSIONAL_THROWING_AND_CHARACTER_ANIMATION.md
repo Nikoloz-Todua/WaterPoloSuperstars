@@ -1,5 +1,7 @@
 # Milestone 30 — Professional throwing and athlete presentation
 
+The current 33A.5C.2 hand path uses the same calibrated pocket across normal holds, restart and keeper control. Dry receiving yields into the existing throw sequence. [Current production continuation](CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md)
+
 ## Current 33A.5C.1 production continuation
 
 The shared WPS Athlete 002 uses the anatomical grip, coordinated shoulder and elbow loading, and the 0.220 m competition ball. The solver reads the authoritative phase, handles the surface gather and physical catch, and sequences finger release into follow-through. The sections below describe earlier checkpoints. [Ball handling](PROFESSIONAL_BALL_HANDLING.md) · [Throwing and receiving](PROFESSIONAL_THROWING_AND_RECEIVING.md) · [Coaching basis and pose chain](WATER_POLO_GRIP_AND_THROWING_BIOMECHANICS.md)

@@ -1,0 +1,21 @@
+﻿Unity 6000.6.7f1, Unity CLI 1.3.0. The strict compilation completed with zero errors and warnings.
+command	success	result	parameters
+editor status	true	{"status":"ready","compiling":false,"domainReloadInProgress":false,"playMode":"stopped","runInBackground":true,"lastHeartbeat":"2026-12-06T17:27:14.6474254Z","projectPath":"C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars","unityVersion":"6000.6.7f1","role":"main","instanceName":"Main Editor"}	
+command	success	result	parameters
+console status	true	{"entries":[],"cursor":41,"session":"5f8e66365fd043b1927e9402d33d0a84","returned":0,"dropped":false,"reset":false,"counts":{"error":0,"warn":11,"log":30},"groundTruth":{"sampledUtc":"2026-12-06T17:27:15.5244535Z","ageMs":240,"compilationFailed":false,"compiling":false,"consoleErrors":0,"consoleWarnings":0,"consoleLogs":0,"seeded":true}}	
+command	success	result	parameters
+script eval	true	{"output":null,"diagnostics":[],"success":true,"result":{"path":"Assets/Scenes/OlympicMatchArena.unity","isDirty":false,"playing":false,"boot":"Assets/Scenes/Boot.unity","arenaGuid":"5c4d3741df6b7f54e8cfd34d391d78d1","starters":14,"keepers":2}}	{"code":"var scene = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene(); return new {scene.path, scene.isDirty, playing = UnityEditor.EditorApplication.isPlaying, boot = UnityEditor.AssetDatabase.GetAssetPath(UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene), arenaGuid = UnityEditor.AssetDatabase.AssetPathToGUID(scene.path), starters = UnityEngine.Object.FindObjectsByType<ToduStudios.WaterPolo.WaterVisuals.RiggedSwimmerVisual>().Length, keepers = UnityEngine.Object.FindObjectsByType<ToduStudios.WaterPolo.PrototypeGoalkeeper>().Length};"}
+Git HEAD (read only)
+68043de27c8138db120eb678737d0db92bc5200d
+SHA-256 fingerprints of original assets and profile files
+Assets/Scenes/OlympicMatchArena.unity FF9EF36B47AAA58A81AC18867D4B323214E6E89AC5CD24D84C052C8B231154B5
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthleteArticulation.fbx EE226E52AF700139764061868C83CF48A54B8EFCA4C38D14046E2C27B97905EB
+SourceAssets/Athletes/WPS_Athlete_002/Blender/NextGenerationPilot_33A4C.blend FD595EE1B03EA5050095BFA818AB6FC77D71418A6BD172DA5D95718CDCAB6068
+profile-v1.json E8CFC33522584C9C23E3FA4D153D8AA74232CB6454A595549269475A99594523
+profile-v1.json.bak B595E87C904186434118E8B10A151D1699C421AAD1FCBD3F22460F06F104037B
+Tracked scenes
+Assets/Scenes/Boot.unity
+Assets/Scenes/MainLobby.unity
+Assets/Scenes/OlympicMatchArena.unity
+Assets/Scenes/SampleScene.unity
+Assets/Scenes/WaterVisualTest.unity

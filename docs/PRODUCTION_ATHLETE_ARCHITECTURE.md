@@ -2,6 +2,8 @@
 
 ## Shared appearance
 
+The current 33A.5C.2 prefab retains the same mesh and source. Its hand data includes carry and water-surface fits and sparse clearance points for early release. Field and goalkeeper control share the evaluated pose. The keeper's swept save pose stays on its existing path. [Current contact architecture](CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md)
+
 The current visual definition is `Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/WPS Athlete 002.prefab` (GUID `a5a7f291dadfc4d4fb8f141992795d96`). It is the renamed 33A.4C prefab. Both the MainLobby Athlete Studio catalog and the 14 saved arena visual instances reference this asset.
 
 | Asset | Role |

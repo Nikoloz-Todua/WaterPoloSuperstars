@@ -1,0 +1,41 @@
+﻿Unity 6000.6.7f1, CLI 1.3.0. Strict compile, Editor and Console state
+{
+  "success": true,
+  "command": "recompile",
+  "data": {
+    "status": "up_to_date",
+    "compiling": false,
+    "failed": false,
+    "compilationFailed": null,
+    "errors": [],
+    "warnings": [],
+    "summary": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
+command	success	result	parameters
+editor status	true	{"status":"ready","compiling":false,"domainReloadInProgress":false,"playMode":"stopped","runInBackground":true,"lastHeartbeat":"2026-12-06T18:08:44.8188341Z","projectPath":"C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars","unityVersion":"6000.6.7f1","role":"main","instanceName":"Main Editor"}	
+command	success	result	parameters
+console status	true	{"entries":[],"cursor":63,"session":"5f8e66365fd043b1927e9402d33d0a84","returned":0,"dropped":false,"reset":false,"counts":{"error":1,"warn":12,"log":50},"groundTruth":{"sampledUtc":"2026-12-06T18:08:45.5832251Z","ageMs":323,"compilationFailed":false,"compiling":false,"consoleErrors":0,"consoleWarnings":0,"consoleLogs":0,"seeded":true}}	
+command	success	result	parameters
+script eval	true	{"output":null,"diagnostics":[],"success":true,"result":{"path":"Assets/Scenes/OlympicMatchArena.unity","isDirty":false,"playing":false,"boot":"Assets/Scenes/Boot.unity","arenaGuid":"5c4d3741df6b7f54e8cfd34d391d78d1","starters":14,"keepers":2}}	{"code":"var scene = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene(); return new {scene.path, scene.isDirty, playing = UnityEditor.EditorApplication.isPlaying, boot = UnityEditor.AssetDatabase.GetAssetPath(UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene), arenaGuid = UnityEditor.AssetDatabase.AssetPathToGUID(scene.path), starters = UnityEngine.Object.FindObjectsByType<ToduStudios.WaterPolo.WaterVisuals.RiggedSwimmerVisual>().Length, keepers = UnityEngine.Object.FindObjectsByType<ToduStudios.WaterPolo.PrototypeGoalkeeper>().Length};"}
+Git HEAD (read only)
+68043de27c8138db120eb678737d0db92bc5200d
+Current profile and backup SHA-256, matching their starting values
+profile-v1.json FC01DDAE2EC1F006A205CBB7D6C84D6D9FD46440A3D98ECE9575ED2506F4E8A5
+profile-v1.json.bak 0E138FC3BB02C5577B5014D8720C18ED3982540803AC11931C2504AE518700D3
+Production arena, shared FBX and live Blend SHA-256, matching their starting values
+Assets/Scenes/OlympicMatchArena.unity FF9EF36B47AAA58A81AC18867D4B323214E6E89AC5CD24D84C052C8B231154B5
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/StudioAthleteArticulation.fbx EE226E52AF700139764061868C83CF48A54B8EFCA4C38D14046E2C27B97905EB
+SourceAssets/Athletes/WPS_Athlete_002/Blender/NextGenerationPilot_33A4C.blend FD595EE1B03EA5050095BFA818AB6FC77D71418A6BD172DA5D95718CDCAB6068
+Five tracked scenes
+Assets/Scenes/Boot.unity
+Assets/Scenes/MainLobby.unity
+Assets/Scenes/OlympicMatchArena.unity
+Assets/Scenes/SampleScene.unity
+Assets/Scenes/WaterVisualTest.unity
+Tracked diff in scene assets, source art, and ProjectSettings

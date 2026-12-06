@@ -1,12 +1,15 @@
 using UnityEngine;
+using Unity.Profiling;
 
 namespace ToduStudios.WaterPolo
 {
     internal readonly struct PumpPose
     {
-        internal readonly float Load, Lateral;
-        internal PumpPose(float load, float lateral) { Load = load; Lateral = lateral; }
-        internal float Lift => Load * (.086f + .064f * Lateral);
+        internal readonly float Load, Lateral, Intensity, Span;
+        internal PumpPose(float load, float lateral) : this(load, lateral, 0f, 1f) { }
+        internal PumpPose(float load, float lateral, float intensity, float span) =>
+            (Load, Lateral, Intensity, Span) = (load, lateral, intensity, span);
+        internal float Lift => Load * (.086f + .064f * Lateral + .037f * Intensity);
     }
 
     /// <summary>Bounded human actions. BallController and MatchRules resolve contacts.</summary>
@@ -27,11 +30,15 @@ namespace ToduStudios.WaterPolo
         private bool? leftStealArm;
         private IllegalContact? centerContactIntent;
         private int pumpSequence, repeatCount, currentCycle;
+        [SerializeField] private ProgressiveFakeTuning fakeTuning = new();
+        private ProgressiveFake fakeEffort;
+        private float extraFakeCycles;
+        private static readonly ProfilerMarker FakeCost = new(ProfilerCategory.Scripts, "Water Polo Fake Effort");
         private PumpPose chargeSeed, entryPose;
         private SwimmerIdentity challenged;
         private Vector3 blockPoint, stealPoint, previousPalmOffset;
         private const float LiftSeconds = .17f;
-        private const float CycleSeconds = .60f;
+        internal const float CycleSeconds = .60f;
         private const float SettleSeconds = .24f;
         private const float FakeBufferSeconds = .32f;
         private const float ChargeBlend = .22f;
@@ -54,6 +61,11 @@ namespace ToduStudios.WaterPolo
             fakeAt >= 0f && (settleAt < 0f || Now < settleAt + SettleSeconds));
         private bool Charging => chargeBlendUntil > 0f;
         private ShotCharge charge;
+        public float FakeIntensity => Pump.Intensity;
+        public float FakeFatigue => fakeEffort.Fatigue;
+        public bool FakeRecovering => fakeEffort.Recovering;
+        public float FakeCadence => fakeTuning.Cadence(FakeIntensity);
+        public float FakeSpan => fakeTuning.Span(FakeIntensity);
 
         private void Awake()
         {
@@ -69,12 +81,14 @@ namespace ToduStudios.WaterPolo
         private void OnEnable()
         {
             match.Changed += ResetActions;
+            match.NewMatch += ResetFakeEffort;
             match.PauseChanged += Pause;
             ball.PossessionChanged += OnPossessionChanged;
         }
         private void OnDisable()
         {
             match.Changed -= ResetActions;
+            match.NewMatch -= ResetFakeEffort;
             match.PauseChanged -= Pause;
             ball.PossessionChanged -= OnPossessionChanged;
             ResetActions();
@@ -112,6 +126,7 @@ namespace ToduStudios.WaterPolo
             fakeAt = Now;
             settleAt = -1f;
             currentCycle = 0;
+            extraFakeCycles = 0f;
             AdvanceFakeCue();
             if (fakeInput == null) ScheduleSingleFake();
         }
@@ -150,6 +165,29 @@ namespace ToduStudios.WaterPolo
             chargeBlendUntil = 0f;
         }
 
+        private void ResetFakeEffort()
+        {
+            ResetActions();
+            fakeEffort = default;
+        }
+
+        internal float AdvanceFakeEffort(float seconds, float generalStamina)
+        {
+            bool active = fakeAt >= 0f && HoldingUp && !Charging && !ball.IsDribbling && !ball.IsGathering;
+            if (!active && fakeEffort.Intensity <= 0f && fakeEffort.Fatigue <= 0f) return 0f;
+            using var measurement = FakeCost.Auto();
+            bool sustaining = active && fakeInput != null && Now - fakeAt >= LiftSeconds;
+            fakeEffort.Advance(fakeTuning, seconds, generalStamina, active, sustaining);
+            if (sustaining)
+                extraFakeCycles += (fakeTuning.Cadence(fakeEffort.Intensity) - 1f) * seconds / CycleSeconds;
+            return active ? fakeTuning.StaminaRate(fakeEffort.Intensity) : 0f;
+        }
+
+        private float FakeCycles(float age) => Mathf.Max(0f, (age - LiftSeconds) / CycleSeconds + extraFakeCycles);
+
+        private PumpPose FakePose(float load, float lateral, float intensity) =>
+            new(load, lateral, intensity, fakeTuning.Span(intensity));
+
         internal PumpPose Pump
         {
             get
@@ -161,15 +199,16 @@ namespace ToduStudios.WaterPolo
                 if (settleAt >= 0f && Now >= settleAt)
                 {
                     float settle = Ease((Now - settleAt) / SettleSeconds);
-                    return new PumpPose(1f - settle, settleLateral * (1f - settle));
+                    return FakePose(1f - settle, settleLateral * (1f - settle), fakeEffort.Intensity * (1f - settle));
                 }
                 if (age < LiftSeconds)
                 {
                     float lift = Ease(age / LiftSeconds);
-                    return new PumpPose(Mathf.Lerp(entryPose.Load, 1f, lift), entryPose.Lateral * (1f - lift));
+                    return FakePose(Mathf.Lerp(entryPose.Load, 1f, lift), entryPose.Lateral * (1f - lift),
+                        Mathf.Lerp(entryPose.Intensity, fakeEffort.Intensity, lift));
                 }
-                float phase = (age - LiftSeconds) / CycleSeconds;
-                return new PumpPose(1f, .5f - .5f * Mathf.Cos(Mathf.Repeat(phase, 1f) * 2f * Mathf.PI));
+                float phase = FakeCycles(age);
+                return FakePose(1f, .5f - .5f * Mathf.Cos(Mathf.Repeat(phase, 1f) * 2f * Mathf.PI), fakeEffort.Intensity);
             }
         }
 
@@ -191,8 +230,8 @@ namespace ToduStudios.WaterPolo
 
         private PumpPose ChargePose()
         {
-            float blend = Ease(1f - (chargeBlendUntil - Now) / ChargeBlend);
-            return new PumpPose(Mathf.Lerp(chargeSeed.Load, 1f, blend), chargeSeed.Lateral * (1f - blend));
+            float retain = Ease((chargeBlendUntil - Now) / ChargeBlend);
+            return FakePose(chargeSeed.Load * retain, chargeSeed.Lateral, chargeSeed.Intensity * retain);
         }
 
         internal bool ReadThrowPreparation(out int sequence, out float strength)
@@ -336,7 +375,7 @@ namespace ToduStudios.WaterPolo
                 ClearFake();
             else if (fakeInput != null && fakeAt >= 0f)
             {
-                int cycle = Mathf.Max(0, Mathf.FloorToInt((Now - fakeAt - LiftSeconds) / CycleSeconds));
+                int cycle = Mathf.FloorToInt(FakeCycles(Now - fakeAt));
                 if (cycle > currentCycle)
                 {
                     currentCycle = cycle;

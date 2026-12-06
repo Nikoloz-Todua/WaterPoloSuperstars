@@ -6,7 +6,7 @@ namespace ToduStudios.WaterPolo.Hub
 {
     public sealed class AthleteStudioCatalog : ScriptableObject
     {
-        public enum Motion { Clip, Hold, Shoot, Pass, Receive, Fake, Steal }
+        public enum Motion { Clip, Hold, Shoot, Pass, Receive, Fake, Steal, Keeper }
 
         [Serializable]
         public struct Athlete

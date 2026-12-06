@@ -1,0 +1,1 @@
+Studio verified through input events for camera, quarter speed, all shot segments, keeper hold, progressive fake, pause, replay and Escape.

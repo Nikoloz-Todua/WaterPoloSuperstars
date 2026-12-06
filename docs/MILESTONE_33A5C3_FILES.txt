@@ -1,0 +1,60 @@
+Assets/Scripts/Gameplay/BallController.ProfessionalThrows.cs | Selects shot presentation and times the existing authoritative aquatic rise and release.
+Assets/Scripts/Gameplay/BallController.cs | Passes the contextual shot preparation into the original physical throw queue.
+Assets/Scripts/Gameplay/ProgressiveFake.cs | Integrates configurable intensity, sustained effort, local fatigue and recovery.
+Assets/Scripts/Gameplay/ProgressiveFake.cs.meta | Records the Unity script asset identity.
+Assets/Scripts/Gameplay/ShotCharge.cs | Carries low-possession context through the existing charge and launch command.
+Assets/Scripts/Gameplay/SwimmerCombatActions.cs | Preserves the controlled cycle while adding progressive fake amplitude, timing and immediate action transitions.
+Assets/Scripts/Gameplay/SwimmerStamina.cs | Advances fake effort on the existing stamina physics step and applies the single resource cost.
+Assets/Scripts/Hub/AthleteStudioStage.cs | Rehearses the four shot variations, keeper surface hold and a full progressive fake on existing controls.
+Assets/Scripts/WaterVisuals/AthleteLegPresentation.cs | Times the established aquatic tuck, press and recovery to shooting and enhances support during an intense fake.
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs | Couples shot, arm, leg, hand and follow-through presentation in Quick Match.
+Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs | Adds keeper top contact, deeper overarm and hip loading, coordinated release and stronger whole-body faking.
+Tools/Verification/ShootingAndFakeVerification.cs | Exercises isolated production Quick Match, rendered contact, three pacing conditions, Studio and replay.
+docs/ADVANCED_SHOOTING_AND_PUMP_FAKES.md | Connects the established charge and pump mechanics to the current variations.
+docs/AQUATIC_PROPULSION_AND_ELEVATION.md | Describes the shot-timed leg press, render lift and strengthened tread.
+docs/ATHLETE_STUDIO_ARCHITECTURE.md | Documents the updated existing Shoot, Goalkeeper and Fake previews.
+docs/CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md | Notes where the shared fitted hand is reused by keepers and the new shooting loads.
+docs/CONTEXTUAL_MOBILE_GAMEPLAY_CONTROLS.md | Describes the existing FAKE and SHOOT bindings with the new contextual behavior.
+docs/PROFESSIONAL_BALL_HANDLING.md | Links the latest goalkeeper grip and shooting contact behavior.
+docs/PROFESSIONAL_SHOOTING_VARIATIONS.md | Specifies selection, technique, authority, surface rules and actual references.
+docs/PROFESSIONAL_THROWING_AND_RECEIVING.md | Updates the live shared contact and throwing pipeline notes.
+docs/PROGRESSIVE_FAKE_AND_STAMINA.md | Specifies initial tuning, limits, replay compatibility and shared stamina integration.
+docs/MILESTONE_33A5C3_FILES.txt | Lists all delivered paths with their purposes.
+docs/MILESTONE_33A5C3_FINAL_REPORT.md | Records the baseline, implementation, test results and open review points.
+docs/MILESTONE_33A5C3_LIVE_HANDOFF.md | Records decisions, the implementation checkpoint and final verification state.
+docs/MILESTONE_33A5C3_MANUAL_TEST_GUIDE.md | Gives the exact Studio, Quick Match and verification steps.
+plan.md | Updates the current technical handoff and preserves the anatomy, defensive, water, land, equipment and roster backlogs.
+docs/Evidence/Milestone33A5C3/Action-contact.csv | Records calibrated contact during the pass, receive and shot regression.
+docs/Evidence/Milestone33A5C3/Action-regressions.txt | Records results of real passes, catches, shots, a steal and centre backhand.
+docs/Evidence/Milestone33A5C3/Before-contact.csv | Records the existing production grip baseline before this milestone's changes.
+docs/Evidence/Milestone33A5C3/Before-Keeper.jpg | Shows the reproduced underhand goalkeeper surface grip.
+docs/Evidence/Milestone33A5C3/Charged-Game-View.png | Shows an authoritative charged shot in the normal broadcast view.
+docs/Evidence/Milestone33A5C3/Fake-contact.csv | Records aggressive fake contact and transition to authoritative pass and shot.
+docs/Evidence/Milestone33A5C3/Fake-cycle.jpg | Shows advancing controlled, strong, fatigued and rebuilding fake frames.
+docs/Evidence/Milestone33A5C3/Fake-live.mp4 | Shows the actual eleven-second Quick Match progression, reduction, rebuild and release of FAKE.
+docs/Evidence/Milestone33A5C3/Fake-summary.txt | Records input, steal, low-stamina and pacing checks and whole-frame and fake profiler results.
+docs/Evidence/Milestone33A5C3/Fake-telemetry.csv | Records elapsed input, intensity, local fatigue, stamina, cadence, span, state and hand contact.
+docs/Evidence/Milestone33A5C3/Fake-to-Pass.jpg | Shows the aggressive fake into the pass, separation and recovery.
+docs/Evidence/Milestone33A5C3/Fake-to-Shot.jpg | Shows the aggressive fake into the compact shot and follow-through.
+docs/Evidence/Milestone33A5C3/Field-Water.jpg | Shows the retained field scoop at the surface and natural move to settled hold.
+docs/Evidence/Milestone33A5C3/Full.jpg | Shows the deepest standard charge into elevation, release and recovery.
+docs/Evidence/Milestone33A5C3/Hip.jpg | Shows low ball-side loading, rearward elevation, release and recovery.
+docs/Evidence/Milestone33A5C3/Keeper-Blue.jpg | Shows the blue keeper's palm-down grip and raised distribution.
+docs/Evidence/Milestone33A5C3/Keeper-Deflection.png | Shows exercise of the existing swept keeper deflection.
+docs/Evidence/Milestone33A5C3/Keeper-flight.txt | Records the physical result of the established High Keeper Save fixture.
+docs/Evidence/Milestone33A5C3/Keeper-White.jpg | Shows the white keeper's palm-down grip and raised distribution.
+docs/Evidence/Milestone33A5C3/Medium.jpg | Shows the medium standard charge, acceleration and follow-through.
+docs/Evidence/Milestone33A5C3/Production-audit.txt | Records strict compile, saved Editor state, Boot, GUID, asset hashes and real profile hashes.
+docs/Evidence/Milestone33A5C3/Quick-Match.jpg | Shows ordinary production gameplay from Boot.
+docs/Evidence/Milestone33A5C3/Quick.jpg | Shows compact preparation, release and recovery.
+docs/Evidence/Milestone33A5C3/Release-trace.csv | Records authoritative regression launches, speed and evaluated hand error.
+docs/Evidence/Milestone33A5C3/Replay-summary.txt | Records scored-ball playback, finger chains and isolated authority.
+docs/Evidence/Milestone33A5C3/Replay.jpg | Shows actual production broadcast replay.
+docs/Evidence/Milestone33A5C3/Right-hand-samples.csv | Provides actual imported hand mesh vertex indices for reproducible contact measurement.
+docs/Evidence/Milestone33A5C3/Shooting-contact.csv | Records consecutive baked skin measurements and anatomical pose values across shots and keeper passes.
+docs/Evidence/Milestone33A5C3/Shooting-summary.txt | Records the real shooting fixture results, hand launch deltas and available profiler samples.
+docs/Evidence/Milestone33A5C3/Sprint-and-gather.txt | Records the ball dimensions, mass, headings, sprint gather and subsequent physical quick shot.
+docs/Evidence/Milestone33A5C3/Studio-Fake.jpg | Shows the advancing dry progressive fake preview.
+docs/Evidence/Milestone33A5C3/Studio-Game-View.jpg | Shows the actual Athlete Studio Hands view and keeper grip.
+docs/Evidence/Milestone33A5C3/Studio-Shots.jpg | Shows the successive dry compact, medium, full and hip-load previews.
+docs/Evidence/Milestone33A5C3/Studio-summary.txt | Records the rendered preview and pointer and keyboard checks.

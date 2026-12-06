@@ -15,6 +15,7 @@ namespace ToduStudios.WaterPolo
         [SerializeField, Min(0f)] private float swimRecoveryPerSecond = 0.06f;
         [SerializeField, Range(0.01f,1f)] private float restartThreshold = 0.25f;
         private bool requested,exhausted;
+        private SwimmerCombatActions combat;
         public float Value { get; private set; } = 1f;
         public bool IsSprinting { get; private set; }
         public bool SprintAllowed => sprintAllowed;
@@ -31,16 +32,25 @@ namespace ToduStudios.WaterPolo
             exhausted = Value < restartThreshold;
             StopSprint();
         }
+        private void Awake() => combat = GetComponent<SwimmerCombatActions>();
         private void OnEnable(){if(match!=null)match.NewMatch+=ResetStamina;}
         private void OnDisable(){if(match!=null)match.NewMatch-=ResetStamina;StopSprint();}
         public void Simulate(bool moving,float seconds)
         {
             if(match!=null && match.IsPaused)return;
             if(match!=null && !match.CanSwim){StopSprint();return;}
-            if(!sprintAllowed){StopSprint();return;}
+            float fakeRate = combat != null ? combat.AdvanceFakeEffort(seconds, Value) : 0f;
+            if (!sprintAllowed)
+            {
+                StopSprint();
+                Value = Mathf.Max(0f, Value - fakeRate * seconds);
+                return;
+            }
             if(exhausted && Value>=restartThreshold)exhausted=false;
             IsSprinting=requested && moving && !exhausted && Value>0f;
-            Value=Mathf.Clamp01(Value+(IsSprinting?-drainPerSecond:(moving?swimRecoveryPerSecond:restRecoveryPerSecond))*Mathf.Max(0f,seconds));
+            float rate = IsSprinting ? -drainPerSecond : fakeRate > 0f ? 0f :
+                moving ? swimRecoveryPerSecond : restRecoveryPerSecond;
+            Value = Mathf.Clamp01(Value + (rate - fakeRate) * Mathf.Max(0f, seconds));
             if(Value<=0f){exhausted=true;IsSprinting=false;}
         }
     }

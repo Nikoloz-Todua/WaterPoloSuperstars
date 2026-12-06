@@ -83,7 +83,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         [Serializable]
         internal sealed class Hand
         {
-            public Vector3 palm;
+            public Vector3 palm, surfacePalm;
+            public bool hasSurfaceFit;
             public Vector3 palmNormal, fingerDirection, thumbSide;
             public Finger[] joints;
         }
@@ -93,8 +94,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         {
             public string bone;
             public Quaternion rest;
-            public Vector3 curlAxis, spreadAxis;
-            public float curl, spread, openSpread;
+            public Vector3 curlAxis, spreadAxis, clearancePoint;
+            public float curl, spread, openSpread, surfaceCurl, surfaceSpread;
         }
     }
 }

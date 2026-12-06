@@ -102,7 +102,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         }
 
         internal void ApplyLive(Vector3 facing, float movement, float phase, float throwPress,
-            float support, float rise, float delta)
+            float support, float rise, float delta, float shotTime = -1f, float shotStrength = 0f)
         {
             effort = Mathf.MoveTowards(effort, support, delta * (support > effort ? 6f : 3.6f));
             // Accumulate only the extra kick cadence. The authored stroke phase stays intact.
@@ -116,10 +116,14 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             else if (loaded && rise < .11f) loaded = false;
             boostTime = Mathf.Min(1f, boostTime + delta);
             if (loaded) boostPower = Mathf.Max(boostPower, rise);
-            var boost = Elevation.Sample(boostTime, boostPower);
+            var boost = shotTime >= 0f ? Elevation.Sample(shotTime, shotStrength) : Elevation.Sample(boostTime, boostPower);
             float proneBlend = 1f - Mathf.Max(throwPress, boost.Weight * .46f);
             Apply(facing, movement * proneBlend, phase, phase + strideOffset, throwPress, effort, boost);
         }
+
+        internal void PreviewShot(float seconds, float lift, float shotTime, float strength) =>
+            Apply(transform.forward, 0f, seconds, seconds, Mathf.InverseLerp(.07f, .48f, lift) * .72f,
+                lift * .65f, Elevation.Sample(shotTime, strength));
 
         internal void ApplyCeremony(Vector3 facing, float phase, float seconds) =>
             Apply(facing, 0f, phase, phase, 0f, .30f, Elevation.Sample(seconds - .59f, 1f));

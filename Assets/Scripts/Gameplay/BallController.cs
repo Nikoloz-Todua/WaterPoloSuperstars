@@ -222,7 +222,7 @@ namespace ToduStudios.WaterPolo
                 receivedPassAt = Time.time;
             }
             else if (claimant != passRecipient) passProvider = passRecipient = null;
-            Vector3 pickupPoint = contact ?? transform.position;
+            Vector3 pickupPoint = contact ?? body.position;
             Vector3 arrivingVelocity = contact.HasValue ? Velocity : Vector3.zero;
             RestoreSurfacePhysics();
             SwimmerBallInteraction previousOwner = Owner;
@@ -238,7 +238,7 @@ namespace ToduStudios.WaterPolo
             body.isKinematic = true;
             body.interpolation = RigidbodyInterpolation.None;
             ballCollider.enabled = false;
-            if (contact.HasValue) body.position = transform.position = contact.Value;
+            body.position = transform.position = pickupPoint;
             Owner = claimant;
             ClearDribble();
             if (swimDribbling || professionalThrows)
@@ -275,6 +275,10 @@ namespace ToduStudios.WaterPolo
             => TryShoot(claimant,speed,speed>=18f?ShotType.Powerful:ShotType.Normal,source);
 
         public bool TryShoot(SwimmerBallInteraction claimant, float speed, ShotType shot, BallActionSource source = BallActionSource.HumanInput)
+            => TryShoot(claimant, speed, shot, source, null);
+
+        internal bool TryShoot(SwimmerBallInteraction claimant, float speed, ShotType shot, BallActionSource source,
+            float? surfaceLoad)
         {
             if (!CanRequestThrow(claimant, BallReleaseKind.Shot, source))
                 return false;
@@ -284,7 +288,8 @@ namespace ToduStudios.WaterPolo
             if (CanScheduleThrow)
             {
                 ThrowMotion centerFinish = DecideCenterFinish(claimant, shot, source, ref direction);
-                QueueThrow(new PendingThrow(BallReleaseKind.Shot, source, direction, speed, shot: shot, centerFinish: centerFinish));
+                QueueThrow(new PendingThrow(BallReleaseKind.Shot, source, direction, speed, shot: shot,
+                    centerFinish: centerFinish, surfaceLoad: surfaceLoad));
                 return true;
             }
             return LaunchShot(claimant, direction, speed, shot, ThrowOrigin(claimant, direction), source);
@@ -333,6 +338,8 @@ namespace ToduStudios.WaterPolo
 
         private Vector3 ThrowOrigin(SwimmerBallInteraction player, Vector3 forward)
         {
+            if (TryReadEvaluatedGrip(player, out Vector3 evaluated))
+                return poolBounds.ClampPosition(evaluated, Radius);
             var motor = player.GetComponent<SwimmerMotor>();
             if (match != null && match.Rules != null && match.Rules.BoundaryRestart is BoundaryRestartAward restart)
             {
@@ -1357,6 +1364,7 @@ namespace ToduStudios.WaterPolo
             gatherUntil = 0f;
             firstCatchPose = false;
             surfaceGather = false;
+            receiving = false;
             gripSampled = false;
             IsDribbling = false;
             swimmingTime = 0f;

@@ -208,7 +208,7 @@ def axis_rotate(axis, degrees):
     return np.array(Quaternion(Vector(axis), np.radians(degrees)).to_matrix())
 
 
-def fit_digit(digit, points, w, slots, mask, tip, names, parent, joints, normal, center, edges):
+def fit_digit(digit, points, w, slots, mask, tip, names, parent, joints, normal, center, edges, surface=False):
     local = []
     for k, slot in enumerate(slots):
         name = names[slot]
@@ -251,10 +251,18 @@ def fit_digit(digit, points, w, slots, mask, tip, names, parent, joints, normal,
             result += (points @ before[:3, :3].T + before[:3, 3]) * weights[:, k, None]
         return result
 
+    hand_sign = 1 if names[slots[0]].endswith("_r") else -1
+    fan = hand_sign * dict(thumb=0., index=7., middle=1., ring=-4., pinky=-9.)[digit]
     preferred = np.array([14., 13., 8., 0.] if digit != "thumb" else [10., 12., 8., -4.])
     limits = np.array([[0., 44.], [0., 43.], [0., 32.], [-18., 18.]])
     if digit != "thumb":
         limits[3] = [-9., 9.]
+    if surface:
+        preferred = np.array([16., 13., 9., fan] if digit != "thumb" else [5., 12., 10., -8. * hand_sign])
+        # The open side digits support a broader base at water level. The
+        # optimizer absorbs the changed lateral reach through flexion.
+        spread = preferred[3]
+        limits[3] = [spread - 2.5, spread + 2.5]
 
     def cost(angles):
         posed = skin(angles)
@@ -293,15 +301,20 @@ def fit_digit(digit, points, w, slots, mask, tip, names, parent, joints, normal,
         "edge_length_p95_ratio": round(float(np.quantile(edge_ratio, .95)), 3),
         "angles_deg": best.tolist(),
     }
-    hand_sign = 1 if names[slots[0]].endswith("_r") else -1
-    fan = hand_sign * dict(thumb=0., index=7., middle=1., ring=-4., pinky=-9.)[digit]
     fit = []
     for k in range(3):
         rest = Matrix(local[k][1]).to_quaternion().normalized()
+        # A representative skin point on each phalanx provides a cheap early
+        # follow-through clearance check in Unity. Favor vertices whose skin
+        # follows this bone closely.
+        candidates = np.flatnonzero(measured & (weights[:, k] >= .65))
+        if not candidates.size:
+            candidates = np.flatnonzero(measured & (weights[:, k] >= weights[measured, k].max() - .015))
+        pad_vertex = candidates[np.argmin(distance[candidates])]
         fit.append(dict(bone=names[slots[k]], curlAxis=vector(local[k][2]), spreadAxis=vector(local[k][3]),
                         rest=dict(x=rest.x, y=rest.y, z=rest.z, w=rest.w),
                         curl=float(best[k]), spread=float(best[3]) if k == 0 else 0.,
-                        openSpread=fan if k == 0 else 0.))
+                        openSpread=fan if k == 0 else 0., clearancePoint=vector(bind_points[k][pad_vertex])))
     return fit, report, winner
 
 
@@ -326,11 +339,31 @@ def fit(side, body, names, weights):
             if best is None or cost < best[0]:
                 best = (cost, center, shapes, scores)
     _, center, shapes, scores = best
+    surface_best = None
+    for along in (.91, 1.04, 1.16):
+        for offset in (-.10, 0., .10, .20):
+            tangent = distal * length * along + across * width * offset
+            plane = points[palm] @ normal
+            radial = points[palm] - tangent - plane[:, None] * normal
+            contact = (plane + np.sqrt(np.maximum(0., RADIUS ** 2 - (radial ** 2).sum(axis=1)))).max()
+            water_center = tangent + (contact + .001) * normal
+            water_shapes, water_scores, water_cost = [], {}, 0.
+            for digit, (slots, mask, tip) in subsets.items():
+                shape, score, error = fit_digit(digit, points, w, slots, mask, tip, names, parent,
+                                                joints, normal, water_center, edges, surface=True)
+                water_shapes.extend(shape)
+                water_scores[digit] = score
+                water_cost += error
+            if surface_best is None or water_cost < surface_best[0]:
+                surface_best = (water_cost, water_center, water_shapes, water_scores)
+    _, water_center, water_shapes, water_scores = surface_best
+    for joint, water_joint in zip(shapes, water_shapes):
+        joint.update(surfaceCurl=water_joint["curl"], surfaceSpread=water_joint["spread"])
     report = {"bind_palm_length_mm": round(float(length * 1000), 2),
               "bind_knuckle_width_mm": round(float(width * 1000), 2),
               "bind_finger_reach_mm": round(float((points @ distal).max() * 1000), 2),
               "samples": {name: len(group) for name, group in metrics.items()},
-              "fit": scores}
+              "fit": scores, "surface_fit": water_scores}
     with (SCRATCH / ("right-hand-regions.csv" if side == "r" else "left-hand-regions.csv")).open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(("region", "index"))
@@ -338,7 +371,8 @@ def fit(side, body, names, weights):
             writer.writerows((name, vertex) for vertex in group)
     thumb = joints[f"thumb_01_{side}"][:3, 3]
     thumb_side = across if np.dot(thumb, across) > 0. else -across
-    return {"palm": vector(center - normal * RADIUS), "palmNormal": vector(normal),
+    return {"palm": vector(center - normal * RADIUS), "surfacePalm": vector(water_center - normal * RADIUS),
+            "hasSurfaceFit": True, "palmNormal": vector(normal),
             "fingerDirection": vector(distal), "thumbSide": vector(thumb_side), "joints": shapes}, report
 
 

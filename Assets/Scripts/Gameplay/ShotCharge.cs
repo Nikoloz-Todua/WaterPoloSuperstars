@@ -16,8 +16,12 @@ namespace ToduStudios.WaterPolo
         private float startedAt;
         private ShotType selectedShot;
         private object chargeSource;
+        private bool surfacePreparation;
         public bool IsCharging { get; private set; }
         public float NormalizedCharge => IsCharging ? Mathf.Clamp01((Time.time - startedAt) / chargeDuration) : 0f;
+        internal ShotPresentation Presentation => IsCharging
+            ? new ShotPresentation(NormalizedCharge, surfacePreparation ? ShotPresentation.SurfaceLoad(NormalizedCharge) : 0f)
+            : default;
         private bool CanCharge => selection != null && !selection.InputLocked && selection.ActivePlayer == identity && identity.EligibleForPlay && interaction.HasBall &&
             !interaction.Ball.HasPendingThrow &&
             (identity.Rules==null || identity.Rules.CanRelease(interaction,BallReleaseKind.Shot));
@@ -37,6 +41,8 @@ namespace ToduStudios.WaterPolo
             startedAt = Time.time;chargeSource=source;
             selectedShot=shot;
             IsCharging = true;
+            surfacePreparation = shot == ShotType.Normal && interaction.Ball.CanPrepareSurfaceShot(interaction) &&
+                (combat == null || combat.Pump.Load <= .01f);
             combat?.BeginShotCharge();
             return true;
         }
@@ -47,10 +53,12 @@ namespace ToduStudios.WaterPolo
             float speed = Mathf.Lerp(minimumShotSpeed, Mathf.Max(minimumShotSpeed, maximumShotSpeed), NormalizedCharge);
             bool allowed = CanCharge;
             ShotType shot=selectedShot==ShotType.Normal && NormalizedCharge>=0.65f?ShotType.Powerful:selectedShot;
+            float? surfaceLoad = surfacePreparation && NormalizedCharge >= .40f
+                ? ShotPresentation.SurfaceLoad(NormalizedCharge) : null;
             CancelCharge(); // Clear before release emits a synchronous possession/selection change.
-            return allowed && interaction.TryShoot(speed,shot);
+            return allowed && interaction.Ball.TryShoot(interaction, speed, shot, BallActionSource.HumanInput, surfaceLoad);
         }
-        public void CancelCharge(){IsCharging=false;chargeSource=null;}
+        public void CancelCharge(){IsCharging=false;chargeSource=null;surfacePreparation=false;}
         private void Update() { if (IsCharging && !CanCharge) CancelCharge(); }
         private void OnPossessionChanged(SwimmerBallInteraction previous, SwimmerBallInteraction next)
         { if (next != interaction) CancelCharge(); }

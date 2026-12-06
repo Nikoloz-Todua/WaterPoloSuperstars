@@ -1,0 +1,7 @@
+Quick Match: 14 starters, 16 reserves, 0.220 m ball, 0.450 kg.
+Field water edge pickup and settled contact passed.
+Goalkeeper water control and distribution passed.
+Short-Relay passed.
+Long-Relay passed.
+Ordinary foul, turn and legal pass passed.
+Returned to MainLobby with the real profile and backup hashes unchanged.

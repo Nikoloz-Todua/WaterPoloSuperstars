@@ -1,0 +1,1 @@
+Existing High Keeper Save fixture. Attempts 1, deflections 1, catches 0, ball radius 0.110 m.

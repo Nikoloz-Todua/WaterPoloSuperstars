@@ -1,0 +1,62 @@
+Assets/Editor/AthleteStudioSetup.cs | Preserves the existing Goalkeeper control and binds its contextual preview on rebuild.
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Athlete Studio Catalog.asset | Enables the Goalkeeper ball sequence in the saved catalog.
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/WPS Athlete 002.prefab | Stores the body-specific water grip and release-clearance samples.
+Assets/Scripts/Gameplay/BallController.ProfessionalThrows.cs | Reconciles held surface contact, restart presentation and swept-catch continuity through the existing authority.
+Assets/Scripts/Gameplay/BallController.cs | Uses the Rigidbody pickup point and the evaluated immediate restart release when available.
+Assets/Scripts/Hub/AthleteStudioCatalog.cs | Defines the existing Goalkeeper control's ball preview mode.
+Assets/Scripts/Hub/AthleteStudioStage.cs | Shows receive to return, goalkeeper water control and closer hand framing.
+Assets/Scripts/WaterVisuals/AthleteHandPresentation.cs | Defines serialized contextual finger fits and skin points.
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs | Runs the shared fit for awarded takers and keepers and sends the evaluated contact to BallController.
+Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs | Evaluates scoop, carry, restart, goalkeeper, receive, prepared return and release geometry.
+Tools/Art/Athlete002BallGrip.json | Records the measured per-hand palm and digit calibration.
+Tools/Art/FitAthleteBallGrip.py | Fits contextual digit poses and selects sparse release samples from the weighted skin.
+Tools/Verification/ContextualGripVerification.cs | Runs profile-safe production contact, relay, rule, movement and Studio checks.
+docs/ATHLETE_STUDIO_ARCHITECTURE.md | Describes the shared receive, keeper and Hands previews.
+docs/CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md | Describes calibration, presentation, ownership, release and replay boundaries.
+docs/PRODUCTION_ATHLETE_ARCHITECTURE.md | Updates the shared equipped prefab and keeper contact handoff.
+docs/PROFESSIONAL_BALL_HANDLING.md | Links the latest contact and wet pickup behavior from the original grip notes.
+docs/PROFESSIONAL_THROWING_AND_CHARACTER_ANIMATION.md | Notes current evaluated contact and receiving integration.
+docs/PROFESSIONAL_THROWING_AND_RECEIVING.md | Links the latest swept contact and return into the existing throw.
+docs/WATER_POLO_GRIP_AND_THROWING_BIOMECHANICS.md | Records the latest water grip and momentum-yield application.
+docs/MILESTONE_33A5C2_FILES.txt | Lists the complete delivered changes and evidence.
+docs/MILESTONE_33A5C2_FINAL_REPORT.md | Reports reproduced causes, runtime results, measurements and review limits.
+docs/MILESTONE_33A5C2_LIVE_HANDOFF.md | Records the starting state, implementation progress and deferred work.
+docs/MILESTONE_33A5C2_MANUAL_TEST_GUIDE.md | Gives Boot, Studio and normal Quick Match review steps.
+plan.md | Adds the current technical handoff and preserves the authorized future backlog.
+docs/Evidence/Milestone33A5C2/Action-regressions.txt | Records physical pass, shot, fake, steal and centre-play results.
+docs/Evidence/Milestone33A5C2/After-Controlled-Layers.jpg | Shows the same baked skin and ball across five controlled pose layers.
+docs/Evidence/Milestone33A5C2/After-CornerThrow.jpg | Shows the fitted hold at the awarded corner throw.
+docs/Evidence/Milestone33A5C2/After-Directional-receive.jpg | Shows left- and right-angle production catches.
+docs/Evidence/Milestone33A5C2/After-Foul.jpg | Shows ordinary foul control before and after turning.
+docs/Evidence/Milestone33A5C2/After-GoalThrow.jpg | Shows the ready grip at the awarded goal throw.
+docs/Evidence/Milestone33A5C2/After-Hold.jpg | Shows settled production possession from three angles.
+docs/Evidence/Milestone33A5C2/After-Interception.jpg | Shows the opposing defender's contested catch.
+docs/Evidence/Milestone33A5C2/After-Keeper.jpg | Shows the calibrated water-surface keeper hold from three angles.
+docs/Evidence/Milestone33A5C2/After-Long-Relay.jpg | Shows advancing frames of the 8.5 m reception and return.
+docs/Evidence/Milestone33A5C2/After-Moving-Receive-Fake.jpg | Shows the moving catch into fake and the different outlet's catch.
+docs/Evidence/Milestone33A5C2/After-Short-Relay.jpg | Shows advancing frames of the 3.4 m reception and return.
+docs/Evidence/Milestone33A5C2/After-Sprint.jpg | Shows sprint-leading control and the ensuing gather.
+docs/Evidence/Milestone33A5C2/After-Wet.jpg | Shows the hand approaching the wet ball from below before lifting.
+docs/Evidence/Milestone33A5C2/After-contact.csv | Records revised frame-by-frame skin clearance, scales, ownership and wrist motion.
+docs/Evidence/Milestone33A5C2/After-runtime.txt | Records final live scenario results and Windows CPU/frame measurements.
+docs/Evidence/Milestone33A5C2/Before-Foul.jpg | Shows the matched ordinary foul baseline.
+docs/Evidence/Milestone33A5C2/Before-Hold.jpg | Shows the settled 33A.5C.1 field hold.
+docs/Evidence/Milestone33A5C2/Before-Keeper.jpg | Shows the original keeper's uncalibrated wrist and finger posture.
+docs/Evidence/Milestone33A5C2/Before-Long-Relay.jpg | Shows the advancing 33A.5C.1 long relay.
+docs/Evidence/Milestone33A5C2/Before-Short-Relay.jpg | Shows the advancing 33A.5C.1 short relay.
+docs/Evidence/Milestone33A5C2/Before-Wet.jpg | Shows the original wet gather under the staged pickup.
+docs/Evidence/Milestone33A5C2/Before-contact.csv | Records the 33A.5C.1 evaluated baseline by skin region.
+docs/Evidence/Milestone33A5C2/Before-runtime.txt | Records the baseline production fixture outcomes.
+docs/Evidence/Milestone33A5C2/Catch-and-release-contact.csv | Records validated catch, load and early-flight skin distances.
+docs/Evidence/Milestone33A5C2/Charged-Shot.png | Shows the existing charged shot through advance and follow-through.
+docs/Evidence/Milestone33A5C2/Context-fit.json | Records the offline calibration statistics and per-digit outcomes.
+docs/Evidence/Milestone33A5C2/Goal-Replay.png | Shows the advancing render-only replay in the actual Game view.
+docs/Evidence/Milestone33A5C2/Keeper-Deflection.png | Shows the High Keeper Save Game view.
+docs/Evidence/Milestone33A5C2/Keeper-flight-verification.txt | Records the actual swept keeper deflection.
+docs/Evidence/Milestone33A5C2/Production-audit.txt | Records compile, Console, original assets, profile fingerprints, GUID, roster and final Editor state.
+docs/Evidence/Milestone33A5C2/Quick-Match.png | Shows the normal production Quick Match Game view.
+docs/Evidence/Milestone33A5C2/Release-trace.csv | Records physical release origin, speed and timing for the regression actions.
+docs/Evidence/Milestone33A5C2/Replay-regression.txt | Records scored replay, isolated ownership and the recorded right-hand chains.
+docs/Evidence/Milestone33A5C2/Studio-Contact-and-Receive.jpg | Shows advancing Studio grip, reception, raise, fake and distribution poses.
+docs/Evidence/Milestone33A5C2/Studio-Game-View.png | Shows the existing Studio controls and keeper hand in the actual Game view.
+docs/Evidence/Milestone33A5C2/Studio-Stand-Swim-Sprint.jpg | Shows production standing, swimming and sprint previews.

@@ -22,7 +22,7 @@ Ball ownership takes precedence. Between touches the possession clock's team kee
 | Dry pass | Tap PASS, or drag from PASS to choose direction | B or North |
 | Wet pass | Hold PASS without dragging for at least 320 ms, then release | Q+B or left shoulder + North |
 | Skip or high shot | Pause > Controls > Touch Shot cycles Normal, Skip, High | Q+Space or R+Space |
-| Lateral fake | Tap FAKE for one cycle. Hold FAKE to repeat while using the joystick. Release to settle | Tap or hold J while using movement and aim |
+| Lateral fake | Tap FAKE for one cycle. Hold FAKE to build effort while using the joystick. Release to settle | Tap or hold J while using movement and aim |
 | Steal | Tap STEAL | F |
 | Block | Hold BLOCK, then release to recover | K |
 | Contact challenge | Tap FOUL | H |
@@ -35,7 +35,9 @@ The lob threshold is an upward displacement of at least 7.5% of screen height or
 
 Each action button owns one pointer. The joystick and sprint can remain active while a different pointer charges a shot. Changing a slot cancels its old pointer before changing its command. Releasing that pointer after the switch has no effect. Selection changes, phase changes, pause, focus loss, backgrounding and disabled actions clear relevant held input. The shot clock and selected athlete remain authoritative. Touch switching uses the same selection ranking and protection as C.
 
-Fake takes priority over sprint during the lateral cycle and its short recovery. The swimmer keeps raised protected carry while moving forward, backward, sideways or diagonally. Use the normal aim controls to turn during a fake. A new attempt after cancellation needs a fresh press. Space or an intentional pass can take over from the current fake. [Fake polish report](MILESTONE_30K_FAKE_POLISH.md)
+Fake takes priority over sprint during the lateral cycle and its short recovery. The swimmer keeps raised carry while moving forward, backward, sideways or diagonally. Use the normal aim controls to turn. A long hold builds effort, reduces to the controlled motion when fatigued, and builds again as stamina permits. A new attempt after cancellation needs a fresh press. SHOOT or an intentional pass can take over from the current fake. [Progressive fake and stamina](PROGRESSIVE_FAKE_AND_STAMINA.md)
+
+A normal charge beginning from a recent wet pickup or low possession can use the ball-side hip load. Hold through roughly 40% charge to commit the variation. The existing SHOOT input and charge curve apply. [Shooting variations](PROFESSIONAL_SHOOTING_VARIATIONS.md)
 
 No Android device has been used. Phone touch ergonomics and operating-system interruption behavior remain for device review. See [verification](MILESTONE_30K_FINAL_REPORT.md) and [manual fixtures](MILESTONE_30K_MANUAL_TEST_GUIDE.md).
 

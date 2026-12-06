@@ -2,7 +2,31 @@ using UnityEngine;
 
 namespace ToduStudios.WaterPolo
 {
-    internal enum ThrowMotion { None, QuickShot, Shot, CompactPass, LongPass, Lob, CenterStepOut, CenterBackhand, CenterTurn }
+    internal enum ThrowMotion { None, QuickShot, Shot, CompactPass, LongPass, Lob, CenterStepOut, CenterBackhand, CenterTurn, SurfaceShot }
+
+    internal readonly struct ShotPresentation
+    {
+        internal readonly bool Active;
+        internal readonly float Effort, LowLoad;
+
+        internal ShotPresentation(float effort, float lowLoad = 0f) =>
+            (Active, Effort, LowLoad) = (true, Mathf.Clamp01(effort), Mathf.Clamp01(lowLoad));
+
+        internal static float SurfaceLoad(float charge) =>
+            Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.06f, .29f, charge)) *
+            (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.43f, .82f, charge)));
+    }
+
+    internal readonly struct ReceivePose
+    {
+        internal const float SettleEnd = .66f;
+        internal readonly Vector3 Point, Incoming;
+        internal readonly float Elapsed;
+        internal bool Active => Incoming.sqrMagnitude > .01f;
+
+        internal ReceivePose(Vector3 point, Vector3 incoming, float elapsed) =>
+            (Point, Incoming, Elapsed) = (point, incoming, elapsed);
+    }
 
     public sealed partial class BallController
     {
@@ -10,12 +34,16 @@ namespace ToduStudios.WaterPolo
         [SerializeField] private bool professionalThrows;
 
         private const float GatherSeconds = .13f;
-        private const float SurfacePresentationSeconds = .22f;
+        private const float SurfacePresentationSeconds = .19f;
+        private const float SurfaceContactDistance = .022f;
+        private const float SurfaceClosingSpeed = 1.7f;
         private PendingThrow preparation;
         private ThrowMotion throwMotion;
         private Vector3 poseDirection, gatherLocalPoint, evaluatedGrip;
-        private Vector3 gatherArrival, surfaceGatherOrigin;
-        private bool surfaceGather;
+        private Vector3 gatherArrival, surfaceGatherOrigin, receivedAtPoint;
+        private float surfaceContactAt, receivePoseStart;
+        private bool surfaceGather, receiving;
+        private bool ReachingSurface => surfaceGather && float.IsPositiveInfinity(surfaceContactAt);
         private float throwStart, throwDuration, gatherUntil;
         private float shotLean, passFacingDeadline;
         private PumpPose throwPump;
@@ -39,6 +67,7 @@ namespace ToduStudios.WaterPolo
             public readonly ShotType Shot;
             public readonly Vector3 Direction;
             public readonly float Power, FlightParameter, ReceiveWindow;
+            public readonly float? SurfaceLoad;
             public readonly SwimmerPassing Receiver;
             public readonly PassDelivery Delivery;
             public readonly Vector3? CenterEntry;
@@ -47,7 +76,7 @@ namespace ToduStudios.WaterPolo
             public PendingThrow(BallReleaseKind kind, BallActionSource source, Vector3 direction, float power,
                 SwimmerPassing receiver = null, float flightParameter = 0f, float receiveWindow = 0f,
                 PassDelivery delivery = PassDelivery.Dry, ShotType shot = ShotType.Normal,
-                Vector3? centerEntry = null, ThrowMotion centerFinish = ThrowMotion.None)
+                Vector3? centerEntry = null, ThrowMotion centerFinish = ThrowMotion.None, float? surfaceLoad = null)
             {
                 Kind = kind;
                 Source = source;
@@ -60,6 +89,7 @@ namespace ToduStudios.WaterPolo
                 Shot = shot;
                 CenterEntry = centerEntry;
                 CenterFinish = centerFinish;
+                SurfaceLoad = surfaceLoad;
             }
         }
 
@@ -68,14 +98,21 @@ namespace ToduStudios.WaterPolo
         public bool IsGathering => UsesEvaluatedGrip && Time.time < gatherUntil;
         public bool IsEvaluatedRelease { get; private set; }
 
+        private bool IsRestartGrip => Owner != null && match != null &&
+            (match.IsCentreRestart && match.CentreTaker?.Interaction == Owner ||
+             match.Rules != null && match.Rules.Taker?.Interaction == Owner &&
+             match.Phase is MatchPhase.FreeThrowSetup or MatchPhase.FreeThrowReady or MatchPhase.PenaltySetup or MatchPhase.PenaltyReady);
         private bool UsesEvaluatedGrip => professionalThrows && Owner != null &&
-            (match == null || match.Phase == MatchPhase.Playing ||
-                match.Rules != null && match.Rules.OrdinaryFreeThrow && match.Rules.Taker.Interaction == Owner) &&
+            (match == null || match.IsPlaying || IsRestartGrip) &&
             carrierVisual != null && carrierVisual.SupportsEvaluatedGrip;
-        private bool CanScheduleThrow => UsesEvaluatedGrip;
+        private bool CanScheduleThrow => UsesEvaluatedGrip &&
+            (match == null || match.IsPlaying || match.Rules?.OrdinaryFreeThrow == true);
 
         internal bool ControlsEvaluatedGrip(SwimmerBallInteraction player) =>
             UsesEvaluatedGrip && Owner == player && !IsDribbling;
+
+        internal bool ControlsRestartGrip(SwimmerBallInteraction player) =>
+            ControlsEvaluatedGrip(player) && IsRestartGrip;
 
         internal void CommitEvaluatedDribble(SwimmerBallInteraction player)
         {
@@ -134,11 +171,15 @@ namespace ToduStudios.WaterPolo
         private void BeginGather(Vector3 from, Vector3 arrival = default, bool dryPassCatch = false)
         {
             gatherLocalPoint = Owner.transform.InverseTransformPoint(from);
+            bool calibrated = carrierVisual != null && carrierVisual.UsesHandFit;
             gatherArrival = dryPassCatch || from.y > SurfaceHeight + .12f ? arrival : Vector3.zero;
             firstCatchPose = dryPassCatch && gatherArrival.sqrMagnitude > .01f;
-            surfaceGather = carrierVisual != null && carrierVisual.UsesFieldHandFit &&
-                !firstCatchPose && from.y <= SurfaceHeight + .12f && gatherArrival.sqrMagnitude < .01f;
+            receiving = calibrated && firstCatchPose;
+            receivedAtPoint = from;
+            receivePoseStart = Time.time;
+            surfaceGather = calibrated && from.y <= SurfaceHeight + .12f && !firstCatchPose;
             surfaceGatherOrigin = from;
+            surfaceContactAt = float.PositiveInfinity;
             gatherUntil = Time.time + GatherSeconds;
             gripSampled = false;
         }
@@ -181,7 +222,8 @@ namespace ToduStudios.WaterPolo
             switch (action.Kind)
             {
                 case BallReleaseKind.Shot:
-                    throwMotion = action.CenterFinish != ThrowMotion.None ? action.CenterFinish : compact ? ThrowMotion.QuickShot : ThrowMotion.Shot;
+                    throwMotion = action.CenterFinish != ThrowMotion.None ? action.CenterFinish :
+                        compact ? ThrowMotion.QuickShot : action.SurfaceLoad.HasValue && !fromPump ? ThrowMotion.SurfaceShot : ThrowMotion.Shot;
                     throwDuration = action.CenterFinish switch
                     {
                         ThrowMotion.CenterStepOut => .145f, ThrowMotion.CenterBackhand => .18f,
@@ -199,6 +241,19 @@ namespace ToduStudios.WaterPolo
             }
         }
 
+        internal bool CanPrepareSurfaceShot(SwimmerBallInteraction player) =>
+            UsesEvaluatedGrip && Owner == player && match != null && match.IsPlaying && player.Identity.IsFieldPlayer &&
+            (IsDribbling || PhysicsPosition.y <= SurfaceHeight + .075f ||
+             surfaceGather && Time.time - (gatherUntil - GatherSeconds) <= .33f);
+
+        internal ShotPresentation ReadQueuedShot()
+        {
+            if (preparation.Kind != BallReleaseKind.Shot ||
+                throwMotion is not (ThrowMotion.QuickShot or ThrowMotion.Shot or ThrowMotion.SurfaceShot)) return default;
+            return new ShotPresentation(Mathf.InverseLerp(10f, 22f, preparation.Power),
+                throwMotion == ThrowMotion.SurfaceShot ? preparation.SurfaceLoad.GetValueOrDefault() : 0f);
+        }
+
         internal bool TryGetThrowFacing(SwimmerBallInteraction player, out Vector3 facing)
         {
             facing = poseDirection;
@@ -210,9 +265,14 @@ namespace ToduStudios.WaterPolo
         {
             lean = phase = 0f;
             if (Owner != player || preparation.Kind != BallReleaseKind.Shot) return 0f;
-            phase = Mathf.Clamp01((Time.time - throwStart) / throwDuration);
+            phase = ReachingSurface ? 0f : Mathf.Clamp01((Time.time - throwStart) / throwDuration);
             lean = shotLean;
             float effort = Mathf.InverseLerp(10f, 22f, preparation.Power);
+            if (throwMotion is ThrowMotion.Shot or ThrowMotion.SurfaceShot)
+            {
+                float height = Mathf.Lerp(.32f, .55f, effort) + (throwMotion == ThrowMotion.SurfaceShot ? .045f : 0f);
+                return height * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.04f, .72f, phase));
+            }
             float peak = throwMotion is ThrowMotion.QuickShot or ThrowMotion.CenterStepOut or ThrowMotion.CenterBackhand ? Mathf.Lerp(.19f, .32f, effort)
                 : Mathf.Lerp(.32f, .60f, effort);
             return peak * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.08f, .87f, phase));
@@ -262,6 +322,11 @@ namespace ToduStudios.WaterPolo
         internal ThrowMotion GetThrowMotion(out float phase, out Vector3 aim)
         {
             aim = poseDirection;
+            if (ReachingSurface)
+            {
+                phase = 0f;
+                return ThrowMotion.None;
+            }
             if (AligningHumanPass && PassFacingError > 24f)
                 throwStart = Mathf.Max(throwStart, Time.time + .001f);
             phase = HasPendingThrow ? Mathf.Clamp01((Time.time - throwStart) / throwDuration) : 0f;
@@ -352,29 +417,32 @@ namespace ToduStudios.WaterPolo
             }
             if (surfaceGather)
             {
-                // The pickup radius can grant ownership before the arm can reach.
-                // The visual reconciliation continues through the existing input window.
-                point = surfaceGatherOrigin;
+                // Until the reach closes, solve against the actual float point.
+                point = ReachingSurface ? transform.position : surfaceGatherOrigin;
                 incoming = Vector3.zero;
-                return Mathf.Clamp01((Time.time - (gatherUntil - GatherSeconds)) / SurfacePresentationSeconds);
+                return Mathf.Clamp01((Time.time - surfaceContactAt) / SurfacePresentationSeconds);
             }
             point = Owner != null ? Owner.transform.TransformPoint(gatherLocalPoint) : transform.position;
             incoming = IsGathering ? gatherArrival : Vector3.zero;
-            float progress = Mathf.Clamp01(1f - (gatherUntil - Time.time) / GatherSeconds);
-            if (incoming.sqrMagnitude > .01f)
-            {
-                // Let the last part of the incoming motion carry into the absorbing arm.
-                // CommitEvaluatedGrip moves the same physical ball along this bounded path.
-                Vector3 contactTravel = Vector3.ClampMagnitude(incoming * Mathf.Min(.027f, progress * GatherSeconds), .24f);
-                point += contactTravel * (1f - Mathf.SmoothStep(0f, 1f, progress));
-            }
-            return progress;
+            return Mathf.Clamp01(1f - (gatherUntil - Time.time) / GatherSeconds);
+        }
+
+        internal ReceivePose ReadReceivePose()
+        {
+            if (!receiving) return default;
+            float elapsed = firstCatchPose ? 0f : Time.time - receivePoseStart;
+            if (elapsed > ReceivePose.SettleEnd && !HasPendingThrow) return default;
+            // Store the exact world-space station at impact. Then let the
+            // prepared pose move with the athlete as the shoulder settles.
+            Vector3 anchor = Vector3.Lerp(receivedAtPoint, Owner.transform.TransformPoint(gatherLocalPoint),
+                Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.07f, .25f, elapsed)));
+            return new ReceivePose(anchor, gatherArrival, elapsed);
         }
 
         internal bool CommitEvaluatedGrip(SwimmerBallInteraction player, Vector3 grip, Quaternion? orientation = null,
-            Vector3? surfaceTarget = null)
+            bool reachesSurfaceBall = false)
         {
-            if (!ControlsEvaluatedGrip(player) || simulationPaused || (match != null && match.IsPaused))
+            if (!ControlsEvaluatedGrip(player) || simulationPaused && !IsRestartGrip || (match != null && match.IsPaused))
                 return false;
 
             float gather = GetGatherProgress(out Vector3 start, out _);
@@ -393,25 +461,42 @@ namespace ToduStudios.WaterPolo
                 // Evaluate the contact pose before advancing to the absorption blend.
                 firstCatchPose = false;
                 gatherUntil = Time.time + GatherSeconds;
+                receivePoseStart = Time.time;
                 gatherLocalPoint = player.transform.InverseTransformPoint(start);
                 if (HasPendingThrow) throwStart = Mathf.Max(throwStart, gatherUntil);
             }
             float attach = orientation.HasValue && gatherArrival.sqrMagnitude < .01f
                 ? Mathf.InverseLerp(.13f, .87f, gather) : gather;
-            Vector3 point = catching && orientation.HasValue ? start :
-                gather >= 1f || (gatherArrival.sqrMagnitude > .01f && (grip - start).sqrMagnitude < .0049f)
+            Vector3 point = catching && receiving ? start : receiving || gather >= 1f
                 ? grip : Vector3.Lerp(start, grip, Mathf.SmoothStep(0f, 1f, attach));
-            if (surfaceGather && gather < 1f && surfaceTarget.HasValue)
+            if (surfaceGather && reachesSurfaceBall)
             {
-                // The same world-space path guides the wrist and the authoritative
-                // ball. Transfer to the solved grip only after the reach closes.
-                point = Vector3.Lerp(surfaceTarget.Value, grip,
-                    Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.54f, 1f, gather)));
+                point = grip;
+                if (ReachingSurface)
+                {
+                    Vector3 gap = grip - start;
+                    if (gap.sqrMagnitude <= SurfaceContactDistance * SurfaceContactDistance)
+                    {
+                        surfaceContactAt = Time.time;
+                        surfaceGatherOrigin = grip;
+                        if (HasPendingThrow) throwStart = Mathf.Max(throwStart, Time.time + .04f);
+                    }
+                    else
+                    {
+                        // Ownership can arrive at the edge of the legal pickup
+                        // radius. Let the reaching arm lead and close only the
+                        // residual horizontal gap along the surface.
+                        float rise = Mathf.InverseLerp(.06f, .02f, new Vector2(gap.x, gap.z).magnitude);
+                        Vector3 driftLimit = new(grip.x, Mathf.Lerp(start.y, grip.y, rise), grip.z);
+                        float speed = HasPendingThrow ? SurfaceClosingSpeed * 1.35f : SurfaceClosingSpeed;
+                        point = Vector3.MoveTowards(start, driftLimit, Time.deltaTime * speed);
+                    }
+                }
             }
             body.position = transform.position = point;
             lastCarrierPosition = player.transform.position;
             RollVisual();
-            if (!HasPendingThrow || Time.time < throwStart + throwDuration ||
+            if (!HasPendingThrow || ReachingSurface || Time.time < throwStart + throwDuration ||
                 AligningHumanPass && PassFacingError > 8f)
                 return false;
 
@@ -457,7 +542,7 @@ namespace ToduStudios.WaterPolo
 
         private void Update()
         {
-            if (HasPendingThrow && (!UsesEvaluatedGrip || !CanPerformThrow(Owner, preparation.Kind, preparation.Source) ||
+            if (HasPendingThrow && (!CanScheduleThrow || !CanPerformThrow(Owner, preparation.Kind, preparation.Source) ||
                 AligningHumanPass && Time.time > passFacingDeadline))
                 CancelPendingThrow();
         }

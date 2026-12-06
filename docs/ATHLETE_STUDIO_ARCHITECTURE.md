@@ -1,5 +1,9 @@
 # Athlete Studio architecture
 
+The 33A.5C.2 Receive preview uses the shared reach, catch, yield and return-pass solve. The existing Goalkeeper control illustrates the lower water fit and distribution after the save lead-in. Hands framing follows the wrist and nearby ball. Local kit controls continue through the same preview. [Contextual grip and receiving](CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md)
+
+33A.5C.3 keeps the existing movement controls. Shoot rehearses compact, medium, full and hip-load sequences in order. Fake rehearses build, aggressive movement, reduction, recovery and renewed effort through one hold. Goalkeeper shows palm-down water control before raising the ball. The dry stage owns these presentation clocks. [Shot variations](PROFESSIONAL_SHOOTING_VARIATIONS.md) · [Fake effort](PROGRESSIVE_FAKE_AND_STAMINA.md)
+
 ## Current production binding
 
 The MainLobby Studio catalog points to `WPS Athlete 002.prefab`, the same appearance bound to all fourteen saved arena swimmers. Studio keeps its separate preview camera, manual graph, input handling and scope-local kit draft. Its shared prefab contains the body-specific Animator and visual components. The scene adds the live presentation driver only to arena instances. Earlier pilot descriptions below preserve the development history. Use **Tools > Water Polo > Development > Rebuild Athlete 002 and Studio Binding** for an intentional asset refresh. [Production architecture](PRODUCTION_ATHLETE_ARCHITECTURE.md)

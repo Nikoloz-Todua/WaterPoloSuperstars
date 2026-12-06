@@ -9,6 +9,8 @@
 
 ## Four contact states
 
+The 33A.5C.2 continuation uses the measured water grip for the keeper and the low gather. Following dry contact, the arm yields along the incoming lane before the elbow and torso prepare the next action. [Current contextual grip and receiving](CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md)
+
 | State | Athletic cue | Applied pose |
 | --- | --- | --- |
 | Wet approach and recovery | Show a reaching hand and leave room for the ball to settle into it. | Open digits and an upward-facing hand track a surface approach. After the real pickup, the arm and ball follow the shared world-space recovery path. |

@@ -213,7 +213,7 @@ namespace ToduStudios.WaterPolo.Editor
                 Move("Fake", 12, false, HandPose.Cupped, Motion.Fake, LegMotion.Tread),
                 Move("Steal", 12, false, HandPose.Open, Motion.Steal, LegMotion.Tread),
                 Move("Block", 18, false, HandPose.Open, legs: LegMotion.Block),
-                Move("Goalkeeper", 19, false, HandPose.Open, legs: LegMotion.Save),
+                Move("Goalkeeper", 19, false, HandPose.Open, Motion.Keeper, LegMotion.Save),
                 Move("Jump", 11, false, HandPose.Open, legs: LegMotion.Jump), Move("Celebrate", 5, false, HandPose.Open)
             };
             catalog.moves[4].clip = crawl;

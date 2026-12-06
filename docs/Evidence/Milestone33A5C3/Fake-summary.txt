@@ -1,0 +1,16 @@
+Saved Quick Match: 14 starters, 16 reserves, one 0.220 m ball.
+Target 60, frame p50/p95 17.07/20.31 ms. Peak 3.01 s, reduced 4.83 s, rebuilt 7.16 s, stamina 0.392. Actual lateral span 0.396 to 0.565 m. Grip error 0.00 mm. Fake effort p95 0.0018 ms. Whole physics p95 0.2265 ms and frame allocations p95 21625 bytes.
+60 FPS target passed.
+Target 30, frame p50/p95 33.24/35.84 ms. Peak 3.00 s, reduced 4.80 s, rebuilt 7.13 s, stamina 0.392. Actual lateral span 0.396 to 0.563 m. Grip error 0.00 mm. Fake effort p95 0.0020 ms. Whole physics p95 0.2332 ms and frame allocations p95 64407 bytes.
+30 FPS target passed.
+Target 0, frame p50/p95 19.29/27.41 ms. Peak 3.01 s, reduced 4.79 s, rebuilt 7.13 s, stamina 0.393. Actual lateral span 0.395 to 0.563 m. Grip error 0.00 mm. Fake effort p95 0.0013 ms. Whole physics p95 0.2080 ms and frame allocations p95 47398 bytes.
+Variable pacing passed.
+Across pacing trials, peak spread 0.013 s, reduction spread 0.036 s, stamina spread 0.001.
+Low stamina and rapid input passed.
+Fake-Pass Pass launched once after 128.7 ms at 10.500 m/s planar. Expected 0.000. Hand delta 0.000 mm.
+Aggressive fake to pass passed.
+Fake-Shot Shot launched once after 158.9 ms at 11.307 m/s planar. Expected 0.000. Hand delta 0.000 mm.
+Aggressive fake to shot passed.
+Aggressive fake interrupted by steal passed.
+Keyboard and mobile action route passed.
+MainLobby restored with both real profile hashes unchanged.

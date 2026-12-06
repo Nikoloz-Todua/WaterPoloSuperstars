@@ -1,5 +1,7 @@
 # Advanced shooting and pump fakes
 
+The current production fake retains the controlled lateral stroke and adds bounded aggression, stamina cost and recovery on the player physics step. The original 30K movement notes remain below. [Current tuning and controls](PROGRESSIVE_FAKE_AND_STAMINA.md) · [Current shooting](PROFESSIONAL_SHOOTING_VARIATIONS.md)
+
 The editable action is procedural C# in `SwimmerCombatActions.cs`, `WaterPoloThrowPose.cs` and `RiggedSwimmerVisual.cs`. It uses the production 66-bone Humanoid rig, existing aquatic idle and eggbeater, and the evaluated grip from 30D onward. No Blender Action was needed for this implementation. The stock editable aquatic animation assets remain in the project.
 
 The 30K polish replaces the forward drive with a continuous lateral fake. The athlete loads for about 0.20 seconds, then moves the ball outward and inward in a smooth 0.62-second cycle relative to the athlete's rendered body. The normal rear-loaded shooting pose defines the inward position. The outward variation keeps the arm bent and moves the elbow target, shoulder, forearm and palm together. A small torso lean and turn accompany the lateral reach. The mesh waterline raises and settles the shoulders while the existing eggbeater and free-arm scull provide support.

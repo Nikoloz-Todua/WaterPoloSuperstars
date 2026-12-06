@@ -1,5 +1,9 @@
 # Professional physical ball handling
 
+The 33A.5C.2 continuation adds an independently fitted water grip, shares the evaluated hand with keeper and restart carriers, and reconciles early wet ownership against actual reach. The earlier calibration and implementation notes below record the original field-player path. [Current contextual grip](CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md)
+
+33A.5C.3 uses the same fit from above the ball for keeper surface control. It rotates the supported hand into distribution. Field pickup keeps its underhand approach, while the hip shot has a short separate surface-load pose. [Shooting and keeper transitions](PROFESSIONAL_SHOOTING_VARIATIONS.md)
+
 ## Ball and ownership
 
 The men's ball standard in the November 2026 World Aquatics rules is 0.68–0.71 m circumference and 0.400–0.450 kg. Circumference divided by π gives 0.21645–0.22600 m diameter. OlympicMatchArena uses a 0.220 m sphere, a 0.450 kg rigidbody and the existing yellow competition ball art. Its root and parent scales are one. The branded mesh's maximum world extent matches the sphere, with sub-millimeter variation on the other axes from tessellation. The Studio and replay use the same mesh. Studio scales it from `BallController.CompetitionRadius`. Replay copies the live render hierarchy and scale. [World Aquatics, Part Six §21.2](https://resources.fina.org/fina/document/2026/11/26/a63658dd-6078-4ef8-ab2a-2da081347f6b/_2026-11-26_World-Aquatics_CR.pdf#page=251)

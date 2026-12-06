@@ -1,5 +1,9 @@
 # Professional throwing and receiving
 
+The 33A.5C.2 receiving sequence starts from the swept, world-space catch. It yields according to incoming momentum and enters the existing queued return or shot from the current prepared arm. See the current contact and preview details before using the earlier movement notes below. [Current contextual grip and receiving](CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md)
+
+33A.5C.3 extends the existing shooting branch with charge-dependent rear loading, a synchronized leg press and a contextual hip load. Dry reception and passing continue to use the same catch and throw interfaces. [Professional shooting variations](PROFESSIONAL_SHOOTING_VARIATIONS.md)
+
 ## Movement reference
 
 Water polo overarm delivery uses the eggbeater for support, trunk rotation ahead of arm drive, forearm extension into release and a wrist and finger follow-through. A short pass uses a compact preparation with the elbow up. The receiving hand opens towards the incoming ball, then yields as the shoulder and elbow absorb contact. [LA84 water polo coaching manual, chapters 2 and 4](https://la84.s3.amazonaws.com/assets/LA84WaterPolo_2021.pdf#page=20) · [Biomechanical assessment of the overarm water polo shot](https://www.mdpi.com/2076-3417/12/15/7856)

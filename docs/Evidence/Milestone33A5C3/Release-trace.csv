@@ -1,0 +1,11 @@
+action,kind,source,latency_ms,start_x,start_y,start_z,speed_m_s,grip_delta_mm
+Short-Pass,Pass,HumanInput,317.1,-0.64711,0.43542,-4.05078,9.6350,0.000
+Long-Pass,Pass,HumanInput,182.6,-1.52954,0.39804,-4.03915,11.1676,0.000
+Shot after receive,Shot,HumanInput,142.4,-2.41700,0.78257,3.51093,12.9121,0.000
+AI pass,Pass,TacticalAI,131.9,-1.53468,0.44433,-4.04890,10.8532,0.000
+Quick shot,Shot,HumanInput,145.0,-1.54092,0.76641,-4.04318,12.5944,0.000
+Medium charge,Shot,HumanInput,231.0,-1.55019,1.01477,-3.89774,16.5771,0.000
+High charge,Shot,HumanInput,241.2,-1.54366,1.13429,-3.90280,22.1666,0.000
+Fake to shot,Shot,HumanInput,237.2,-1.54475,0.94108,-3.89682,15.5094,0.000
+Center wet entry,Pass,HumanInput,188.0,0.47113,0.40436,5.20950,8.4999,0.000
+Center backhand,Shot,HumanInput,191.5,-0.55832,0.63245,8.95361,14.0070,0.000
