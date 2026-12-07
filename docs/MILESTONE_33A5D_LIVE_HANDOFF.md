@@ -1,0 +1,13 @@
+# Milestone 33A.5D live handoff
+
+Started from clean `main` at `7d99786` (Milestone 33A.5C.3) with Unity `6000.6.7f1`. The developer accepted the shooting and progressive-fake checkpoint, including immediate fake-to-shot. Scope is goalkeeper and field defense on WPS Athlete 002 in Quick Match and Athlete Studio. Keeper implementation and verification come first.
+
+The November 26, 2026 World Aquatics consolidated Part Six was retrieved and checked against the World Waterpolo Referee Association amendments. Standard seven-a-side §§2.3, 8.2.11, 10.1.2, 10.1.4 and 11.1.1.4–11.1.2 confirm legal role and area limits and distinguish ball-only contact from impeding. The amendments add §11.1.2.3 for goalkeeper fouls in the penalty area. Referee authority stays with MatchRules. The coaching review covered Nitzkowski and Bowen on light surface sculling, directional technique, low corners, eggbeater thrust, recovery and raised outlets.
+
+Baseline Quick Match advanced from Boot using an isolated profile. Both keepers completed an outlet from the existing palm-down hold. Settled skin sampling measured 0.93 mm nearest palm clearance and up to 1.16 mm sample intrusion, with zero center-to-solver delta. The revised candidate evaluates bilateral calibrated palms and digits with forearm twist, uses alternating surface sculling and sweeps the active palm and forearm before scoring. Blue and White completed the directional saves, catches, deflections and late misses. Thirty consecutive grip frames per keeper measured 0.37 mm palm clearance and −0.93 mm maximum sampled intrusion. Both distributed the ball physically.
+
+Field defense uses one active arm, a low supporting scull and a defender-local arm choice. The isolated Quick Match checks observed both manual directions, an AI block, a physical deflection, a missed block, held-ball steals by human and tactical commands, a missed steal, a loose dribble, and pass and shot releases after possession changed. The existing ordinary foul, delayed penalty, exclusion and physical keeper substitution were exercised. The candidate uses the same WPS Athlete 002 in Studio. Studio previews and real-game outcomes are recorded separately. The prior shooting and progressive-fake suites and recorded replay passed in isolated Quick Match.
+
+Developer review remains open for the full live game and side silhouettes of the hand and armpit. The rejected hip correction remains outside this milestone. See the [final report](MILESTONE_33A5D_FINAL_REPORT.md) for evidence, stage limits and Editor state.
+
+After 33A.5D, the next authorized roadmap item is 33A.6 realistic water interaction and interactive Practice Pool. The free-throw and penalty presentation follows it.

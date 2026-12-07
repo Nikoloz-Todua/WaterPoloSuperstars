@@ -1,4 +1,6 @@
 using UnityEngine;
+using Unity.Profiling;
+using ToduStudios.WaterPolo.WaterVisuals;
 
 namespace ToduStudios.WaterPolo
 {
@@ -11,19 +13,19 @@ namespace ToduStudios.WaterPolo
         [SerializeField] private PrototypeGoalkeeper[] keepers;
         private Vector3 previousBall;
         private Vector3[] previousHands;
-        private Vector3[] previousLeft, previousRight;
-        private bool[] previousPalms;
+        private DefensiveHand[] previousLeft, previousRight;
         private bool[] touching;
         private int previousMotion;
+        private static readonly ProfilerMarker ContactCost = new(ProfilerCategory.Physics, "Water Polo Keeper Contact");
 
         private void Awake()
         {
             if (ball == null || match == null || keepers == null || keepers.Length == 0)
             { Debug.LogError("GoalkeeperInterception requires ball, match and keeper references.", this); enabled = false; return; }
-            previousHands = new Vector3[keepers.Length]; touching = new bool[keepers.Length]; Sample();
-            previousLeft = new Vector3[keepers.Length];
-            previousRight = new Vector3[keepers.Length];
-            previousPalms = new bool[keepers.Length];
+            previousHands = new Vector3[keepers.Length]; touching = new bool[keepers.Length];
+            previousLeft = new DefensiveHand[keepers.Length];
+            previousRight = new DefensiveHand[keepers.Length];
+            Sample();
         }
         private void OnEnable() { if (match != null) match.Changed += ResetContacts; }
         private void OnDisable() { if (match != null) match.Changed -= ResetContacts; }
@@ -39,12 +41,13 @@ namespace ToduStudios.WaterPolo
             {
                 if (keepers[i] == null) continue;
                 previousHands[i] = keepers[i].HandPosition;
-                if (previousPalms != null)
-                    previousPalms[i] = keepers[i].TryReadPalms(out previousLeft[i], out previousRight[i]);
+                previousLeft[i] = keepers[i].ReadContact(true);
+                previousRight[i] = keepers[i].ReadContact(false);
             }
         }
         private void FixedUpdate()
         {
+            using var measurement = ContactCost.Auto();
             Vector3 current = ball.PhysicsPosition;
             Vector3 from = previousMotion == ball.MotionRevision ? previousBall : ball.MotionOrigin;
             if (match.BallInMotion && ball.Owner == null)
@@ -80,21 +83,21 @@ namespace ToduStudios.WaterPolo
 
         private bool TryAnimatedContact(int index, PrototypeGoalkeeper keeper, Vector3 from, Vector3 current)
         {
-            if (!keeper.CanContactWithPalm(out bool shot) || !keeper.TryReadPalms(out var left, out var right)) return false;
-            Vector3 leftStart = previousPalms[index] ? previousLeft[index] : left;
-            Vector3 rightStart = previousPalms[index] ? previousRight[index] : right;
-            // The ball sphere and a small palm pad are sampled on the visible rig.
-            float radius = ball.Radius + .033f;
-            bool hitLeft = GoalkeeperPositioning.SweptContact(from, current, leftStart, left, radius, out float leftTime);
-            bool hitRight = GoalkeeperPositioning.SweptContact(from, current, rightStart, right, radius, out float rightTime);
+            if (!keeper.CanContactWithPalm(out bool shot)) return false;
+            bool sameFlight = previousMotion == ball.MotionRevision;
+            var left = keeper.ReadContact(true);
+            var right = keeper.ReadContact(false);
+            bool hitLeft = left.Sweep(sameFlight ? previousLeft[index] : left, from, current, ball.Radius,
+                out float leftTime, out Vector3 leftSkin, out _);
+            bool hitRight = right.Sweep(sameFlight ? previousRight[index] : right, from, current, ball.Radius,
+                out float rightTime, out Vector3 rightSkin, out bool rightPalm);
             if (!hitLeft && !hitRight) return false;
             bool useRight = hitRight && (!hitLeft || rightTime <= leftTime);
             float time = useRight ? rightTime : leftTime;
             Vector3 contact = Vector3.Lerp(from, current, time);
             if (keeper.DefendedGoal.transform.InverseTransformPoint(contact).z >= 0f ||
                 keeper.DefendedGoal.TryGetCrossing(from, contact, ball.Radius, out _)) return false;
-            Vector3 palm = useRight ? Vector3.Lerp(rightStart, right, time) : Vector3.Lerp(leftStart, left, time);
-            return keeper.ResolvePalmContact(contact, palm, ball.Velocity, useRight, shot);
+            return keeper.ResolvePalmContact(contact, useRight ? rightSkin : leftSkin, ball.Velocity, useRight && rightPalm, shot);
         }
     }
 }

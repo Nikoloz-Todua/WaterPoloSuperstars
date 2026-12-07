@@ -1,0 +1,4 @@
+OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.
+Blue: 30 consecutive skin samples, minimum signed distance -0.93 mm, outlet released.
+White: 30 consecutive skin samples, minimum signed distance -0.93 mm, outlet released.
+Real profile and backup hashes unchanged.

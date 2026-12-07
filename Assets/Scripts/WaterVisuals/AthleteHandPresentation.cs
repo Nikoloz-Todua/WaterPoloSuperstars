@@ -18,6 +18,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         public void Configure(SkinnedMeshRenderer renderer) => body = renderer;
         public void ConfigureBallGrip(string json) => ballGrip = JsonUtility.FromJson<AthleteBallGripCalibration>(json);
         internal AthleteBallGripCalibration.Hand RightBallGrip => ballGrip?.right;
+        internal AthleteBallGripCalibration.Hand LeftBallGrip => ballGrip?.left;
 
         void Awake()
         {

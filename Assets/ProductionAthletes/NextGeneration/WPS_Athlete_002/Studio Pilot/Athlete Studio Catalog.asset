@@ -93,7 +93,7 @@ MonoBehaviour:
     clip: {fileID: -623603649343465320, guid: 62f16d34c568aa943baf6872bd5f7d18, type: 3}
     hands: 2
     legs: 4
-    motion: 0
+    motion: 8
     loop: 0
   - name: Goalkeeper
     clip: {fileID: -623603649343465320, guid: e49178c0adfbcd14eb966eb01c15ce5f, type: 3}

@@ -32,3 +32,7 @@ For a few frames after an authoritative release, the visual solver can withdraw 
 Export Unity bind measurements with `ProfessionalBallHandlingVerification.Audit` and run `Tools/Art/FitAthleteBallGrip.py` against that body's editable source. `--write` updates calibration. Only an explicit skin refit changes mesh weights. Serialized calibration is bound through existing athlete setup. Future athlete hands can carry different fit data. Production reception uses the current right-hand policy.
 
 Inspect the full consecutive-frame trace, including the closest signed sample by palm, thumb and each digit. Negative values show sampled penetration. The distal region can be intentionally open during approach and release. Sampled points and a 3 mm band describe the rendered skin without establishing triangle-to-sphere contact across every surface. [Verification report](MILESTONE_33A5C2_FINAL_REPORT.md)
+
+## Milestone 33A.5D keeper fit
+
+The production keeper uses the previous surface calibration with a local palm-depth adjustment and small digit-specific relaxation. The ball continues to follow the authoritative evaluated pickup and release. See [keeper biomechanics](PROFESSIONAL_GOALKEEPER_BIOMECHANICS.md) and the [measured contact evidence](Evidence/Milestone33A5D/Keeper-Grip-contact.csv).

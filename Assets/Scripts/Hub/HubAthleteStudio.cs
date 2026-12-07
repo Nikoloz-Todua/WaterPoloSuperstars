@@ -112,7 +112,14 @@ namespace ToduStudios.WaterPolo.Hub
                     .213f, .065f, () =>
                     {
                         stage.SelectMove(index);
-                        string kind = move.motion == AthleteStudioCatalog.Motion.Clip ? "animation" : "ball pose";
+                        string kind = move.motion switch
+                        {
+                            AthleteStudioCatalog.Motion.Clip => "animation",
+                            AthleteStudioCatalog.Motion.Block => "left and right",
+                            AthleteStudioCatalog.Motion.Keeper => "save series and outlet",
+                            AthleteStudioCatalog.Motion.Steal => "left and right",
+                            _ => "ball pose"
+                        };
                         motion.text = $"{move.name} · {kind}";
                     }).GetComponentInChildren<TMP_Text>().fontSizeMin = 16;
             }

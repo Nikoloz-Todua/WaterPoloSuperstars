@@ -1,0 +1,121 @@
+﻿Assets/Editor/AthleteStudioSetup.cs | Preserves the directional Block preview when rebuilding the Studio catalog.
+Assets/ProductionAthletes/NextGeneration/WPS_Athlete_002/Studio Pilot/Athlete Studio Catalog.asset | Binds the existing Block button to its left and right rehearsal.
+Assets/Scripts/Gameplay/BallController.cs | Validates held, floating and airborne steal contact through the ball authority.
+Assets/Scripts/Gameplay/BallController.ProfessionalThrows.cs | Sweeps the field palm and forearm and owns physical defensive deflections.
+Assets/Scripts/Gameplay/GoalkeeperInterception.cs | Sweeps both evaluated goalkeeper hands and forearms before scoring.
+Assets/Scripts/Gameplay/MobileMatchControls.cs | Exposes STEAL in the existing contextual slot for a nearby loose ball.
+Assets/Scripts/Gameplay/PrematchWarmup.cs | Keeps the warm-up caller on the shared keeper arm solve.
+Assets/Scripts/Gameplay/PrototypeGoalkeeper.cs | Respects reaction timing, confines two-hand presentation by role and area, and resolves reachable save outcomes.
+Assets/Scripts/Gameplay/SwimmerCombatActions.cs | Tracks the actual lane and ball during block and steal input.
+Assets/Scripts/Hub/AthleteStudioCatalog.cs | Adds the serialized directional Block motion value.
+Assets/Scripts/Hub/AthleteStudioStage.cs | Plays the defensive variations and keeper outlet using the shared fitted arm solve.
+Assets/Scripts/Hub/HubAthleteStudio.cs | Labels the new sequences on the existing Studio movement indicator.
+Assets/Scripts/WaterVisuals/AthleteHandPresentation.cs | Exposes the existing fitted left hand to live and Studio defense.
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs | Coordinates defender-local arm choice, elevation, sculling and evaluated contact.
+Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs | Solves bilateral defense posture and refines the calibrated keeper wet grip.
+docs/ADVANCED_DEFENSIVE_INTELLIGENCE.md | Links the historical tactics handoff to the current defense implementation.
+docs/ATHLETE_STUDIO_ARCHITECTURE.md | Describes the named defensive preview sequences and framing.
+docs/CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md | Records the current keeper-specific palm fit and samples.
+docs/DIRECTIONAL_BLOCKING_AND_PHYSICAL_STEALING.md | Documents field defense, live contact, input and rules compatibility.
+docs/Evidence/Milestone33A5D/After-Live-possession.txt | Records the older possession fixture up to its heading-turn grip assertion.
+docs/Evidence/Milestone33A5D/Ball-dimensions-after.txt | Records the production ball diameter, visual dimensions and physical mass.
+docs/Evidence/Milestone33A5D/Baseline-Keeper-Blue.jpg | Shows the starting Keeper Blue grip and outlet.
+docs/Evidence/Milestone33A5D/Baseline-Keeper-White.jpg | Shows the starting Keeper White grip and outlet.
+docs/Evidence/Milestone33A5D/Baseline-Shooting-contact.csv | Records the starting measured palm and finger clearances.
+docs/Evidence/Milestone33A5D/Baseline-Shooting-summary.txt | Records the initial palm-down hold and outlet probes.
+docs/Evidence/Milestone33A5D/Block-AI.jpg | Shows the tactical nomination and one-arm reach.
+docs/Evidence/Milestone33A5D/Block-Left.jpg | Shows left-arm blocking, a live deflection and recovery.
+docs/Evidence/Milestone33A5D/Block-Right.jpg | Shows right-arm blocking, a missed interception and recovery.
+docs/Evidence/Milestone33A5D/Blue-Central.jpg | Shows the Blue goalkeeper's central sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/Blue-High-Central.jpg | Shows the Blue goalkeeper's high central sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/Blue-High-Left.jpg | Shows the Blue goalkeeper's high left sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/Blue-High-Right.jpg | Shows the Blue goalkeeper's high right sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/Blue-Late-Miss.jpg | Shows the Blue goalkeeper's late miss sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/Blue-Lob.jpg | Shows the Blue goalkeeper's lob sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/Blue-Low-Left.jpg | Shows the Blue goalkeeper's low left sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/Blue-Low-Right.jpg | Shows the Blue goalkeeper's low right sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/Blue-Ready-Tracking.jpg | Shows the Blue goalkeeper's ready tracking sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/Blue-Wide-Miss.jpg | Shows the Blue goalkeeper's wide miss sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/Catch-and-release-contact.csv | Provides measured catch and release contact telemetry.
+docs/Evidence/Milestone33A5D/Charged-Shot-live.png | Captures the charged shot live production verification sequence.
+docs/Evidence/Milestone33A5D/Defense-Exclusion-Game-View.jpg | Captures the defense exclusion game view during the ordinary Quick Match route.
+docs/Evidence/Milestone33A5D/Defense-Exclusion-summary.txt | Records the physical exclusion fixture and profile preservation.
+docs/Evidence/Milestone33A5D/Defense-Penalty-Game-View.jpg | Captures the defense penalty game view during the ordinary Quick Match route.
+docs/Evidence/Milestone33A5D/Defense-Penalty-summary.txt | Records the physical penalty fixture and profile preservation.
+docs/Evidence/Milestone33A5D/Defense-Substitution-Game-View.jpg | Captures the defense substitution game view during the ordinary Quick Match route.
+docs/Evidence/Milestone33A5D/Defense-Substitution-summary.txt | Records the physical substitution fixture and profile preservation.
+docs/Evidence/Milestone33A5D/Exclusion-Decision.jpg | Captures the exclusion decision production verification sequence.
+docs/Evidence/Milestone33A5D/Fake-contact.csv | Provides measured fake contact telemetry.
+docs/Evidence/Milestone33A5D/Fake-cycle.jpg | Captures the fake cycle production verification sequence.
+docs/Evidence/Milestone33A5D/Fake-summary.txt | Records progressive fake pacing, fatigue, amplitude and interruptions.
+docs/Evidence/Milestone33A5D/Fake-telemetry.csv | Provides measured fake telemetry telemetry.
+docs/Evidence/Milestone33A5D/Fake-to-Pass.jpg | Captures the fake to pass production verification sequence.
+docs/Evidence/Milestone33A5D/Fake-to-Shot.jpg | Captures the fake to shot production verification sequence.
+docs/Evidence/Milestone33A5D/Field-Defense-Game-View.jpg | Captures the field defense game view during the ordinary Quick Match route.
+docs/Evidence/Milestone33A5D/Field-Defense-summary.txt | Records final manual and AI blocks, steals, dribble, pass, sprint and ordinary foul results.
+docs/Evidence/Milestone33A5D/Field-Ordinary-Foul.jpg | Captures the field ordinary foul production verification sequence.
+docs/Evidence/Milestone33A5D/Field-Sprint-Dribble.jpg | Captures the field sprint dribble production verification sequence.
+docs/Evidence/Milestone33A5D/Field-Water.jpg | Captures the field water production verification sequence.
+docs/Evidence/Milestone33A5D/Full.jpg | Captures the full production verification sequence.
+docs/Evidence/Milestone33A5D/Hip.jpg | Captures the hip production verification sequence.
+docs/Evidence/Milestone33A5D/Keeper-Blue-flight.csv | Records trajectory, reach and outcome samples for the Blue goalkeeper.
+docs/Evidence/Milestone33A5D/Keeper-Blue-Game-View.jpg | Captures the keeper blue game view during the ordinary Quick Match route.
+docs/Evidence/Milestone33A5D/Keeper-Blue-Grip-to-Outlet.jpg | Shows Blue goalkeeper acquisition, palm-down contact and physical distribution.
+docs/Evidence/Milestone33A5D/Keeper-Blue-summary.txt | Records the measured keeper blue outcomes.
+docs/Evidence/Milestone33A5D/Keeper-Grip-contact.csv | Records 30 consecutive fitted hand-ball skin samples per keeper.
+docs/Evidence/Milestone33A5D/Keeper-Grip-Game-View.jpg | Captures the keeper grip game view during the ordinary Quick Match route.
+docs/Evidence/Milestone33A5D/Keeper-Grip-summary.txt | Records the measured keeper grip outcomes.
+docs/Evidence/Milestone33A5D/Keeper-Substitution.jpg | Captures the keeper substitution production verification sequence.
+docs/Evidence/Milestone33A5D/Keeper-White-flight.csv | Records trajectory, reach and outcome samples for the White goalkeeper.
+docs/Evidence/Milestone33A5D/Keeper-White-Game-View.jpg | Captures the keeper white game view during the ordinary Quick Match route.
+docs/Evidence/Milestone33A5D/Keeper-White-Grip-to-Outlet.jpg | Shows White goalkeeper acquisition, palm-down contact and physical distribution.
+docs/Evidence/Milestone33A5D/Keeper-White-summary.txt | Records the measured keeper white outcomes.
+docs/Evidence/Milestone33A5D/Live-actions.txt | Records physical passing, receiving, shooting and centre-play regression outcomes.
+docs/Evidence/Milestone33A5D/Long-Pass-live.png | Captures the long pass live production verification sequence.
+docs/Evidence/Milestone33A5D/Long-Pass-receive.png | Captures the long pass receive production verification sequence.
+docs/Evidence/Milestone33A5D/Medium.jpg | Captures the medium production verification sequence.
+docs/Evidence/Milestone33A5D/Penalty-Ready.jpg | Captures the penalty ready production verification sequence.
+docs/Evidence/Milestone33A5D/Production-audit.txt | Records the final saved Editor, scene, GUID, profile, Console and Git checks.
+docs/Evidence/Milestone33A5D/Quick.jpg | Captures the quick production verification sequence.
+docs/Evidence/Milestone33A5D/Quick-Match.jpg | Captures the quick match during the ordinary Quick Match route.
+docs/Evidence/Milestone33A5D/Release-trace.csv | Provides measured release trace telemetry.
+docs/Evidence/Milestone33A5D/Replay.jpg | Captures the replay production verification sequence.
+docs/Evidence/Milestone33A5D/Replay-summary.txt | Records advancing replay samples, retained finger chains and profile preservation.
+docs/Evidence/Milestone33A5D/Rig-audit.txt | Records the production rig and ball audit for the handling fixture.
+docs/Evidence/Milestone33A5D/Shooting-contact.csv | Records the skin samples from pickup, shooting and distribution regressions.
+docs/Evidence/Milestone33A5D/Shooting-summary.txt | Records recent shooting variants, keeper outlets and profile preservation.
+docs/Evidence/Milestone33A5D/Short-Pass-live.png | Captures the short pass live production verification sequence.
+docs/Evidence/Milestone33A5D/Short-Pass-receive.png | Captures the short pass receive production verification sequence.
+docs/Evidence/Milestone33A5D/Steal-AI-Right.jpg | Shows the right tactical reach into physical possession.
+docs/Evidence/Milestone33A5D/Steal-Floating-Ball.jpg | Shows the mobile reach and ordinary pickup of a floating ball.
+docs/Evidence/Milestone33A5D/Steal-Human-Left.jpg | Shows the left human reach and successful held-ball steal.
+docs/Evidence/Milestone33A5D/Steal-Human-Miss.jpg | Shows a right-side reach leaving the original carrier in possession.
+docs/Evidence/Milestone33A5D/Steal-Leading-Dribble.jpg | Shows the dribble contact and resultant loose ball.
+docs/Evidence/Milestone33A5D/Steal-Passing-Lane.jpg | Shows the defender interrupting an airborne opponent pass.
+docs/Evidence/Milestone33A5D/Studio-Block.jpg | Captures the block variant in the actual Studio interface.
+docs/Evidence/Milestone33A5D/Studio-Block-Second.jpg | Captures the block second variant in the actual Studio interface.
+docs/Evidence/Milestone33A5D/Studio-Goalkeeper.jpg | Captures the goalkeeper variant in the actual Studio interface.
+docs/Evidence/Milestone33A5D/Studio-Goalkeeper-Second.jpg | Captures the goalkeeper second variant in the actual Studio interface.
+docs/Evidence/Milestone33A5D/Studio-Possession.jpg | Captures the possession variant in the actual Studio interface.
+docs/Evidence/Milestone33A5D/Studio-Receive.jpg | Captures the receive variant in the actual Studio interface.
+docs/Evidence/Milestone33A5D/Studio-Steal.jpg | Captures the steal variant in the actual Studio interface.
+docs/Evidence/Milestone33A5D/Studio-Steal-Second.jpg | Captures the steal second variant in the actual Studio interface.
+docs/Evidence/Milestone33A5D/Studio-summary.txt | Records Team navigation and tested Studio movements and playback inputs.
+docs/Evidence/Milestone33A5D/White-Central.jpg | Shows the White goalkeeper's central sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/White-High-Central.jpg | Shows the White goalkeeper's high central sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/White-High-Left.jpg | Shows the White goalkeeper's high left sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/White-High-Right.jpg | Shows the White goalkeeper's high right sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/White-Late-Miss.jpg | Shows the White goalkeeper's late miss sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/White-Lob.jpg | Shows the White goalkeeper's lob sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/White-Low-Left.jpg | Shows the White goalkeeper's low left sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/White-Low-Right.jpg | Shows the White goalkeeper's low right sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/White-Ready-Tracking.jpg | Shows the White goalkeeper's ready tracking sequence in advancing Quick Match frames.
+docs/Evidence/Milestone33A5D/White-Wide-Miss.jpg | Shows the White goalkeeper's wide miss sequence in advancing Quick Match frames.
+docs/MILESTONE_33A5D_FILES.txt | Lists the retained milestone changes and evidence by path.
+docs/MILESTONE_33A5D_FINAL_REPORT.md | Records completed work, verification and remaining review items.
+docs/MILESTONE_33A5D_LIVE_HANDOFF.md | Records the checkpoint and implementation and verification handoff.
+docs/MILESTONE_33A5D_MANUAL_TEST_GUIDE.md | Provides Studio, Quick Match and fixture review steps.
+docs/PROFESSIONAL_GOALKEEPER_BIOMECHANICS.md | Documents the open-palm keeper motion, physical contact and distribution.
+docs/WATER_PHYSICS_AND_DEFENSIVE_GAMEPLAY.md | Links the current keeper and field updates from the historical defense record.
+plan.md | Records the current handoff and prioritizes water and Practice Pool before restarts.
+Tools/Verification/DefensiveAthleteVerification.cs | Runs profile-safe keeper, field, Studio, rules and replacement checks.

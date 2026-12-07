@@ -1,5 +1,7 @@
 # Milestone 30B water physics and defensive gameplay
 
+The current production paths are described in [Goalkeeper biomechanics](PROFESSIONAL_GOALKEEPER_BIOMECHANICS.md) and [Directional blocking and physical stealing](DIRECTIONAL_BLOCKING_AND_PHYSICAL_STEALING.md). Ball sizes and measurements below describe the Milestone 30B fixtures.
+
 ## Movement, water and flight
 
 The motor accelerates and brakes its facing turn at 1,550 degrees per second squared. Large velocity-heading changes reduce speed toward 55% of the requested speed, and sprinting turns retain more momentum. Restart and opening sprint movement keep the earlier response. The existing contact sampler adds short directional wash based on changes in actual velocity. Wakes use recent motion. Stationary wash appears near a hand at the waterline instead of repeatedly drawing a swimmer-centred ring. Independent entry and exit tests use the animated wrists. Ball impacts and hand entry receive higher priority within the existing pooled budgets. Skips throw a stronger forward-shaped disturbance. The 96-patch and 144-droplet High budgets and replay event ring are unchanged.

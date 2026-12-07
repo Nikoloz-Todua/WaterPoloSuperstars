@@ -143,6 +143,7 @@ namespace ToduStudios.WaterPolo
             !HasCrossedScoringPlane(PhysicsPosition) &&
             ((!IsAirborne && State==BallState.Free) || (IsAirborne && !IsPassFlight && PhysicsPosition.y<=SurfaceHeight+receivingHeight && Velocity.y<=0f));
         private bool IsPassFlight => ReleaseKind == BallReleaseKind.Pass || ReleaseKind == BallReleaseKind.Lob;
+        internal bool IsAirbornePass => Owner == null && IsAirborne && IsPassFlight && LastReleaser != null;
         public int ShotSequence { get; private set; }
         public Vector3 ShotOrigin { get; private set; }
         // Eligibility outlives the short Released cooldown state, allowing long shots to score.
@@ -503,22 +504,33 @@ namespace ToduStudios.WaterPolo
         internal StealResult TryReachedSteal(SwimmerBallInteraction claimant, Vector3 palmOffset, Vector3 previousOffset,
             Vector3 shoulder, float reach, float protection, float exposure)
         {
-            if (match == null || !match.IsPlaying || simulationPaused || AwaitingReplacement || Owner == null ||
-                !Eligible(claimant) || !Eligible(Owner) || claimant.Identity.Team == Owner.Identity.Team)
+            if (match == null || !match.IsPlaying || simulationPaused || AwaitingReplacement || !Eligible(claimant))
                 return StealResult.Unavailable;
-            var carrier = Owner.Identity;
-            Vector3 approach = PrototypeTeamTactics.Planar(claimant.Identity.Motor.Position - carrier.Motor.Position);
-            Vector3 contact = transform.position;
             Vector3 sweep = palmOffset - previousOffset;
             Vector3 closest = sweep.sqrMagnitude > .000001f
                 ? previousOffset + sweep * Mathf.Clamp01(-Vector3.Dot(previousOffset, sweep) / sweep.sqrMagnitude)
                 : palmOffset;
-            float contactRadius = Radius + .065f;
-            if (!InPlay(contact) || approach.sqrMagnitude > reach * reach || closest.sqrMagnitude > contactRadius * contactRadius)
+            Vector3 contact = Owner == null ? PhysicsPosition : transform.position;
+            float contactRadius = Radius + .023f;
+            if (!InPlay(contact) || closest.sqrMagnitude > contactRadius * contactRadius)
                 return StealResult.OutOfRange;
             var motor = claimant.Identity.Motor;
             Vector3 toBall = PrototypeTeamTactics.Planar(contact - motor.Position);
             if (Vector3.Dot(motor.Facing, toBall.normalized) < -.05f) return StealResult.WrongFacing;
+            if (Owner == null)
+            {
+                if (CanRecoverLooseBall && TryCollect(claimant)) return StealResult.Success;
+                Vector3 incoming = Velocity;
+                Vector3 normal = -closest.normalized;
+                if (IsAirbornePass && LastTouch.Player != claimant.Identity && LastReleaser.Identity.Team != claimant.Identity.Team &&
+                    incoming.sqrMagnitude > 4f && Vector3.Dot(normal, incoming) < -.10f &&
+                    DeflectFieldBall(claimant.Identity, contact, incoming, normal)) return StealResult.Dislodged;
+                return StealResult.OutOfRange;
+            }
+            if (!Eligible(Owner) || claimant.Identity.Team == Owner.Identity.Team) return StealResult.Unavailable;
+            var carrier = Owner.Identity;
+            Vector3 approach = PrototypeTeamTactics.Planar(motor.Position - carrier.Motor.Position);
+            if (approach.sqrMagnitude > reach * reach) return StealResult.OutOfRange;
             if (!carrier.IsFieldPlayer && carrier.TryGetComponent<PrototypeGoalkeeper>(out var keeper) && keeper.PossessionProtected ||
                 Time.time - OwnershipStartedAt < protection) return StealResult.Protected;
 
@@ -531,7 +543,7 @@ namespace ToduStudios.WaterPolo
             if (along > .12f && along < 1f && (torso - lane * along).sqrMagnitude < cover * cover)
                 return StealResult.Shielded;
 
-            float cleanRadius = Radius + .015f;
+            float cleanRadius = Radius + .009f;
             if (!IsDribbling && closest.sqrMagnitude <= cleanRadius * cleanRadius)
             {
                 AssignOwner(claimant, contact);
@@ -1079,7 +1091,7 @@ namespace ToduStudios.WaterPolo
             }
 
             if (IsAirborne && TryReceivePass()) return;
-            if (IsAirborne && IsScoringShot && TryFieldBlock(previousAirPosition, body.position)) return;
+            if (IsAirborne && (IsScoringShot || IsPassFlight) && TryFieldBlock(previousAirPosition, body.position)) return;
             if(IsAirborne)
             {
                 if (ignoredOwnerCollider != null && !ignoredOwnerCollider.bounds.Intersects(ballCollider.bounds))

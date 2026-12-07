@@ -1,0 +1,4 @@
+Parent scale (1.000000, 1.000000, 1.000000), ball local scale (1.000000, 1.000000, 1.000000), ball world scale (1.000000, 1.000000, 1.000000), visual world scale (0.220187, 0.220187, 0.220187), mesh diameter (0.219552, 0.220000, 0.219746), collider world diameter 0.220000, rigidbody mass 0.450 kg.
+Boot > Play > Quick Match reached live frames with 14 shared bodies and 16 reserve actors.
+Hold heading 0 grip-centre delta 193.98 mm.
+Returned to MainLobby. Real profile and backup hashes match.

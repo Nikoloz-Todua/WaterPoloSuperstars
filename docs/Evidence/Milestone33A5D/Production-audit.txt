@@ -1,0 +1,7 @@
+Three build scenes, no missing scripts, fourteen shared athlete instances and 16 Studio moves. Android module available: True.
+OlympicMatchArena GUID: 5c4d3741df6b7f54e8cfd34d391d78d1
+Active scene: Assets/Scenes/OlympicMatchArena.unity. Saved Edit Mode. Editor Play entry: Boot.
+Real profile and backup present: True.
+Strict compilation: zero errors and warnings. Current Unity Console: zero errors and warnings. Three earlier corrected compile errors remain in the Pipeline history.
+Real profile and backup SHA-256 comparisons against the starting files: both unchanged.
+Starting and final HEAD: 7d9978617603dc18dbca42090889c729aa2adccb. Index diff empty. No Git writes.

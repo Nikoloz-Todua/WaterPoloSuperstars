@@ -17,6 +17,9 @@ namespace ToduStudios.WaterPolo.Hub
         public enum Frame { Full, Upper, Cap, Hands, Swimwear, Legs }
         const int PreviewLayer = 30;
         const float ShotPreviewInterval = 1.48f;
+        const float DefensePreviewInterval = 1.23f;
+        const int KeeperPreviews = 6;
+        const float KeeperOutletStart = KeeperPreviews * DefensePreviewInterval;
         const float FakePreviewHold = 10f;
         const float BallRadius = BallController.CompetitionRadius;
         static readonly ProfilerMarker AnimationCost = new(ProfilerCategory.Animation, "Athlete Studio Animation");
@@ -30,7 +33,7 @@ namespace ToduStudios.WaterPolo.Hub
         AthleteHandPresentation hands;
         AthleteLegPresentation legs;
         AthleteStrokePresentation stroke;
-        Transform hips, head, chest, wrist, leftFoot, rightFoot;
+        Transform hips, head, chest, wrist, leftWrist, leftFoot, rightFoot;
         AthleteStudioKit equipment;
         WaterPoloThrowPose throwing;
         PlayableGraph graph;
@@ -45,6 +48,7 @@ namespace ToduStudios.WaterPolo.Hub
         bool dirty, ballLaunched;
         Vector3 launchPoint;
         int shotPreviewIndex = -1;
+        bool inspectLeftHand;
         readonly ProgressiveFakeTuning fakeTuning = new();
         ProgressiveFake fakePreview;
         float fakePreviewClock, fakePreviewCycles, fakePreviewStamina = 1f;
@@ -115,7 +119,8 @@ namespace ToduStudios.WaterPolo.Hub
             wrist = animator.GetBoneTransform(HumanBodyBones.RightHand);
             leftFoot = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
             rightFoot = animator.GetBoneTransform(HumanBodyBones.RightFoot);
-            throwing = new WaterPoloThrowPose(animator, Vector3.forward, hands.RightBallGrip);
+            throwing = new WaterPoloThrowPose(animator, Vector3.forward, hands.RightBallGrip, hands.LeftBallGrip);
+            leftWrist = animator.GetBoneTransform(HumanBodyBones.LeftHand);
             graph = PlayableGraph.Create("Athlete Studio Playback");
             graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
             output = AnimationPlayableOutput.Create(graph, "Athlete", animator);
@@ -125,6 +130,7 @@ namespace ToduStudios.WaterPolo.Hub
 
         public void SelectMove(int index)
         {
+            throwing?.ResetFingers();
             move = catalog.moves[index];
             if (clip.IsValid()) graph.DestroyPlayable(clip);
             clip = AnimationClipPlayable.Create(graph, move.clip);
@@ -178,6 +184,8 @@ namespace ToduStudios.WaterPolo.Hub
             if (move.motion == AthleteStudioCatalog.Motion.Fake) AdvanceFakePreview();
             float clipTime = move.motion == AthleteStudioCatalog.Motion.Shoot
                 ? Mathf.Repeat(MotionTime, ShotPreviewInterval) : MotionTime;
+            if (move.motion is AthleteStudioCatalog.Motion.Block or AthleteStudioCatalog.Motion.Steal or AthleteStudioCatalog.Motion.Keeper)
+                clipTime = Mathf.Repeat(MotionTime, DefensePreviewInterval);
             clip.SetTime(Mathf.Min(clipTime, Mathf.Max(0, move.clip.length - .0001f)));
             using (AnimationCost.Auto()) graph.Evaluate(0);
             if (move.legs is AthleteLegPresentation.Motion.Crawl or AthleteLegPresentation.Motion.Sprint)
@@ -191,6 +199,15 @@ namespace ToduStudios.WaterPolo.Hub
                     rise = shot.Elevation;
                     legs.PreviewShot(clipTime, rise, shot.LegTime, shot.LegStrength);
                 }
+                else if (move.motion is AthleteStudioCatalog.Motion.Keeper or AthleteStudioCatalog.Motion.Block)
+                {
+                    var defense = ReadDefensePreview();
+                    bool save = move.motion == AthleteStudioCatalog.Motion.Keeper;
+                    if (!save || MotionTime < KeeperOutletStart)
+                        rise = defense.Amount * (save ? Mathf.Lerp(.055f, .39f, defense.Height) : .06f + defense.Height * .14f);
+                    legs.Preview(defense.Amount > .05f && rise > .04f ? move.legs : AthleteLegPresentation.Motion.Tread,
+                        clipTime / move.clip.length, clipTime);
+                }
                 else legs.Preview(move.legs, MotionTime / move.clip.length, MotionTime);
                 if (previewRise != rise) actor.transform.localPosition = actorRest + Vector3.up * rise;
                 previewRise = rise;
@@ -203,7 +220,9 @@ namespace ToduStudios.WaterPolo.Hub
             {
                 AthleteStudioCatalog.Motion.Shoot => ShotPreviewInterval * 4f,
                 AthleteStudioCatalog.Motion.Fake => FakePreviewHold + .28f,
-                AthleteStudioCatalog.Motion.Receive or AthleteStudioCatalog.Motion.Keeper => 1.72f,
+                AthleteStudioCatalog.Motion.Receive => 1.72f,
+                AthleteStudioCatalog.Motion.Keeper => KeeperOutletStart + 1.72f,
+                AthleteStudioCatalog.Motion.Block or AthleteStudioCatalog.Motion.Steal => DefensePreviewInterval * 2f,
                 _ => 1.45f
             };
 
@@ -216,11 +235,12 @@ namespace ToduStudios.WaterPolo.Hub
             UpdateTarget();
             bool prone = move.legs is AthleteLegPresentation.Motion.Crawl or AthleteLegPresentation.Motion.Sprint;
             Vector3 feet = (leftFoot.position + rightFoot.position) * .5f;
+            Transform framedWrist = inspectLeftHand && leftWrist != null ? leftWrist : wrist;
             Vector3 aim = framing switch
             {
                 Frame.Upper => chest.position,
                 Frame.Cap => head.position + Vector3.up * .12f,
-                Frame.Hands => wrist.position,
+                Frame.Hands => framedWrist.position,
                 Frame.Swimwear => hips.position + Vector3.up * .09f,
                 Frame.Legs => Vector3.Lerp(hips.position, feet, .44f),
                 Frame.Full when prone => (head.position + feet) * .5f + actor.transform.forward * .09f,
@@ -233,7 +253,7 @@ namespace ToduStudios.WaterPolo.Hub
             };
             if (framing == Frame.Hands && ball != null && ball.activeSelf)
             {
-                Vector3 separation = ball.transform.position - wrist.position;
+                Vector3 separation = ball.transform.position - framedWrist.position;
                 aim += Vector3.ClampMagnitude(separation, .48f) * .55f;
                 size += Mathf.Min(.17f, separation.magnitude * .27f);
             }
@@ -241,6 +261,11 @@ namespace ToduStudios.WaterPolo.Hub
             if (framing == Frame.Full)
             {
                 aim -= Vector3.up * previewRise;
+                if (move.motion == AthleteStudioCatalog.Motion.Keeper && MotionTime < KeeperOutletStart)
+                {
+                    aim += Vector3.up * (.14f + .30f * previewRise);
+                    size *= 1.10f;
+                }
                 if (prone)
                 {
                     var view = orbit * Vector3.forward;
@@ -257,9 +282,11 @@ namespace ToduStudios.WaterPolo.Hub
         void PresentAction()
         {
             throwing.ResetContactCorrection();
+            inspectLeftHand = false;
             var type = move.motion;
-            if (ball != null) ball.SetActive(type != AthleteStudioCatalog.Motion.Clip &&
-                (type != AthleteStudioCatalog.Motion.Keeper || MotionTime >= .34f));
+            if (type is AthleteStudioCatalog.Motion.Keeper or AthleteStudioCatalog.Motion.Block or AthleteStudioCatalog.Motion.Steal)
+                throwing.ResetFingers();
+            if (ball != null) ball.SetActive(type != AthleteStudioCatalog.Motion.Clip);
             if (type == AthleteStudioCatalog.Motion.Clip || !throwing.Ready) return;
             const float release = .9f;
             float time = MotionTime;
@@ -295,7 +322,20 @@ namespace ToduStudios.WaterPolo.Hub
             }
             if (type == AthleteStudioCatalog.Motion.Keeper)
             {
-                if (time < .34f) return;
+                if (time < KeeperOutletStart)
+                {
+                    var defense = ReadDefensePreview();
+                    float age = defense.Time - .52f;
+                    Vector3 point = origin + new Vector3(defense.Side, .96f + Mathf.Lerp(.17f, 1.28f, defense.Height), .32f);
+                    Vector3 incoming = new(.0f, defense.Index == 5 ? -2.8f : -.4f, -4.8f);
+                    Vector3 outgoing = new(defense.Side * 1.1f, .3f, 2.6f);
+                    Vector3 ballPoint = point + (age < 0f ? incoming : outgoing) * age;
+                    inspectLeftHand = defense.Side < 0f;
+                    throwing.Keeper(facing, ballPoint, point, defense.Amount, .65f, true, incoming, BallRadius, surface, time, true);
+                    MoveBall(ballPoint);
+                    return;
+                }
+                time -= KeeperOutletStart;
                 const float secured = .59f;
                 Vector3 floating = origin + new Vector3(.39f, surface - origin.y + .012f, .32f);
                 if (time < secured)
@@ -313,10 +353,21 @@ namespace ToduStudios.WaterPolo.Hub
                 else PresentReturn(surface, facing, time, 1.05f, 1.30f, BallGripContext.Water);
                 return;
             }
+            if (type == AthleteStudioCatalog.Motion.Block)
+            {
+                var defense = ReadDefensePreview();
+                inspectLeftHand = defense.Index == 0;
+                Vector3 point = origin + new Vector3(inspectLeftHand ? -.45f : .45f, 1.52f + defense.Height * .24f, .47f);
+                throwing.Guard(facing, point, defense.Amount, inspectLeftHand, surface, time, defense.Height);
+                MoveBall(point + facing * Mathf.Abs(defense.Time - .54f) * 2.35f);
+                return;
+            }
             if (type == AthleteStudioCatalog.Motion.Steal)
             {
-                var target = origin + new Vector3(.32f, 1.25f, .48f);
-                throwing.ChallengeBall(facing, target, Mathf.Sin(time / Duration * Mathf.PI), false, out _);
+                var defense = ReadDefensePreview();
+                inspectLeftHand = defense.Index == 0;
+                var target = origin + new Vector3(inspectLeftHand ? -.41f : .39f, 1.25f, .48f);
+                throwing.ChallengeBall(facing, target, defense.Amount, inspectLeftHand, out _);
                 MoveBall(target);
                 return;
             }
@@ -358,6 +409,17 @@ namespace ToduStudios.WaterPolo.Hub
             float air = time - release;
             MoveBall(released ? launchPoint + aim * air * 4f + Physics.gravity * (.5f * air * air) : throwing.Grip(BallRadius));
             if (released && ball != null) throwing.ClearReleasedBall(ball.transform.position, BallRadius, follow);
+        }
+
+        (int Index, float Time, float Side, float Height, float Amount) ReadDefensePreview()
+        {
+            int index = (int)(MotionTime / DefensePreviewInterval);
+            float time = Mathf.Repeat(MotionTime, DefensePreviewInterval);
+            float side = index switch { 1 or 3 => -.55f, 2 or 4 => .55f, 5 => .18f, _ => 0f };
+            float height = move.motion == AthleteStudioCatalog.Motion.Keeper ? (index is 3 or 4 ? .13f : .92f) : index == 0 ? .26f : .92f;
+            float load = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.14f, .49f, time));
+            float release = Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(.55f, 1.06f, time));
+            return (index, time, side, height, load * release);
         }
 
         void AdvanceFakePreview()

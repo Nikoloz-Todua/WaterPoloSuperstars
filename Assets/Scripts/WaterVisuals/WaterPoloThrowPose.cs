@@ -3,6 +3,42 @@ using Unity.Profiling;
 
 namespace ToduStudios.WaterPolo.WaterVisuals
 {
+    internal readonly struct DefensiveHand
+    {
+        internal readonly Vector3 Palm, Normal, Forearm;
+        internal readonly float Weight;
+
+        internal DefensiveHand(Vector3 palm, Vector3 normal, Vector3 forearm, float weight = 0f) =>
+            (Palm, Normal, Forearm, Weight) = (palm, normal, forearm, weight);
+
+        internal DefensiveHand WithWeight(float weight) => new(Palm, Normal, Forearm, weight);
+
+        internal bool Sweep(DefensiveHand previous, Vector3 from, Vector3 to, float radius,
+            out float time, out Vector3 skin, out bool palm)
+        {
+            time = float.PositiveInfinity;
+            skin = default;
+            palm = false;
+            if (Weight < .40f) return false;
+            if (previous.Weight < .40f) previous = this;
+            Vector3 palmFrom = previous.Palm - previous.Normal * .020f;
+            Vector3 palmTo = Palm - Normal * .020f;
+            if (GoalkeeperPositioning.SweptContact(from, to, palmFrom, palmTo, radius + .023f, out float padTime))
+            {
+                time = padTime;
+                skin = Vector3.Lerp(palmFrom, palmTo, time);
+                palm = true;
+            }
+            if (GoalkeeperPositioning.SweptContact(from, to, previous.Forearm, Forearm, radius + .040f, out float armTime) && armTime < time)
+            {
+                time = armTime;
+                skin = Vector3.Lerp(previous.Forearm, Forearm, time);
+                palm = false;
+            }
+            return !float.IsPositiveInfinity(time);
+        }
+    }
+
     internal enum BallGripContext { Carry, Restart, Water }
 
     /// <summary>Solves the final throwing arm and palm on the in-place aquatic rig.</summary>
@@ -21,8 +57,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         private readonly FingerJoint[] fingers;
         private readonly CalibratedJoint[] gripJoints;
         private readonly Vector3 gripPalmLocal, waterPalmLocal;
-        private readonly Vector3 keeperPalmLocal;
-        private readonly Quaternion keeperHandFrame;
+        private readonly DefensiveArm defenseRight, defenseLeft;
+        private float keeperLeftWeight, keeperRightWeight;
         private Vector3 contactPalmLocal;
         private readonly bool hasWaterFit;
         private bool HasCalibratedGrip => gripJoints != null;
@@ -32,7 +68,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         {
             public readonly Transform Bone;
             public readonly AthleteBallGripCalibration.Finger Fit;
-            public readonly float CurlStart, CurlFull, RestCurl, ReleaseLead;
+            public readonly float CurlStart, CurlFull, RestCurl, ReleaseLead, KeeperSurfaceRelaxation;
 
             public CalibratedJoint(Transform bone, AthleteBallGripCalibration.Finger fit, Transform hand)
             {
@@ -43,9 +79,11 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 CurlStart = proximal ? 0f : middle ? .10f : .24f;
                 CurlFull = proximal ? .88f : middle ? .95f : 1f;
                 bool thumb = bone.name.StartsWith("thumb_", System.StringComparison.Ordinal);
+                bool ring = bone.name.StartsWith("ring_", System.StringComparison.Ordinal);
                 RestCurl = thumb ? .8f : proximal ? 2f : middle ? 3f : 1.5f;
                 ReleaseLead = thumb || bone.name.StartsWith("pinky_", System.StringComparison.Ordinal) ? .22f :
-                    bone.name.StartsWith("ring_", System.StringComparison.Ordinal) ? .13f : .04f;
+                    ring ? .13f : .04f;
+                KeeperSurfaceRelaxation = thumb ? .18f : ring ? .017f : .006f;
             }
         }
 
@@ -173,7 +211,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         public bool Ready => upper != null && forearm != null && wrist != null && chest != null && head != null;
         internal bool UsesHandCalibration => HasCalibratedGrip;
 
-        public WaterPoloThrowPose(Animator rig, Vector3 facing, AthleteBallGripCalibration.Hand grip = null)
+        public WaterPoloThrowPose(Animator rig, Vector3 facing, AthleteBallGripCalibration.Hand grip = null,
+            AthleteBallGripCalibration.Hand leftGrip = null)
         {
             upper = rig.GetBoneTransform(HumanBodyBones.RightUpperArm);
             clavicle = rig.GetBoneTransform(HumanBodyBones.RightShoulder);
@@ -199,8 +238,6 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             Vector3 knuckles = (indexLocal + pinkyLocal) * .5f;
             Vector3 legacyFingerAxis = knuckles.normalized;
             Vector3 legacyPalmNormal = Vector3.Cross(legacyFingerAxis, indexLocal - pinkyLocal).normalized;
-            keeperHandFrame = Quaternion.LookRotation(legacyFingerAxis, legacyPalmNormal);
-            keeperPalmLocal = knuckles * .64f + legacyPalmNormal * .013f;
             fingerAxisLocal = grip != null && grip.fingerDirection.sqrMagnitude > .5f
                 ? grip.fingerDirection.normalized : knuckles.normalized;
             palmNormalLocal = grip != null && grip.palmNormal.sqrMagnitude > .5f
@@ -228,6 +265,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             Transform leftPinky = leftWrist != null ? leftWrist.Find("pinky_01_l") : null;
             if (leftIndex != null && leftPinky != null)
                 leftPalmLocal = (leftIndex.localPosition + leftPinky.localPosition) * .32f + leftHandFrame * Up * .013f;
+            defenseRight = new DefensiveArm(clavicle, upper, forearm, wrist, handFrame, gripPalmLocal, grip, facing);
+            if (leftUpper != null && leftForearm != null && leftWrist != null)
+                defenseLeft = new DefensiveArm(rig.GetBoneTransform(HumanBodyBones.LeftShoulder), leftUpper,
+                    leftForearm, leftWrist, leftHandFrame, leftPalmLocal, leftGrip, facing);
             var joints = new System.Collections.Generic.List<FingerJoint>(12);
             string[] digits = { "index", "middle", "ring", "pinky" };
             float[] spread = { -8f, -2f, 4f, 12f };
@@ -270,6 +311,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         public void ResetFingers()
         {
+            defenseRight?.ResetDigits();
+            defenseLeft?.ResetDigits();
             if (!posedFingers) return;
             foreach (var joint in fingers) joint.Bone.localRotation = joint.Rest;
             if (HasCalibratedGrip)
@@ -288,7 +331,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             return null;
         }
 
-        private void PoseContactFingers(float closure, float weight, float surface = 0f, float release = 0f)
+        private void PoseContactFingers(float closure, float weight, float surface = 0f, float release = 0f,
+            float keeperSurface = 0f)
         {
             if (!HasCalibratedGrip)
             {
@@ -305,6 +349,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 float curl = Ease(Mathf.InverseLerp(joint.CurlStart, joint.CurlFull, wrap));
                 float spread = Mathf.Lerp(fit.openSpread, Mathf.Lerp(fit.spread, fit.surfaceSpread, surface), Ease(wrap));
                 float flex = Mathf.Lerp(fit.curl, fit.surfaceCurl, surface);
+                // The keeper's closer palm crease needs slightly less wrap at the fingertips.
+                flex *= 1f - keeperSurface * joint.KeeperSurfaceRelaxation;
                 Quaternion target = Quaternion.AngleAxis(spread, fit.spreadAxis) *
                     Quaternion.AngleAxis(Mathf.Lerp(joint.RestCurl, flex, curl), fit.curlAxis) * fit.rest;
                 joint.Bone.localRotation = Quaternion.Slerp(joint.Bone.localRotation, target, weight);
@@ -594,6 +640,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             }
             float waterFit = hasWaterFit ? Mathf.Max(hipLoad, Mathf.Max(scoop, waterCarry)) : 0f;
             contactPalmLocal = Vector3.Lerp(gripPalmLocal, waterPalmLocal, waterFit);
+            if (keeperWater && hasWaterFit)
+                contactPalmLocal -= palmNormalLocal * (.0006f * waterFit / scale);
             if (fieldArm)
             {
                 float loaded = shoulderLoad * (1f - hipLoad) *
@@ -606,7 +654,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     // Bring the pads under its approach instead of closing
                     // the surface gap through the ends of the fingers.
                     float gap = Vector3.ProjectOnPlane(target - Grip(radius), Up).magnitude;
-                    float clearance = .112f * Ease(Mathf.InverseLerp(.016f, .105f, gap));
+                    float clearance = (keeperWater ? .048f : .112f) * Ease(Mathf.InverseLerp(.016f, .105f, gap));
                     if (clearance > .001f)
                     {
                         Quaternion rotation = wrist.rotation;
@@ -634,7 +682,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (HasCalibratedGrip)
             {
                 float closure = dryContact ? Mathf.Lerp(.42f, 1f, Ease(receive.Elapsed / .105f)) : 1f;
-                PoseContactFingers(closure, weight, waterFit, follow / .48f);
+                PoseContactFingers(closure, weight, waterFit, follow / .48f, keeperWater ? waterFit : 0f);
             }
             else PoseFingers(follow > 0f ? 1f - weight : .70f, weight);
             Vector3 gaze = backhand ? facing : Vector3.Slerp(aim, facing, bodyRelative * .85f);
@@ -719,22 +767,28 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             return (horizontal.normalized + Up * (rise + .12f)).normalized;
         }
 
-        public Vector3 Guard(Vector3 facing, Vector3 target, float amount, out bool left)
+        internal DefensiveHand Guard(Vector3 facing, Vector3 target, float amount, bool left, float waterline, float clock,
+            float threat)
         {
+            using var measurement = ArmCost.Auto();
             Vector3 right = Vector3.Cross(Up, facing);
-            Vector3 lane = Vector3.ProjectOnPlane(target - chest.position, Up).normalized;
-            left = Vector3.Dot(lane, right) < -.22f && leftUpper != null && leftForearm != null && leftWrist != null;
             Vector3 side = left ? -right : right;
-            Transform shoulder = left ? leftUpper : upper;
-            float height = Mathf.Clamp(target.y - shoulder.position.y, .38f, .61f);
-            Vector3 end = shoulder.position + Up * height + lane * .25f + side * .15f;
-            Vector3 pole = shoulder.position + side * .28f + lane * .18f - Up * .12f;
-            Transform elbow = left ? leftForearm : forearm;
-            Transform hand = left ? leftWrist : wrist;
-            Reach(shoulder, elbow, hand, end, pole, amount);
-            OpenHand(hand, elbow, left ? leftHandFrame : handFrame, lane, amount);
+            var arm = left ? defenseLeft : defenseRight;
+            if (arm == null) return default;
+            Vector3 toward = Vector3.ProjectOnPlane(target - chest.position, Up);
+            if (toward.sqrMagnitude < .003f) toward = facing;
+            Vector3 lane = Vector3.RotateTowards(facing, toward.normalized, 1.22f, 0f);
+            float lean = Mathf.Clamp(Vector3.Dot(lane, right) * 13f, -9f, 9f) * amount;
+            chest.rotation = Quaternion.AngleAxis(-lean, facing) * Quaternion.AngleAxis(5f * amount, right) * chest.rotation;
+            var support = left ? defenseRight : defenseLeft;
+            support?.Scull(facing, -side, waterline, .12f, clock, amount);
+            float height = Mathf.Lerp(.34f, .58f, threat);
+            Vector3 pad = arm.Shoulder + Up * height + lane * .25f + side * .12f;
+            pad = Vector3.Lerp(pad, arm.Shoulder + Vector3.ClampMagnitude(target - arm.Shoulder, .62f), threat * .64f);
+            Vector3 pole = arm.Shoulder + side * .32f + lane * .18f - Up * .18f;
+            arm.Present(pad, pole, Up + side * .17f, lane, facing, amount);
             Look(facing, target - head.position, amount, 58f);
-            return left ? hand.TransformPoint(leftPalmLocal) : PalmPosition;
+            return arm.Contact.WithWeight(Vector3.Dot(facing, toward.normalized) >= -.05f ? amount : 0f);
         }
 
         public void Challenge(Vector3 facing, Vector3 point, float amount)
@@ -761,33 +815,25 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         internal Vector3 ChallengeBall(Vector3 facing, Vector3 point, float amount, bool left, out Vector3 shoulderPoint)
         {
-            var shoulder = left ? leftUpper : upper;
-            var elbow = left ? leftForearm : forearm;
-            var hand = left ? leftWrist : wrist;
-            Quaternion frame = left ? leftHandFrame : handFrame;
-            Vector3 palmOffset = left ? leftPalmLocal : palmLocal;
+            using var measurement = ArmCost.Auto();
+            var arm = left && defenseLeft != null ? defenseLeft : defenseRight;
             Vector3 across = Vector3.Cross(Up, facing);
             Vector3 side = left ? -across : across;
             Vector3 flat = Vector3.ProjectOnPlane(point - chest.position, Up);
             float turn = Mathf.Clamp(Vector3.SignedAngle(facing, flat, Up), -28f, 28f);
-            float dip = Mathf.InverseLerp(.03f, .48f, shoulder.position.y - point.y);
+            float dip = Mathf.InverseLerp(.03f, .48f, arm.Shoulder.y - point.y);
             chest.rotation = Quaternion.AngleAxis(turn * amount * .62f, Up) *
                 Quaternion.AngleAxis(14f * dip * amount, across) * chest.rotation;
-            shoulderPoint = shoulder.position;
+            shoulderPoint = arm.Shoulder;
             Vector3 toward = (point - shoulderPoint).normalized;
             Vector3 pole = shoulderPoint + side * .41f - Up * .20f;
-            Vector3 wristTarget = point - toward * .025f - hand.TransformVector(palmOffset);
-            Reach(shoulder, elbow, hand, wristTarget, pole, amount);
-            OpenHand(hand, elbow, frame, toward + Up * .36f, amount);
-            if (amount > .40f)
-            {
-                var rotation = hand.rotation;
-                var correction = point - toward * .025f - hand.TransformPoint(palmOffset);
-                Reach(shoulder, elbow, hand, hand.position + correction, pole, Ease((amount - .40f) / .60f));
-                hand.rotation = rotation;
-            }
+            Vector3 normal = (toward * .72f + Up * .43f - side * .11f).normalized;
+            Vector3 fingers = Vector3.ProjectOnPlane(toward + side * .12f - Up * .72f, normal).normalized;
+            // Aim the skin at the near hemisphere. Arm length and carrier shielding still decide whether it reaches.
+            arm.Present(point - toward * .105f, pole, fingers, normal, facing, amount);
+            shoulderPoint = arm.Shoulder;
             Look(facing, point - head.position, amount * .75f, 64f);
-            return hand.TransformPoint(palmOffset);
+            return arm.Contact.Palm;
         }
 
         internal void BraceCenter(Vector3 facing, CenterContact contact, float time)
@@ -818,11 +864,15 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         public bool TryKeeperPalms(out Vector3 left, out Vector3 right)
         {
             left = right = default;
-            if (!Ready || leftWrist == null) return false;
-            left = leftWrist.TransformPoint(leftPalmLocal) - leftWrist.TransformDirection(leftHandFrame * Up) * .018f;
-            right = wrist.TransformPoint(keeperPalmLocal) - wrist.TransformDirection(keeperHandFrame * Up) * .018f;
+            if (defenseLeft == null || defenseRight == null) return false;
+            left = defenseLeft.Contact.Palm;
+            right = defenseRight.Contact.Palm;
             return true;
         }
+
+        internal DefensiveHand KeeperContact(bool left) => left
+            ? defenseLeft != null ? defenseLeft.Contact.WithWeight(keeperLeftWeight) : default
+            : defenseRight != null ? defenseRight.Contact.WithWeight(keeperRightWeight) : default;
 
         internal void ReactToGoal(Vector3 facing, GoalReaction reaction)
         {
@@ -872,43 +922,140 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         }
 
         public void Keeper(Vector3 facing, Vector3 tracking, Vector3 contact, float dive, float readiness,
-            bool shot, Vector3 incoming, float radius, float surface)
+            bool shot, Vector3 incoming, float radius, float surface, float clock, bool twoHands,
+            float lateralSpeed = 0f)
         {
-            if (leftUpper == null || leftForearm == null || leftWrist == null) return;
+            if (defenseLeft == null || defenseRight == null) return;
+            using var measurement = ArmCost.Auto();
             Vector3 right = Vector3.Cross(Up, facing);
             float lateral = Vector3.Dot(contact - chest.position, right);
-            bool centralHigh = shot && Mathf.Abs(lateral) < .22f && contact.y > surface + .65f;
-            bool reachRight = centralHigh || lateral >= (shot ? 0f : -.34f);
-            bool reachLeft = centralHigh || !reachRight;
-            float lean = Mathf.Clamp(lateral * 38f, -26f, 26f) * dive * (shot ? 1f : .54f);
-            chest.rotation = Quaternion.AngleAxis(-lean, facing) * Quaternion.AngleAxis(6f * dive, right) * chest.rotation;
-            Vector3 normal = Vector3.ProjectOnPlane(-incoming, Up).normalized;
-            if (normal.sqrMagnitude < .01f) normal = facing;
-            float spread = centralHigh ? radius * .73f : 0f;
-            KeeperArm(upper, forearm, wrist, keeperHandFrame, keeperPalmLocal, facing, right, contact, normal,
-                readiness, reachRight ? dive : 0f, spread, radius);
-            KeeperArm(leftUpper, leftForearm, leftWrist, leftHandFrame, leftPalmLocal, facing, -right, contact, normal,
-                readiness, reachLeft ? dive : 0f, spread, radius);
-            if (reachRight && dive > .03f) PoseFingers(0f, dive * .70f);
-            Look(facing, tracking - head.position, .75f, 68f);
+            float central = twoHands && shot ? 1f - Ease(Mathf.InverseLerp(.15f, .29f, Mathf.Abs(lateral))) : 0f;
+            float height = Mathf.InverseLerp(surface + .18f, surface + .95f, contact.y);
+            central *= Ease(Mathf.InverseLerp(.15f, .47f, height));
+            bool reachRight = lateral >= (shot ? -.045f : -.25f);
+            keeperRightWeight = dive * (reachRight ? 1f : central);
+            keeperLeftWeight = dive * (reachRight ? central : 1f);
+            float lean = Mathf.Clamp(lateral * 30f, -21f, 21f) * dive;
+            chest.rotation = Quaternion.AngleAxis(-lean - lateralSpeed * 4.5f, facing) *
+                Quaternion.AngleAxis(4f + dive * Mathf.Lerp(8f, -7f, height), right) * chest.rotation;
+            Vector3 normal = incoming.sqrMagnitude > .01f
+                ? Vector3.RotateTowards(facing, -incoming.normalized, 69f * Mathf.Deg2Rad, 0f) : facing;
+            defenseRight.Scull(facing, right, surface, readiness, clock, 1f);
+            defenseLeft.Scull(facing, -right, surface, readiness, clock + .39f, 1f);
+            KeeperReach(defenseRight, right, keeperRightWeight);
+            KeeperReach(defenseLeft, -right, keeperLeftWeight);
+            Look(facing, tracking - head.position, Mathf.Lerp(.58f, .83f, readiness), 68f);
+
+            void KeeperReach(DefensiveArm arm, Vector3 outside, float amount)
+            {
+                if (amount <= .005f) return;
+                Vector3 palm = (normal - outside * (.63f * central)).normalized;
+                Vector3 fingers = Vector3.Lerp(outside + Up * .14f, Up + outside * .37f, height);
+                Vector3 pole = arm.Shoulder + outside * .37f + facing * .12f - Up * .29f;
+                arm.Present(contact - palm * radius, pole, fingers, palm, facing, amount);
+            }
         }
 
-        private static void KeeperArm(Transform shoulder, Transform elbow, Transform hand, Quaternion frame,
-            Vector3 localPalm, Vector3 facing, Vector3 outside, Vector3 ball, Vector3 normal, float readiness,
-            float reach, float spread, float radius)
+        private sealed class DefensiveArm
         {
-            Vector3 rest = shoulder.position + outside * .25f + facing * .22f + Up * Mathf.Lerp(-.26f, -.09f, readiness);
-            Vector3 pole = shoulder.position + outside * .37f - Up * .25f;
-            Reach(shoulder, elbow, hand, rest, pole, Mathf.Lerp(.34f, .67f, readiness));
-            OpenHand(hand, elbow, frame, Vector3.Lerp(-Up, facing, readiness), .30f);
-            if (reach <= .005f) return;
+            readonly Transform collar, upper, lower, hand;
+            readonly Quaternion frame, lowerFrame, restWrist;
+            readonly Vector3 palmLocal, fingerAxis, palmAxis;
+            readonly CalibratedJoint[] digits;
+            bool posed;
 
-            Vector3 palm = (normal - outside * (spread / radius)).normalized;
-            Vector3 fingers = Vector3.ProjectOnPlane(Up + outside * .52f, palm).normalized;
-            Quaternion presented = Quaternion.LookRotation(fingers, palm) * Quaternion.Inverse(frame);
-            Vector3 target = ball - palm * radius - presented * Vector3.Scale(localPalm, hand.lossyScale);
-            Reach(shoulder, elbow, hand, target, pole, reach);
-            hand.rotation = Quaternion.Slerp(hand.rotation, presented, reach);
+            internal DefensiveArm(Transform collar, Transform upper, Transform lower, Transform hand,
+                Quaternion fallbackFrame, Vector3 fallbackPalm, AthleteBallGripCalibration.Hand fit, Vector3 facing)
+            {
+                this.collar = collar;
+                this.upper = upper;
+                this.lower = lower;
+                this.hand = hand;
+                frame = fit != null ? Quaternion.LookRotation(fit.fingerDirection, fit.palmNormal) : fallbackFrame;
+                palmLocal = fit != null ? fit.palm : fallbackPalm;
+                fingerAxis = frame * Vector3.forward;
+                palmAxis = frame * Up;
+                lowerFrame = FrameAt(lower, hand, facing);
+                restWrist = Quaternion.Inverse(lower.rotation) * hand.rotation;
+                if (fit?.joints == null) return;
+                var bindings = new System.Collections.Generic.List<CalibratedJoint>(fit.joints.Length);
+                foreach (var joint in fit.joints)
+                {
+                    var bone = FindFinger(hand, joint.bone);
+                    if (bone != null) bindings.Add(new CalibratedJoint(bone, joint, hand));
+                }
+                digits = bindings.ToArray();
+            }
+
+            internal Vector3 Shoulder => upper.position;
+            internal DefensiveHand Contact => new(hand.TransformPoint(palmLocal), hand.TransformDirection(palmAxis),
+                Vector3.Lerp(lower.position, hand.position, .64f));
+
+            internal void Scull(Vector3 facing, Vector3 outside, float surface, float readiness, float clock, float weight)
+            {
+                float phase = clock * 8f;
+                Vector3 target = upper.position + outside * (.25f + .058f * Mathf.Sin(phase)) + facing * .28f;
+                target.y = Mathf.Clamp(surface - .022f + .045f * readiness + .019f * Mathf.Cos(phase),
+                    upper.position.y - .37f, upper.position.y + .13f);
+                Vector3 pole = upper.position + outside * .34f - Up * .28f;
+                Reach(upper, lower, hand, target, pole, weight * .84f);
+                Vector3 normal = -Up + facing * (.34f + .20f * Mathf.Sin(phase));
+                OpenHand(hand, lower, frame, normal, weight * .66f);
+            }
+
+            internal void Present(Vector3 pad, Vector3 pole, Vector3 fingers, Vector3 palm, Vector3 facing, float weight)
+            {
+                if (collar != null)
+                {
+                    Vector3 reach = (pad - upper.position).normalized;
+                    float side = Mathf.Sign(Vector3.Dot(upper.position - collar.position, Vector3.Cross(Up, facing)));
+                    float lift = Ease(Mathf.InverseLerp(-.20f, .71f, reach.y));
+                    collar.rotation = Quaternion.AngleAxis(-side * 9f * lift * weight, facing) * collar.rotation;
+                }
+                Vector3 first = lower.position - upper.position;
+                Vector3 second = hand.position - lower.position;
+                Vector3 offset = Vector3.Scale(palmLocal, hand.lossyScale);
+                Quaternion desired = Quaternion.LookRotation(Vector3.ProjectOnPlane(fingers, palm), palm) * Quaternion.Inverse(frame);
+                Vector3 upperAim = default, lowerAim = default;
+                for (int pass = 0; pass < 3; pass++)
+                {
+                    if (!JointDirections(upper.position, pad - desired * offset, pole, first, second, out upperAim, out lowerAim))
+                        return;
+                    if (pass == 2) break;
+                    Vector3 axis = lowerAim.normalized;
+                    Vector3 digitAim = desired * fingerAxis;
+                    Vector3 tangent = Vector3.ProjectOnPlane(axis, palm);
+                    if (tangent.sqrMagnitude > .08f && Vector3.Dot(digitAim, tangent) > -.34f)
+                        digitAim = Vector3.RotateTowards(digitAim, tangent, .62f, 0f).normalized;
+                    digitAim = Vector3.RotateTowards(axis, digitAim, 40f * Mathf.Deg2Rad, 0f);
+                    desired = Quaternion.LookRotation(digitAim, Vector3.ProjectOnPlane(palm, digitAim)) * Quaternion.Inverse(frame);
+                }
+                upper.rotation = Quaternion.Slerp(upper.rotation, Quaternion.FromToRotation(first, upperAim) * upper.rotation, weight);
+                Quaternion lowerRotation = Quaternion.LookRotation(lowerAim, -upperAim) * Quaternion.Inverse(lowerFrame);
+                Vector3 rollAxis = lowerAim.normalized;
+                float twist = Vector3.SignedAngle(Vector3.ProjectOnPlane(lowerRotation * (restWrist * palmAxis), rollAxis),
+                    Vector3.ProjectOnPlane(desired * palmAxis, rollAxis), rollAxis);
+                lowerRotation = Quaternion.AngleAxis(Mathf.Clamp(twist * .79f, -88f, 88f), rollAxis) * lowerRotation;
+                lower.rotation = Quaternion.Slerp(lower.rotation, lowerRotation, weight);
+                hand.rotation = Quaternion.Slerp(hand.rotation, desired, weight);
+                if (digits == null) return;
+                using var measurement = FingerCost.Auto();
+                foreach (var joint in digits)
+                {
+                    var f = joint.Fit;
+                    var open = Quaternion.AngleAxis(f.openSpread, f.spreadAxis) *
+                        Quaternion.AngleAxis(joint.RestCurl * .42f, f.curlAxis) * f.rest;
+                    joint.Bone.localRotation = Quaternion.Slerp(joint.Bone.localRotation, open, weight);
+                }
+                posed = true;
+            }
+
+            internal void ResetDigits()
+            {
+                if (!posed) return;
+                foreach (var joint in digits) joint.Bone.localRotation = joint.Fit.rest;
+                posed = false;
+            }
         }
 
         private static Quaternion PalmFrame(Transform hand, string side)

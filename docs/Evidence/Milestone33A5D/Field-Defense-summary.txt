@@ -1,0 +1,17 @@
+OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.
+Block-Left: wrist height difference 0.281 m, 1 physical deflections, release and recovery.
+Block-Right: wrist height difference 0.266 m, 0 physical deflections, release and recovery.
+Field contact p95 during measured block frames 0.0144 ms.
+Steal-Human-Left: left reach, Success, owner Swimmer.
+Steal-to-pass completed one live release.
+Steal-Human-Miss: right reach, OutOfRange, owner Opponent.
+Steal-AI-Right: right reach, Success, owner Opponent.
+Steal-to-shot completed one live release.
+Leading dribble went loose after contact, with no direct ownership transfer.
+Tactical AI nominated the field defender and raised one arm on the actual shot.
+A 5.1 m dry pass reached the intended field player with swept possession.
+The defender intercepted the opposing pass through the existing swept receive.
+Mobile STEAL started a floating-ball reach. The normal loose pickup acquired the ball once the swimmer moved in.
+Possession swim, sprint leading ball, stop gather and physical shot passed.
+Close push reported to MatchRules entered the existing ordinary free-throw phase.
+Real profile and backup hashes unchanged.

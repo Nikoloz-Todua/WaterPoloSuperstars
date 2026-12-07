@@ -77,11 +77,13 @@ namespace ToduStudios.WaterPolo
                         ShotMode == ShotType.Skip ? "TOUCH SHOT: SKIP" : "TOUCH SHOT: HIGH";
                 }
                 bool attackingContext = Attacking;
+                bool reachingLooseBall = ball.Owner == null && combat != null && combat.CanSteal;
                 bool penalty = match.Rules.IsPenalty;
                 bool sprint = match.IsPeriodSprint;
                 UpdateSlot(0, attackingContext ? MobileMatchAction.Shoot : MobileMatchAction.Foul,
                     !sprint && (!penalty || match.Rules.Taker?.Team == selection.HumanTeam));
-                UpdateSlot(1, attackingContext ? MobileMatchAction.Pass : MobileMatchAction.Steal, !sprint && !penalty);
+                UpdateSlot(1, attackingContext && !reachingLooseBall ? MobileMatchAction.Pass : MobileMatchAction.Steal,
+                    !sprint && !penalty);
                 UpdateSlot(2, attackingContext ? MobileMatchAction.Fake : MobileMatchAction.Block, !sprint && !penalty);
                 UpdateSlot(3, MobileMatchAction.Sprint, !penalty);
                 if (restartInstruction.text.Length != 0) restartInstruction.text = "";
@@ -145,8 +147,8 @@ namespace ToduStudios.WaterPolo
             {
                 if (action == MobileMatchAction.Fake) return combat != null && combat.CanFake;
                 if (action == MobileMatchAction.Block) return !Attacking && combat != null && combat.CanBlock;
-                if (action == MobileMatchAction.Foul || action == MobileMatchAction.Steal)
-                    return !Attacking && combat != null && combat.CanChallenge;
+                if (action == MobileMatchAction.Steal) return combat != null && combat.CanSteal;
+                if (action == MobileMatchAction.Foul) return !Attacking && combat != null && combat.CanChallenge;
             }
             if(action==MobileMatchAction.Steal)return !hasBall && ball.Owner!=null && ball.Owner.Identity.Team!=selection.HumanTeam;
             if(action==MobileMatchAction.Collect)return ball.CanCollect;

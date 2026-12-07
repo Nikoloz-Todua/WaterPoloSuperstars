@@ -233,7 +233,7 @@ namespace ToduStudios.WaterPolo
             if(!arm.Ready) return;
             if(blocking)
             {
-                arm.Keeper(p.Facing,shot.Point,blockPoint,1f,.88f,true,shot.Velocity,radius,surface);
+                arm.Keeper(p.Facing,shot.Point,blockPoint,1f,.88f,true,shot.Velocity,radius,surface,Elapsed,true);
                 return;
             }
             if(flight?.State==Motion.Air)

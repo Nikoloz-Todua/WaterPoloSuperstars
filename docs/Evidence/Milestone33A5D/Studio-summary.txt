@@ -1,0 +1,6 @@
+Goalkeeper selected and advanced through its actual preview.
+Block selected and advanced through its actual preview.
+Steal selected and advanced through its actual preview.
+Possession selected and advanced through its actual preview.
+Receive selected and advanced through its actual preview.
+Pointer pause, quarter speed and replay passed.

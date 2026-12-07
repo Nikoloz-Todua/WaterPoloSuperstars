@@ -1,5 +1,7 @@
 # Athlete Studio architecture
 
+The 33A.5D Goalkeeper preview cycles high central, high left, high right, low left, low right and descending lob reaches before the surface grip and outlet. Block and Steal alternate left and right, and the Hands camera follows the active hand. The sequences use the calibrated production arm and digits with choreographed dry ball movement. [Manual review](MILESTONE_33A5D_MANUAL_TEST_GUIDE.md)
+
 The 33A.5C.2 Receive preview uses the shared reach, catch, yield and return-pass solve. The existing Goalkeeper control illustrates the lower water fit and distribution after the save lead-in. Hands framing follows the wrist and nearby ball. Local kit controls continue through the same preview. [Contextual grip and receiving](CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md)
 
 33A.5C.3 keeps the existing movement controls. Shoot rehearses compact, medium, full and hip-load sequences in order. Fake rehearses build, aggressive movement, reduction, recovery and renewed effort through one hold. Goalkeeper shows palm-down water control before raising the ball. The dry stage owns these presentation clocks. [Shot variations](PROFESSIONAL_SHOOTING_VARIATIONS.md) · [Fake effort](PROGRESSIVE_FAKE_AND_STAMINA.md)

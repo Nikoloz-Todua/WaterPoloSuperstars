@@ -212,7 +212,7 @@ namespace ToduStudios.WaterPolo.Editor
                 Move("Possession", 13, true, HandPose.Cupped, Motion.Hold, LegMotion.Tread),
                 Move("Fake", 12, false, HandPose.Cupped, Motion.Fake, LegMotion.Tread),
                 Move("Steal", 12, false, HandPose.Open, Motion.Steal, LegMotion.Tread),
-                Move("Block", 18, false, HandPose.Open, legs: LegMotion.Block),
+                Move("Block", 18, false, HandPose.Open, Motion.Block, LegMotion.Block),
                 Move("Goalkeeper", 19, false, HandPose.Open, Motion.Keeper, LegMotion.Save),
                 Move("Jump", 11, false, HandPose.Open, legs: LegMotion.Jump), Move("Celebrate", 5, false, HandPose.Open)
             };

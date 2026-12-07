@@ -1,4 +1,5 @@
 using UnityEngine;
+using ToduStudios.WaterPolo.WaterVisuals;
 
 namespace ToduStudios.WaterPolo
 {
@@ -143,6 +144,13 @@ namespace ToduStudios.WaterPolo
             return UsesAnimatedHands && Identity.Interaction.Visual.TryReadKeeperPalms(out left, out right);
         }
 
+        internal DefensiveHand ReadContact(bool left) => UsesAnimatedHands
+            ? Identity.Interaction.Visual.ReadKeeperContact(left) : default;
+
+        internal bool TwoHandSaveAllowed(Vector3 contact) => Identity.Role == AthleteRole.Goalkeeper &&
+            Mathf.Max(0f, -defendedGoal.transform.InverseTransformPoint(Identity.Motor.Position).z) <= 6f &&
+            Mathf.Max(0f, -defendedGoal.transform.InverseTransformPoint(contact).z) <= 6f;
+
         internal bool CanContactWithPalm(out bool shot) => TryGetSavePresentation(out _, out _, out shot) &&
             !Recovering && ball.Owner == null;
         public Vector3 HandPosition => Identity.Motor.Position + (Identity.Interaction.CarryAnchor.position - transform.position)+Vector3.up*handLift;
@@ -257,8 +265,10 @@ namespace ToduStudios.WaterPolo
             ApplyArmLift();
             float desired = 0f;
             var carrier = ball.Owner != null ? ball.Owner.GetComponent<SwimmerIdentity>() : null;
-            if (animated && incoming)
+            if (animated && incoming && TryGetSavePresentation(out _, out _, out _))
                 desired = Mathf.Lerp(targetX, defendedGoal.transform.InverseTransformPoint(predicted).x, .78f);
+            else if (animated && incoming)
+                desired = targetX;
             else if (Ready && !Recovering && (incoming || (carrier != null && carrier.Team != Identity.Team && local.z > -trackingRange && local.z < 0f)))
             {
                 desired = GoalkeeperPositioning.TrackingX(defendedGoal, ballPoint, velocity, ActiveStationDepth, 2f);
@@ -338,18 +348,18 @@ namespace ToduStudios.WaterPolo
             return applied;
         }
 
-        internal bool ResolvePalmContact(Vector3 contact, Vector3 palm, Vector3 incoming, bool right, bool shot)
+        internal bool ResolvePalmContact(Vector3 contact, Vector3 skin, Vector3 incoming, bool rightPalm, bool shot)
         {
             if (!CanContactWithPalm(out _)) return false;
             // The right hand can proceed straight into the existing possession grip.
-            bool catchable = right && incoming.magnitude <= 19f &&
+            bool catchable = rightPalm && incoming.magnitude <= 19f &&
                 (!shot || random.NextDouble() < catchChance * Mathf.Lerp(1f, .38f, Mathf.InverseLerp(12f, 19f, incoming.magnitude)));
             if (catchable && ball.TryCatchContact(Identity.Interaction, contact))
                 Catches++;
             else
             {
-                Vector3 normal = (contact - palm).normalized;
-                if (Vector3.Dot(normal, incoming) >= -.1f) normal = -incoming.normalized;
+                Vector3 normal = (contact - skin).normalized;
+                if (Vector3.Dot(normal, incoming) >= -.1f) return false;
                 Vector3 outgoing = Vector3.Reflect(incoming, normal) * deflectionRestitution;
                 if (!ball.TryDeflectContact(Identity.Interaction, contact, outgoing)) return false;
                 Deflections++;

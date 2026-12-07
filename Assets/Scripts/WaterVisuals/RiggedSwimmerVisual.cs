@@ -58,10 +58,11 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         ShotPresentation followShot;
         Vector3 followAim;
         float followAt, loadedWeight, carryWeight;
-        Vector3 saveContact, blockTarget;
+        Vector3 saveContact, saveIncoming, blockTarget;
         float saveWeight, blockWeight, receiveRise;
-        Vector3 fieldPalm;
-        bool leftFieldPalm;
+        DefensiveHand fieldHand, previousFieldHand;
+        float blockArm, blockThreat, blockRise;
+        bool blockLeft, fieldContactLeft;
         float keeperRise, keeperReadiness;
         bool keeperShot, keeperSplash;
         float shotLift, shootingLean;
@@ -81,11 +82,11 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         public Vector3 EvaluatedPalm => SupportsEvaluatedGrip ? evaluatedPose.ContactPalmPosition : transform.position;
         public Vector3 EvaluatedPalmNormal => SupportsEvaluatedGrip ? evaluatedPose.PalmDirection : Vector3.zero;
         internal Vector3 UpperTorso => SupportsEvaluatedGrip ? evaluatedPose.UpperTorso : HeadPosition - Vector3.up * .25f;
-        internal bool TryReadFieldPalm(out Vector3 palm, out bool left)
+        internal bool TryReadFieldContact(out DefensiveHand current, out DefensiveHand previous)
         {
-            palm = fieldPalm;
-            left = leftFieldPalm;
-            return SupportsEvaluatedGrip && identity.IsFieldPlayer && blockWeight >= .42f;
+            current = fieldHand;
+            previous = previousFieldHand;
+            return SupportsEvaluatedGrip && identity.IsFieldPlayer && current.Weight >= .40f;
         }
         public float ReceivingHandWeight => receiveWeight;
         internal bool CanReachDryCatch(Vector3 contact, Vector3 velocity) => SupportsEvaluatedGrip &&
@@ -118,7 +119,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 charge=identity.GetComponent<ShotCharge>();
                 combat=identity.GetComponent<SwimmerCombatActions>();
                 TryGetComponent<AthleteHandPresentation>(out var handPresentation);
-                evaluatedPose = new WaterPoloThrowPose(animator, identity.transform.forward, handPresentation?.RightBallGrip);
+                evaluatedPose = new WaterPoloThrowPose(animator, identity.transform.forward, handPresentation?.RightBallGrip,
+                    handPresentation?.LeftBallGrip);
             }
             idleAt=(identity!=null?identity.CapNumber*.173f:.7f);
             if(keeper!=null)saveAttempts=keeper.SaveAttempts;
@@ -242,7 +244,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     Mathf.Sin(now * 5.4f) * Mathf.Lerp(.009f, .003f, moving);
                 if (fittedStroke != null && (Preview || professional && FreeSwimHands()))
                     elevation -= fittedStroke.WaterlineDrop(moving);
-                elevation += keeperRise + blockWeight * .095f + reaction.Lift + motor.CenterContact.Weight * .042f;
+                elevation += keeperRise + blockRise + reaction.Lift + motor.CenterContact.Weight * .042f;
                 float high = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(surface + .55f, surface + .79f, reception.Point.y));
                 float receiveTarget = professional ? receiveWeight * Mathf.Lerp(.055f, .41f, high) : 0f;
                 receiveRise = Mathf.MoveTowards(receiveRise, receiveTarget, (receiveTarget > receiveRise ? 2.3f : 1.65f) * Time.deltaTime);
@@ -309,7 +311,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     float throwPress = Mathf.InverseLerp(.08f, .48f, shotLift) * .72f;
                     float support = Mathf.Max(fakeSupport,
                         Mathf.Max(blockWeight * .75f, Mathf.Max(keeperReadiness * .30f, saveWeight * .66f)));
-                    float boost = Mathf.Max(blockWeight * .60f,
+                    float boost = Mathf.Max(Mathf.InverseLerp(.04f, .19f, blockRise) * .75f,
                         Mathf.Max(keeperShot ? Mathf.InverseLerp(.055f, .32f, keeperRise) : 0f,
                             Mathf.InverseLerp(.09f, .33f, reaction.Lift) * .85f));
                     fittedLegs.ApplyLive(facing, movement, phase, throwPress, support, boost, Time.deltaTime, shotTime, shotStrength);
@@ -353,6 +355,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         void FinishEvaluatedPose()
         {
+            previousFieldHand = fieldHand;
+            fieldHand = default;
             Vector3 forward = identity.transform.forward;
             bool active = match == null || match.IsPlaying || match.Rules != null && match.Rules.OrdinaryFreeThrow;
             if (ball.ControlsEvaluatedGrip(identity.Interaction))
@@ -428,7 +432,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             }
             Vector3 reachPoint = default;
             float reaching = combat != null ? combat.ReachPose(out reachPoint) : 0f;
-            if (reaching > .005f && combat.ReachingForBall && blockWeight <= 0f)
+            if (reaching > .005f && combat.ReachingForBall)
             {
                 bool left = combat.UseLeftStealArm(evaluatedPose.BallOnLeft(reachPoint));
                 Vector3 palm = evaluatedPose.ChallengeBall(forward, reachPoint, reaching, left, out Vector3 shoulder);
@@ -455,10 +459,17 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (keeperStation)
             {
                 evaluatedPose.Keeper(forward, ball.transform.position, saveContact, saveWeight,
-                    keeperReadiness, keeperShot, ball.Velocity, ball.Radius, ball.SurfaceHeight);
+                    keeperReadiness, keeperShot, saveIncoming, ball.Radius, ball.SurfaceHeight, match.PresentationTime,
+                    keeper.TwoHandSaveAllowed(saveContact), Vector3.Dot(motor.Velocity, Vector3.Cross(Vector3.up, forward)));
             }
             else if (blockWeight > 0f)
-                fieldPalm = evaluatedPose.Guard(forward, blockTarget, blockWeight, out leftFieldPalm);
+            {
+                bool left = blockArm < 0f;
+                if (left != fieldContactLeft) previousFieldHand = default;
+                fieldContactLeft = left;
+                fieldHand = evaluatedPose.Guard(forward, blockTarget, blockWeight * Mathf.Abs(blockArm),
+                    left, ball.SurfaceHeight, match.PresentationTime, blockThreat);
+            }
             else if (reaching > .005f)
             {
                 evaluatedPose.Challenge(forward, reachPoint, reaching);
@@ -503,9 +514,42 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         void UpdateDefensivePresentation()
         {
             bool manual = match != null && match.Selection.ActivePlayer == identity;
-            blockWeight = manual && combat != null ? combat.BlockPose(out blockTarget) :
-                tactics != null ? tactics.BlockPose(identity, out blockTarget) : 0f;
-            if (keeper == null) return;
+            if (keeper == null)
+            {
+                float demand = manual && combat != null ? combat.BlockPose(out blockTarget) :
+                    tactics != null ? tactics.BlockPose(identity, out blockTarget) : 0f;
+                bool stealing = combat != null && combat.ReachingForBall;
+                if (demand > 0f && !stealing && identity.IsFieldPlayer)
+                {
+                    Vector3 forward = motor.RenderedFacing;
+                    Vector3 across = Vector3.Cross(Vector3.up, forward);
+                    Vector3 offset = Vector3.ProjectOnPlane(blockTarget - motor.Position, Vector3.up);
+                    float side = Vector3.Dot(across, offset.normalized);
+                    if (blockWeight <= 0f)
+                    {
+                        blockLeft = side < -.09f;
+                        blockArm = blockLeft ? -1f : 1f;
+                    }
+                    else if (Mathf.Abs(side) > .27f)
+                        blockLeft = side < 0f;
+                    blockArm = Mathf.MoveTowards(blockArm, blockLeft ? -1f : 1f, 10f * Time.deltaTime);
+                    Vector3 incoming = ball.Velocity;
+                    bool incomingFlight = ball.Owner == null && ball.IsAirborne &&
+                        Vector3.Dot(incoming, motor.Position - ball.PhysicsPosition) > 0f;
+                    float blockHeight = Mathf.InverseLerp(ball.SurfaceHeight + .32f, ball.SurfaceHeight + .85f, blockTarget.y);
+                    float reach = incomingFlight ? Mathf.InverseLerp(3.7f, .5f, offset.magnitude) : .29f;
+                    blockThreat = Mathf.MoveTowards(blockThreat, blockHeight * reach, Time.deltaTime * 7f);
+                    blockWeight = demand;
+                }
+                else
+                {
+                    blockWeight = 0f;
+                    blockThreat = 0f;
+                }
+                float blockLift = blockWeight * Mathf.Lerp(.044f, .21f, blockThreat);
+                blockRise = Mathf.MoveTowards(blockRise, blockLift, Time.deltaTime * (blockLift > blockRise ? 3.8f : 1.20f));
+                return;
+            }
             float drive = 0f;
             if (keeper.TryGetSavePresentation(out Vector3 contact, out float weight, out bool shot))
             {
@@ -513,6 +557,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     1f - Mathf.Exp(-30f * Time.deltaTime));
                 drive = weight;
                 keeperShot = shot;
+                if (!keeper.Recovering) saveIncoming = ball.Velocity;
             }
             if (drive <= 0f && saveWeight < .01f) keeperShot = false;
             saveWeight = Mathf.MoveTowards(saveWeight, drive, Time.deltaTime * (drive > saveWeight ? 15f : 4.5f));
@@ -537,6 +582,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             left = right = default;
             return SupportsEvaluatedGrip && evaluatedPose.TryKeeperPalms(out left, out right);
         }
+
+        internal DefensiveHand ReadKeeperContact(bool left) => SupportsEvaluatedGrip && saveWeight > .005f
+            ? evaluatedPose.KeeperContact(left) : default;
 
         private bool SettlingKeeper => keeper != null && (saveWeight > 0f || keeperRise > 0f);
 

@@ -1,0 +1,12 @@
+OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.
+Blue tracked 0.755 m along the goal. Pool facing (0.00, 0.00, 1.00).
+Blue-Central: 1 attempts, 1 catches, 0 deflections, 8 advancing images.
+Blue-High-Central: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-High-Left: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-High-Right: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-Low-Left: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-Low-Right: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-Lob: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-Late-Miss: 1 attempts, 0 catches, 0 deflections, 7 advancing images.
+Frame p50/p95 16.90/25.22 ms including staged camera renders. p95 arm IK 0.1998 ms, digits 0.0120 ms, keeper sweep 0.0555 ms, physics 0.2872 ms, whole frame GC 12640 bytes.
+Real profile and backup hashes unchanged.

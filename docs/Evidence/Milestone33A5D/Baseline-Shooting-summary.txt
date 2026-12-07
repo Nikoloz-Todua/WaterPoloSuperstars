@@ -1,0 +1,7 @@
+Saved Quick Match: 14 starters, 16 reserves, one 0.220 m ball.
+Field water pickup and hold passed.
+Keeper-Blue Pass launched once after 181.3 ms at 10.500 m/s planar. Expected 0.000. Hand delta 0.000 mm.
+Keeper-Blue passed.
+Keeper-White Pass launched once after 189.4 ms at 10.500 m/s planar. Expected 0.000. Hand delta 0.000 mm.
+Keeper-White passed.
+MainLobby restored with both real profile hashes unchanged.

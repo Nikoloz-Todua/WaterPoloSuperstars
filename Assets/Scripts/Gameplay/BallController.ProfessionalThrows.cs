@@ -365,26 +365,30 @@ namespace ToduStudios.WaterPolo
         }
 
         private SwimmerIdentity previousFieldBlocker;
-        private int fieldBlockShot = -1;
+        private int fieldBlockMotion = -1;
+        private static readonly Unity.Profiling.ProfilerMarker FieldContactCost = new(Unity.Profiling.ProfilerCategory.Physics,
+            "Water Polo Field Contact");
         private bool TryFieldBlock(Vector3 from, Vector3 current)
         {
             if (match == null || !match.IsPlaying || roster == null || LastReleaser == null ||
                 (current - from).sqrMagnitude < .00001f || Velocity.sqrMagnitude < 4f) return false;
+            using var measurement = FieldContactCost.Auto();
             SwimmerIdentity blocker = null;
-            Vector3 palm = default;
+            Vector3 skin = default;
             float first = 1f;
-            var shootingTeam = LastReleaser.Identity.Team;
+            var shootingTeam = LastTouch.Player != null ? LastTouch.Player.Team : LastReleaser.Identity.Team;
+            Vector3 incoming = Velocity;
             foreach (var player in roster.FieldPlayers)
             {
                 if (player.Team == shootingTeam || !player.EligibleForPlay ||
-                    player == previousFieldBlocker && fieldBlockShot == ShotSequence ||
-                    (player.Motor.Position - current).sqrMagnitude > 3f) continue;
+                    player == previousFieldBlocker && fieldBlockMotion == MotionRevision ||
+                    (player.Motor.Position - current).sqrMagnitude > 4f) continue;
                 var visual = player.Interaction.Visual;
-                if (visual == null || !visual.TryReadFieldPalm(out Vector3 at, out _) ||
-                    !GoalkeeperPositioning.SweptContact(from, current, at, at, Radius + .04f, out float fraction) ||
-                    fraction >= first) continue;
+                if (visual == null || !visual.TryReadFieldContact(out var hand, out var previous) ||
+                    !hand.Sweep(previous, from, current, Radius, out float fraction, out Vector3 at, out _) ||
+                    fraction >= first || Vector3.Dot((Vector3.Lerp(from, current, fraction) - at).normalized, incoming) >= -.10f) continue;
                 blocker = player;
-                palm = at;
+                skin = at;
                 first = fraction;
             }
             if (blocker == null) return false;
@@ -392,16 +396,20 @@ namespace ToduStudios.WaterPolo
             if (!InPlay(contact) || TryGetFieldExit(from, contact, out _)) return false;
             foreach (var goal in goalMouths)
                 if (goal != null && goal.TryGetCrossing(from, contact, Radius, out _)) return false;
-            Vector3 incoming = Velocity;
-            Vector3 normal = (contact - palm).normalized;
-            if (Vector3.Dot(normal, incoming) >= -.1f) return false;
+            Vector3 normal = (contact - skin).normalized;
+            return DeflectFieldBall(blocker, contact, incoming, normal);
+        }
+
+        private bool DeflectFieldBall(SwimmerIdentity blocker, Vector3 contact, Vector3 incoming, Vector3 normal)
+        {
             Vector3 outgoing = Vector3.Reflect(incoming, normal) * .56f;
-            NotePlayerContact(blocker, true);
+            NotePlayerContact(blocker, IsScoringShot);
+            intendedReceiver = null;
+            receiveUntil = Time.time;
             RestoreOwnerCollision();
             BeginFlight(contact, outgoing);
-            NoteMotionOrigin(contact);
             collectAfter = Time.time + .15f;
-            fieldBlockShot = ShotSequence;
+            fieldBlockMotion = MotionRevision;
             previousFieldBlocker = blocker;
             Contact?.Invoke(new BallImpactEvent(BallImpactKind.Save, contact, incoming, outgoing));
             return true;
