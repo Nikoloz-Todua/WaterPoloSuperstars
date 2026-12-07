@@ -1,5 +1,8 @@
 # Milestone 30 — Interactive pool water
 
+33A.6 adds a bounded, displaced water surface and expanded final-pose contacts in the arena and Practice Pool. This document describes the preceding flat-surface baseline. [Current implementation](REALISTIC_AQUATIC_INTERACTION.md) ? [Current performance](WATER_RENDERING_PERFORMANCE.md)
+
+
 Milestone 30B retains this renderer and changes the production finish, wrist-entry priority, sculling, turn wash, impacts and analytical water response. The measurements below record the original Milestone 30 baseline. [Current water and physics handoff](WATER_PHYSICS_AND_DEFENSIVE_GAMEPLAY.md)
 
 ## Surface finish

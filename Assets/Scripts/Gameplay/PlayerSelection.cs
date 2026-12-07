@@ -98,9 +98,19 @@ namespace ToduStudios.WaterPolo
             Select(ball.IntendedReceiver.GetComponent<SwimmerIdentity>());
         }
 
+        private SwimmerIdentity practicePlayer;
+
+        internal void SelectPracticeAthlete(SwimmerIdentity player)
+        {
+            if (!ball.Match.IsPractice) return;
+            practicePlayer = player;
+            Select(player);
+        }
+
         public bool IsEligible(SwimmerIdentity player) => player != null && player.enabled && player.gameObject.activeInHierarchy &&
             player.EligibleForPlay && player.Team == humanTeam && roster != null && roster.Contains(player) &&
-            (player.IsFieldPlayer || (ball != null && ball.Owner == player.Interaction));
+            (practicePlayer != null ? player == practicePlayer :
+                player.IsFieldPlayer || (ball != null && ball.Owner == player.Interaction));
 
         private void OnPossessionChanged(SwimmerBallInteraction previous, SwimmerBallInteraction next)
         {
@@ -189,7 +199,7 @@ namespace ToduStudios.WaterPolo
 
         public void SelectNext()
         {
-            if (SwitchingLocked) return;
+            if (SwitchingLocked || practicePlayer != null) return;
             if (contextualSwitching && tacticalTeam != null)
             {
                 SwimmerIdentity best = null;

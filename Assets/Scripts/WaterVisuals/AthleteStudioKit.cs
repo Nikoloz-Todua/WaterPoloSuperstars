@@ -151,7 +151,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             properties.Clear();
             properties.SetColor(Garment, colors.garment);
             properties.SetColor(Secondary, colors.garmentSecondary);
-            properties.SetVector(GarmentOptions, new Vector4(colors.preserveSourceGarment ? 0 : 1, colors.sideStripe ? 1 : 0, 0, 0));
+            properties.SetVector(GarmentOptions, new Vector4(colors.preserveSourceGarment ? 0 : 1, colors.sideStripe ? 1 : 0, 0, matchIdentity != null ? 1 : 0));
             body.SetPropertyBlock(properties);
             var shell = competitionCap ?? (goalkeeper ? new Color(.72f, .046f, .075f) : colors.cap);
             properties.Clear();

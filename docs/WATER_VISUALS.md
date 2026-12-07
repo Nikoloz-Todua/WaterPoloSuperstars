@@ -1,5 +1,8 @@
 # Production arena and clear pool water
 
+33A.6 keeps the production water shader and nominal pool line. Animated localized displacement, immersion tuning and the permanent Practice Pool are documented separately. [Current water](REALISTIC_AQUATIC_INTERACTION.md) ? [Practice architecture](INTERACTIVE_PRACTICE_POOL_ARCHITECTURE.md)
+
+
 > The current [poolside redevelopment](ARENA_REDEVELOPMENT.md) retains the water shader/materials/profiles and basin dimensions. Its new 128 px scene reflection is **Assets/Arena/PoolsideRedevelopment/Textures/PoolsideReflection.exr**; rebake with **Tools > Water Polo > Arena > Refresh Redeveloped Arena Reflection**. This replaces only the probe's scene reference, not the established water assets or lighting budgets.
 
 > M19's [live scoreboard and cameras](MATCH_BROADCAST_AND_CAMERAS.md) retain this water/rendering setup. No water shader/material/profile/reflection asset changed; the new board adds no rendering camera or RenderTexture.

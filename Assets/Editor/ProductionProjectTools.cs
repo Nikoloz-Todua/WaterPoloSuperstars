@@ -64,9 +64,10 @@ namespace ToduStudios.WaterPolo.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stop Play Mode first.");
             for (int i = 0; i < SceneManager.sceneCount; i++)
                 if (SceneManager.GetSceneAt(i).isDirty) throw new InvalidOperationException("Save intended scene changes first.");
-            string[] paths = { Milestone12HubSetup.BootPath, Milestone12HubSetup.LobbyPath, OlympicArenaSetup.ScenePath };
+            string[] paths = { Milestone12HubSetup.BootPath, Milestone12HubSetup.LobbyPath, OlympicArenaSetup.ScenePath,
+                "Assets/Scenes/" + HubApplication.Practice + ".unity" };
             Require(EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).SequenceEqual(paths),
-                "Enabled scene order must be Boot, MainLobby and OlympicMatchArena.");
+                "Enabled scene order must be Boot, MainLobby, OlympicMatchArena and PracticePool.");
             Require("Assets/Scenes/" + HubApplication.Match + ".unity" == paths[2], "The hub match route must use the production arena.");
             Require(AssetDatabase.AssetPathToGUID(paths[2]) == "5c4d3741df6b7f54e8cfd34d391d78d1", "Arena GUID changed.");
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AthleteStudioSetup.PrefabPath);
@@ -81,6 +82,12 @@ namespace ToduStudios.WaterPolo.Editor
                         Require(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(node.gameObject) == 0,
                             "Missing script on " + path + " / " + node.name);
                 }
+                var practice = Object.FindAnyObjectByType<PrototypeMatch>();
+                var practiceRigs = Object.FindObjectsByType<RiggedSwimmerVisual>(FindObjectsInactive.Include);
+                Require(practice != null && practice.IsPractice && Object.FindAnyObjectByType<HubMatchBridge>() == null &&
+                    practiceRigs.Length == 5 && practiceRigs.All(r => PrefabUtility.GetCorrespondingObjectFromSource(r.gameObject) == prefab),
+                    "Practice Pool must be isolated and mount the five shared athlete instances.");
+                EditorSceneManager.OpenScene(paths[2]);
                 var rigs = Object.FindObjectsByType<RiggedSwimmerVisual>(FindObjectsInactive.Include);
                 Require(rigs.Length == 14 && rigs.All(r => r.identity != null && PrefabUtility.GetCorrespondingObjectFromSource(r.gameObject) == prefab),
                     "Arena visual instances must reference the shared production athlete.");
@@ -98,7 +105,7 @@ namespace ToduStudios.WaterPolo.Editor
                 var catalog = AssetDatabase.LoadAssetAtPath<AthleteStudioCatalog>(AthleteStudioSetup.Folder + "/Athlete Studio Catalog.asset");
                 Require(catalog != null && catalog.athletes.Any(a => a.prefab == prefab) && catalog.moves.All(m => m.clip != null),
                     "Studio must use the shared production athlete and resolved motion clips.");
-                return $"Three build scenes, no missing scripts, fourteen shared athlete instances and {catalog.moves.Length} Studio moves. " +
+                return $"Four build scenes, no missing scripts, fourteen arena and five practice athlete instances and {catalog.moves.Length} Studio moves. " +
                     $"Android module available: {BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android)}.";
             }
             finally { EditorSceneManager.RestoreSceneManagerSetup(setup); }

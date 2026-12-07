@@ -1,5 +1,8 @@
 # Athlete Studio architecture
 
+The dry Studio now provides **Practice Pool** under the viewport. The practice scene uses live physics and restores the draft on return. [Practice architecture](INTERACTIVE_PRACTICE_POOL_ARCHITECTURE.md) ? [Walkthrough](MILESTONE_33A6_MANUAL_TEST_GUIDE.md)
+
+
 The 33A.5D Goalkeeper preview cycles high central, high left, high right, low left, low right and descending lob reaches before the surface grip and outlet. Block and Steal alternate left and right, and the Hands camera follows the active hand. The sequences use the calibrated production arm and digits with choreographed dry ball movement. [Manual review](MILESTONE_33A5D_MANUAL_TEST_GUIDE.md)
 
 The 33A.5C.2 Receive preview uses the shared reach, catch, yield and return-pass solve. The existing Goalkeeper control illustrates the lower water fit and distribution after the save lead-in. Hands framing follows the wrist and nearby ball. Local kit controls continue through the same preview. [Contextual grip and receiving](CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md)

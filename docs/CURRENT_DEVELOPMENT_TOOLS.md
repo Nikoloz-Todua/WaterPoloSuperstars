@@ -1,5 +1,8 @@
 # Current development tools
 
+For normal water, ball and defense inspection use **Boot > Team > Athlete Studio > Practice Pool**. No Tools menu is needed for this route. The Tools fixtures still serve staged match and replay verification. [Practice walkthrough](MILESTONE_33A6_MANUAL_TEST_GUIDE.md)
+
+
 Open the project in Unity 6000.6.7f1. Press Play and choose **Play > Quick Match** in MainLobby. To inspect the same character in a dry stage, open **Team > Athlete Studio**.
 
 | Tools > Water Polo | Commands |

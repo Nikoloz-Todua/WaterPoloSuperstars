@@ -26,6 +26,7 @@ namespace ToduStudios.WaterPolo
         [SerializeField] private MatchAtmosphere atmosphere;
         [SerializeField] private WaterInteractionEffects effects;
         [SerializeField] private UniversalAdditionalCameraData cameraData;
+        [SerializeField] private bool sceneCameraShortcut = true;
         private Values values=new Values();
         private bool dirty,originalShadows,originalPost;
         private InputAction toggleCamera;
@@ -41,7 +42,7 @@ namespace ToduStudios.WaterPolo
             Reload();
         }
         private void OnEnable()=>toggleCamera?.Enable();
-        private void Update(){if(toggleCamera!=null&&toggleCamera.WasPressedThisFrame()&&(gameplayCamera==null||!gameplayCamera.CinematicOverride))SetCameraView(values.cameraView==MatchCameraView.Lengthwise?1:0);}
+        private void Update(){if(sceneCameraShortcut&&toggleCamera!=null&&toggleCamera.WasPressedThisFrame()&&(gameplayCamera==null||!gameplayCamera.CinematicOverride))SetCameraView(values.cameraView==MatchCameraView.Lengthwise?1:0);}
         private void OnDestroy()=>toggleCamera?.Dispose();
         private static float Valid(float value,float fallback,float min,float max)=>float.IsNaN(value) || float.IsInfinity(value)?fallback:Mathf.Clamp(value,min,max);
         public void Reload()

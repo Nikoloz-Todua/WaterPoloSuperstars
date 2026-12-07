@@ -1,4 +1,5 @@
 using UnityEngine;
+using ToduStudios.WaterPolo.WaterVisuals;
 
 namespace ToduStudios.WaterPolo
 {
@@ -21,6 +22,8 @@ namespace ToduStudios.WaterPolo
         [SerializeField, Range(25f, 100f)] private float contactViewRange = 66f;
         private WaterContactPresentation contacts;
         public bool UsesContactSampling => useContactSampling && interactiveWaterMaterial != null;
+        /// <summary>Visual height for contact presentation. Physics continues to use PoolBounds.Waterline.</summary>
+        public float VisualSurfaceHeight(Vector3 point) => contacts?.SurfaceHeight(point) ?? (pool != null ? pool.Waterline : transform.position.y);
         public int LeftHandEntries => contacts?.LeftEntries ?? 0;
         public int RightHandEntries => contacts?.RightEntries ?? 0;
         public int WaterImpacts => contacts?.ImpactCount ?? 0;
@@ -56,7 +59,10 @@ namespace ToduStudios.WaterPolo
         {
             if (UsesContactSampling && ball != null && match != null && roster != null && pool != null)
             {
-                contacts = new WaterContactPresentation(transform, ball, match, roster, pool, interactiveWaterMaterial);
+                var water = FindAnyObjectByType<PoolWaterVisuals>();
+                var surface = water != null && water.interactiveWaterFinish && water.waterSurface != null
+                    ? water.waterSurface.GetComponent<MeshFilter>() : null;
+                contacts = new WaterContactPresentation(transform, ball, match, roster, pool, interactiveWaterMaterial, surface);
                 appliedQuality = quality;
                 DisableTrail();
                 if (ball.TryGetComponent<BallHeightCue>(out var heightCue)) heightCue.UseSubtleWaterMarker(material);
@@ -250,6 +256,7 @@ namespace ToduStudios.WaterPolo
             }
             var mesh=new Mesh {name="Reusable splash spokes",vertices=v,triangles=t};mesh.RecalculateNormals();mesh.RecalculateBounds();return mesh;
         }
+        internal void ResetPracticeEffects() => Clear();
         internal void ShowRecordedContacts(float playbackTime) => contacts?.SetPlayback(playbackTime);
         internal void EndRecordedContacts() => contacts?.EndPlayback();
         internal void Celebrate(Vector3 point, float strength) => EmitAthleteSurface(point, strength, true);

@@ -181,7 +181,7 @@ namespace ToduStudios.WaterPolo
         /// <summary>A real close-contact command is required. Failed/out-of-range steals alone never award fouls.</summary>
         public bool ReportContact(SwimmerIdentity offender, SwimmerIdentity victim, IllegalContact contact)
         {
-            if (!match.IsPlaying || offender == null || victim == null ||
+            if (match.IsPractice || !match.IsPlaying || offender == null || victim == null ||
                 !offender.isActiveAndEnabled || !victim.isActiveAndEnabled || !offender.EligibleForPlay || !victim.EligibleForPlay || offender.Team == victim.Team ||
                 !roster.Contains(offender) || !roster.Contains(victim) ||
                 PrototypeTeamTactics.Planar(offender.Motor.Position - victim.Motor.Position).sqrMagnitude > 1.96f) return false;
@@ -323,7 +323,7 @@ namespace ToduStudios.WaterPolo
         // Intentional hold is a gameplay command available to humans and AI; it is never a random referee roll.
         public bool TryHold(SwimmerIdentity offender)
         {
-            if (!match.IsPlaying || Time.time < nextHold || offender == null || !offender.EligibleForPlay) return false;
+            if (match.IsPractice || !match.IsPlaying || Time.time < nextHold || offender == null || !offender.EligibleForPlay) return false;
             SwimmerIdentity paired = offender.Motor.CenterContact.Opponent;
             if (paired != null && offender.TryGetComponent<SwimmerCombatActions>(out var combat))
                 return combat.BeginCenterContact(paired, match.ShotClock.PossessionTeam == offender.Team ? IllegalContact.Push : IllegalContact.Hold);
@@ -339,7 +339,7 @@ namespace ToduStudios.WaterPolo
 
         internal bool ReportCenterContact(SwimmerIdentity offender, SwimmerIdentity victim, IllegalContact kind, Vector3 palm)
         {
-            if (!match.IsPlaying || advantageShooter != null || !offender.EligibleForPlay || !victim.EligibleForPlay ||
+            if (match.IsPractice || !match.IsPlaying || advantageShooter != null || !offender.EligibleForPlay || !victim.EligibleForPlay ||
                 offender.Team == victim.Team || !pool.ContainsPartOfBall(palm, 0f) ||
                 PrototypeTeamTactics.Planar(victim.Motor.Position - offender.Motor.Position).sqrMagnitude > 1.43f) return false;
             var possession = ball.Owner != null ? ball.Owner.Identity.Team : match.ShotClock.PossessionTeam;
@@ -688,6 +688,7 @@ namespace ToduStudios.WaterPolo
         }
         private void FixedUpdate()
         {
+            if (match.IsPractice) return;
             ApplyQueuedExclusions();
             if (!useCompetitionReentryArea || match.IsPaused || match.GoalPresentationActive ||
                 match.Phase is MatchPhase.PreMatch or MatchPhase.FullTime) return;

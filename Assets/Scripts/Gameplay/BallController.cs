@@ -6,7 +6,7 @@ namespace ToduStudios.WaterPolo
     public enum BallState { Free, Held, Released }
     public enum PassDelivery { Dry, Wet, Lob }
     public enum BallReleaseKind { None, Shot, Pass, Drop, Lob }
-    public enum BallActionSource { None, HumanInput, TacticalAI, RuleRestart, Verification, VoluntaryRelease, PossessionLoss }
+    public enum BallActionSource { None, HumanInput, TacticalAI, RuleRestart, Verification, VoluntaryRelease, PossessionLoss, PracticePartner }
 
     internal readonly struct BallTouch
     {

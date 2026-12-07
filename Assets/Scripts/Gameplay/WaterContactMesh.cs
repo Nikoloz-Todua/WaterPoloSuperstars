@@ -38,6 +38,7 @@ namespace ToduStudios.WaterPolo
         private float rangeSquared, line;
         private int count, surfaceBudget, particleBudget;
         private WaterEffectsQuality quality;
+        private WaterSurfaceDisplacement displacement;
         internal int SurfaceCount { get; private set; }
         internal int ParticleCount { get; private set; }
         internal int ImpactSurfaceCount { get; private set; }
@@ -74,7 +75,7 @@ namespace ToduStudios.WaterPolo
             root.GetComponent<MeshFilter>().sharedMesh = mesh;
         }
 
-        internal void Begin(Camera view, int surfaces, int particles, float range, float waterline, WaterEffectsQuality tier)
+        internal void Begin(Camera view, int surfaces, int particles, float range, float waterline, WaterEffectsQuality tier, WaterSurfaceDisplacement displacement)
         {
             count = SurfaceCount = ParticleCount = ImpactSurfaceCount = 0;
             camera = view;
@@ -83,6 +84,7 @@ namespace ToduStudios.WaterPolo
             right = lens.right;
             up = lens.up;
             quality = tier;
+            this.displacement = displacement;
             surfaceBudget = surfaces;
             particleBudget = particles;
             rangeSquared = range * range;
@@ -91,6 +93,7 @@ namespace ToduStudios.WaterPolo
 
         internal void Append(in WaterContactStamp stamp, int seed, float age)
         {
+            if (stamp.Kind is WaterContactKind.ShoulderWash or WaterContactKind.BodySurge) return;
             if (SurfaceCount >= surfaceBudget && ParticleCount >= particleBudget) return;
             bool low = quality == WaterEffectsQuality.Low;
             if (low && (stamp.Kind == WaterContactKind.Pull || stamp.Kind == WaterContactKind.Kick || stamp.Kind == WaterContactKind.Exit ||
@@ -123,7 +126,7 @@ namespace ToduStudios.WaterPolo
                 float opacity = Mathf.Clamp01((.15f + stamp.Strength * .63f) * fade * (.72f + .28f * fade));
                 float mode = wake ? 1f : impact ? 0f : 2f;
                 Quad(center, across * (wake ? size * .63f : size), axis * (wake ? size * 1.24f : size),
-                    Tint(wake ? new Color32(191, 236, 245, 255) : new Color32(202, 243, 253, 255), opacity), mode, progress);
+                    Tint(wake ? new Color32(191, 236, 245, 255) : new Color32(202, 243, 253, 255), opacity), mode, progress, true);
                 SurfaceCount++;
                 if (ballImpact) ImpactSurfaceCount++;
             }
@@ -149,13 +152,14 @@ namespace ToduStudios.WaterPolo
                 if (stamp.Kind == WaterContactKind.SkipImpact) direction += axis * .95f;
                 float emphasis = impact || stamp.Kind == WaterContactKind.Keeper || stamp.Kind == WaterContactKind.Entry ? 1.2f : 1f;
                 float height = (.83f + Random01(key + 9) * 2.15f) * (.52f + stamp.Strength * .85f) * emphasis;
+                if (stamp.Kind == WaterContactKind.Exit) height *= .63f;
                 Vector3 position = stamp.Point + direction * ((.24f + stamp.Strength * .95f) * t + .045f);
                 if (bubble)
                     position.y = line - .12f + t * .20f;
                 else
                 {
                     position.y += .033f + height * t - 5.8f * t * t;
-                    if (position.y < line + .016f) continue;
+                    if (position.y < line + (displacement?.Height(position) ?? 0f) + .016f) continue;
                 }
                 float size = (.012f + .033f * Random01(key + 18)) * (.82f + stamp.Strength * .83f) * emphasis;
                 float opacity = Mathf.Clamp01((1f - t / (bubble ? .50f : .54f)) * (bubble ? .33f : .94f));
@@ -179,14 +183,20 @@ namespace ToduStudios.WaterPolo
             return ((n ^ (n >> 15)) & 0x00ffffffu) / 16777215f;
         }
 
-        private void Quad(Vector3 center, Vector3 x, Vector3 y, Color32 color, float mode, float age)
+        private void Quad(Vector3 center, Vector3 x, Vector3 y, Color32 color, float mode, float age, bool followSurface = false)
         {
             int at = count++ * 4;
             var v = new Vertex { Color = color, Shape = new Vector2(mode, age) };
-            v.Position = center - x - y; v.UV = new Vector2(-1f, -1f); vertices[at] = v;
-            v.Position = center + x - y; v.UV = new Vector2( 1f, -1f); vertices[at + 1] = v;
-            v.Position = center + x + y; v.UV = new Vector2( 1f,  1f); vertices[at + 2] = v;
-            v.Position = center - x + y; v.UV = new Vector2(-1f,  1f); vertices[at + 3] = v;
+            v.Position = SurfacePoint(center - x - y, followSurface); v.UV = new Vector2(-1f, -1f); vertices[at] = v;
+            v.Position = SurfacePoint(center + x - y, followSurface); v.UV = new Vector2( 1f, -1f); vertices[at + 1] = v;
+            v.Position = SurfacePoint(center + x + y, followSurface); v.UV = new Vector2( 1f,  1f); vertices[at + 2] = v;
+            v.Position = SurfacePoint(center - x + y, followSurface); v.UV = new Vector2(-1f,  1f); vertices[at + 3] = v;
+        }
+
+        private Vector3 SurfacePoint(Vector3 point, bool followSurface)
+        {
+            if (followSurface && displacement != null) point.y += displacement.Height(point);
+            return point;
         }
 
         internal void Flush()

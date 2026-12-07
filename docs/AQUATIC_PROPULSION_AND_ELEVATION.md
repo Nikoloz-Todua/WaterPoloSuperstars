@@ -1,5 +1,8 @@
 # Aquatic propulsion and elevation
 
+33A.6 samples the evaluated chest rise when the physical shooting, fake, blocking and goalkeeper paths elevate the rig. The water response is presentation-only. [Aquatic interaction](REALISTIC_AQUATIC_INTERACTION.md)
+
+
 33A.5C.3 synchronizes the existing tuck and press to the queued shot and retains a recovery phase after launch. The hip-load shot coordinates that same push with low ball control. The rise is on the render rig and the ball supplies no propulsive force. A stronger fake raises treading and sculling effort within the same kick system. [Shot variations](PROFESSIONAL_SHOOTING_VARIATIONS.md) · [Fake effort](PROGRESSIVE_FAKE_AND_STAMINA.md)
 
 Athlete 002 uses the fitted ankle, shin and femur frames already used by the 33A.4 eggbeater. The ordinary tread keeps the same alternating horizontal ankle oval, knee poles, foot pitch and upper-body sculling. Stationary possession and the pass and shot previews use that stroke. The live throw support retains its existing press strength. The vertical and prone paths share the sampled animation clock while freestyle and sprint continue to receive their original flutter overlays.

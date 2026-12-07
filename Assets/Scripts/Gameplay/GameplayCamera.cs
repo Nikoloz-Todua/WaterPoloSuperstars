@@ -98,10 +98,16 @@ namespace ToduStudios.WaterPolo
             new BroadcastCameraSnapshot{position=openingOverview.position,rotation=openingOverview.rotation,
                 fieldOfView=openingFieldOfView,view=view,presentation=MatchCameraPresentation.PeriodOpening};
         public BroadcastCameraSnapshot CaptureCameraPose()=>new BroadcastCameraSnapshot{position=transform.position,rotation=transform.rotation,fieldOfView=GetComponent<Camera>().fieldOfView,view=view,presentation=Presentation};
+        private Quaternion? inspectionMovementFrame;
+
+        internal void LockPracticeMovementFrame(bool locked) =>
+            inspectionMovementFrame = locked ? transform.rotation : null;
+
         public Vector2 ScreenToWorldMovement(Vector2 input)
         {
-            Vector3 right=Vector3.ProjectOnPlane(transform.right,Vector3.up).normalized;
-            Vector3 up=Vector3.ProjectOnPlane(transform.up,Vector3.up).normalized;
+            Quaternion frame = inspectionMovementFrame ?? transform.rotation;
+            Vector3 right=Vector3.ProjectOnPlane(frame * Vector3.right,Vector3.up).normalized;
+            Vector3 up=Vector3.ProjectOnPlane(frame * Vector3.up,Vector3.up).normalized;
             Vector3 value=right*input.x+up*input.y;return new Vector2(value.x,value.z);
         }
         public BroadcastCameraMode ActiveMode {get;private set;}
@@ -184,7 +190,7 @@ namespace ToduStudios.WaterPolo
             // Velocity-based lead fades away at rest and doesn't jump when facing reverses.
             Vector3 lead = target.Velocity / Mathf.Max(0.1f, target.MaxSpeed) * lookAhead;
             Vector3 ballOffset = Vector3.zero;
-            if (ball != null)
+            if (ball != null && ball.isActiveAndEnabled)
             {
                 Vector3 gap = ball.transform.position - target.transform.position;
                 gap.y = 0f;

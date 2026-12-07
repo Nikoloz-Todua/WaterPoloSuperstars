@@ -31,7 +31,7 @@ namespace ToduStudios.WaterPolo
         public bool SprintHeld {get;private set;}
         public bool Contextual => interfaceVersion >= 2;
         public bool Attacking => (ball.Owner != null ? ball.Owner.Identity.Team : match.ShotClock.PossessionTeam) == selection.HumanTeam;
-        private bool Usable=>!match.IsPaused && !menus.Visible && !selection.InputLocked && observed!=null && observed==selection.ActivePlayer && observed.EligibleForPlay;
+        private bool Usable=>!match.IsPaused && (menus == null || !menus.Visible) && !selection.InputLocked && observed!=null && observed==selection.ActivePlayer && observed.EligibleForPlay;
         public bool CanMove => Usable && (match.CanSwim || match.Phase == MatchPhase.PenaltyReady ||
             match.Rules.OrdinaryFreeThrow && match.Rules.CanMove(observed));
         public float KeeperLean => !match.IsPaused && match.Phase == MatchPhase.PenaltyReady ? joystick.Value.x : 0f;
@@ -65,12 +65,12 @@ namespace ToduStudios.WaterPolo
                 ResetInputs();observed=selection.ActivePlayer;
                 if(observed!=null){charge=observed.GetComponent<ShotCharge>();passing=observed.GetComponent<SwimmerPassing>();lob=observed.GetComponent<LobPassing>();steal=observed.GetComponent<SwimmerSteal>();stamina=observed.GetComponent<SwimmerStamina>();combat=observed.GetComponent<SwimmerCombatActions>();}
             }
-            bool visible=!match.IsPreMatchPresentation && !match.GoalPresentationActive && !menus.Visible && !match.IsPaused && match.Phase!=MatchPhase.PreMatch && match.Phase!=MatchPhase.FullTime;
+            bool visible=!match.IsPreMatchPresentation && !match.GoalPresentationActive && (menus == null || !menus.Visible) && !match.IsPaused && match.Phase!=MatchPhase.PreMatch && match.Phase!=MatchPhase.FullTime;
             if(gameplayRoot.activeSelf!=visible)gameplayRoot.SetActive(visible);
             if(!CanMove)joystick.ResetInput();
             if (Contextual)
             {
-                if (menus.Page == MatchMenuPage.Controls)
+                if (menus != null && menus.Page == MatchMenuPage.Controls)
                 {
                     defenseSetting.text = humanTeam.DefenseMode == DefenseStrategy.Press ? "DEFENSE: PRESS" : "DEFENSE: ZONE";
                     shotSetting.text = ShotMode == ShotType.Normal ? "TOUCH SHOT: NORMAL" :
@@ -80,11 +80,12 @@ namespace ToduStudios.WaterPolo
                 bool reachingLooseBall = ball.Owner == null && combat != null && combat.CanSteal;
                 bool penalty = match.Rules.IsPenalty;
                 bool sprint = match.IsPeriodSprint;
+                bool ballDrill = !match.IsPractice || ball.isActiveAndEnabled;
                 UpdateSlot(0, attackingContext ? MobileMatchAction.Shoot : MobileMatchAction.Foul,
-                    !sprint && (!penalty || match.Rules.Taker?.Team == selection.HumanTeam));
+                    !sprint && (!match.IsPractice || attackingContext) && (!penalty || match.Rules.Taker?.Team == selection.HumanTeam));
                 UpdateSlot(1, attackingContext && !reachingLooseBall ? MobileMatchAction.Pass : MobileMatchAction.Steal,
-                    !sprint && !penalty);
-                UpdateSlot(2, attackingContext ? MobileMatchAction.Fake : MobileMatchAction.Block, !sprint && !penalty);
+                    ballDrill && !sprint && !penalty);
+                UpdateSlot(2, attackingContext ? MobileMatchAction.Fake : MobileMatchAction.Block, ballDrill && !sprint && !penalty);
                 UpdateSlot(3, MobileMatchAction.Sprint, !penalty);
                 if (restartInstruction.text.Length != 0) restartInstruction.text = "";
                 return;

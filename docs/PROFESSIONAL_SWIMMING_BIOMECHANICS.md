@@ -1,5 +1,8 @@
 # Professional swimming biomechanics
 
+33A.6 adjusts live free-stroke visual immersion through the existing alignment and shoulder-girdle solve. Existing elbow timing, flutter orientation and the authoritative motor carry forward. [Aquatic interaction](REALISTIC_AQUATIC_INTERACTION.md)
+
+
 ## Current production workflow
 
 The approved normal and sprint Studio takes now drive all production swimmers. The prematch and physical exchange casts use the fitted crawl when sampling the arena crawl clip. [Current tools](CURRENT_DEVELOPMENT_TOOLS.md) · [Production athlete](PRODUCTION_ATHLETE_ARCHITECTURE.md)

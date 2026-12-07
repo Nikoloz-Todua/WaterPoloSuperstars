@@ -154,6 +154,8 @@ namespace ToduStudios.WaterPolo
                     return humanTeam && !selection.InputLocked && selection.ActivePlayer == identity;
                 case BallActionSource.TacticalAI:
                     return !humanTeam && match.IsPlaying;
+                case BallActionSource.PracticePartner:
+                    return match.IsPractice && match.IsPlaying && humanTeam && selection.ActivePlayer != identity;
                 case BallActionSource.RuleRestart:
                     return !humanTeam && (match.IsCentreRestart ||
                         match.Rules != null && match.Rules.IsRulePhase && match.Rules.Taker == identity);

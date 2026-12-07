@@ -8,7 +8,31 @@ namespace ToduStudios.WaterPolo.Hub
 {
     public sealed class HubApplication : MonoBehaviour
     {
-        public const string Boot="Boot", Lobby="MainLobby";
+        public const string Boot="Boot", Lobby="MainLobby", Practice="PracticePool";
+        internal PracticeAppearance PracticeDraft { get; private set; }
+        internal bool ReturningFromPractice { get; private set; }
+
+        internal void OpenPractice(PracticeAppearance appearance)
+        {
+            if (Busy) return;
+            PracticeDraft = appearance;
+            StartCoroutine(Load(Practice));
+        }
+
+        internal void ExitPractice()
+        {
+            if (Busy) return;
+            ReturningFromPractice = true;
+            StartCoroutine(Load(Lobby));
+        }
+
+        internal PracticeAppearance TakePracticeReturn()
+        {
+            ReturningFromPractice = false;
+            var appearance = PracticeDraft;
+            PracticeDraft = default;
+            return appearance;
+        }
         public static string Match
         {
             get

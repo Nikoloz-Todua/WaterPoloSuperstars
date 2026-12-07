@@ -171,7 +171,7 @@ namespace ToduStudios.WaterPolo
             chargeBlendUntil = 0f;
         }
 
-        private void ResetFakeEffort()
+        internal void ResetFakeEffort()
         {
             ResetActions();
             fakeEffort = default;

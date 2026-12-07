@@ -1,4 +1,7 @@
-﻿# Production athlete architecture
+# Production athlete architecture
+
+The permanent Practice Pool shares the current WPS Athlete 002 rig, fitted garment, calibrated hands and water presentation. The original production arena and dry Studio keep their separate roles. [Practice architecture](INTERACTIVE_PRACTICE_POOL_ARCHITECTURE.md)
+
 
 ## Shared appearance
 

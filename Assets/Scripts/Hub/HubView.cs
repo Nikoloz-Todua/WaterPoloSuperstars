@@ -41,7 +41,16 @@ namespace ToduStudios.WaterPolo.Hub
                 string route=b.gameObject.name;if(route.StartsWith("Nav_")){string destination=route.Substring(4);b.onClick.AddListener(()=>Show(destination));}
             }
             back=new InputAction("HubBack",InputActionType.Button,"<Keyboard>/escape");back.AddBinding("<Gamepad>/buttonEast");back.Enable();
-            service.Changed+=OnChanged;page=service.Snapshot.pendingResult!=null?"Result":"Lobby";Render();
+            service.Changed+=OnChanged;
+            if (HubApplication.Instance.ReturningFromPractice)
+            {
+                returnedFromPractice = HubApplication.Instance.TakePracticeReturn();
+                history.Push("Lobby");
+                history.Push("Tactics");
+                page = "Athlete Studio";
+            }
+            else page=service.Snapshot.pendingResult!=null?"Result":"Lobby";
+            Render();
         }
         void OnDestroy(){if(service!=null)service.Changed-=OnChanged;back?.Dispose();}
         void OnChanged(){if(home!=null && page=="Lobby")home.Refresh(service.Snapshot);if(shell!=null&&page!="Lobby")shell.Present(page,service.Snapshot);}

@@ -8,6 +8,7 @@ namespace ToduStudios.WaterPolo.Hub
     public sealed partial class HubView
     {
         [SerializeField] AthleteStudioCatalog athleteStudio;
+        PracticeAppearance? returnedFromPractice;
         static readonly string[] StudioColors = { "Gray", "Blue", "Red", "Green", "White", "Black" };
         static readonly Color[] StudioPalette =
         {
@@ -22,11 +23,13 @@ namespace ToduStudios.WaterPolo.Hub
             var image = HubWidgets.Rect(viewer, "StudioOrbitSurface", .015f, .11f, .97f, .87f);
             image.gameObject.AddComponent<RawImage>();
             var stage = image.gameObject.AddComponent<AthleteStudioStage>();
-            stage.Open(athleteStudio, 0);
-            var athlete = HubWidgets.Text(viewer, "StudioAthlete", athleteStudio.athletes[0].name, .045f, .905f, .66f, .06f, 24, Color.white);
+            var draft = returnedFromPractice;
+            returnedFromPractice = null;
+            int selected = draft.HasValue ? Mathf.Clamp(draft.Value.AthleteIndex, 0, athleteStudio.athletes.Length - 1) : 0;
+            stage.Open(athleteStudio, selected);
+            var athlete = HubWidgets.Text(viewer, "StudioAthlete", athleteStudio.athletes[selected].name, .045f, .905f, .66f, .06f, 24, Color.white);
             if (athleteStudio.athletes.Length > 1)
             {
-                int selected = 0;
                 HubWidgets.Button(viewer, "NextPreparedAthlete", "NEXT", .73f, .91f, .23f, .056f, () =>
                 {
                     selected = (selected + 1) % athleteStudio.athletes.Length;
@@ -52,9 +55,9 @@ namespace ToduStudios.WaterPolo.Hub
             HubWidgets.Text(panel, "KitHeading", "TEAM KIT", .045f, .917f, .40f, .065f, 29, HubWidgets.Cyan);
             var detail = HubWidgets.Text(panel, "StudioKitStatus", "", .43f, .919f, .53f, .06f, 20,
                 HubWidgets.Muted, TextAlignmentOptions.Right);
-            int[] choices = { 0, 4, 1 };
-            bool stripe = false;
-            bool capOn = true;
+            int[] choices = { draft?.Primary ?? 0, draft?.Accent ?? 4, draft?.Cap ?? 1 };
+            bool stripe = draft?.Colors.sideStripe ?? false;
+            bool capOn = draft?.CapOn ?? true;
             void UpdateKit()
             {
                 var colors = AthleteKitColors.Source;
@@ -97,7 +100,12 @@ namespace ToduStudios.WaterPolo.Hub
                 ToggleLabels();
                 UpdateKit();
             });
+            ToggleLabels();
             UpdateKit();
+            HubWidgets.Button(viewer, "OpenPracticePool", "PRACTICE POOL", .055f, .153f, .32f, .066f, () =>
+                HubApplication.Instance.OpenPractice(new PracticeAppearance(athleteStudio.athletes[selected].prefab,
+                    selected, stage.Kit.Colors, capOn, choices[0], choices[1], choices[2])), HubWidgets.Cyan)
+                    .GetComponentInChildren<TMP_Text>().color = HubWidgets.Navy;
 
             HubWidgets.Text(panel, "MotionHeading", "MOVEMENT", .045f, .518f, .4f, .073f, 29, HubWidgets.Cyan);
             var motion = HubWidgets.Text(panel, "CurrentMotion", "Standing · animation", .40f, .52f, .55f, .07f, 20,

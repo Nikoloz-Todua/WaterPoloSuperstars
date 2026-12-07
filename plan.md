@@ -1,20 +1,31 @@
 # Water Polo Superstars — Project Plan and Handoff
 
-## Current handoff — Milestone 33A.5D goalkeeper and field defense
+## Current handoff ? Milestone 33A.6 water and Practice Pool
+
+Unity 6000.6.7f1. Normal Editor Play starts in Boot. **Team > Athlete Studio > Practice Pool** opens the permanent practice scene directly. The dry Studio still handles anatomy, equipment and individual animation review. Practice carries the temporary kit and cap state, uses the shared WPS Athlete 002 and 220 mm, 450 g ball, and returns to Studio. Six drills share one scene with a real ball, movement, optional keeper and partner, a defensive opponent, compact controls, orbit, zoom and pause. Practice uses an explicit match context and has no result bridge or official clocks. The real profile remains under its existing persistence service.
+
+OlympicMatchArena and PracticePool share the sampled interactive water. The physical pool line, ball flotation and collider heights retain their original authority. The live free-stroke rig rides up to 28 mm lower with a small gaze correction, preserving leg timing and current grip. Sampled hand entries and shoulder depth generate localized crests that travel toward the upper spine. Existing wakes, spray and replay contact history remain in the same bounded batch. Chest motion interacts during upright effort. The original depth/refraction water and a subtle wet skin finish preserve visibility.
+
+See [final report](docs/MILESTONE_33A6_FINAL_REPORT.md) for actual results, performance and remaining review, [live handoff](docs/MILESTONE_33A6_LIVE_HANDOFF.md), [developer walkthrough](docs/MILESTONE_33A6_MANUAL_TEST_GUIDE.md), [water implementation](docs/REALISTIC_AQUATIC_INTERACTION.md), [practice architecture](docs/INTERACTIVE_PRACTICE_POOL_ARCHITECTURE.md), [performance](docs/WATER_RENDERING_PERFORMANCE.md) and [manifest](docs/MILESTONE_33A6_FILES.txt).
+
+### Development order
+
+1. **33A.5D ? Professional goalkeeper and field defense.** Development checkpoint at `4efd3c8ca88366c4bf4cd130d4c49fb8d833b3af` after initial developer inspection. Comprehensive defensive visual acceptance remains open.
+2. **33A.6 ? Realistic aquatic interaction and interactive Practice Pool.** Stop here for developer inspection. Device performance and device touch validation remain separate from Windows Editor coverage.
+3. **33A.5E ? Professional restart rules, continuous positioning and FIFA-inspired free-throw and penalty cameras.** Wait for explicit authorization. Preserve separate behind-the-athlete aiming views, eligible ordinary-free-throw and penalty taker selection, aiming at goal or teammates, prompt decisions, verified self-put-in-play and self-toss, correct retreat, one-arm defense, continued legal tactics with stopped clocks, and center/center-defender positional contest. Preserve penalty positioning, whistle, uninterrupted physical release and real rebounds. No football-style wall or global freeze. Verify current consolidated World Aquatics rules and November 2026 amendments before designing the controls. A proposed four-second game-design timer is tuning and must not be represented as an official fixed rule.
+4. **33A.7A ? Remaining anatomical corrections.** The developer still rejects the inward crease below the garment, upper thigh transition, muscle volume loss, gluteal/garment deformation and seated compression. Shoulder contour, armpit folds, biceps and forearm shape, wrist and trapezius coordination, palm fit, finger penetration, contextual digits and toe articulation remain open.
+5. **33A.7B ? Equipment and land-animation polish.** Refine cap fabric and seams, ear guards, selectable cap numbers and tied chin straps. Improve walking, sitting, breathing, entry and exit.
+6. **33B ? Prepare and integrate the remaining athlete collection.** Preserve original Meshy and editable Blender sources. Calibrate future rigs and individual fitted swimwear, caps, hands and body proportions as part of production binding.
+
+Git writes remain human-only.
+
+## Previous handoff — Milestone 33A.5D goalkeeper and field defense
 
 Boot > Play > Quick Match and Boot > Team > Athlete Studio run the shared WPS Athlete 002. Goalkeepers track the attack with alternating surface sculling and use the existing reaction delay and eggbeater press for the actual released trajectory. The contextual reach uses calibrated open palms, the shoulder and forearm chain, and two hands for appropriate central coverage inside the defensive six metres. The keeper interception step checks the evaluated palm and forearm before scoring. BallController still resolves catches, flight and deflections, and MatchRules still owns officiating. A local keeper-only palm and digit fit brings the floating ball closer, with the existing raised distribution path.
 
 Field BLOCK raises the relevant arm in the swimmer's own facing frame and uses the other for balance. A central dead zone and a blended transition prevent rapid arm re-selection. The active hand and forearm can intercept a shot or pass, with no added rigidbodies or colliders. STEAL preserves the existing carrier and shielding gates. It now uses the calibrated directional reach for held, dribbled, floating and passing-ball contexts. Contested recovery, live possession and the original rule phases remain authoritative. Studio cycles representative keeper saves and both block and steal directions through the existing controls.
 
 See [final report](docs/MILESTONE_33A5D_FINAL_REPORT.md) for staged Quick Match outcomes, verification and limits. [Live handoff](docs/MILESTONE_33A5D_LIVE_HANDOFF.md) · [Developer review](docs/MILESTONE_33A5D_MANUAL_TEST_GUIDE.md) · [Goalkeeper](docs/PROFESSIONAL_GOALKEEPER_BIOMECHANICS.md) · [Field defense](docs/DIRECTIONAL_BLOCKING_AND_PHYSICAL_STEALING.md) · [Evidence](docs/Evidence/Milestone33A5D/) · [Changed files](docs/MILESTONE_33A5D_FILES.txt)
-
-### Development order after developer visual review
-
-1. **33A.6 Realistic water interaction and interactive Practice Pool.** Lower ordinary swimming immersion while keeping head-up water polo freestyle and a forward gaze. Add alternating upper-back and shoulder submersion with movement-driven wash, stroke-synced hand-entry splashes, localized wakes and ripples. Differentiate swim, sprint, eggbeater, shooting, blocking and keeper elevation within a mobile budget. Add a permanent in-game Practice Pool accessible from the existing frontend or Athlete Studio. Use the shared production athlete, real match water and ball, an optional keeper and optional passing partner, swim, sprint, possession, pass, receive, shoot, fake and block, an action selector, close inspection, interactive 360-degree orbit and zoom. Practice has no official result or progression writes.
-2. **Dedicated free-throw and penalty presentation.** Retain behind-the-taker aiming, a view of the goal and potential receivers, eligible free-throw and penalty taker selection, genuine physical release, self-toss and other permitted restarts, prompt decisions, correct clearance and blocking restrictions, and distinct penalty positioning and whistle. Keep legal player movement while the clocks are stopped. Verify then-current World Aquatics restart and direct-shot wording, including November 2026 changes. Treat any chosen four-second input window as game tuning. Avoid a football wall or global player freeze.
-3. **Anatomy, equipment and remaining athletes.** Keep the developer-rejected hip and upper-thigh indentation, muscle-volume loss in deep flexion and garment boundary open. Also retain shoulder and armpit folds, biceps and forearm volume, wrist and finger articulation, sample fingertip penetration and toe curling. Cap seams, fabric, ear guards, selectable numbers and chin straps remain open, along with walking, sitting, breathing, pool entry/exit and individual calibration of the remaining collection.
-
-Stop after 33A.5D for developer inspection. Git writes remain human-only.
 
 ## Previous handoff — Milestone 33A.5C.3 shooting and progressive fake
 

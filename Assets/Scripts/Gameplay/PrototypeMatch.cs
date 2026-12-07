@@ -47,6 +47,8 @@ namespace ToduStudios.WaterPolo
         [SerializeField, Min(0.1f)] private float turnoverDelay = 1f;
         private PrototypeTeam? restartTeam;
         public MatchPhase Phase { get; private set; } = MatchPhase.Playing;
+        [SerializeField] private bool practice;
+        public bool IsPractice => practice;
         public bool IsPlaying => !IsPaused && Phase==MatchPhase.Playing;
         public bool IsPaused { get; private set; }
         private PreMatchPresentation preMatch;
@@ -144,7 +146,7 @@ namespace ToduStudios.WaterPolo
         }
         private void Start()
         {
-            if(periodSprint==null)return;
+            if(practice || periodSprint==null)return;
             if(preMatch==null || !preMatch.isActiveAndEnabled || !preMatch.CanBegin)
             {
                 BeginPeriodSprint();
@@ -183,7 +185,7 @@ namespace ToduStudios.WaterPolo
 
         private void FixedUpdate()
         {
-            if (!BallInMotion)
+            if (!BallInMotion || practice && !ball.isActiveAndEnabled)
                 return;
             Vector3 current = ballBody.position;
             // Release spawn changes are not travel. Start the first segment at the recorded release point.
@@ -195,12 +197,19 @@ namespace ToduStudios.WaterPolo
             {
                 if (goal != null && goal.isActiveAndEnabled && goal.TryGetCrossing(from, current, ball.Radius, out _))
                 {
+                    if (practice)
+                    {
+                        lastScoredShot = ball.ShotSequence;
+                        ball.CaptureGoal(goal);
+                        return;
+                    }
                     if (rules != null && rules.PendingPenaltyTeam is PrototypeTeam advantaged &&
                         goal.ScoringTeam != advantaged && rules.ResolvePendingPenalty()) return;
                     RegisterGoal(goal);
                     return;
                 }
             }
+            if (practice) return;
             if (ball.Owner == null && rules != null && ball.TryGetFieldExit(from, current, out var exit))
             {
                 if (EndingPenalty) { FinishPeriod(); return; }
@@ -215,7 +224,7 @@ namespace ToduStudios.WaterPolo
         internal bool EndingPenalty { get; private set; }
         public void AdvanceLiveTime(float seconds)
         {
-            if(!IsPlaying || awaitingOpeningPossession || awaitingNeutralTouch || seconds<=0f || float.IsNaN(seconds) || float.IsInfinity(seconds))return;
+            if(practice || !IsPlaying || awaitingOpeningPossession || awaitingNeutralTouch || seconds<=0f || float.IsNaN(seconds) || float.IsInfinity(seconds))return;
             float step=Mathf.Min(seconds,clock.Remaining);
             if(shotClock!=null)step=Mathf.Min(step,shotClock.LiveSecondsRemaining);
             if(rules!=null)rules.TickLive(step);
@@ -588,6 +597,13 @@ namespace ToduStudios.WaterPolo
             for(int i=0;i<keepers.Length;i++)
                 for(int j=0;j<teams.Length;j++)if(keepers[i].Identity.Team==teams[j].Team)keepers[i].SetDefendedGoal(teams[j].DefendedGoal);
             if(roster!=null)roster.SetEndsReversed(reversed);
+        }
+
+        internal void ResetPracticeActions()
+        {
+            if (!practice) return;
+            shotClock.ResetPossession();
+            Changed?.Invoke();
         }
 
         /// <summary>Suspension preserves phase, body velocities and possession without applying a restart freeze.</summary>

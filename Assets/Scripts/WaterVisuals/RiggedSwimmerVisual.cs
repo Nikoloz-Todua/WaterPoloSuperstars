@@ -244,6 +244,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     Mathf.Sin(now * 5.4f) * Mathf.Lerp(.009f, .003f, moving);
                 if (fittedStroke != null && (Preview || professional && FreeSwimHands()))
                     elevation -= fittedStroke.WaterlineDrop(moving);
+                if (!Preview && professional && fittedStroke != null && FreeSwimHands() && water != null && water.UsesContactSampling)
+                    elevation -= .028f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.44f, .91f, moving));
                 elevation += keeperRise + blockRise + reaction.Lift + motor.CenterContact.Weight * .042f;
                 float high = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(surface + .55f, surface + .79f, reception.Point.y));
                 float receiveTarget = professional ? receiveWeight * Mathf.Lerp(.055f, .41f, high) : 0f;
@@ -286,13 +288,13 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 if (rise > .13f && phase >= .48f && !shootingSplash)
                 {
                     shootingSplash = true;
-                    water?.EmitAthleteSurface(motor.Position - transform.forward * .18f,
+                    if (water != null && !water.UsesContactSampling) water.EmitAthleteSurface(motor.Position - transform.forward * .18f,
                         Mathf.Lerp(.48f, .90f, Mathf.InverseLerp(.16f, .54f, rise)), true);
                 }
                 if (shootingSplash && before > .09f && shotLift <= .09f && rise <= .06f)
                 {
                     shootingSplash = false;
-                    water?.EmitAthleteSurface(motor.Position, .34f, true);
+                    if (water != null && !water.UsesContactSampling) water.EmitAthleteSurface(motor.Position, .34f, true);
                 }
             }
             if (identity != null) elevation = Mathf.Lerp(elevation, -.34f, motor.ExclusionSubmergence);
@@ -331,7 +333,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (swimHands != null && !reacting && (Preview || FreeSwimHands()))
             {
                 float stroke = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.38f, .91f, animator.GetFloat(Move)));
-                fittedStroke?.ApplySwimGirdle(Preview ? alignmentRoot.forward : motor.RenderedFacing, stroke);
+                fittedStroke?.ApplySwimGirdle(Preview ? alignmentRoot.forward : motor.RenderedFacing, stroke, !Preview && water != null && water.UsesContactSampling);
                 swimHands.Apply(stroke);
             }
             if(water!=null && !water.UsesContactSampling && (identity==null||identity.EligibleForPlay))

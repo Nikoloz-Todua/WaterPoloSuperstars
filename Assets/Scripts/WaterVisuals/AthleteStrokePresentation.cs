@@ -37,7 +37,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             rightElbow = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
         }
 
-        internal void ApplySwimGirdle(Vector3 facing, float weight)
+        internal void ApplySwimGirdle(Vector3 facing, float weight, bool inWater = false)
         {
             if (weight <= .001f || neck == null || head == null || leftCollar == null || rightCollar == null ||
                 leftElbow == null || rightElbow == null) return;
@@ -53,7 +53,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             {
                 Quaternion left = leftArm.rotation;
                 Quaternion right = rightArm.rotation;
-                upperBack.rotation = Quaternion.AngleAxis(1.75f * difference * weight, facing) *
+                upperBack.rotation = Quaternion.AngleAxis((inWater ? 2.35f : 1.75f) * difference * weight, facing) *
                     Quaternion.AngleAxis(1.35f * recovery * weight, up) * upperBack.rotation;
                 leftArm.rotation = Quaternion.Slerp(leftArm.rotation, left, .90f);
                 rightArm.rotation = Quaternion.Slerp(rightArm.rotation, right, .90f);
@@ -64,6 +64,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             // Counter the upper-back roll while retaining the authored sightline.
             neck.rotation = Quaternion.AngleAxis(3.1f * difference * weight, up) *
                 Quaternion.AngleAxis(-2.1f * recovery * weight, facing) * neck.rotation;
+            if (inWater)
+                gaze = Quaternion.AngleAxis(2f * weight, Vector3.Cross(up, facing)) * gaze;
             head.rotation = Quaternion.Slerp(head.rotation, gaze, .93f);
         }
 
