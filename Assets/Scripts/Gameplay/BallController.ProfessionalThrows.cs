@@ -106,10 +106,14 @@ namespace ToduStudios.WaterPolo
             (match == null || match.IsPlaying || IsRestartGrip) &&
             carrierVisual != null && carrierVisual.SupportsEvaluatedGrip;
         private bool CanScheduleThrow => UsesEvaluatedGrip &&
-            (match == null || match.IsPlaying || match.Rules?.OrdinaryFreeThrow == true);
+            (match == null || match.IsPlaying || match.Rules?.OrdinaryFreeThrow == true || match.Phase == MatchPhase.PenaltyReady);
 
         internal bool ControlsEvaluatedGrip(SwimmerBallInteraction player) =>
             UsesEvaluatedGrip && Owner == player && !IsDribbling;
+
+        // Ownership starts at pickup. A surface scoop can still be reaching toward the floating ball.
+        internal bool IsHoldingForContact(SwimmerBallInteraction player) =>
+            Owner == player && !IsDribbling && !(UsesEvaluatedGrip && ReachingSurface);
 
         internal bool ControlsRestartGrip(SwimmerBallInteraction player) =>
             ControlsEvaluatedGrip(player) && IsRestartGrip;
@@ -223,7 +227,18 @@ namespace ToduStudios.WaterPolo
 
             switch (action.Kind)
             {
+                case BallReleaseKind.Drop:
+                case BallReleaseKind.SelfToss:
+                    throwMotion = ThrowMotion.None;
+                    throwDuration = .01f;
+                    break;
                 case BallReleaseKind.Shot:
+                    if (match != null && match.Phase == MatchPhase.PenaltyReady)
+                    {
+                        throwMotion = ThrowMotion.Shot;
+                        throwDuration = .23f;
+                        break;
+                    }
                     throwMotion = action.CenterFinish != ThrowMotion.None ? action.CenterFinish :
                         compact ? ThrowMotion.QuickShot : action.SurfaceLoad.HasValue && !fromPump ? ThrowMotion.SurfaceShot : ThrowMotion.Shot;
                     throwDuration = action.CenterFinish switch
@@ -511,6 +526,12 @@ namespace ToduStudios.WaterPolo
                 return false;
 
             PendingThrow action = preparation;
+            if (action.Kind is BallReleaseKind.Drop or BallReleaseKind.SelfToss)
+            {
+                Vector3 fromSwimmer = Vector3.ProjectOnPlane(grip - carrierMotor.Position, Vector3.up);
+                // A selected swimmer may have changed before the rig's next evaluated world pose.
+                if (fromSwimmer.sqrMagnitude > 2.25f) return false;
+            }
             bool directionalPass = AligningHumanPass;
             // Clear before passing through the release path, which can synchronously notify rules and selection.
             CancelPendingThrow();
@@ -526,6 +547,10 @@ namespace ToduStudios.WaterPolo
             {
                 switch (action.Kind)
                 {
+                    case BallReleaseKind.Drop:
+                    case BallReleaseKind.SelfToss:
+                        LaunchRestartSelfRelease(player, action.Kind, action.Direction, release, action.Source);
+                        break;
                     case BallReleaseKind.Shot:
                         LastCenterFinish = action.CenterFinish == ThrowMotion.None ? null : action.CenterFinish.ToString();
                         LaunchShot(player, action.Direction, action.Power, action.Shot, release, action.Source);

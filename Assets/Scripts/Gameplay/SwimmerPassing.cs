@@ -34,8 +34,14 @@ namespace ToduStudios.WaterPolo
             if(Interaction.Ball.Match!=null && Interaction.Ball.Match.IsCentreRestart)return Interaction.Ball.Match.TryCentrePass(Identity, source);
             if (!Interaction.HasBall || roster == null) return false;
             var match = Interaction.Ball.Match;
-            Vector3 forward = source == BallActionSource.HumanInput && match != null && match.IsPlaying
+            Vector3 forward = source == BallActionSource.HumanInput && match != null && match.Rules != null && match.Rules.HumanRestart
+                ? match.Rules.RestartAim : source == BallActionSource.HumanInput && match != null && match.IsPlaying
                 ? Identity.Motor.ControlAim : Identity.Motor.Facing;
+            return Launch(forward, FindTarget(forward), delivery, source);
+        }
+
+        internal SwimmerPassing FindTarget(Vector3 forward)
+        {
             Vector3 origin = Identity.Motor.Position;
             SwimmerPassing receiver = null;
             float best = float.NegativeInfinity;
@@ -55,7 +61,7 @@ namespace ToduStudios.WaterPolo
                 if (score > best) { best = score; receiver = candidate; }
             }
 
-            return Launch(forward, receiver, delivery, source);
+            return receiver;
         }
 
         public bool TryPassTo(SwimmerIdentity teammate, BallActionSource source = BallActionSource.HumanInput)

@@ -24,3 +24,5 @@ At the center, G issues an intentional off-ball engagement. On offense it can be
 
 The scoped change keeps the established right-hand collection and release. Left-hand possession, full movement-restriction classification, independent ratings, exhaustive replay, device performance and human visual approval remain open.
 
+
+The existing center pairing stays in charge of fronting, shoulder routes and switching. A paired defender with a reachable center possession can use the same timed reach as on the perimeter while retaining the center assignment. [Defensive pressure and recovery](INTELLIGENT_DEFENSIVE_AGGRESSION.md)

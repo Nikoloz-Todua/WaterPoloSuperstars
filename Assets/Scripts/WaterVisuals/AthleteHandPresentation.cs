@@ -23,6 +23,21 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         void Awake()
         {
             if (body == null) return;
+            BindHands();
+        }
+
+        internal AthleteHandPresentation BindPresentationCopy(Animator actor, SkinnedMeshRenderer skin)
+        {
+            var copy = actor.gameObject.AddComponent<AthleteHandPresentation>();
+            copy.enabled = false;
+            copy.body = skin;
+            copy.ballGrip = ballGrip;
+            copy.BindHands();
+            return copy;
+        }
+
+        void BindHands()
+        {
             var animator = GetComponent<Animator>();
             stroke = new AthleteSwimHands(animator,
                 TryGetComponent<AthleteStrokePresentation>(out var fitted) && fitted.AnatomicalWrist);
@@ -30,6 +45,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             var bind = body.sharedMesh.bindposes;
             foreach (var side in new[] { "l", "r" })
             {
+                var calibration = side == "r" ? RightBallGrip : LeftBallGrip;
                 var wrist = animator.GetBoneTransform(side == "l" ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand);
                 var index = wrist.Find("index_01_" + side);
                 var little = wrist.Find("pinky_01_" + side);
@@ -46,22 +62,41 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                         if (bone == null) break;
                         int b = Array.IndexOf(bones, bone), p = Array.IndexOf(bones, parent);
                         if (b >= 0 && p >= 0)
+                        {
+                            var fit = calibration?.joints == null ? null :
+                                Array.Find(calibration.joints, entry => entry.bone == bone.name);
+                            float curve = digit switch { "thumb" => .20f, "index" => .64f, "ring" => 1.12f, "pinky" => 1.25f, _ => .92f };
+                            float segment = part == 1 ? .70f : part == 2 ? 1f : .55f;
                             joints.Add(new Joint(bone, (bind[p] * bind[b].inverse).rotation,
-                                parent.InverseTransformDirection(curl), digit == "thumb" ? .25f : part == 1 ? .7f : 1f));
+                                parent.InverseTransformDirection(curl), segment * curve, fit));
+                        }
                         parent = bone;
                     }
                 }
             }
         }
 
-        void LateUpdate()
+        void LateUpdate() => ApplyPose(Mode);
+
+        internal void ApplyPose(Pose mode)
         {
-            if (Mode == Pose.Authored) return;
-            float flex = Mode switch { Pose.Stroke => 3f, Pose.Open => 0f, Pose.Cupped => 13f, _ => 5f };
+            if (mode == Pose.Authored) return;
+            ApplyDigits(mode);
+            if (mode == Pose.Stroke) stroke?.Apply(1f);
+            else if (mode == Pose.Open) stroke?.Apply(1f, 40f);
+        }
+
+        internal void ApplyDigits(Pose mode)
+        {
+            float flex = mode switch { Pose.Stroke => 2.5f, Pose.Open => 1f, Pose.Cupped => 10f, _ => 6f };
+            float spread = mode switch { Pose.Open => .72f, Pose.Cupped => .40f, Pose.Stroke => .16f, _ => .25f };
             foreach (var joint in joints)
-                joint.Bone.localRotation = Quaternion.AngleAxis(flex * joint.Flex, joint.Axis) * joint.Bind;
-            if (Mode == Pose.Stroke) stroke?.Apply(1f);
-            else if (Mode == Pose.Open) stroke?.Apply(1f, 48f);
+            {
+                var rotation = Quaternion.AngleAxis(flex * joint.Flex, joint.Axis) * joint.Bind;
+                if (joint.Fit != null && joint.Fit.openSpread != 0f)
+                    rotation = Quaternion.AngleAxis(spread * joint.Fit.openSpread, joint.Fit.spreadAxis) * rotation;
+                joint.Bone.localRotation = rotation;
+            }
         }
 
         readonly struct Joint
@@ -70,9 +105,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             public readonly Quaternion Bind;
             public readonly Vector3 Axis;
             public readonly float Flex;
+            public readonly AthleteBallGripCalibration.Finger Fit;
 
-            public Joint(Transform bone, Quaternion bind, Vector3 axis, float flex) =>
-                (Bone, Bind, Axis, Flex) = (bone, bind, axis, flex);
+            public Joint(Transform bone, Quaternion bind, Vector3 axis, float flex, AthleteBallGripCalibration.Finger fit) =>
+                (Bone, Bind, Axis, Flex, Fit) = (bone, fit?.rest ?? bind, fit?.curlAxis ?? axis, flex, fit);
         }
     }
 

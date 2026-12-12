@@ -1,0 +1,13 @@
+Unity 6000.6.7f1
+HEAD 9ee25d12be699356877c473eb47dde5985bce47b
+Play state stopped. Saved OlympicMatchArena in Edit Mode, dirty false.
+Normal Editor Play entry Assets/Scenes/Boot.unity. Boot reached MainLobby in advancing Play Mode.
+OlympicMatchArena GUID 5c4d3741df6b7f54e8cfd34d391d78d1.
+Saved arena SHA-256 FF9EF36B47AAA58A81AC18867D4B323214E6E89AC5CD24D84C052C8B231154B5. Start and finish match.
+Real profile SHA-256 69461C5D102D7F84222FC63E583AFFB69DA6F73C6D071BAECBDD058A5AB3AA15. Start and finish match.
+Real backup SHA-256 3156DF4AF21C07A801E5EED4229B0D7404074D3EE08CE3398C7B67828EA619F6. Start and finish match.
+One screen-space overlay Canvas, one EventSystem, four wired context controls and one enabled main camera. Existing marker has a CanvasRenderer.
+Strict compilation completed. Zero errors and zero warnings.
+Console final sample zero active errors and zero active warnings. No new errors or warnings from cursor 41 to 56. Cumulative session entries retain 11 starting warnings, three diagnosed water teardown errors and one verification-only Game View index error.
+Temporary landscape setting removed. Original saved scene and Boot entry verified again.
+No Git writes.

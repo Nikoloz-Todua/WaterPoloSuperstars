@@ -40,7 +40,6 @@ namespace ToduStudios.WaterPolo
 
             Vector3 mark = pool.ClampPosition(ball.PhysicsPosition, .5f);
             var previousOwner = ball.Owner?.Identity;
-            ordinaryFoul = true;
             penalty = false;
             penaltyKeeper = null;
             bool opposing = pendingHolds.Exists(call => call.Offender.Team != first.Offender.Team);
@@ -61,10 +60,7 @@ namespace ToduStudios.WaterPolo
                 ReleaseTeam(possession.Value, ExclusionReturn.AwardedThrow);
             }
             if (taker != null)
-            {
-                taker.Motor.ResetPose(mark, Quaternion.LookRotation(Team(taker.Team).AttackDirection));
-                ball.TryAwardRestart(taker.Interaction, mark);
-            }
+                PrepareManagedRestart(taker.Team, FreeThrowMark(taker.Team, mark, !opposing), mark, taker, setupSeconds);
             else if (!possession.HasValue)
             {
                 neutralExclusionRestart = true;

@@ -1,0 +1,14 @@
+Ordinary Blue #3 Push
+FreeThrow Blue #1 
+Ordinary Blue #3 Push
+FreeThrow Blue #1 
+FreeThrow Blue #7 
+RestartDelay White #7 
+FreeThrow White #3 
+Ordinary White #2 Push
+FreeThrow White #4 
+Exclusion White #2 RestartInterference
+Q3 sampled Playing goal:(0.00, 0.00, -12.50) ball:(4.60, 0.46, -12.08) velocity:(0.00, 0.00, -7.00)
+Q3 sampled Playing goal:(0.00, 0.00, -12.50) ball:(4.60, 0.42, -12.64) velocity:(0.00, -0.78, -6.99)
+BallOut Blue #3 
+BallOut White #13 

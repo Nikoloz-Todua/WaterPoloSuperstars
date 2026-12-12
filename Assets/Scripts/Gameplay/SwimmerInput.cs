@@ -69,17 +69,22 @@ namespace ToduStudios.WaterPolo
         {
             if (match != null && match.IsPaused) return;
             RefreshKeyboardLayout();
-            motor.ClearFacingDirection();
             Vector2 keyboard=moveAction.ReadValue<Vector2>();
             Vector2 direction=keyboard.sqrMagnitude>0.0001f?keyboard:mobileControls!=null?mobileControls.MovementFor(motor):Vector2.zero;
-            if (match != null && match.Phase == MatchPhase.PenaltyReady && match.Rules.Taker.Motor == motor)
+            var rules = match != null ? match.Rules : null;
+            if (rules != null && rules.IsRulePhase)
             {
-                match.Rules.AimPenalty(direction);
-                Vector3 aim = match.Rules.PenaltyAimPoint - motor.Position;
-                motor.SetFacingDirection(aim);
-                motor.SetMoveInput(Vector2.zero);
+                if (rules.HumanRestart && rules.Taker.Motor == motor)
+                {
+                    Vector2 separateAim = independentAim.ReadValue<Vector2>();
+                    rules.SetRestartAim(separateAim.sqrMagnitude > .035f ? separateAim : direction);
+                    var mouse = Mouse.current;
+                    if (mouse != null && mouse.rightButton.isPressed)
+                        rules.SetRestartAim(Vector2.ClampMagnitude(mouse.delta.ReadValue() / 24f, 1f), true);
+                }
                 return;
             }
+            motor.ClearFacingDirection();
             var view = match != null ? match.GameplayView : null;
             if (view != null) direction = view.ScreenToWorldMovement(direction);
             bool explicitAim = false;

@@ -369,7 +369,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 bool protectedCarry = active && motor.UsesProtectedCarry;
                 float readiness = charge != null && charge.IsCharging
                     ? evaluatedPose.UsesHandCalibration ? Mathf.SmoothStep(.30f, 1f, charge.NormalizedCharge) : 1f
-                    : protectedCarry ? motor.ProtectedCarry :
+                    : protectedCarry ? 0f :
                     motor.IsRetreating ? .72f : 0f;
                 // The queued standard throw starts from the wind-up already visible at button release.
                 if (motion is not (ThrowMotion.Shot or ThrowMotion.SurfaceShot))
@@ -392,7 +392,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     rearLoadedGrip && keeper == null && (motion != ThrowMotion.None || charge != null && charge.IsCharging),
                     pilotSwimHands && keeper == null && pump.Load <= .01f &&
                     (motion is ThrowMotion.Shot or ThrowMotion.SurfaceShot or ThrowMotion.QuickShot || charge != null && charge.IsCharging),
-                    context, ball.ReadReceivePose(), shot);
+                    context, ball.ReadReceivePose(), shot, protectedCarry ? motor.RenderedProtectedCarry : 0f);
                 if (ball.CommitEvaluatedGrip(identity.Interaction, evaluatedPose.Grip(ball.Radius),
                     evaluatedPose.UsesHandCalibration ? rightHand.rotation : null, evaluatedPose.ReachesSurfaceBall))
                 {

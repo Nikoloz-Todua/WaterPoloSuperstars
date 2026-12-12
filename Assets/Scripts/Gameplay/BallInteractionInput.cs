@@ -25,6 +25,7 @@ namespace ToduStudios.WaterPolo
         private int enabledFrame;
         private InputAction lob;
         private LobPassing lobPassing;
+        private static readonly Unity.Profiling.ProfilerMarker RestartInput = new("WaterPolo.RestartInput");
 
         private void Awake()
         {
@@ -81,6 +82,31 @@ namespace ToduStudios.WaterPolo
                 return;
             }
             if (Time.frameCount == enabledFrame) return;
+            var match = interaction.Ball.Match;
+            var rules = match != null ? match.Rules : null;
+            if (rules != null && rules.IsRulePhase)
+            {
+                using var sample = RestartInput.Auto();
+                charge?.CancelCharge();
+                if (!shoot.IsPressed()) blockShootUntilRelease = false;
+                var keyboard = Keyboard.current;
+                if (rules.HumanRestart && rules.Taker == identity)
+                {
+                    if (rules.IsPenalty)
+                    {
+                        if (!blockShootUntilRelease && shoot.WasPressedThisFrame()) rules.TryHumanPenaltyShot();
+                    }
+                    else if (pass.WasPressedThisFrame()) passing?.TryPass();
+                    else if (lob.WasPressedThisFrame()) lobPassing?.TryPass();
+                    else if (keyboard != null && keyboard.tKey.wasPressedThisFrame) rules.TryPutRestartInPlay(true);
+                    else if (keyboard != null && keyboard.yKey.wasPressedThisFrame) rules.TryPutRestartInPlay(false);
+                    else if (keyboard != null && keyboard.tabKey.wasPressedThisFrame ||
+                        Gamepad.current != null && Gamepad.current.leftShoulder.wasPressedThisFrame) rules.CycleRestartTarget();
+                }
+                else if (block.WasPressedThisFrame() && rules.RestartBlockAllowed(identity)) combat?.BeginBlock(this);
+                else if (block.WasReleasedThisFrame()) combat?.EndBlock(this);
+                return;
+            }
             if (combat != null)
             {
                 bool held = fake.IsPressed();

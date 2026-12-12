@@ -66,10 +66,14 @@ namespace ToduStudios.WaterPolo
             string message=e.Decision==RefereeDecision.Ordinary?$"FOUL | {player} | FREE THROW {e.AwardedTeam}":
                 e.Decision==RefereeDecision.Exclusion?$"EXCLUSION | {player} | {(e.Player.PermanentlyRemoved?"OUT":e.Player.ExclusionRemaining.ToString("0")+"s")}":
                 e.Decision==RefereeDecision.Penalty?$"PENALTY | foul by {player}":
+                e.Decision==RefereeDecision.PenaltyWarning?$"PENALTY POSITION | warning to {player}":
+                e.Decision==RefereeDecision.PenaltyRetake?$"PENALTY RETAKE | encroachment by {player}":
+                e.Decision==RefereeDecision.RestartDelay?$"DELAY | FREE THROW {e.AwardedTeam}":
                 e.Decision==RefereeDecision.BallOut?$"{rules.BoundaryRestart?.Caption} | {e.AwardedTeam}":
                 e.Decision==RefereeDecision.Reentry?$"RE-ENTRY | {player}":$"FREE THROW | {player} | B / L to pass";
             Say(message);
-            if(e.Decision!=RefereeDecision.Reentry && e.Decision!=RefereeDecision.FreeThrow)Play(whistle,e.Decision==RefereeDecision.Ordinary?whistleCue:strongWhistleCue);
+            if(e.Decision is not (RefereeDecision.Reentry or RefereeDecision.FreeThrow or RefereeDecision.PenaltyWarning))
+                Play(whistle,e.Decision==RefereeDecision.Ordinary?whistleCue:strongWhistleCue);
         }
         private void PhaseChanged()
         {
@@ -81,7 +85,7 @@ namespace ToduStudios.WaterPolo
             if(match.Phase==MatchPhase.PenaltyReady && previousPhase!=MatchPhase.PenaltyReady)
             {
                 Play(whistle,whistleCue);
-                Say($"PENALTY | {rules.Taker.Team} #{rules.Taker.CapNumber} | Aim, hold/release SPACE");
+                Say($"PENALTY | {rules.Taker.Team} #{rules.Taker.CapNumber} | Press SPACE to shoot");
             }
             previousPhase=match.Phase;quarter=match.Clock.Quarter;
         }

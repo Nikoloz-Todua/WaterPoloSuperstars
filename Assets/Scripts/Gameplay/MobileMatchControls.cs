@@ -33,7 +33,8 @@ namespace ToduStudios.WaterPolo
         public bool Attacking => (ball.Owner != null ? ball.Owner.Identity.Team : match.ShotClock.PossessionTeam) == selection.HumanTeam;
         private bool Usable=>!match.IsPaused && (menus == null || !menus.Visible) && !selection.InputLocked && observed!=null && observed==selection.ActivePlayer && observed.EligibleForPlay;
         public bool CanMove => Usable && (match.CanSwim || match.Phase == MatchPhase.PenaltyReady ||
-            match.Rules.OrdinaryFreeThrow && match.Rules.CanMove(observed));
+            match.Rules.HumanRestart || match.Rules.OrdinaryFreeThrow && match.Rules.CanMove(observed));
+        internal bool RestartMode => match.Rules.IsRulePhase;
         public float KeeperLean => !match.IsPaused && match.Phase == MatchPhase.PenaltyReady ? joystick.Value.x : 0f;
         public Vector2 MovementFor(SwimmerMotor motor)=>CanMove && observed.Motor==motor?joystick.Value:Vector2.zero;
         public bool SprintFor(SwimmerMotor motor)=>CanMove && observed.Motor==motor && SprintHeld;
@@ -41,6 +42,12 @@ namespace ToduStudios.WaterPolo
         internal void SetPassAim(Vector2 screenDirection)
         {
             if (!CanUse(MobileMatchAction.Pass)) return;
+            if (match.Rules.HumanRestart)
+            {
+                Vector2 aimed = match.GameplayView.ScreenToRestartDirection(screenDirection.normalized);
+                match.Rules.SetRestartPassDirection(new Vector3(aimed.x, 0f, aimed.y));
+                return;
+            }
             Vector2 direction = match.GameplayView.ScreenToWorldMovement(screenDirection.normalized);
             observed.Motor.SetControlAim(new Vector3(direction.x, 0f, direction.y));
             passAim = true;
@@ -75,6 +82,17 @@ namespace ToduStudios.WaterPolo
                     defenseSetting.text = humanTeam.DefenseMode == DefenseStrategy.Press ? "DEFENSE: PRESS" : "DEFENSE: ZONE";
                     shotSetting.text = ShotMode == ShotType.Normal ? "TOUCH SHOT: NORMAL" :
                         ShotMode == ShotType.Skip ? "TOUCH SHOT: SKIP" : "TOUCH SHOT: HIGH";
+                }
+                if (RestartMode)
+                {
+                    bool ours = match.Rules.HumanRestart;
+                    bool penaltyRestart = match.Rules.IsPenalty;
+                    UpdateSlot(0, penaltyRestart ? MobileMatchAction.Shoot : MobileMatchAction.RestartWater,
+                        ours && (!penaltyRestart || match.Phase != MatchPhase.PenaltyFlight));
+                    UpdateSlot(1, MobileMatchAction.Pass, ours && !penaltyRestart);
+                    UpdateSlot(2, ours ? MobileMatchAction.RestartToss : MobileMatchAction.Block, !penaltyRestart);
+                    UpdateSlot(3, MobileMatchAction.RestartTaker, ours && match.Rules.CanChangeTaker);
+                    return;
                 }
                 bool attackingContext = Attacking;
                 bool reachingLooseBall = ball.Owner == null && combat != null && combat.CanSteal;
@@ -130,12 +148,18 @@ namespace ToduStudios.WaterPolo
 
         internal void TapJoystick()
         {
-            if (Contextual && CanUse(MobileMatchAction.Switch)) selection.SelectNext();
+            if (Contextual && !RestartMode && CanUse(MobileMatchAction.Switch)) selection.SelectNext();
         }
 
         public bool CanUse(MobileMatchAction action)
         {
             if(!Usable)return false;
+            if (action == MobileMatchAction.RestartTaker) return match.Rules.CanChangeTaker;
+            if (action is MobileMatchAction.RestartToss or MobileMatchAction.RestartWater)
+                return observed.Interaction.HasBall && match.Rules.OrdinaryFreeThrow &&
+                    match.Rules.CanRelease(observed.Interaction, BallReleaseKind.Drop);
+            if (action == MobileMatchAction.Block && match.Rules.OrdinaryFreeThrow && !match.Rules.HumanRestart)
+                return observed.IsFieldPlayer;
             if(action==MobileMatchAction.Switch&&selection.SwitchingLocked)return false;
             bool hasBall=observed.Interaction.HasBall;
             if(action==MobileMatchAction.Shoot || action==MobileMatchAction.ShotMode)return hasBall && match.Rules.CanRelease(observed.Interaction,BallReleaseKind.Shot);
@@ -166,7 +190,10 @@ namespace ToduStudios.WaterPolo
             if(!CanUse(action))return false;
             switch(action)
             {
-                case MobileMatchAction.Shoot:if(charge.BeginCharge(ShotMode,this)){heldCharge=charge;return true;}return false;
+                case MobileMatchAction.Shoot:
+                    if (match.Rules.IsPenalty) return match.Rules.TryHumanPenaltyShot();
+                    if (charge.BeginCharge(ShotMode, this)) { heldCharge = charge; return true; }
+                    return false;
                 case MobileMatchAction.Sprint:SprintHeld=true;if(match.IsSprintRace)match.SprintOff.Stroke(observed);return true;
                 case MobileMatchAction.Pass:return ReleasePass(false);
                 case MobileMatchAction.Lob:charge.CancelCharge();return lob.TryPass();
@@ -174,10 +201,13 @@ namespace ToduStudios.WaterPolo
                 case MobileMatchAction.Steal:if (Contextual) return combat.BeginChallenge(false);steal.TrySteal();return true;
                 case MobileMatchAction.Foul:return combat.BeginChallenge(true);
                 case MobileMatchAction.Fake:return combat.BeginFake(this);
-                case MobileMatchAction.Block:return combat.BeginBlock(this);
+                case MobileMatchAction.Block:return match.Rules.RestartBlockAllowed(observed) && combat.BeginBlock(this);
                 case MobileMatchAction.Collect:return observed.Interaction.TryCollect();
                 case MobileMatchAction.Strategy:humanTeam.ToggleDefense();return true;
                 case MobileMatchAction.ShotMode:CycleShotMode();return true;
+                case MobileMatchAction.RestartTaker:return match.Rules.SelectNextRestartTaker();
+                case MobileMatchAction.RestartToss:return match.Rules.TryPutRestartInPlay(true);
+                case MobileMatchAction.RestartWater:return match.Rules.TryPutRestartInPlay(false);
                 default:return false;
             }
         }

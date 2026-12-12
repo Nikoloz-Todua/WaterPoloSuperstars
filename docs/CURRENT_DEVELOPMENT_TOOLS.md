@@ -1,5 +1,7 @@
 # Current development tools
 
+For restart inspection, start from **Boot > Play > Quick Match**. Use the profile-safe `ProfessionalRestartVerification` entries from MainLobby for staged production coverage. The normal Editor entry remains Boot. [Restart walkthrough](MILESTONE_33A5E_MANUAL_TEST_GUIDE.md)
+
 For normal water, ball and defense inspection use **Boot > Team > Athlete Studio > Practice Pool**. No Tools menu is needed for this route. The Tools fixtures still serve staged match and replay verification. [Practice walkthrough](MILESTONE_33A6_MANUAL_TEST_GUIDE.md)
 
 

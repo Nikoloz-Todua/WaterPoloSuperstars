@@ -212,6 +212,7 @@ namespace ToduStudios.WaterPolo
             if (practice) return;
             if (ball.Owner == null && rules != null && ball.TryGetFieldExit(from, current, out var exit))
             {
+                if (rules.TryRetakePenalty()) return;
                 if (EndingPenalty) { FinishPeriod(); return; }
                 if (rules.ResolvePendingPenalty() || rules.AwardBoundaryRestart(exit)) return;
             }
@@ -313,7 +314,19 @@ namespace ToduStudios.WaterPolo
             awaitingNeutralTouch = false;
             restartTeam = null;
             Phase = MatchPhase.FreeThrowSetup;
-            StopPlay(false);
+            StopPlay(false, true);
+        }
+
+        internal void ReopenRuleRestart()
+        {
+            if (Phase != MatchPhase.FreeThrowReady) return;
+            ResetRuleSetup();
+        }
+
+        internal void ResetRuleSetup(bool penalty = false)
+        {
+            Phase = penalty ? MatchPhase.PenaltySetup : MatchPhase.FreeThrowSetup;
+            Changed?.Invoke();
         }
 
         public void ReadyRuleRestart(bool penalty)
@@ -449,8 +462,9 @@ namespace ToduStudios.WaterPolo
 
         internal void UpdateCenterPlay(BallController playBall)
         {
-            var active = playBall.Owner != null ? playBall.Owner.Identity : playBall.IntendedReceiver?.Identity;
-            var attack = IsPlaying && !AwaitingOpeningPossession && active != null ? Team(active.Team) : null;
+            bool restart = rules != null && rules.OrdinaryFreeThrow;
+            var active = restart ? rules.Taker : playBall.Owner != null ? playBall.Owner.Identity : playBall.IntendedReceiver?.Identity;
+            var attack = (IsPlaying || restart) && !AwaitingOpeningPossession && active != null ? Team(active.Team) : null;
             if (attack != null && attack.ActiveNumericalFormation != NumericalFormation.Normal) attack = null;
             foreach (var side in teams)
             {
@@ -466,7 +480,7 @@ namespace ToduStudios.WaterPolo
 
         internal CenterContact CenterContactFor(SwimmerIdentity player)
         {
-            if (!IsPlaying) return default;
+            if (!IsPlaying && (rules == null || !rules.OrdinaryFreeThrow)) return default;
             foreach (var side in teams)
                 if (side.ReadCenterContact(player, out CenterContact contact)) return contact;
             return default;

@@ -1,5 +1,7 @@
 ﻿# Penalties, exclusions and broadcast camera
 
+> **33A.5E update.** The penalty taker and other athletes swim into position. The keeper's evaluated head is checked before the referee signal. The keeper can advance when the whistle sounds. Aim during setup and press Space or tap SHOOT once after the signal. [Rules and verification](PROFESSIONAL_RESTART_RULES.md) · [Camera and controls](SET_PIECE_CAMERA_AND_AIMING.md)
+
 ## Production scene
 
 Milestone 22 uses OlympicMatchArena in Unity 6000.6.7f1. The native recovery scene is OlympicMatchArena_PreMilestone22, outside the build. Its scene bytes matched production before editing. It still references the original render meshes. As with other scene recoveries, gameplay scripts are shared.

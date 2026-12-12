@@ -1,0 +1,75 @@
+Assets/Scripts/Gameplay/BallController.ProfessionalThrows.cs — Schedules self-play and the uninterrupted penalty through the evaluated hand pose.
+Assets/Scripts/Gameplay/BallController.cs — Stages and physically releases the one ball, and shares restart touch and scoring eligibility with MatchRules.
+Assets/Scripts/Gameplay/BallInteractionInput.cs — Routes live restart controls, handles the penalty button edge and samples restart input cost.
+Assets/Scripts/Gameplay/GameplayActionButton.cs — Adds labels and pointer behavior for the three contextual restart actions.
+Assets/Scripts/Gameplay/GameplayCamera.cs — Blends the existing camera through free throws, mirrored corners, penalties and broadcast restoration.
+Assets/Scripts/Gameplay/MatchAtmosphere.cs — Keeps the referee cues aligned with single-press penalties, warnings and delay awards.
+Assets/Scripts/Gameplay/MatchNotificationBanner.cs — Shows the current taker, decision time, shot restriction and restart events.
+Assets/Scripts/Gameplay/MatchRules.Boundaries.cs — Routes goal-line and sideline awards into the shared approach and replacement flow.
+Assets/Scripts/Gameplay/MatchRules.ExclusionDecisions.cs — Connects grouped exclusion restarts to the same legal taker and ball-mark flow.
+Assets/Scripts/Gameplay/MatchRules.Restarts.cs — Implements approach, legal selection, aiming state, decision windows, scoring restrictions and penalty retakes.
+Assets/Scripts/Gameplay/MatchRules.Restarts.cs.meta — Registers the new Unity partial source asset.
+Assets/Scripts/Gameplay/MatchRules.cs — Connects authoritative phases, foul and penalty outcomes, clearance and cleanup.
+Assets/Scripts/Gameplay/MobileMatchControls.cs — Reuses action slots and the joystick for touch aim, pass, self-play and taker selection.
+Assets/Scripts/Gameplay/PenaltyAimIndicator.cs — Projects the goal reticle or moving pass target into the existing safe area.
+Assets/Scripts/Gameplay/PlayerSelection.cs — Routes contextual cycling to the eligible restart taker list.
+Assets/Scripts/Gameplay/PrototypeGoalkeeper.cs — Tracks ordinary restart play, checks the keeper's evaluated head before the whistle and restores forward movement after it.
+Assets/Scripts/Gameplay/PrototypeMatch.cs — Separates setup movement from stopped clocks and preserves penalty retake and scoring order.
+Assets/Scripts/Gameplay/PrototypeSwimmerAI.cs — Drives continuous legal support, clearance, marking and penalty setup.
+Assets/Scripts/Gameplay/PrototypeTeamTactics.cs — Supplies the real restart taker as the positional tactics context.
+Assets/Scripts/Gameplay/SwimmerCombatActions.cs — Permits legal contextual blocking through the existing one-arm system.
+Assets/Scripts/Gameplay/SwimmerInput.cs — Routes restart aim without using it as swim input.
+Assets/Scripts/Gameplay/SwimmerPassing.cs — Shares pass target selection with the reticle and the physical release.
+Assets/Scripts/Gameplay/WaterSurfaceDisplacement.cs — Skips mesh updates when scene unload already destroyed the water objects.
+Tools/Verification/ProfessionalRestartVerification.cs — Runs repeatable, profile-isolated production Quick Match rule, camera, touch and performance checks.
+docs/BALL_PHYSICS_AND_BOUNDARY_RESTARTS.md — Links current boundary replacement and scoring behavior from the historical ball guide.
+docs/CONTEXTUAL_MOBILE_GAMEPLAY_CONTROLS.md — Links the production restart action and aiming map.
+docs/CONTINUOUS_RESTART_POSITIONING.md — Documents movement and clock separation and the reuse of team tactics.
+docs/CURRENT_DEVELOPMENT_TOOLS.md — Adds the authorized Boot and profile-safe fixture inspection paths.
+docs/MATCH_BROADCAST_AND_CAMERAS.md — Records the shared set-piece camera and replay integration.
+docs/MILESTONE_30L1_RULESET.md — Links the updated standard seven-a-side restart rules interpretation.
+docs/MILESTONE_33A5E_FILES.txt — Lists each affected file and its reason.
+docs/MILESTONE_33A5E_FINAL_REPORT.md — Records implementation, sources, scenario outcomes, limitations and final state.
+docs/MILESTONE_33A5E_LIVE_HANDOFF.md — Records starting state, milestones within the session and the verified continuation point.
+docs/MILESTONE_33A5E_MANUAL_TEST_GUIDE.md — Provides production game controls and focused reproduction steps.
+docs/PENALTIES_EXCLUSIONS_AND_CAMERA.md — Documents the current whistle, hand release and retake path.
+docs/PROFESSIONAL_RESTART_RULES.md — Compares the rule sources and documents the chosen implementation and remaining ambiguities.
+docs/SET_PIECE_CAMERA_AND_AIMING.md — Describes the physical targeting behavior, camera transition and controls.
+plan.md — Adds the current milestone handoff and preserves the deferred roadmap.
+docs/Evidence/Milestone33A5E/Corner-Preparation-and-Pass.mp4 — Shows a mirrored corner approach, active marks and physical pass in wide landscape.
+docs/Evidence/Milestone33A5E/Corners-telemetry.txt — Records mirrored corner awards, timing and touchscreen releases.
+docs/Evidence/Milestone33A5E/Defender-Clearance.jpg — Shows the defender after retreat in the stopped ordinary restart.
+docs/Evidence/Milestone33A5E/Editor-delivery.txt — Records verified compilation, saved scene wiring, Editor entry and file preservation.
+docs/Evidence/Milestone33A5E/Free-Throw-Taker-Selection.jpg — Shows the replacement free-throw taker selected in production.
+docs/Evidence/Milestone33A5E/Goal-Area-Relocation.jpg — Shows the legal front edge of the Goal Area restart.
+docs/Evidence/Milestone33A5E/Keeper-Penalty-Reaction.jpg — Shows the keeper responding to the physical shot.
+docs/Evidence/Milestone33A5E/Left-Corner.jpg — Shows left-side Game View framing and controls at 1560×720.
+docs/Evidence/Milestone33A5E/Midfield-Free-Throw.jpg — Shows ordinary midfield behind-taker framing and stopped clocks.
+docs/Evidence/Milestone33A5E/Moving-Pass-Target.jpg — Shows the aimed ordinary restart as receivers move.
+docs/Evidence/Milestone33A5E/Near-Goal-Free-Throw.jpg — Shows ordinary free-throw framing near goal.
+docs/Evidence/Milestone33A5E/Ordinary-Quick-Pass.mp4 — Shows a foul, rapid physical pass and broadcast restoration.
+docs/Evidence/Milestone33A5E/Ordinary-Self-Toss.mp4 — Shows the stopped movement, physical self-release and continued live play.
+docs/Evidence/Milestone33A5E/Ordinary-telemetry.txt — Records stopped clocks, retreat and individual world-space position changes.
+docs/Evidence/Milestone33A5E/Penalty-Live-Rebound.jpg — Shows live play after the staged physical keeper parry.
+docs/Evidence/Milestone33A5E/Penalty-Natural-Save.jpg — Shows the end of a natural physical penalty save after legal goalkeeper movement.
+docs/Evidence/Milestone33A5E/Penalty-Physical-Release.jpg — Shows the physical penalty during flight.
+docs/Evidence/Milestone33A5E/Penalty-Recovery-telemetry.txt — Records the natural keeper attempt and staged loose rebound.
+docs/Evidence/Milestone33A5E/Penalty-Retake-telemetry.txt — Records the physical miss, exclusion and retake.
+docs/Evidence/Milestone33A5E/Penalty-Retake.jpg — Shows the Arena returning to the same-team penalty setup.
+docs/Evidence/Milestone33A5E/Penalty-Save-telemetry.txt — Records the goalkeeper's natural attempt, physical save and live continuation.
+docs/Evidence/Milestone33A5E/Penalty-Selection-and-Shot.mp4 — Shows a taker change, ready phase, real throw and goal presentation.
+docs/Evidence/Milestone33A5E/Penalty-Taker-Selection.jpg — Shows the selected penalty alternate during setup.
+docs/Evidence/Milestone33A5E/Penalty-Target.jpg — Shows the penalty aim and goal framing.
+docs/Evidence/Milestone33A5E/Penalty-Whistle.jpg — Shows the referee-ready HUD with shooting enabled.
+docs/Evidence/Milestone33A5E/Penalty-telemetry.txt — Records selection, physical five-metre release and goal.
+docs/Evidence/Milestone33A5E/Practice-Pool-regression.txt — Records the Practice Pool walkthrough and progression regression.
+docs/Evidence/Milestone33A5E/Quick-Match-regression.txt — Records fresh existing shooting, fake, replay, defense, keeper and substitution checks.
+docs/Evidence/Milestone33A5E/Quick-Pass-telemetry.txt — Records the target and the physical pass from the near-goal free throw.
+docs/Evidence/Milestone33A5E/Restart-Performance-telemetry.txt — Records Editor frame time, allocations and measured restart markers.
+docs/Evidence/Milestone33A5E/Return-to-Broadcast.jpg — Shows the normal camera after the pass.
+docs/Evidence/Milestone33A5E/Reversed-End-Corner.jpg — Shows the Q3 restart at the reversed attacking end.
+docs/Evidence/Milestone33A5E/Right-Corner.jpg — Shows right-side Game View framing and controls at 1560×720.
+docs/Evidence/Milestone33A5E/Rules-Edges-sequence.txt — Preserves the referee event order and Q3 boundary samples.
+docs/Evidence/Milestone33A5E/Rules-Edges-telemetry.txt — Records selection, delay, exclusion, reversed corner and defending goal throw assertions.
+docs/Evidence/Milestone33A5E/Self-Toss.jpg — Shows the released physical ball while play resumes.
+docs/Evidence/Milestone33A5E/Solo-Scoring-telemetry.txt — Records direct shot rejection, same-taker recovery and legal follow-up shot.

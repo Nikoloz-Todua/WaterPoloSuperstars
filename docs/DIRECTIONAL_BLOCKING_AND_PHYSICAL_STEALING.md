@@ -11,3 +11,7 @@ The existing contextual mobile PASS/STEAL slot offers STEAL when a loose ball is
 **FOUL** and **G** retain the existing physical challenge and intentional hold commands. MatchRules decides ordinary, exclusion and penalty outcomes and applies advantage. A failed steal alone is not submitted as a foul. World Aquatics Part Six §§10.1.4 and 11.1.1.4 distinguish impeding a dribbling or non-holding opponent from ball-only contact and address behind-the-shooter interference. Articles 10.1.2 and 11.1.2 cover two-handed blocking. [November rulebook](https://resources.fina.org/fina/document/2026/11/26/a63658dd-6078-4ef8-ab2a-2da081347f6b/_2026-11-26_World-Aquatics_CR.pdf)
 
 Athlete Studio shows both directions using the shared arm solve. Its staged ball follows the selected movement for inspection. See the [manual review guide](MILESTONE_33A5D_MANUAL_TEST_GUIDE.md) for the corresponding live situations.
+
+## Assigned pressure and real contact
+
+The nominated AI presser closes on the actual ball and reads a physical reach when timing, facing, height and stamina permit. The same action can miss, play the ball, or submit actual arm or actively driven body contact to MatchRules. See [defensive behavior](INTELLIGENT_DEFENSIVE_AGGRESSION.md) and [contact rules](NATURAL_FOUL_AND_ADVANTAGE_EVALUATION.md).

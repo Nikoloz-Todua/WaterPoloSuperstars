@@ -1,0 +1,44 @@
+﻿Unity 6000.6.7f1 (b22767f04f04)
+Starting Git HEAD 9ee25d12be699356877c473eb47dde5985bce47b
+Starting OlympicMatchArena GUID 5c4d3741df6b7f54e8cfd34d391d78d1
+
+Starting git status --short
+ M Assets/Scripts/Gameplay/BallController.ProfessionalThrows.cs
+ M Assets/Scripts/Gameplay/BallController.cs
+ M Assets/Scripts/Gameplay/BallInteractionInput.cs
+ M Assets/Scripts/Gameplay/GameplayActionButton.cs
+ M Assets/Scripts/Gameplay/GameplayCamera.cs
+ M Assets/Scripts/Gameplay/MatchAtmosphere.cs
+ M Assets/Scripts/Gameplay/MatchNotificationBanner.cs
+ M Assets/Scripts/Gameplay/MatchRules.Boundaries.cs
+ M Assets/Scripts/Gameplay/MatchRules.ExclusionDecisions.cs
+ M Assets/Scripts/Gameplay/MatchRules.cs
+ M Assets/Scripts/Gameplay/MobileMatchControls.cs
+ M Assets/Scripts/Gameplay/PenaltyAimIndicator.cs
+ M Assets/Scripts/Gameplay/PlayerSelection.cs
+ M Assets/Scripts/Gameplay/PrototypeGoalkeeper.cs
+ M Assets/Scripts/Gameplay/PrototypeMatch.cs
+ M Assets/Scripts/Gameplay/PrototypeSwimmerAI.cs
+ M Assets/Scripts/Gameplay/PrototypeTeamTactics.cs
+ M Assets/Scripts/Gameplay/SwimmerCombatActions.cs
+ M Assets/Scripts/Gameplay/SwimmerInput.cs
+ M Assets/Scripts/Gameplay/SwimmerPassing.cs
+ M Assets/Scripts/Gameplay/WaterSurfaceDisplacement.cs
+ M docs/BALL_PHYSICS_AND_BOUNDARY_RESTARTS.md
+ M docs/CONTEXTUAL_MOBILE_GAMEPLAY_CONTROLS.md
+ M docs/CURRENT_DEVELOPMENT_TOOLS.md
+ M docs/MATCH_BROADCAST_AND_CAMERAS.md
+ M docs/MILESTONE_30L1_RULESET.md
+ M docs/PENALTIES_EXCLUSIONS_AND_CAMERA.md
+ M plan.md
+?? Assets/Scripts/Gameplay/MatchRules.Restarts.cs
+?? Assets/Scripts/Gameplay/MatchRules.Restarts.cs.meta
+?? Tools/Verification/ProfessionalRestartVerification.cs
+?? docs/CONTINUOUS_RESTART_POSITIONING.md
+?? docs/Evidence/Milestone33A5E/
+?? docs/MILESTONE_33A5E_FILES.txt
+?? docs/MILESTONE_33A5E_FINAL_REPORT.md
+?? docs/MILESTONE_33A5E_LIVE_HANDOFF.md
+?? docs/MILESTONE_33A5E_MANUAL_TEST_GUIDE.md
+?? docs/PROFESSIONAL_RESTART_RULES.md
+?? docs/SET_PIECE_CAMERA_AND_AIMING.md

@@ -1,0 +1,60 @@
+warning: in the working copy of 'Assets/Scripts/Gameplay/MatchRules.ExclusionDecisions.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Scripts/Gameplay/PenaltyAimIndicator.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Scripts/Gameplay/PrematchWarmup.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Scripts/Gameplay/PrototypeSwimmerAI.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Scripts/Gameplay/PrototypeTeamTactics.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Scripts/Gameplay/SwimmerContactSolver.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Scripts/Gameplay/SwimmerMotor.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Scripts/Gameplay/WaterSurfaceDisplacement.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Scripts/WaterVisuals/AthleteHandPresentation.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Scripts/WaterVisuals/AthletePoseCorrectives.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/CONTEXTUAL_MOBILE_GAMEPLAY_CONTROLS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DIRECTIONAL_BLOCKING_AND_PHYSICAL_STEALING.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/MATCH_BROADCAST_AND_CAMERAS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/MILESTONE_30L1_RULESET.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/PENALTIES_EXCLUSIONS_AND_CAMERA.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/PLAYER_CONTACT_AND_CONTROL_AUTHORITY.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/PROFESSIONAL_CENTER_PLAY_AND_TACTICS.md', LF will be replaced by CRLF the next time Git touches it
+ .../Gameplay/BallController.ProfessionalThrows.cs  |  27 [32m+[m[31m-[m
+ Assets/Scripts/Gameplay/BallController.cs          |  55 [32m+++[m[31m-[m
+ Assets/Scripts/Gameplay/BallInteractionInput.cs    |  26 [32m++[m
+ Assets/Scripts/Gameplay/GameplayActionButton.cs    |   9 [32m+[m[31m-[m
+ Assets/Scripts/Gameplay/GameplayCamera.cs          |  92 [32m++++[m[31m--[m
+ Assets/Scripts/Gameplay/MatchAtmosphere.cs         |   8 [32m+[m[31m-[m
+ Assets/Scripts/Gameplay/MatchNotificationBanner.cs |  39 [32m++[m[31m-[m
+ Assets/Scripts/Gameplay/MatchRules.Boundaries.cs   |  39 [32m+[m[31m--[m
+ .../Gameplay/MatchRules.ExclusionDecisions.cs      |   6 [32m+[m[31m-[m
+ Assets/Scripts/Gameplay/MatchRules.cs              | 307 [32m++++++++++++[m[31m---------[m
+ Assets/Scripts/Gameplay/MobileMatchControls.cs     |  38 [32m++[m[31m-[m
+ Assets/Scripts/Gameplay/PenaltyAimIndicator.cs     |  32 [32m++[m[31m-[m
+ Assets/Scripts/Gameplay/PlayerSelection.cs         |   5 [32m+[m
+ Assets/Scripts/Gameplay/PrematchCast.cs            |  12 [32m+[m[31m-[m
+ Assets/Scripts/Gameplay/PrematchWarmup.cs          |   3 [32m+[m[31m-[m
+ Assets/Scripts/Gameplay/PrototypeGoalkeeper.cs     |  44 [32m++[m[31m-[m
+ Assets/Scripts/Gameplay/PrototypeMatch.cs          |  22 [32m+[m[31m-[m
+ Assets/Scripts/Gameplay/PrototypeSwimmerAI.cs      | 127 [32m+++++++[m[31m--[m
+ Assets/Scripts/Gameplay/PrototypeTeamTactics.cs    |   3 [32m+[m[31m-[m
+ Assets/Scripts/Gameplay/SwimmerCombatActions.cs    |  32 [32m++[m[31m-[m
+ Assets/Scripts/Gameplay/SwimmerContactSolver.cs    |  48 [32m+++[m[31m-[m
+ Assets/Scripts/Gameplay/SwimmerInput.cs            |  17 [32m+[m[31m-[m
+ Assets/Scripts/Gameplay/SwimmerMotor.cs            |   6 [32m+[m[31m-[m
+ Assets/Scripts/Gameplay/SwimmerPassing.cs          |  10 [32m+[m[31m-[m
+ .../Scripts/Gameplay/WaterSurfaceDisplacement.cs   |   1 [32m+[m
+ .../WaterVisuals/AthleteHandPresentation.cs        |  54 [32m+++[m[31m-[m
+ .../Scripts/WaterVisuals/AthletePoseCorrectives.cs |   4 [32m+[m[31m-[m
+ Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs |   4 [32m+[m[31m-[m
+ Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs  |  19 [32m+[m[31m-[m
+ .../LiberationSans SDF - Fallback.asset            |  45 [32m+[m[31m--[m
+ docs/BALL_PHYSICS_AND_BOUNDARY_RESTARTS.md         |   2 [32m+[m
+ docs/CONTEXTUAL_MOBILE_GAMEPLAY_CONTROLS.md        |   2 [32m+[m
+ docs/CURRENT_DEVELOPMENT_TOOLS.md                  |   2 [32m+[m
+ docs/DIRECTIONAL_BLOCKING_AND_PHYSICAL_STEALING.md |   4 [32m+[m
+ docs/MATCH_BROADCAST_AND_CAMERAS.md                |   2 [32m+[m
+ docs/MILESTONE_30L1_RULESET.md                     |   3 [32m+[m
+ docs/PENALTIES_EXCLUSIONS_AND_CAMERA.md            |   2 [32m+[m
+ docs/PLAYER_CONTACT_AND_CONTROL_AUTHORITY.md       |   2 [32m+[m
+ docs/PROFESSIONAL_CENTER_PLAY_AND_TACTICS.md       |   2 [32m+[m
+ plan.md                                            |  12 [32m+[m[31m-[m
+ 40 files changed, 848 insertions(+), 319 deletions(-)

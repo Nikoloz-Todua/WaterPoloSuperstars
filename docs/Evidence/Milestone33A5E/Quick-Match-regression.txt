@@ -1,0 +1,95 @@
+﻿Shooting-summary.txt
+Saved Quick Match: 14 starters, 16 reserves, one 0.220 m ball.
+Field water pickup and hold passed.
+Keeper-Blue Pass launched once after 193.4 ms at 10.500 m/s planar. Expected 0.000. Hand delta 0.000 mm.
+Keeper-Blue passed.
+Keeper-White Pass launched once after 194.4 ms at 10.500 m/s planar. Expected 0.000. Hand delta 0.000 mm.
+Keeper-White passed.
+Quick Shot launched once after 142.0 ms at 10.929 m/s planar. Expected 10.929. Hand delta 0.000 mm.
+Quick command arm p95 0.1527 ms and digits p95 0.0098 ms.
+Quick passed.
+Medium Shot launched once after 233.3 ms at 15.999 m/s planar. Expected 15.999. Hand delta 0.000 mm.
+Medium command arm p95 0.1518 ms and digits p95 0.0077 ms.
+Medium passed.
+Full Shot launched once after 236.4 ms at 22.000 m/s planar. Expected 22.000. Hand delta 0.000 mm.
+Full command arm p95 0.1248 ms and digits p95 0.0077 ms.
+Full passed.
+Hip Shot launched once after 242.6 ms at 22.000 m/s planar. Expected 22.000. Hand delta 0.000 mm.
+Hip command arm p95 0.0957 ms and digits p95 0.0000 ms.
+Hip passed.
+MainLobby restored with both real profile hashes unchanged.
+
+Fake-summary.txt
+Saved Quick Match: 14 starters, 16 reserves, one 0.220 m ball.
+Target 60, frame p50/p95 16.79/20.61 ms. Peak 3.01 s, reduced 4.83 s, rebuilt 7.16 s, stamina 0.392. Actual lateral span 0.396 to 0.562 m. Grip error 0.00 mm. Fake effort p95 0.0016 ms. Whole physics p95 0.2278 ms and frame allocations p95 22118 bytes.
+60 FPS target passed.
+Target 30, frame p50/p95 33.27/36.64 ms. Peak 3.00 s, reduced 4.80 s, rebuilt 7.13 s, stamina 0.391. Actual lateral span 0.395 to 0.562 m. Grip error 0.00 mm. Fake effort p95 0.0022 ms. Whole physics p95 0.2216 ms and frame allocations p95 108316 bytes.
+30 FPS target passed.
+Target 0, frame p50/p95 18.52/26.54 ms. Peak 3.00 s, reduced 4.79 s, rebuilt 7.12 s, stamina 0.393. Actual lateral span 0.394 to 0.565 m. Grip error 0.00 mm. Fake effort p95 0.0015 ms. Whole physics p95 0.2077 ms and frame allocations p95 12162 bytes.
+Variable pacing passed.
+Across pacing trials, peak spread 0.014 s, reduction spread 0.037 s, stamina spread 0.001.
+Low stamina and rapid input passed.
+Fake-Pass Pass launched once after 123.7 ms at 10.500 m/s planar. Expected 0.000. Hand delta 0.000 mm.
+Aggressive fake to pass passed.
+Fake-Shot Shot launched once after 149.4 ms at 11.297 m/s planar. Expected 0.000. Hand delta 0.000 mm.
+Aggressive fake to shot passed.
+Aggressive fake interrupted by steal passed.
+Keyboard and mobile action route incomplete. Keyboard hold progressed
+MainLobby restored with both real profile hashes unchanged.
+
+Replay-summary.txt
+Saved Quick Match: 14 starters, 16 reserves, one 0.220 m ball.
+Replay advanced through 116 samples following the fake and live shot. Fourteen recorded finger chains and one authoritative live ball.
+MainLobby restored with both real profile hashes unchanged.
+
+Field-Defense-summary.txt
+OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.
+Block-Left: wrist height difference 0.283 m, 1 physical deflections, release and recovery.
+Block-Right: wrist height difference 0.265 m, 0 physical deflections, release and recovery.
+Field contact p95 during measured block frames 0.0153 ms.
+Steal-Human-Left: left reach, Dislodged, owner Swimmer.
+Steal-to-pass completed one live release.
+Steal-Human-Miss: right reach, OutOfRange, owner Opponent.
+Steal-AI-Right: right reach, Dislodged, owner none.
+Leading dribble went loose after contact, with no direct ownership transfer.
+Tactical AI nominated the field defender and raised one arm on the actual shot.
+A 5.1 m dry pass reached the intended field player with swept possession.
+The defender intercepted the opposing pass through the existing swept receive.
+Mobile STEAL started a floating-ball reach. The normal loose pickup acquired the ball once the swimmer moved in.
+Possession swim, sprint leading ball, stop gather and physical shot passed.
+Close push reported to MatchRules entered the existing ordinary free-throw phase.
+Real profile and backup hashes unchanged.
+
+Keeper-Blue-summary.txt
+OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.
+Blue tracked 0.691 m along the goal. Pool facing (0.00, 0.00, 1.00).
+Blue-Central: 1 attempts, 1 catches, 0 deflections, 8 advancing images.
+Blue-High-Central: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-High-Left: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-High-Right: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-Low-Left: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-Low-Right: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-Lob: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+Blue-Late-Miss: 1 attempts, 0 catches, 0 deflections, 7 advancing images.
+Frame p50/p95 17.16/28.32 ms including staged camera renders. p95 arm IK 0.1733 ms, digits 0.0116 ms, keeper sweep 0.0536 ms, physics 0.2808 ms, whole frame GC 12696 bytes.
+Real profile and backup hashes unchanged.
+
+Keeper-White-summary.txt
+OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.
+White tracked 0.897 m along the goal. Pool facing (0.00, 0.00, -1.00).
+White-Central: 1 attempts, 1 catches, 0 deflections, 8 advancing images.
+White-High-Central: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+White-High-Left: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+White-High-Right: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+White-Low-Left: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+White-Low-Right: 1 attempts, 1 catches, 0 deflections, 8 advancing images.
+White-Lob: 1 attempts, 0 catches, 1 deflections, 8 advancing images.
+White-Late-Miss: 1 attempts, 0 catches, 0 deflections, 7 advancing images.
+Frame p50/p95 16.59/28.08 ms including staged camera renders. p95 arm IK 0.1756 ms, digits 0.0118 ms, keeper sweep 0.0538 ms, physics 0.2792 ms, whole frame GC 12740 bytes.
+Real profile and backup hashes unchanged.
+
+Defense-Substitution-summary.txt
+OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.
+Keeper #13 was replaced by #8 in the original goalkeeper slot and rig.
+Real profile and backup hashes unchanged.
+

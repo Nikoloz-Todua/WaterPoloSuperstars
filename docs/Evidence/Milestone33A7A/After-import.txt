@@ -1,0 +1,1 @@
+Body 9662 vertices, 13044 triangles, 66 mapped skin bones, 68 shapes, 28145784 bytes. Avatar StudioAthleteArticulationAvatar valid True human True. Equipped triangles 16132.

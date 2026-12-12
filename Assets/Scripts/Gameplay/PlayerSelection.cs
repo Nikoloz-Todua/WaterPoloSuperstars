@@ -200,6 +200,11 @@ namespace ToduStudios.WaterPolo
         public void SelectNext()
         {
             if (SwitchingLocked || practicePlayer != null) return;
+            if (ball.Match != null && ball.Match.Rules != null && ball.Match.Rules.HumanRestart)
+            {
+                ball.Match.Rules.SelectNextRestartTaker();
+                return;
+            }
             if (contextualSwitching && tacticalTeam != null)
             {
                 SwimmerIdentity best = null;

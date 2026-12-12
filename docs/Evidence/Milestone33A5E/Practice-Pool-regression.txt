@@ -1,0 +1,47 @@
+PASS 66542: Boot reached MainLobby
+PASS 66661: Studio opened Practice Pool
+PASS 66666: Dry render texture and preview camera released
+PASS 66666: Independent practice context
+PASS 66666: Cap continuity and production ball rig
+PASS 66666: Free Swim alone
+PASS 66666: Competition ball dimensions and mass
+PASS 66680: Keyboard swim
+PASS 66691: Keyboard sprint
+PASS 66728: Pointer orbit
+PASS 66738: Wheel zoom
+PASS 66738: Orbit preserves input direction
+PASS 66763: Simulated two-touch pinch
+PASS 66847: Simulated touch joystick
+PASS 66873: Wet pickup with gameplay input
+PASS 66893: Gather to evaluated hand
+PASS 66913: Keyboard progressive fake
+PASS 66945: Wet pickup with gameplay input
+PASS 66965: Gather to evaluated hand
+PASS 67018: Keyboard physical shot
+PASS 67084: Optional shooting goalkeeper enabled
+PASS 67088: Wet pickup with gameplay input
+PASS 67106: Gather to evaluated hand
+PASS 67161: Physical shot with goalkeeper
+PASS 67188: Reset Ball clears ownership and velocity
+PASS 67213: Wet pickup with gameplay input
+PASS 67237: Gather to evaluated hand
+PASS 67276: Physical outward pass
+PASS 67309: Partner received physical pass
+PASS 67361: Physical return pass
+PASS 67416: Player received return pass
+PASS 67433: Defense starts with opponent possession
+PASS 67440: Keyboard engaged live block presentation
+PASS 67463: Keyboard attempted physical steal
+Steal result OutOfRange
+PASS 67525: Field defense live shot feed
+PASS 67542: Practice goalkeeper selected without possession
+PASS 67595: Practice repeat save live shot feed
+PASS 67616: Pause stops physics
+PASS 67633: Exit restored Athlete Studio
+PASS 67643: Scene teardown removed camera, athlete and ball and restored simulation
+PASS 67643: Progression snapshot unchanged
+PASS 67643: Preview cap draft restored
+PASS 67660: Reopened Practice Pool
+PASS 67663: Single camera, listener and water batch after reentry
+PASS 67667: Escape exited practice
+PASS 67705: Returned to MainLobby

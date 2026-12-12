@@ -1,5 +1,7 @@
 # Contextual mobile gameplay controls
 
+> **33A.5E update.** Restart slots reuse the saved touch HUD. The joystick and PASS drag aim releases. CHANGE TAKER, SELF TOSS and RELEASE TO WATER appear in context. Penalty input now uses one tap on SHOOT after the whistle. [Current restart controls](SET_PIECE_CAMERA_AND_AIMING.md)
+
 The saved OlympicMatchArena uses the established match Canvas, Input System EventSystem, safe-area anchors, control-size and opacity settings, and movement joystick. The scoreboard and pause button remain in their existing locations. The setup command is **Tools > Water Polo > Arena > Set Up Contextual Gameplay Controls** in saved Edit Mode.
 
 | Position | Color | Human-team possession | Opposition possession or neutral opening |

@@ -136,6 +136,7 @@ namespace ToduStudios.WaterPolo
 
         internal void Flush()
         {
+            if (filter == null || grid == null) { raised = false; return; }
             using var marker = UpdateMarker.Auto();
             raised = applied > 0;
             if (!raised)

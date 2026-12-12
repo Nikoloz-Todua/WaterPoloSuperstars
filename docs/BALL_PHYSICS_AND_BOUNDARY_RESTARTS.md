@@ -1,5 +1,7 @@
 # Milestone 26 — Ball physics and boundary restarts
 
+> **33A.5E update.** The shared restart controller now guides the taker to the current ball-based or boundary mark. Corners keep off-ball movement, use the mirrored aiming view and require a visible restart. Goal throws keep the broadcast view. [Current boundary decisions and scoring gates](PROFESSIONAL_RESTART_RULES.md)
+
 The saved **OlympicMatchArena** uses one physical match ball, referee-awarded restarts and the existing goal and replay systems. Launch with **Tools > Water Polo > Play Olympic Match Arena**. To preview the full start path, choose **Tools > Water Polo > Play Hub Entry** and launch a match from the lobby.
 
 ## Ball and water

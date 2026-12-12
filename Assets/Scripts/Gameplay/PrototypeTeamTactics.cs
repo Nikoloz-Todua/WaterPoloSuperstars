@@ -100,6 +100,7 @@ namespace ToduStudios.WaterPolo
         {
             get
             {
+                if (match.Rules != null && match.Rules.OrdinaryFreeThrow) return match.Rules.Taker;
                 if (cachedOwner != ball.Owner)
                 {
                     cachedOwner = ball.Owner;
@@ -413,7 +414,7 @@ namespace ToduStudios.WaterPolo
                 Vector3 delta = Planar(player.Motor.Position - origin);
                 float distance = delta.magnitude;
                 float forward = Vector3.Dot(delta, lane);
-                if (distance < 1f || distance > 3.2f || forward < .55f ||
+                if (distance < .86f || distance > 3.2f || forward < .55f ||
                     Vector3.Dot(player.Motor.Facing, -delta.normalized) < .25f) continue;
                 float offset = (delta - lane * forward).magnitude;
                 float cost = offset + distance * .15f;

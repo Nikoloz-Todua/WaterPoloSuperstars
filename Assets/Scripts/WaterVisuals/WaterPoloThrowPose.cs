@@ -138,6 +138,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         private static readonly ArmPose FieldMovingCarry = new ArmPose(
             new Vector3(.35f, -.015f, .38f), new Vector3(.42f, -.24f, .20f),
             new Vector3(.14f, .90f, -.38f), new Vector3(.04f, .50f, .86f));
+        private static readonly ArmPose RaisedCarry = new ArmPose(
+            new Vector3(.34f, .29f, .16f), new Vector3(.44f, -.005f, .08f),
+            new Vector3(.12f, .96f, -.17f), new Vector3(.18f, .24f, .95f));
         private static readonly ArmPose WaterCarry = new ArmPose(
             new Vector3(.37f, -.22f, .40f), new Vector3(.44f, -.23f, .06f),
             new Vector3(.03f, -.12f, 1f), new Vector3(.10f, -.98f, -.14f));
@@ -403,7 +406,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             Vector3 gatherPoint, ThrowMotion motion, float phase, float follow, float readyCarry = 0f,
             Vector3 gatherArrival = default, float lateralLean = 0f, PumpPose pump = default, bool supportFromBehind = false,
             bool limitUpperArmRoll = false, BallGripContext context = BallGripContext.Carry, ReceivePose receive = default,
-            ShotPresentation shot = default)
+            ShotPresentation shot = default, float protectedHeight = 0f)
         {
             ReachesSurfaceBall = false;
             Quaternion facingFrame = Quaternion.LookRotation(facing, Up);
@@ -445,6 +448,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
             ArmPose carry = context == BallGripContext.Water ? WaterCarry :
                 context == BallGripContext.Restart ? RestartCarry : FieldCarry;
+            if (fieldArm && context == BallGripContext.Carry && protectedHeight > 0f)
+                carry = Blend(carry, RaisedCarry, protectedHeight);
             ArmPose pose = Blend(Blend(fieldArm ? carry : HasCalibratedGrip ? SupportedLow : Low,
                 fieldArm ? FieldMovingCarry : ReadyCarry, readyCarry),
                 fieldArm ? shotLoad : rearSupport ? RearSupportLoad : Load, loadWeight);
@@ -1128,14 +1133,19 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 Vector3 lower = radiusAxis.normalized;
                 Vector3 aim = desired * fingerAxisLocal;
                 float flex = Vector3.Angle(lower, aim);
-                if (flex < 36f) break;
+                float excess = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(34f, 51f, flex));
+                if (excess <= 0f) break;
+                Quaternion previousOrientation = desired;
 
                 // Turn in the palm plane first. A small wrist swing follows only
                 // when the incoming ball or throwing line requires it.
                 Vector3 tangent = Vector3.ProjectOnPlane(lower, desired * palmNormalLocal);
-                if (tangent.sqrMagnitude > .04f && Vector3.Dot(aim, tangent) > -.12f)
+                float alignment = Vector3.Dot(aim, tangent);
+                float inPlane = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.02f, .09f, tangent.sqrMagnitude)) *
+                    Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-.22f, -.02f, alignment));
+                if (inPlane > 0f)
                 {
-                    var turn = Vector3.RotateTowards(aim, tangent.normalized, (receiving ? 19f : 27f) * Mathf.Deg2Rad, 0f);
+                    var turn = Vector3.RotateTowards(aim, tangent.normalized, inPlane * (receiving ? 19f : 27f) * Mathf.Deg2Rad, 0f);
                     desired = Quaternion.FromToRotation(aim, turn) * desired;
                     aim = turn;
                 }
@@ -1148,6 +1158,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     Vector3 supported = Vector3.RotateTowards(palm, actualPalm, 29f * Mathf.Deg2Rad, 0f);
                     desired = Quaternion.FromToRotation(actualPalm, supported) * desired;
                 }
+                desired = Quaternion.Slerp(previousOrientation, desired, excess);
             }
 
             if (!receiving)

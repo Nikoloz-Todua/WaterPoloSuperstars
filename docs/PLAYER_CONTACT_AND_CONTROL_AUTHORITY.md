@@ -35,3 +35,5 @@ The runners are `Milestone30CControlVerification.Run` and `Milestone30CContactVe
 ## Recovery
 
 In the saved arena, select **PrototypeRoster** and turn off **Resolve Player Contact** in Edit Mode to return to independent motor movement. Enable it again and save the arena to restore the current contact solver. The pre-contact arena snapshot is `Logs/Milestone30C/OlympicMatchArena-BeforeContact.unity`. The authority and pickup changes are shared source changes. If recovery is needed, compare the files in the inventory against the 30B versions and restore the affected sources from a developer-selected source backup as a group. Finish direct tests with **Tools > Water Polo > Recovery > Use Boot as Editor Play Entry**.
+
+The roster contact solver reports confirmed inward body contact during an active tackle. It uses its existing capsules and reports after committing movement. The animated palm can submit verified contact through the same action. [Shared adjudication](NATURAL_FOUL_AND_ADVANTAGE_EVALUATION.md)

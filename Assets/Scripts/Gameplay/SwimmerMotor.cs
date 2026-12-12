@@ -32,6 +32,9 @@ namespace ToduStudios.WaterPolo
         private bool explicitFacing;
         private float keepRaisedUntil;
         internal float ProtectedCarry { get; private set; }
+        private float previousProtectedCarry;
+        internal float RenderedProtectedCarry => Mathf.Lerp(previousProtectedCarry, ProtectedCarry,
+            (Time.time - Time.fixedTime) / Time.fixedDeltaTime);
         internal bool CanLeadBall { get; private set; }
         internal bool BreaksBallLeading { get; private set; }
         internal float ProtectedCarrySpeed => SwimSpeed * protectedCarrySpeedFraction;
@@ -196,7 +199,7 @@ namespace ToduStudios.WaterPolo
         {
             IsRetreating = explicitFacing = CanLeadBall = BreaksBallLeading = false;
             retreatDirection = Vector3.zero;
-            ProtectedCarry = keepRaisedUntil = 0f;
+            previousProtectedCarry = ProtectedCarry = keepRaisedUntil = 0f;
         }
 
         private void Awake()
@@ -278,6 +281,7 @@ namespace ToduStudios.WaterPolo
             if (IsRetreating && sprinting && !fakeCarry && interaction.HasBall && (!explicitFacing || wasRetreating))
                 interaction.Ball.TryReleaseForRetreat(interaction);
 
+            previousProtectedCarry = ProtectedCarry;
             bool protectedCarry = live && UsesProtectedCarry;
             bool moving = input.sqrMagnitude > .035f;
             float alignment = moving ? Vector3.Dot(input.normalized, forward) : 1f;

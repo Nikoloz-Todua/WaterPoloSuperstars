@@ -62,14 +62,35 @@ namespace ToduStudios.WaterPolo
         public void SetDefendedGoal(GoalMouth goal)
         {defendedGoal=goal;ResetDecisions();}
         public BallController Ball => ball;
-        public bool Stopped => !Identity.EligibleForPlay || (!match.IsPlaying && (match.Rules==null || !match.Rules.KeeperMayAct(this))) ||
-            (selection.InputLocked && match.Phase!=MatchPhase.PenaltyFlight) || !Identity.Motor.enabled;
+        public bool Stopped => !Identity.EligibleForPlay || (!match.IsPlaying &&
+            (match.Rules == null || !match.Rules.OrdinaryFreeThrow && !match.Rules.KeeperMayAct(this))) ||
+            (selection.InputLocked && match.Phase != MatchPhase.PenaltyFlight &&
+                (match.Rules == null || !match.Rules.OrdinaryFreeThrow)) || !Identity.Motor.enabled;
         public bool HumanControlled => selection.ActivePlayer == Identity && !selection.InputLocked;
-        public bool AtStation => Vector3.Distance(Identity.Motor.Position, StationPosition(Identity.Motor.Position)) <= 0.05f;
+        public bool AtStation
+        {
+            get
+            {
+                if (!PenaltyPosition) return Vector3.Distance(Identity.Motor.Position, StationPosition(Identity.Motor.Position)) <= .05f;
+                Vector3 local = defendedGoal.transform.InverseTransformPoint(Identity.Motor.Position);
+                return Mathf.Abs(local.x) <= LateralLimit + .05f && local.z >= -PenaltyAdvanceDepth - .05f && local.z <= .50f;
+            }
+        }
         public bool PossessionProtected => Vector3.Distance(Identity.Motor.Position, StationPosition(Identity.Motor.Position)) <= possessionProtectionDistance;
         public float LateralLimit => Mathf.Max(0f, defendedGoal.Width * 0.5f - lateralMargin);
         private bool PenaltyPosition => match.Rules != null && match.Rules.PenaltyStation(this);
-        private float ActiveStationDepth => PenaltyPosition ? -0.45f : stationDepth;
+        private bool PenaltyBeforeWhistle => PenaltyPosition && match.Phase == MatchPhase.PenaltySetup;
+        private const float PenaltyAdvanceDepth = .32f;
+        private float ActiveStationDepth => PenaltyPosition ? PenaltyBeforeWhistle ? -.45f : PenaltyAdvanceDepth : stationDepth;
+        internal bool HeadBehindPenaltyLine
+        {
+            get
+            {
+                var head = Identity.Interaction.Visual;
+                Vector3 position = head != null ? head.HeadPosition : Identity.Motor.Position;
+                return defendedGoal.transform.InverseTransformPoint(position).z >= .14f;
+            }
+        }
         public void ChoosePenaltySide(float input) => penaltyLean = Mathf.Clamp(input, -1f, 1f);
         public void PreparePenalty()
         {
@@ -102,7 +123,8 @@ namespace ToduStudios.WaterPolo
             if (velocity.z < 1.1f || local.z >= 0f || local.z < -trackingRange) return false;
 
             // Meet the ball in front of the swimmer. The penalty root may be behind the line.
-            float depth = Mathf.Min(-.13f, -ActiveStationDepth - .29f);
+            float keeperDepth = PenaltyPosition ? defendedGoal.transform.InverseTransformPoint(Identity.Motor.Position).z : -stationDepth;
+            float depth = Mathf.Min(-.13f, keeperDepth - .29f);
             seconds = (depth - local.z) / velocity.z;
             if (seconds < -.12f || seconds > .72f) return false;
             point = ball.PredictPosition(Mathf.Max(0f, seconds));
@@ -156,7 +178,16 @@ namespace ToduStudios.WaterPolo
         public Vector3 HandPosition => Identity.Motor.Position + (Identity.Interaction.CarryAnchor.position - transform.position)+Vector3.up*handLift;
         public Vector3 ClampMovement(Vector3 position)
         {
-            if (PenaltyPosition) return StationPosition(position);
+            if (PenaltyPosition)
+            {
+                if (PenaltyBeforeWhistle) return StationPosition(position);
+                Vector3 local = defendedGoal.transform.InverseTransformPoint(position);
+                local.x = Mathf.Clamp(local.x, -LateralLimit, LateralLimit);
+                local.z = Mathf.Clamp(local.z, -PenaltyAdvanceDepth, .45f);
+                Vector3 result = defendedGoal.transform.TransformPoint(local);
+                result.y = position.y;
+                return result;
+            }
             if (poolBounds.HasPhysicalBasin && (!isActiveAndEnabled || HumanControlled || pursuingLooseBall || !AtStation))
                 return position;
             // A saved penalty leaves the body on the goal line. Swim through the mouth back to the
@@ -214,6 +245,7 @@ namespace ToduStudios.WaterPolo
         private void Update()
         {
             if (match.IsPaused) return;
+            if (!PenaltyPosition && match.Rules != null && match.Rules.RepositionAtPenalty(Identity)) return;
             if (Stopped) return;
             if (HumanControlled)
             {

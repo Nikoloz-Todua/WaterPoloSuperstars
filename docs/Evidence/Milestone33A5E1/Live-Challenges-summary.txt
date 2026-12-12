@@ -1,0 +1,12 @@
+Live-Challenges: 243 advancing samples, 13 reach attempts, 1 steals, 0 dislodgements, 0 referee events.
+Owner gains (including staged pickups) 8; goals 1; shot sequence 1.
+Frame median 405.15 ms, p95 734.89 ms.
+Playing: 40.24 s
+TurnoverRestart: 0.67 s
+GoalRestart: 14.28 s
+CentreRestartSetup: 0.47 s
+CentreRestartReady: 0.33 s
+PerimeterContactReviews: 1
+PerimeterHeldBallReviews: 1
+PerimeterAdvantageContinuations: 0
+DeferredPenaltyReviews: 0

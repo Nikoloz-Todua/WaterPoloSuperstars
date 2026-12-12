@@ -1,0 +1,5 @@
+# Milestone 33A.7A.1 live handoff
+
+Started at 9ee25d12be699356877c473eb47dde5985bce47b on main. Existing tracked gameplay, corrective, font and documentation edits plus untracked tests, tools and evidence predate this work. Explicit scope is Task A first, then gated Task B. Preserve the rejected candidate evidence and all human-only Git safeguards.
+
+Fresh Windows runs: baseline tests 6/6, Studio 512 samples and four views at eight phases per motion. Profile-isolated Quick Match confirmed all 14 starters, two keepers and 16 reserves. Three isolated Blender/Unity trials were evaluated. Static weight transfers hurt walking; flexion-only projection hurt deep-pose minima. Direct posed-space strain fitting improved sitting minimum 0.18333 to 0.45639 and compressed observations 1063 to 0. Residual visual folds and several small interframe step increases remain. The third FBX and Blend are scratch candidates. Production integration has not occurred. Four live Practice Pool actions captured at 30/60/uncapped. Palm anchor coincidence does not establish all pads touch.

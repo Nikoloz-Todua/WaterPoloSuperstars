@@ -1,5 +1,7 @@
 # Milestone 19 — live arena display and two gameplay views
 
+> **33A.5E update.** The production GameplayCamera now blends behind the restart taker for free throws, mirrored corners and penalties, then returns to the selected broadcast view. The existing camera also handles penalty flight and replay handoff. [Set-piece camera and aiming](SET_PIECE_CAMERA_AND_AIMING.md)
+
 > Subsequent [arena redevelopment](ARENA_REDEVELOPMENT.md) preserves these camera profiles, input mappings and display bindings. It moves the existing four-face jumbotron to the roof centre and the two low timing boards beside end-corner equipment, with new poolside geometry checked from both views. Use that guide for current placement screenshots and acceptance; this document retains M19 architecture/history.
 
 Production is the existing `Assets/Scenes/OlympicMatchArena.unity`, with its original GUID. Unity **6000.6.7f1 / URP 17.6**, Windows Editor. The new native recovery is `Assets/Scenes/Recovery/OlympicMatchArena_PreMatchBroadcast.unity`; it is an exact pre-M19 scene copy, outside builds. Recovery scenes share current scripts and therefore recover layout, not source code. M19 authorization supersedes the older milestone stop instructions; stop after M19.

@@ -1,0 +1,909 @@
+{
+  "bind_hip": {
+    "anterior": {
+      "vertices": 94,
+      "incident_triangles": 258,
+      "edge_mm_p50_p95_max": [
+        25.44,
+        62.85,
+        111.84
+      ],
+      "pelvis_mean": 0.7059,
+      "same_femur_mean": 0.2818,
+      "femur_edge_jump_p95_max": [
+        0.2433,
+        0.4379
+      ],
+      "femur_weight_per_mm_p95_max": [
+        0.0046,
+        0.0141
+      ]
+    },
+    "posterior": {
+      "vertices": 91,
+      "incident_triangles": 246,
+      "edge_mm_p50_p95_max": [
+        24.48,
+        80.2,
+        112.32
+      ],
+      "pelvis_mean": 0.806,
+      "same_femur_mean": 0.1882,
+      "femur_edge_jump_p95_max": [
+        0.3352,
+        0.4783
+      ],
+      "femur_weight_per_mm_p95_max": [
+        0.0042,
+        0.0047
+      ]
+    },
+    "lateral": {
+      "vertices": 64,
+      "incident_triangles": 173,
+      "edge_mm_p50_p95_max": [
+        32.3,
+        61.87,
+        76.64
+      ],
+      "pelvis_mean": 0.4964,
+      "same_femur_mean": 0.5036,
+      "femur_edge_jump_p95_max": [
+        0.2531,
+        0.3127
+      ],
+      "femur_weight_per_mm_p95_max": [
+        0.0043,
+        0.0046
+      ]
+    },
+    "medial": {
+      "vertices": 100,
+      "incident_triangles": 318,
+      "edge_mm_p50_p95_max": [
+        19.36,
+        59.81,
+        108.48
+      ],
+      "pelvis_mean": 0.8845,
+      "same_femur_mean": 0.1118,
+      "femur_edge_jump_p95_max": [
+        0.2209,
+        0.4524
+      ],
+      "femur_weight_per_mm_p95_max": [
+        0.0044,
+        0.0063
+      ]
+    },
+    "bind_femoral_heads_mm": {
+      "thigh_l": {
+        "head": [
+          119.0,
+          30.0,
+          967.0
+        ],
+        "distance_to_surface_along_right_left_front_back_up_down": [
+          72.48,
+          310.74,
+          116.7,
+          111.05,
+          644.22,
+          613.26
+        ]
+      },
+      "thigh_r": {
+        "head": [
+          -119.0,
+          30.0,
+          967.0
+        ],
+        "distance_to_surface_along_right_left_front_back_up_down": [
+          310.48,
+          72.74,
+          116.95,
+          111.28,
+          643.11,
+          613.3
+        ]
+      }
+    }
+  },
+  "shoulder_pivot": {
+    "upperarm_l": {
+      "position": [
+        0.2280000001192093,
+        0.05900000035762787,
+        1.4989999532699585
+      ],
+      "front_rear_up_m": [
+        0.0986093133687973,
+        0.0784265324473381,
+        0.08112084865570068
+      ]
+    },
+    "upperarm_r": {
+      "position": [
+        -0.2280000001192093,
+        0.05900000035762787,
+        1.4989999532699585
+      ],
+      "front_rear_up_m": [
+        0.09852775931358337,
+        0.07818342000246048,
+        0.0807381272315979
+      ]
+    }
+  },
+  "weight_vertices": 550,
+  "max_weight_change": 0.03990000000000005,
+  "fit_hip": {
+    "anterior": {
+      "vertices": 94,
+      "incident_triangles": 258,
+      "edge_mm_p50_p95_max": [
+        25.44,
+        62.85,
+        111.84
+      ],
+      "pelvis_mean": 0.6876,
+      "same_femur_mean": 0.3,
+      "femur_edge_jump_p95_max": [
+        0.2667,
+        0.4674
+      ],
+      "femur_weight_per_mm_p95_max": [
+        0.0046,
+        0.0119
+      ]
+    },
+    "posterior": {
+      "vertices": 91,
+      "incident_triangles": 246,
+      "edge_mm_p50_p95_max": [
+        24.48,
+        80.2,
+        112.32
+      ],
+      "pelvis_mean": 0.7951,
+      "same_femur_mean": 0.199,
+      "femur_edge_jump_p95_max": [
+        0.3527,
+        0.4867
+      ],
+      "femur_weight_per_mm_p95_max": [
+        0.0044,
+        0.0049
+      ]
+    },
+    "lateral": {
+      "vertices": 64,
+      "incident_triangles": 173,
+      "edge_mm_p50_p95_max": [
+        32.3,
+        61.87,
+        76.64
+      ],
+      "pelvis_mean": 0.4666,
+      "same_femur_mean": 0.5334,
+      "femur_edge_jump_p95_max": [
+        0.2498,
+        0.3134
+      ],
+      "femur_weight_per_mm_p95_max": [
+        0.0043,
+        0.0049
+      ]
+    },
+    "medial": {
+      "vertices": 100,
+      "incident_triangles": 318,
+      "edge_mm_p50_p95_max": [
+        19.36,
+        59.81,
+        108.48
+      ],
+      "pelvis_mean": 0.8724,
+      "same_femur_mean": 0.1239,
+      "femur_edge_jump_p95_max": [
+        0.2317,
+        0.4616
+      ],
+      "femur_weight_per_mm_p95_max": [
+        0.0047,
+        0.0058
+      ]
+    },
+    "bind_femoral_heads_mm": {
+      "thigh_l": {
+        "head": [
+          119.0,
+          30.0,
+          967.0
+        ],
+        "distance_to_surface_along_right_left_front_back_up_down": [
+          72.48,
+          310.74,
+          116.7,
+          111.05,
+          644.22,
+          613.26
+        ]
+      },
+      "thigh_r": {
+        "head": [
+          -119.0,
+          30.0,
+          967.0
+        ],
+        "distance_to_surface_along_right_left_front_back_up_down": [
+          310.48,
+          72.74,
+          116.95,
+          111.28,
+          643.11,
+          613.3
+        ]
+      }
+    }
+  },
+  "isolation": {
+    "('Sitting', 16)": {
+      "all": [
+        30,
+        10,
+        1
+      ],
+      "bare": [
+        56,
+        8,
+        0
+      ],
+      "preserve_volume": [
+        8,
+        23,
+        0
+      ],
+      "only_Seated": [
+        12,
+        16,
+        0
+      ],
+      "only_UpperLeg": [
+        37,
+        8,
+        3
+      ],
+      "only_HipContour": [
+        97,
+        9,
+        13
+      ],
+      "only_Deltoid": [
+        56,
+        8,
+        0
+      ],
+      "only_FieldArm": [
+        56,
+        8,
+        0
+      ],
+      "only_UpperArm": [
+        56,
+        8,
+        0
+      ],
+      "only_Shoulder": [
+        56,
+        8,
+        0
+      ],
+      "lateral-0.012": [
+        56,
+        8,
+        0
+      ],
+      "lateral0.012": [
+        56,
+        8,
+        0
+      ],
+      "rear-0.012": [
+        45,
+        7,
+        0
+      ],
+      "rear0.012": [
+        69,
+        8,
+        4
+      ],
+      "up-0.012": [
+        60,
+        7,
+        0
+      ],
+      "up0.012": [
+        52,
+        8,
+        0
+      ]
+    },
+    "('Eggbeater', 8)": {
+      "all": [
+        8,
+        0,
+        0
+      ],
+      "bare": [
+        11,
+        1,
+        0
+      ],
+      "preserve_volume": [
+        2,
+        8,
+        0
+      ],
+      "only_Seated": [
+        11,
+        1,
+        0
+      ],
+      "only_UpperLeg": [
+        7,
+        1,
+        0
+      ],
+      "only_HipContour": [
+        16,
+        1,
+        0
+      ],
+      "only_Deltoid": [
+        11,
+        1,
+        0
+      ],
+      "only_FieldArm": [
+        11,
+        1,
+        0
+      ],
+      "only_UpperArm": [
+        11,
+        1,
+        0
+      ],
+      "only_Shoulder": [
+        11,
+        1,
+        0
+      ],
+      "lateral-0.012": [
+        12,
+        1,
+        0
+      ],
+      "lateral0.012": [
+        9,
+        2,
+        0
+      ],
+      "rear-0.012": [
+        7,
+        1,
+        0
+      ],
+      "rear0.012": [
+        14,
+        2,
+        0
+      ],
+      "up-0.012": [
+        13,
+        1,
+        0
+      ],
+      "up0.012": [
+        10,
+        2,
+        0
+      ]
+    },
+    "('Swimming', 16)": {
+      "all": [
+        60,
+        69,
+        161
+      ],
+      "bare": [
+        78,
+        78,
+        92
+      ],
+      "preserve_volume": [
+        49,
+        172,
+        26
+      ],
+      "only_Seated": [
+        78,
+        78,
+        92
+      ],
+      "only_UpperLeg": [
+        78,
+        78,
+        92
+      ],
+      "only_HipContour": [
+        78,
+        78,
+        92
+      ],
+      "only_Deltoid": [
+        78,
+        90,
+        133
+      ],
+      "only_FieldArm": [
+        78,
+        78,
+        92
+      ],
+      "only_UpperArm": [
+        95,
+        68,
+        98
+      ],
+      "only_Shoulder": [
+        48,
+        70,
+        91
+      ],
+      "lateral-0.012": [
+        76,
+        73,
+        91
+      ],
+      "lateral0.012": [
+        82,
+        80,
+        85
+      ],
+      "rear-0.012": [
+        78,
+        82,
+        72
+      ],
+      "rear0.012": [
+        84,
+        78,
+        96
+      ],
+      "up-0.012": [
+        76,
+        67,
+        114
+      ],
+      "up0.012": [
+        84,
+        91,
+        82
+      ]
+    }
+  },
+  "channel_delta_mm": {
+    "Shoulder_L_Lowered": 0.13,
+    "Shoulder_L_Forward": 25.659,
+    "Shoulder_L_Elevated": 61.214,
+    "Shoulder_L_Loaded": 59.622,
+    "Shoulder_R_Lowered": 0.13,
+    "Shoulder_R_Forward": 20.616,
+    "Shoulder_R_Elevated": 64.256,
+    "Shoulder_R_Loaded": 52.113,
+    "CappedHair": 0.0,
+    "Hip_L_Seated": 0.0,
+    "Hip_R_Seated": 0.0,
+    "Deltoid_L_1": 0.0,
+    "Deltoid_L_2": 0.0,
+    "Deltoid_L_3": 0.0,
+    "Deltoid_L_4": 0.0,
+    "Deltoid_L_5": 0.0,
+    "Deltoid_L_6": 0.0,
+    "Deltoid_R_1": 0.0,
+    "Deltoid_R_2": 0.0,
+    "Deltoid_R_3": 0.0,
+    "Deltoid_R_4": 0.0,
+    "Deltoid_R_5": 0.0,
+    "Deltoid_R_6": 0.0,
+    "Articulation_LeftUpperArm_1": 0.0,
+    "Articulation_LeftUpperArm_2": 0.0,
+    "Articulation_LeftUpperArm_3": 0.0,
+    "Articulation_LeftUpperArm_4": 0.0,
+    "Articulation_LeftUpperArm_5": 0.0,
+    "Articulation_LeftUpperArm_6": 0.0,
+    "Articulation_LeftUpperArm_7": 0.0,
+    "Articulation_LeftUpperArm_8": 0.0,
+    "Articulation_RightUpperArm_1": 0.0,
+    "Articulation_RightUpperArm_2": 0.0,
+    "Articulation_RightUpperArm_3": 0.0,
+    "Articulation_RightUpperArm_4": 0.0,
+    "Articulation_RightUpperArm_5": 0.0,
+    "Articulation_RightUpperArm_6": 0.0,
+    "Articulation_RightUpperArm_7": 0.0,
+    "Articulation_RightUpperArm_8": 0.0,
+    "Articulation_LeftUpperLeg_1": 0.0,
+    "Articulation_LeftUpperLeg_2": 0.0,
+    "Articulation_LeftUpperLeg_3": 0.0,
+    "Articulation_LeftUpperLeg_4": 0.0,
+    "Articulation_RightUpperLeg_1": 0.0,
+    "Articulation_RightUpperLeg_2": 0.0,
+    "Articulation_RightUpperLeg_3": 0.0,
+    "Articulation_RightUpperLeg_4": 0.0,
+    "HipContour_L_Aquatic": 72.722,
+    "HipContour_L_Deep": 83.241,
+    "HipContour_R_Aquatic": 71.538,
+    "HipContour_R_Deep": 83.526,
+    "FieldArm_upper_1": 25.216,
+    "FieldArm_upper_2": 11.255,
+    "FieldArm_upper_3": 52.178,
+    "FieldArm_upper_4": 15.0,
+    "FieldArm_upper_5": 15.023,
+    "FieldArm_upper_6": 21.261,
+    "FieldArm_upper_7": 17.958,
+    "FieldArm_lower_1": 17.989,
+    "FieldArm_lower_2": 62.929,
+    "FieldArm_lower_3": 39.451,
+    "FieldArm_lower_4": 15.085,
+    "FieldArm_lower_5": 63.883,
+    "FieldArm_hand_1": 14.621,
+    "FieldArm_hand_2": 20.745,
+    "FieldArm_hand_3": 12.621,
+    "FieldArm_hand_4": 10.527,
+    "FieldArm_hand_5": 21.742,
+    "Muscle_LeftUpperArm_1": 65.0,
+    "Muscle_LeftUpperArm_2": 65.0,
+    "Muscle_LeftUpperArm_3": 38.297,
+    "Muscle_LeftUpperArm_4": 65.0,
+    "Muscle_LeftUpperArm_5": 29.297,
+    "Muscle_LeftUpperArm_6": 36.782,
+    "Muscle_LeftUpperArm_7": 64.755,
+    "Muscle_LeftUpperArm_8": 30.253,
+    "Muscle_LeftUpperArm_9": 35.29,
+    "Muscle_LeftUpperArm_10": 28.071,
+    "Muscle_LeftUpperArm_11": 65.0,
+    "Muscle_LeftUpperArm_12": 32.672,
+    "Muscle_RightUpperArm_1": 55.632,
+    "Muscle_RightUpperArm_2": 65.0,
+    "Muscle_RightUpperArm_3": 28.895,
+    "Muscle_RightUpperArm_4": 65.0,
+    "Muscle_RightUpperArm_5": 44.571,
+    "Muscle_RightUpperArm_6": 55.429,
+    "Muscle_RightUpperArm_7": 28.271,
+    "Muscle_RightUpperArm_8": 65.0,
+    "Muscle_RightUpperArm_9": 48.847,
+    "Muscle_RightUpperArm_10": 53.064,
+    "Muscle_RightUpperArm_11": 65.0,
+    "Muscle_RightUpperArm_12": 39.587
+  },
+  "sample_metrics": {
+    "('Standing', 17)": {
+      "max_surface_delta_mm": 1.461748960322218,
+      "hip": [
+        [
+          0,
+          0,
+          0,
+          6374.24
+        ],
+        [
+          0,
+          0,
+          0,
+          6377.9
+        ]
+      ],
+      "shoulder": [
+        [
+          5,
+          1,
+          50,
+          6733.86
+        ],
+        [
+          5,
+          1,
+          50,
+          6734.8
+        ]
+      ],
+      "throw_arm": [
+        [
+          9,
+          2,
+          47,
+          6822.12
+        ],
+        [
+          9,
+          2,
+          47,
+          6822.95
+        ]
+      ]
+    },
+    "('Sitting', 16)": {
+      "max_surface_delta_mm": 63.8388638511085,
+      "hip": [
+        [
+          16,
+          3,
+          0,
+          5478.46
+        ],
+        [
+          51,
+          6,
+          34,
+          6522.63
+        ]
+      ],
+      "shoulder": [
+        [
+          16,
+          8,
+          65,
+          7124.8
+        ],
+        [
+          15,
+          6,
+          57,
+          7110.35
+        ]
+      ],
+      "throw_arm": [
+        [
+          8,
+          7,
+          23,
+          7094.29
+        ],
+        [
+          8,
+          4,
+          23,
+          7243.96
+        ]
+      ]
+    },
+    "('Eggbeater', 9)": {
+      "max_surface_delta_mm": 59.14797230675008,
+      "hip": [
+        [
+          5,
+          0,
+          0,
+          4928.4
+        ],
+        [
+          28,
+          5,
+          0,
+          6025.43
+        ]
+      ],
+      "shoulder": [
+        [
+          8,
+          6,
+          0,
+          6142.07
+        ],
+        [
+          4,
+          5,
+          0,
+          6112.7
+        ]
+      ],
+      "throw_arm": [
+        [
+          10,
+          2,
+          0,
+          5730.3
+        ],
+        [
+          6,
+          1,
+          0,
+          5843.11
+        ]
+      ]
+    },
+    "('Swimming', 17)": {
+      "max_surface_delta_mm": 45.397728908088595,
+      "hip": [
+        [
+          0,
+          0,
+          0,
+          6367.2
+        ],
+        [
+          0,
+          0,
+          0,
+          6369.26
+        ]
+      ],
+      "shoulder": [
+        [
+          25,
+          13,
+          34,
+          5523.19
+        ],
+        [
+          25,
+          13,
+          32,
+          5522.56
+        ]
+      ],
+      "throw_arm": [
+        [
+          40,
+          52,
+          122,
+          5479.18
+        ],
+        [
+          56,
+          42,
+          58,
+          5836.19
+        ]
+      ]
+    },
+    "('Sprint', 9)": {
+      "max_surface_delta_mm": 24.969814006246942,
+      "hip": [
+        [
+          0,
+          0,
+          0,
+          6362.98
+        ],
+        [
+          0,
+          0,
+          0,
+          6366.98
+        ]
+      ],
+      "shoulder": [
+        [
+          15,
+          27,
+          97,
+          5891.24
+        ],
+        [
+          40,
+          29,
+          23,
+          5838.48
+        ]
+      ],
+      "throw_arm": [
+        [
+          36,
+          58,
+          283,
+          6235.65
+        ],
+        [
+          71,
+          66,
+          213,
+          6018.84
+        ]
+      ]
+    },
+    "('Shoot', 23)": {
+      "max_surface_delta_mm": 59.146517321042985,
+      "hip": [
+        [
+          2,
+          0,
+          0,
+          4949.23
+        ],
+        [
+          27,
+          5,
+          0,
+          6052.28
+        ]
+      ],
+      "shoulder": [
+        [
+          1,
+          6,
+          0,
+          5566.56
+        ],
+        [
+          0,
+          4,
+          1,
+          5524.3
+        ]
+      ],
+      "throw_arm": [
+        [
+          14,
+          2,
+          0,
+          6098.4
+        ],
+        [
+          10,
+          1,
+          0,
+          6182.48
+        ]
+      ]
+    },
+    "('Goalkeeper', 9)": {
+      "max_surface_delta_mm": 59.1133846586173,
+      "hip": [
+        [
+          3,
+          0,
+          0,
+          5009.13
+        ],
+        [
+          30,
+          6,
+          0,
+          6159.25
+        ]
+      ],
+      "shoulder": [
+        [
+          14,
+          26,
+          7,
+          5256.3
+        ],
+        [
+          6,
+          17,
+          2,
+          5217.61
+        ]
+      ],
+      "throw_arm": [
+        [
+          14,
+          17,
+          0,
+          5012.5
+        ],
+        [
+          3,
+          14,
+          1,
+          5082.46
+        ]
+      ]
+    }
+  }
+}

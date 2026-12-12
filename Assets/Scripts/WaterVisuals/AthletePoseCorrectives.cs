@@ -132,7 +132,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             public string joint;
             public string supportJoint;
             public string referenceJoint;
-            public bool fieldContact;
+            public bool fieldContact, fullPoseWeight;
             public Quaternion neutral;
             public float neutralStart, neutralEnd, nearAngle, farAngle;
             public Channel[] channels;
@@ -145,7 +145,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             {
                 if (!Enum.TryParse(joint, out HumanBodyBones humanBone)) return;
                 bone = animator.GetBoneTransform(humanBone);
-                generalRightShoulder = !fieldContact && humanBone == HumanBodyBones.RightUpperArm;
+                generalRightShoulder = !fieldContact && !fullPoseWeight && humanBone == HumanBodyBones.RightUpperArm;
                 reference = humanBone is HumanBodyBones.LeftUpperArm or HumanBodyBones.RightUpperArm
                     ? chest : animator.GetBoneTransform(HumanBodyBones.Hips);
                 if (Enum.TryParse(referenceJoint, out HumanBodyBones anchor)) reference = animator.GetBoneTransform(anchor);

@@ -1,0 +1,4 @@
+Windows Editor 1779x994. 40 frames each. No frame capture in the sampling windows.
+Frame time p50/p95 live 16.12/18.76 ms. Restart 17.29/20.07 ms.
+Restart CPU p95 in ms, summed by frame. Camera 0.008; tactics 0.052; target 0.008; input 0.004.
+Full Editor GC allocation counter p95 in bytes 16749.000. Includes profiler and test overhead.

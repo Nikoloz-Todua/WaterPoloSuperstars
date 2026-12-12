@@ -16,6 +16,10 @@ namespace ToduStudios.WaterPolo
         private int blue,white,quarter,priority;
         private float until;
         private bool centre, boundary;
+        private bool restartPrompt;
+        private SwimmerIdentity lastPromptTaker;
+        private int lastPromptSeconds = -1;
+        private MatchPhase lastPromptPhase;
         private static readonly Color Cyan=new Color(0.22f,0.85f,1f),Gold=new Color(1f,0.78f,0.3f);
         public string Title=>title.text;
         private void OnEnable()
@@ -24,7 +28,7 @@ namespace ToduStudios.WaterPolo
             match.Changed+=Changed;match.NewMatch+=Clear;match.Rules.Decided+=Decision;
         }
         private void OnDisable(){match.Changed-=Changed;match.NewMatch-=Clear;match.Rules.Decided-=Decision;group.alpha=0f;}
-        private void Clear(){until=0f;priority=0;centre=boundary=false;blue=white=0;quarter=1;group.alpha=0f;title.text=context.text="";}
+        private void Clear(){until=0f;priority=0;centre=boundary=restartPrompt=false;lastPromptTaker=null;blue=white=0;quarter=1;group.alpha=0f;title.text=context.text="";}
         private void Show(string heading,string detail,Color color,int importance,float duration,bool force=false)
         {
             if(!force && match.PresentationTime<until && importance<priority)return;
@@ -75,7 +79,7 @@ namespace ToduStudios.WaterPolo
             {
                 case RefereeDecision.Penalty:Show("PENALTY",e.Player?.ActiveExclusion?.Permanent == true
                     ? $"{player}  •  PF {e.Player.PersonalFouls}  •  Out for the match"
-                    : $"{e.AwardedTeam.ToString().ToUpperInvariant()}  •  Aim with stick or arrows  •  Hold / release SHOOT",Gold,90,3.8f);break;
+                    : $"{e.AwardedTeam.ToString().ToUpperInvariant()}  •  Await referee whistle",Gold,90,3.8f);break;
                 case RefereeDecision.Exclusion:Show("EXCLUSION",player+
                     (e.Player.PermanentlyRemoved?$"  •  PF {e.Player.PersonalFouls}  •  Out for the match":$"  •  PF {e.Player.PersonalFouls}  •  {Mathf.CeilToInt(e.Player.ExclusionRemaining)} live seconds"),Gold,80,3.4f);break;
                 case RefereeDecision.BallOut:
@@ -86,14 +90,43 @@ namespace ToduStudios.WaterPolo
                     }
                     break;
                 case RefereeDecision.Ordinary:
-                case RefereeDecision.FreeThrow:Show("FREE THROW",$"{e.AwardedTeam.ToString().ToUpperInvariant()}  •  PASS or LOB after the whistle",Cyan,60,2.8f);break;
+                case RefereeDecision.FreeThrow:Show("FREE THROW",$"{e.AwardedTeam.ToString().ToUpperInvariant()}  •  Put the ball in play",Cyan,60,2.8f);break;
                 case RefereeDecision.Reentry:Show("RE-ENTRY",player+"  •  Back in play",Cyan,20,1.7f);break;
+                case RefereeDecision.PenaltyWarning:Show("PENALTY POSITION",player+"  •  Move clear",Gold,95,1.4f,true);break;
+                case RefereeDecision.PenaltyRetake:Show("PENALTY RETAKE",player+"  •  Early encroachment",Gold,95,2f,true);break;
+                case RefereeDecision.RestartDelay:Show("DELAY",e.AwardedTeam.ToString().ToUpperInvariant()+"  •  Free throw",Gold,95,1.7f,true);break;
             }
         }
         private void Update()
         {
             if(menus.Visible || match.GoalPresentationActive || match.IsPreMatchPresentation){group.alpha=0f;return;}
+            var rules = match.Rules;
+            var taker = rules.Taker;
+            bool activeRestart = rules.HumanRestart && match.Phase != MatchPhase.PenaltyFlight;
+            if (activeRestart)
+            {
+                int seconds = Mathf.CeilToInt(rules.RestartSecondsLeft);
+                if (!restartPrompt || lastPromptTaker != taker || seconds != lastPromptSeconds || lastPromptPhase != match.Phase)
+                {
+                    string heading = rules.IsPenalty ? "PENALTY" : rules.BoundaryRestart?.Caption ?? "FREE THROW";
+                    string instruction = rules.IsPenalty ? rules.ShotInstruction(taker) :
+                        rules.WaitingForCornerClearance ? "CLEAR THE GOAL AREA" :
+                        match.Phase == MatchPhase.FreeThrowSetup ? "MOVING TO THE MARK" : rules.ShotInstruction(taker);
+                    Show(heading, seconds > 0 ? $"#{taker.CapNumber}   •   {instruction}   •   {seconds}" :
+                        $"#{taker.CapNumber}   •   {instruction}", rules.IsPenalty ? Gold : Cyan, 90, .3f, true);
+                    lastPromptTaker = taker;
+                    lastPromptSeconds = seconds;
+                    lastPromptPhase = match.Phase;
+                }
+            }
+            else if (restartPrompt && (match.IsPlaying || match.Phase == MatchPhase.PenaltyFlight))
+                until = match.PresentationTime;
+            restartPrompt = activeRestart;
+            string limit = match.IsPlaying ? rules.RestartShotRestriction : "";
+            if (limit.Length > 0 && context.text != limit)
+                Show("RESTART IN PLAY", limit, Cyan, 30, 1.2f);
             bool show=!menus.Visible && (match.PresentationTime<until || centre && match.IsCentreRestart || boundary && match.Rules.BoundaryRestart.HasValue);
+            show |= restartPrompt;
             group.alpha=Mathf.MoveTowards(group.alpha,show?1f:0f,Time.unscaledDeltaTime/(show?0.12f:0.2f));
         }
     }

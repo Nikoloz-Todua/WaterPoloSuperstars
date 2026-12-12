@@ -99,13 +99,27 @@ namespace ToduStudios.WaterPolo
                 fieldOfView=openingFieldOfView,view=view,presentation=MatchCameraPresentation.PeriodOpening};
         public BroadcastCameraSnapshot CaptureCameraPose()=>new BroadcastCameraSnapshot{position=transform.position,rotation=transform.rotation,fieldOfView=GetComponent<Camera>().fieldOfView,view=view,presentation=Presentation};
         private Quaternion? inspectionMovementFrame;
+        private Quaternion broadcastMovementFrame;
+        private float restartBlend;
+        private Vector3 restartEye, restartLook;
+        private float restartLens;
+        private bool restartPoseInitialized;
+        private float penaltyFlightPresentation;
+        private static readonly Unity.Profiling.ProfilerMarker RestartFraming = new("WaterPolo.RestartFraming");
 
         internal void LockPracticeMovementFrame(bool locked) =>
             inspectionMovementFrame = locked ? transform.rotation : null;
 
         public Vector2 ScreenToWorldMovement(Vector2 input)
         {
-            Quaternion frame = inspectionMovementFrame ?? transform.rotation;
+            Quaternion frame = inspectionMovementFrame ?? (restartBlend > 0f ? broadcastMovementFrame : transform.rotation);
+            return ScreenDirection(input, frame);
+        }
+
+        internal Vector2 ScreenToRestartDirection(Vector2 input) => ScreenDirection(input, transform.rotation);
+
+        private static Vector2 ScreenDirection(Vector2 input, Quaternion frame)
+        {
             Vector3 right=Vector3.ProjectOnPlane(frame * Vector3.right,Vector3.up).normalized;
             Vector3 up=Vector3.ProjectOnPlane(frame * Vector3.up,Vector3.up).normalized;
             Vector3 value=right*input.x+up*input.y;return new Vector2(value.x,value.z);
@@ -286,7 +300,12 @@ namespace ToduStudios.WaterPolo
 
         private void LateUpdate()
         {
-            if (CinematicOverride) return;
+            if (CinematicOverride)
+            {
+                restartBlend = 0f;
+                restartPoseInitialized = false;
+                return;
+            }
             if((target==null||!target.gameObject.activeInHierarchy)&&roster!=null)foreach(var p in roster.Members)if(p!=null&&p.isActiveAndEnabled&&p.EligibleForPlay){SetTarget(p.Motor);break;}
             if (target == null || poolBounds == null)
                 return;
@@ -324,27 +343,62 @@ namespace ToduStudios.WaterPolo
                 float t=Mathf.SmoothStep(0,1,openingWeight);position=Vector3.Lerp(position,openingOverview.position,t);
                 rotation=Quaternion.Slerp(rotation,openingOverview.rotation,t);lens.fieldOfView=Mathf.Lerp(lens.fieldOfView,openingFieldOfView,t);
             }
-            var rules = match != null ? match.Rules : null;
-            bool penaltyView = rules != null && rules.IsPenalty && rules.Taker != null;
-            penaltyBlend = Mathf.MoveTowards(penaltyBlend, penaltyView ? 1f : 0f, Time.unscaledDeltaTime * 2.5f);
-            if (penaltyView)
-            {
-                var direction = rules.PenaltyGoal.transform.forward;
-                var shooter = rules.Taker.Motor.Position;
-                penaltyEye = shooter - direction * 3.2f + Vector3.Cross(Vector3.up, direction) * .7f + Vector3.up * 1.9f;
-                penaltyLook = rules.PenaltyGoal.transform.position + Vector3.up * .45f;
-            }
-            if (penaltyBlend > 0f)
-            {
-                float weight = Mathf.SmoothStep(0f, 1f, penaltyBlend);
-                position = Vector3.Lerp(position, penaltyEye, weight);
-                rotation = Quaternion.Slerp(rotation, Quaternion.LookRotation(penaltyLook - penaltyEye), weight);
-                lens.fieldOfView = Mathf.Lerp(lens.fieldOfView, 49f, weight);
-            }
+            broadcastMovementFrame = rotation;
+            ApplyRestartFraming(ref position, ref rotation);
             transform.SetPositionAndRotation(position,rotation);
         }
-        private float penaltyBlend;
-        private Vector3 penaltyEye, penaltyLook;
+
+        private void ApplyRestartFraming(ref Vector3 position, ref Quaternion rotation)
+        {
+            using var sample = RestartFraming.Auto();
+            var rules = match != null ? match.Rules : null;
+            bool penalty = rules != null && rules.IsPenalty;
+            bool active = rules != null && rules.Taker != null && (penalty || rules.OrdinaryFreeThrow &&
+                rules.BoundaryRestart?.Kind != BoundaryRestartKind.GoalThrow);
+            bool penaltyRelease = active && match.Phase == MatchPhase.PenaltyFlight;
+            float step = match != null && match.IsPaused ? 0f : Time.unscaledDeltaTime;
+            penaltyFlightPresentation = penaltyRelease ? penaltyFlightPresentation + step : 0f;
+            float desiredWeight = !active ? 0f : penaltyFlightPresentation > .23f ? .58f : 1f;
+            restartBlend = Mathf.MoveTowards(restartBlend, desiredWeight,
+                step * (active ? 3.6f : 4.9f));
+            if (active && !penaltyRelease)
+            {
+                var taker = rules.Taker;
+                var goal = match.Team(taker.Team).AttackingGoal.transform;
+                Vector3 swimmer = taker.Motor.Position;
+                Vector3 center = poolBounds.transform.position;
+                Vector3 toGoal = PrototypeTeamTactics.Planar(goal.position - swimmer);
+                bool corner = rules.BoundaryRestart?.Kind == BoundaryRestartKind.CornerThrow;
+                Vector3 downfield = toGoal.sqrMagnitude > .25f ? toGoal.normalized : goal.forward;
+                if (corner)
+                {
+                    Vector3 inward = Vector3.right * (swimmer.x > center.x ? -1f : 1f);
+                    downfield = (inward * .9f + goal.forward * .35f).normalized;
+                }
+                if (!penalty)
+                    downfield = Vector3.RotateTowards(downfield, rules.RestartAim, (corner ? 25f : 55f) * Mathf.Deg2Rad, 0f);
+                Vector3 shoulder = Vector3.Cross(Vector3.up, downfield);
+                Vector3 eye = swimmer - downfield * (penalty ? 3.35f : corner ? 4.8f : 5.1f) +
+                    shoulder * (penalty ? .80f : .30f) + Vector3.up * (penalty ? 2.05f : corner ? 3.3f : 3.65f);
+                eye.x = Mathf.Clamp(eye.x, center.x - poolBounds.Width * .5f - 2.1f, center.x + poolBounds.Width * .5f + 2.1f);
+                eye.z = Mathf.Clamp(eye.z, center.z - poolBounds.Length * .5f - 2.4f, center.z + poolBounds.Length * .5f + 2.4f);
+                Vector3 look = penalty
+                    ? Vector3.Lerp(swimmer, goal.position, .64f) + Vector3.up * .55f
+                    : swimmer + downfield * (corner ? 4.65f : 5.8f) + Vector3.up * .22f;
+                if (!penalty && Vector3.Dot(downfield, toGoal) > 0f)
+                    look = Vector3.Lerp(look, goal.position + Vector3.up * .32f, corner ? .26f : .18f);
+                float follow = restartPoseInitialized ? 1f - Mathf.Exp(-step * 9f) : 1f;
+                restartEye = Vector3.Lerp(restartEye, eye, follow);
+                restartLook = Vector3.Lerp(restartLook, look, follow);
+                restartLens = penalty ? 48f : corner ? 62f : 59f;
+                restartPoseInitialized = true;
+            }
+            if (restartBlend <= 0f) { restartPoseInitialized = false; return; }
+            float weight = Mathf.SmoothStep(0f, 1f, restartBlend);
+            position = Vector3.Lerp(position, restartEye, weight);
+            rotation = Quaternion.Slerp(rotation, Quaternion.LookRotation(restartLook - restartEye), weight);
+            lens.fieldOfView = Mathf.Lerp(lens.fieldOfView, restartLens, weight);
+        }
         private bool Opening=>match!=null&&match.Phase==MatchPhase.SprintSetup;
         private void SidePose(out Vector3 position,out Quaternion rotation)
         {

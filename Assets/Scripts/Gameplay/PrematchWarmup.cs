@@ -230,7 +230,7 @@ namespace ToduStudios.WaterPolo
             else aquatic.SwimPose(actor,point,p.Facing,timeline,tread);
 
             var arm=actor.PracticePose;
-            if(!arm.Ready) return;
+            if(arm == null || !arm.Ready) return;
             if(blocking)
             {
                 arm.Keeper(p.Facing,shot.Point,blockPoint,1f,.88f,true,shot.Velocity,radius,surface,Elapsed,true);
@@ -384,6 +384,7 @@ namespace ToduStudios.WaterPolo
         bool HandContact(Player player,Vector3 from,Vector3 to,bool keeper)
         {
             var hands=player.Actor.PracticePose;
+            if(hands == null) return false;
             if(keeper && hands.TryKeeperPalms(out var left,out var right))
                 return Sweep(from,to,left,radius+.094f) || Sweep(from,to,right,radius+.094f);
             return hands.Ready && Sweep(from,to,hands.PalmPosition,radius+.066f);

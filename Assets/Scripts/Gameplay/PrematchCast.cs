@@ -50,9 +50,10 @@ namespace ToduStudios.WaterPolo
             readonly AthleteLegPresentation aquaticLegs;
             readonly AthleteStrokePresentation fittedStroke;
             readonly AthleteSwimHands fittedHands;
+            readonly AthleteHandPresentation deckHands;
             readonly PresentationVisualCopy.Deformation deformation;
             WaterPoloThrowPose practicePose;
-            public WaterPoloThrowPose PracticePose => practicePose ??= new WaterPoloThrowPose(deckAnimator,Root.forward);
+            public WaterPoloThrowPose PracticePose => practicePose;
             public void ResetPracticeFingers()
             {
                 if(Root!=null) practicePose?.ResetFingers();
@@ -102,6 +103,11 @@ namespace ToduStudios.WaterPolo
                     deckAnimator.applyRootMotion = false;
                     deckAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                     deformation = PresentationVisualCopy.BindDeformation(visual, bones, modelRoot.gameObject);
+                    if (visual.TryGetComponent<AthleteHandPresentation>(out var liveHands) &&
+                        visual.TryGetComponent<AthletePoseCorrectives>(out var fit) && fit.Body != null &&
+                        bones.TryGetValue(fit.Body.transform, out var skin))
+                        deckHands = liveHands.BindPresentationCopy(deckAnimator, skin.GetComponent<SkinnedMeshRenderer>());
+                    practicePose = new WaterPoloThrowPose(deckAnimator, Root.forward, deckHands?.RightBallGrip, deckHands?.LeftBallGrip);
                     aquaticLegs = deformation.Legs;
                     if (aquaticLegs == null) flutter = new ProneFlutterPose(deckAnimator,modelRoot);
                     if (fittedStroke != null) fittedHands = new AthleteSwimHands(deckAnimator, fittedStroke.AnatomicalWrist);
@@ -127,6 +133,7 @@ namespace ToduStudios.WaterPolo
                 float movement = .48f + blend * .47f;
                 if (aquaticLegs != null) aquaticLegs.ApplyLive(Root.forward, movement, phase, 0f, 0f, 0f, 0f);
                 else flutter?.Apply(Root.forward, movement, phase);
+                deckHands?.ApplyDigits(AthleteHandPresentation.Pose.Stroke);
                 fittedHands?.Apply(blend);
             }
 
@@ -260,6 +267,9 @@ namespace ToduStudios.WaterPolo
                 }
                 EvaluateAction();
                 walkGraph.Evaluate(0f);
+                deckHands?.ApplyPose(waterPose ? AthleteHandPresentation.Pose.Cupped :
+                    offer > .01f ? AthleteHandPresentation.Pose.Open : AthleteHandPresentation.Pose.Relaxed);
+                practicePose?.ResetContactCorrection();
                 requestedAction=null;
                 if (waterPose)
                 {

@@ -1,0 +1,10 @@
+Sustained-Challenges: 175 advancing samples, 3 reach attempts, 1 steals, 1 dislodgements, 3 referee events.
+Owner gains (including staged pickups) 10; goals 0; shot sequence 4.
+Frame median 81.44 ms, p95 112.90 ms.
+Playing: 13.25 s
+FreeThrowSetup: 3.84 s
+FreeThrowReady: 1.03 s
+PerimeterContactReviews: 1
+PerimeterHeldBallReviews: 0
+PerimeterAdvantageContinuations: 0
+DeferredPenaltyReviews: 0

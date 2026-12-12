@@ -12,7 +12,7 @@ namespace ToduStudios.WaterPolo
         internal float Lift => Load * (.086f + .064f * Lateral + .037f * Intensity);
     }
 
-    /// <summary>Bounded human actions. BallController and MatchRules resolve contacts.</summary>
+    /// <summary>Bounded physical actions. BallController and MatchRules resolve contacts.</summary>
     [DisallowMultipleComponent, RequireComponent(typeof(SwimmerIdentity))]
     public sealed class SwimmerCombatActions : MonoBehaviour
     {
@@ -26,7 +26,7 @@ namespace ToduStudios.WaterPolo
         private float fakeAt = -1f, settleAt = -1f, fakePendingUntil = -1f, chargeBlendUntil;
         private float lastCycleAt = -100f, settleLateral;
         private float blockAt, blockUntil, nextBlock, challengeAt = -100f, nextChallenge;
-        private bool pushing, challengeResolved, tacticalReach, hasPreviousPalm, pursuingLiveBall;
+        private bool pushing, challengeResolved, tacticalReach, hasPreviousPalm, pursuingLiveBall, tackleContactReviewed;
         private int reachMotion;
         private bool? leftStealArm;
         private IllegalContact? centerContactIntent;
@@ -54,7 +54,9 @@ namespace ToduStudios.WaterPolo
             (ball.Owner != null ? ball.Owner.Identity.Team : match.ShotClock.PossessionTeam) != athlete.Team;
         public bool CanFake => Human && athlete.Interaction.HasBall && ball.ProfessionalThrows &&
             athlete.Interaction.Visual != null && !ball.HasPendingThrow;
-        public bool CanBlock => Human && athlete.IsFieldPlayer && Defending;
+        public bool CanBlock => athlete.IsFieldPlayer && Defending && (Human ||
+            match.Rules != null && match.Rules.OrdinaryFreeThrow && !match.Rules.HumanRestart &&
+            !selection.InputLocked && selection.ActivePlayer == athlete && athlete.EligibleForPlay);
         public bool CanChallenge => Human && athlete.IsFieldPlayer && Opponent != null && Defending;
         public bool CanSteal => Human && athlete.IsFieldPlayer && (Opponent != null && Defending || LooseReachAvailable);
         private bool LooseReachAvailable => ball.Owner == null && (ball.CanRecoverLooseBall ||
@@ -62,6 +64,7 @@ namespace ToduStudios.WaterPolo
             (ball.PhysicsPosition - athlete.Motor.Position).sqrMagnitude < 3.25f;
         private SwimmerIdentity Opponent => ball.Owner != null && ball.Owner.Identity.Team != athlete.Team
             ? ball.Owner.Identity : null;
+        internal bool ChallengeRecovering => !pushing && Now < nextChallenge && Now >= challengeAt + .33f;
         internal bool HoldingUp => CanFake && (fakePendingUntil >= Now ||
             fakeAt >= 0f && (settleAt < 0f || Now < settleAt + SettleSeconds));
         private bool Charging => chargeBlendUntil > 0f;
@@ -283,7 +286,8 @@ namespace ToduStudios.WaterPolo
 
         internal bool BeginChallenge(bool push, bool tactical)
         {
-            if (tactical ? !Live || selection.ActivePlayer == athlete || Opponent == null : push ? !CanChallenge : !CanSteal) return false;
+            if (tactical ? !Live || selection.InputLocked || selection.ActivePlayer == athlete ||
+                    Opponent == null && (push || !LooseReachAvailable) : push ? !CanChallenge : !CanSteal) return false;
             if (Now < nextChallenge || steal == null || !athlete.IsFieldPlayer || !push && !steal.CanAttempt) return false;
             var paired = athlete.Motor.CenterContact.Opponent;
             if (push && !tactical && match.Rules.ProfessionalExclusions && paired != null && paired != Opponent &&
@@ -296,6 +300,7 @@ namespace ToduStudios.WaterPolo
             challengeAt = Now;
             nextChallenge = Now + (push ? steal.Cooldown : steal.ContactCooldown);
             challengeResolved = false;
+            tackleContactReviewed = false;
             pushing = push;
             centerContactIntent = null;
             tacticalReach = tactical;
@@ -362,6 +367,25 @@ namespace ToduStudios.WaterPolo
             hasPreviousPalm = true;
             var result = steal.ResolveReachedBall(offset, previous, shoulder);
             challengeResolved = result is StealResult.Success or StealResult.Dislodged;
+            if (!challengeResolved && result is StealResult.OutOfRange or StealResult.Shielded && challenged != null)
+            {
+                var visual = challenged.Interaction.Visual;
+                Vector3 torso = visual != null ? visual.UpperTorso : challenged.Motor.Position + Vector3.up * .17f;
+                Vector3 near = PrototypeTeamTactics.Planar(athlete.Motor.Position - challenged.Motor.Position).normalized;
+                if ((palm - torso - near * .19f).sqrMagnitude <= .12f * .12f)
+                    ResolveTackleContact(challenged, palm);
+            }
+        }
+
+        internal bool IsTackling(SwimmerIdentity opponent) => Live && !selection.InputLocked && !pushing &&
+            !challengeResolved && !tackleContactReviewed && challenged == opponent && Now >= challengeAt + .078f && Now <= challengeAt + .385f &&
+            (tacticalReach ? selection.ActivePlayer != athlete : Human);
+
+        internal void ResolveTackleContact(SwimmerIdentity opponent, Vector3 point)
+        {
+            if (!IsTackling(opponent) || ball.Owner != opponent.Interaction) return;
+            tackleContactReviewed = true;
+            if (match.Rules.TryPerimeterContact(athlete, opponent, point)) challengeResolved = true;
         }
 
         internal void ResolveReach(Vector3 palm, Vector3 point)

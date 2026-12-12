@@ -5,7 +5,7 @@ namespace ToduStudios.WaterPolo
 {
     public enum BallState { Free, Held, Released }
     public enum PassDelivery { Dry, Wet, Lob }
-    public enum BallReleaseKind { None, Shot, Pass, Drop, Lob }
+    public enum BallReleaseKind { None, Shot, Pass, Drop, Lob, SelfToss }
     public enum BallActionSource { None, HumanInput, TacticalAI, RuleRestart, Verification, VoluntaryRelease, PossessionLoss, PracticePartner }
 
     internal readonly struct BallTouch
@@ -162,6 +162,7 @@ namespace ToduStudios.WaterPolo
                 && player.Team != releaser.Team;
             if (CanScoreGoal && goalAction.Actor != null && player.Team != goalAction.Team) opposingTouch = true;
             LastTouch = new BallTouch(player, false, intentional, opponent && ReleaseKind == BallReleaseKind.Shot);
+            match?.Rules?.RestartPlayerTouch(player, intentional);
         }
         public SwimmerBallInteraction IntendedReceiver => intendedReceiver != null ? intendedReceiver.Interaction : null;
         public float SurfaceHeight => poolBounds.Waterline + surfaceOffset;
@@ -252,6 +253,7 @@ namespace ToduStudios.WaterPolo
                 lastCarrierPosition = claimant.transform.position;
             }
             LastTouch = new BallTouch(claimant.GetComponent<SwimmerIdentity>(), false, true, false);
+            if (match != null && match.IsPlaying) match.Rules?.RestartPossessionAcquired(claimant.Identity);
             OwnershipStartedAt = Time.time;
             State = BallState.Held;
             IsScoringShot = CanScoreGoal = false;
@@ -284,7 +286,10 @@ namespace ToduStudios.WaterPolo
             if (!CanRequestThrow(claimant, BallReleaseKind.Shot, source))
                 return false;
             var motor = claimant.GetComponent<SwimmerMotor>();
-            Vector3 direction = source == BallActionSource.HumanInput && match != null && match.IsPlaying
+            bool penalty = match != null && match.Phase == MatchPhase.PenaltyReady;
+            if (penalty) { shot = ShotType.Normal; surfaceLoad = null; }
+            Vector3 direction = penalty ? Vector3.ProjectOnPlane(match.Rules.PenaltyAimPoint - PhysicsPosition, Vector3.up).normalized :
+                source == BallActionSource.HumanInput && match != null && match.IsPlaying
                 ? motor.ControlAim : motor.Facing;
             if (CanScheduleThrow)
             {
@@ -308,9 +313,9 @@ namespace ToduStudios.WaterPolo
                 goal = match.Rules.PenaltyGoal;
                 Vector3 local = goal.transform.InverseTransformPoint(origin);
                 local.z = -5f;
-                // Keep the five-metre trajectory aligned with the taker's aim.
-                local.x = goal.transform.InverseTransformPoint(identity.Motor.Position).x;
+                // Keep the evaluated hand's lateral release point and enforce the five-metre plane.
                 origin = goal.transform.TransformPoint(local);
+                direction = Vector3.ProjectOnPlane(match.Rules.PenaltyAimPoint - origin, Vector3.up).normalized;
             }
             CurrentShot = shot;
             Vector3 horizontal = direction * Mathf.Max(.1f, speed);
@@ -752,6 +757,32 @@ namespace ToduStudios.WaterPolo
             CompleteRelease(claimant, BallReleaseKind.Drop, BallActionSource.VoluntaryRelease);
         }
 
+        internal bool TryRestartSelfRelease(SwimmerBallInteraction claimant, bool toss, BallActionSource source)
+        {
+            var kind = toss ? BallReleaseKind.SelfToss : BallReleaseKind.Drop;
+            if (match == null || match.Phase != MatchPhase.FreeThrowReady || !CanRequestThrow(claimant, kind, source)) return false;
+            Vector3 forward = claimant.GetComponent<SwimmerMotor>().Facing;
+            if (CanScheduleThrow)
+            {
+                QueueThrow(new PendingThrow(kind, source, forward, 0f));
+                return true;
+            }
+            LaunchRestartSelfRelease(claimant, kind, forward, claimant.HeldBallPoint, source);
+            return true;
+        }
+
+        private void LaunchRestartSelfRelease(SwimmerBallInteraction claimant, BallReleaseKind kind, Vector3 forward,
+            Vector3 origin, BallActionSource source)
+        {
+            Vector3 held = origin;
+            origin = poolBounds.ClampPosition(held, Radius);
+            origin.y = Mathf.Max(held.y, SurfaceHeight + .08f);
+            Release(claimant, 0f, forward, kind, origin);
+            collectAfter = Time.time + .15f;
+            BeginFlight(origin, kind == BallReleaseKind.SelfToss ? Vector3.up * 2.85f + forward * .42f : forward * .74f);
+            CompleteRelease(claimant, kind, source);
+        }
+
         private bool PickupSuppressed(SwimmerBallInteraction player) =>
             player == pickupSuppressedPlayer && Time.time < pickupSuppressedUntil;
 
@@ -789,11 +820,12 @@ namespace ToduStudios.WaterPolo
             ReleaseKind = kind;
             ReleaseStartedAt = Time.time;
             LastReleaser = claimant;
-            LastTouch = new BallTouch(claimant.GetComponent<SwimmerIdentity>(), kind != BallReleaseKind.Drop, true, false);
-            bool legalRelease = match == null || !match.IsCentreRestart && match.Phase != MatchPhase.FreeThrowReady ||
-                kind == BallReleaseKind.Shot && match.Rules != null && match.Rules.BoundaryRestart.HasValue;
+            LastTouch = new BallTouch(claimant.GetComponent<SwimmerIdentity>(), kind != BallReleaseKind.Drop &&
+                kind != BallReleaseKind.SelfToss, true, false);
+            bool legalRelease = match == null || !match.IsCentreRestart && match.Phase != MatchPhase.FreeThrowReady &&
+                (match.Rules == null || match.Rules.AllowsGoalFromRelease(claimant.Identity, spawn));
             IsScoringShot = speed > 0f && legalRelease;
-            CanScoreGoal = IsScoringShot || kind == BallReleaseKind.Drop && match != null && match.IsPlaying;
+            CanScoreGoal = IsScoringShot || legalRelease && kind == BallReleaseKind.Drop && match != null && match.IsPlaying;
             goalAction = CanScoreGoal ? new GoalAction(claimant,kind) : default;
             opposingTouch = false;
             if (CanScoreGoal) ShotSequence++;
@@ -923,6 +955,13 @@ namespace ToduStudios.WaterPolo
             body.position = spawn;
             ShotOrigin = spawn;
             NoteMotionOrigin(spawn);
+        }
+
+        internal void StageRestartMark(Vector3 position)
+        {
+            ResetForRestart(position);
+            SetSimulationPaused(true);
+            ballCollider.enabled = false;
         }
         public void PreparePeriodBall(Vector3 position)
         {

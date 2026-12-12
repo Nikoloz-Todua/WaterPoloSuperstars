@@ -9,7 +9,7 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 namespace ToduStudios.WaterPolo
 {
-    public enum MobileMatchAction { Shoot,Pass,Sprint,Switch,Steal,Lob,Collect,Strategy,ShotMode,Fake,Block,Foul }
+    public enum MobileMatchAction { Shoot,Pass,Sprint,Switch,Steal,Lob,Collect,Strategy,ShotMode,Fake,Block,Foul,RestartToss,RestartWater,RestartTaker }
     /// <summary>Pointer ownership supports real holds and simultaneous joystick/sprint/shoot touches.</summary>
     [DisallowMultipleComponent]
     public sealed class GameplayActionButton : MonoBehaviour,IPointerDownHandler,IPointerUpHandler,IPointerExitHandler,ICancelHandler,IDragHandler
@@ -35,13 +35,15 @@ namespace ToduStudios.WaterPolo
         {
             if (action != next) CancelInput();
             action = next;
-            SetCaption(next == MobileMatchAction.Shoot && controls.ShotMode != ShotType.Normal
+            SetCaption(next == MobileMatchAction.Shoot && controls.ShotMode != ShotType.Normal && !controls.RestartMode
                 ? (controls.ShotMode == ShotType.Skip ? "SHOOT\nSKIP" : "SHOOT\nHIGH")
                 : next switch
                 {
                     MobileMatchAction.Shoot => "SHOOT", MobileMatchAction.Pass => "PASS",
                     MobileMatchAction.Fake => "FAKE", MobileMatchAction.Foul => "FOUL",
-                    MobileMatchAction.Steal => "STEAL", MobileMatchAction.Block => "BLOCK", _ => "SPRINT"
+                    MobileMatchAction.Steal => "STEAL", MobileMatchAction.Block => "BLOCK",
+                    MobileMatchAction.RestartToss => "SELF\nTOSS", MobileMatchAction.RestartWater => "RELEASE\nTO WATER",
+                    MobileMatchAction.RestartTaker => "CHANGE\nTAKER", _ => "SPRINT"
                 });
         }
         private void RefreshColor()
@@ -139,6 +141,7 @@ namespace ToduStudios.WaterPolo
         }
         private void CheckLob(Vector2 position)
         {
+            if (controls.RestartMode) return;
             Vector2 delta = position - passStart;
             if (lobGesture || delta.y < Mathf.Max(18f, Screen.height * .075f) || delta.y < Mathf.Abs(delta.x) * 1.25f) return;
             lobGesture = true;
