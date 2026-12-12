@@ -25,7 +25,21 @@ namespace ToduStudios.WaterPolo
             public Transform Hand => Joint(HumanBodyBones.RightHand);
             public Transform LeftFoot => Joint(HumanBodyBones.LeftFoot);
             public Transform RightFoot => Joint(HumanBodyBones.RightFoot);
+            public Vector3 EntrySole
+            {
+                get
+                {
+                    if (footPlacement != null) return footPlacement.LowestSole;
+                    var ankle = LeftFoot.position.y < RightFoot.position.y ? LeftFoot : RightFoot;
+                    return ankle.position - Vector3.up * .066f + Root.forward * .055f;
+                }
+            }
             public Transform Head => Joint(HumanBodyBones.Head);
+            internal void ClearTakeoff(Vector3 lip, Vector3 inward, float weight)
+            {
+                if (footPlacement != null)
+                    Root.position += Vector3.up * (weight * footPlacement.TakeoffClearance(lip, inward));
+            }
             public Transform Hips => Joint(HumanBodyBones.Hips);
             public Transform Chest => Joint(HumanBodyBones.UpperChest) ?? Joint(HumanBodyBones.Chest);
             public CeremonyPalm LeftPalm { get; }
@@ -49,6 +63,7 @@ namespace ToduStudios.WaterPolo
             readonly ProneFlutterPose flutter;
             readonly AthleteLegPresentation aquaticLegs;
             readonly AthleteStrokePresentation fittedStroke;
+            readonly AthleteStrokePresentation.SwimGirdle swimGirdle;
             readonly AthleteSwimHands fittedHands;
             readonly AthleteHandPresentation deckHands;
             readonly PresentationVisualCopy.Deformation deformation;
@@ -111,6 +126,7 @@ namespace ToduStudios.WaterPolo
                     aquaticLegs = deformation.Legs;
                     if (aquaticLegs == null) flutter = new ProneFlutterPose(deckAnimator,modelRoot);
                     if (fittedStroke != null) fittedHands = new AthleteSwimHands(deckAnimator, fittedStroke.AnatomicalWrist);
+                    swimGirdle = fittedStroke?.CreateGirdle(deckAnimator);
                     if (authored) footPlacement = new DeckFootPlacement(Joint, modelRoot, .065f, .016f);
                     routeDistance = authored ? characterPhase * DeckMotion.Stride : 0f;
                 }
@@ -128,12 +144,16 @@ namespace ToduStudios.WaterPolo
                 nextWeight=crossfade;
             }
 
-            public void ApplyFreestyle(float blend,float phase)
+            public void ApplyFreestyle(float blend,float phase,bool driveLegs=true)
             {
-                float movement = .48f + blend * .47f;
-                if (aquaticLegs != null) aquaticLegs.ApplyLive(Root.forward, movement, phase, 0f, 0f, 0f, 0f);
-                else flutter?.Apply(Root.forward, movement, phase);
-                deckHands?.ApplyDigits(AthleteHandPresentation.Pose.Stroke);
+                if (driveLegs)
+                {
+                    float movement = .48f + blend * .47f;
+                    if (aquaticLegs != null) aquaticLegs.ApplyLive(Root.forward, movement, phase, 0f, 0f, 0f, 0f);
+                    else flutter?.Apply(Root.forward, movement, phase);
+                }
+                deckHands?.ApplyDigits(AthleteHandPresentation.Pose.Stroke, blend);
+                swimGirdle?.Apply(Root.forward, blend, true);
                 fittedHands?.Apply(blend);
             }
 
@@ -179,7 +199,8 @@ namespace ToduStudios.WaterPolo
                 float elapsed = time - previousTime;
                 if (elapsed <= 0f || elapsed > .25f || travel.sqrMagnitude > .25f)
                     travel = Vector3.zero;
-                float movement = gait > .01f ? Mathf.InverseLerp(.03f, .55f, travel.magnitude / Mathf.Max(.001f, elapsed)) : 0f;
+                float movement = gait > .01f ? Mathf.SmoothStep(0f, 1f,
+                    Mathf.InverseLerp(.10f, .95f, travel.magnitude / Mathf.Max(.001f, elapsed))) : 0f;
                 if (gait > .01f) routeDistance += travel.magnitude;
                 else if (deckStand == null) routeDistance = 0f;
                 walkWeight = Mathf.MoveTowards(walkWeight, movement, Mathf.Clamp(elapsed, 0f, .05f) * (movement > walkWeight ? 5.8f : 5.2f));
@@ -282,7 +303,7 @@ namespace ToduStudios.WaterPolo
                     if (offer <= .01f)
                     {
                         float gaze = Mathf.Sin(time * 1.02f + characterPhase * 11f) *
-                            Mathf.Lerp(6.8f, 4.6f, movement) * Mathf.Lerp(.4f, 1f, characterPhase);
+                            Mathf.Lerp(4.2f, 1.4f, movement) * Mathf.Lerp(.4f, 1f, characterPhase);
                         var neck = Joint(HumanBodyBones.Neck);
                         var head = Joint(HumanBodyBones.Head);
                         if (neck != null) neck.rotation = Quaternion.AngleAxis(gaze * .31f, Root.up) * neck.rotation;

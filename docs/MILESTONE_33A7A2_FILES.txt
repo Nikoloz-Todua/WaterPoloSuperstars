@@ -1,0 +1,77 @@
+Milestone 33A.7A.2 changed-file manifest
+Starting HEAD a512a516e1682df8ef0d0efba66ea12b93f61abc. No Git writes.
+Per-frame media and interim Unity scripts under Temp are disposable scratch.
+
+AGENTS.md ? Set current authorization and compact evidence policy while preserving safeguards.
+Assets/Scripts/Gameplay/AquaticEntryTrajectory.cs ? Shape the feet-first jump into a submerged side-rope passage.
+Assets/Scripts/Gameplay/BallController.cs ? Apply calibrated reach and relative-speed surface acquisition in the ball authority.
+Assets/Scripts/Gameplay/DeckFootPlacement.cs ? Use fitted ankle, pad and toe geometry for takeoff clearance.
+Assets/Scripts/Gameplay/PeriodSprintOff.cs ? Guide the racer to a physically displaced opening ball.
+Assets/Scripts/Gameplay/PrematchAquatic.cs ? Schedule varied launch intervals and sequence fitted support, splash and swim.
+Assets/Scripts/Gameplay/PrematchCast.cs ? Reuse the stroke foundation, support launch soles and refine walk blending and gaze.
+Assets/Scripts/Gameplay/PrematchFacilityRoute.cs ? Read each rendered deck top and edge.
+Assets/Scripts/Gameplay/PrototypeSwimmerAI.cs ? Turn naturally toward the actual nearby loose ball.
+Assets/Scripts/WaterVisuals/AthleteHandPresentation.cs ? Blend digit articulation as ceremony swimmers come out of crawl.
+Assets/Scripts/WaterVisuals/AthleteStrokePresentation.cs ? Coordinate thorax, clavicles and neck with the actual stroke.
+Assets/Scripts/WaterVisuals/ProneFlutterPose.cs ? Trim outward thigh heading under the current prone blend.
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs ? Project the sampled athlete into the physics recovery frame.
+Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs ? Check scoop reach against the fitted hand and arm.
+Tools/Verification/AnatomicalReconstructionVerification.cs ? Recheck the isolated model and sample the 14 normal entry slots.
+Tools/Verification/ProductionMotionVerification.cs ? Observe production motion, recovery, profile integrity and frame performance.
+Tools/Verification/ProfessionalBallHandlingVerification.cs ? Stage the pass from the actual clamped pose and derive fallback grip sample zones.
+Tools/Verification/ProfessionalRestartVerification.cs ? Wait for the corner release control to be available.
+docs/AUTHENTIC_POOL_ENTRY_AND_AQUATIC_TRANSITIONS.md ? Record deck and side-rope transition changes.
+docs/EVIDENCE_STORAGE_AND_CLEANUP_REVIEW.md ? Inventory historical media and recommend developer-approved cleanup.
+docs/Evidence/Milestone33A7A2/After-motion.csv ? Consecutive-frame kinematics and ball telemetry.
+docs/Evidence/Milestone33A7A2/After-opening.txt ? Opening-contest readiness observations.
+docs/Evidence/Milestone33A7A2/After-performance.csv ? Fourteen-athlete Windows performance sample.
+docs/Evidence/Milestone33A7A2/After-verification.txt ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Before-motion.csv ? Consecutive-frame kinematics and ball telemetry.
+docs/Evidence/Milestone33A7A2/Before-performance.csv ? Fourteen-athlete Windows performance sample.
+docs/Evidence/Milestone33A7A2/Before-verification.txt ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Candidate-import.txt ? Isolated Curvature trial Unity audit.
+docs/Evidence/Milestone33A7A2/Candidate-pose-samples.csv ? Isolated Curvature trial Unity audit.
+docs/Evidence/Milestone33A7A2/Corners.txt ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Crawl-and-Sprint.png ? Representative Unity view or matched pose sheet.
+docs/Evidence/Milestone33A7A2/EntryBefore-deck-surfaces.txt ? Rendered deck geometry audit.
+docs/Evidence/Milestone33A7A2/EntryBefore-entry-skin.csv ? Per-frame deck and rope samples for all fourteen entry slots.
+docs/Evidence/Milestone33A7A2/EntryBefore-presentation.csv ? Actual prematch stage, contact and warm-up timing.
+docs/Evidence/Milestone33A7A2/EntryFinal-Quick-Match-verification.txt ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/EntryFinal-Quick-Match.png ? Representative Unity view or matched pose sheet.
+docs/Evidence/Milestone33A7A2/EntryFinal-deck-surfaces.txt ? Rendered deck geometry audit.
+docs/Evidence/Milestone33A7A2/EntryFinal-entry-skin.csv ? Per-frame deck and rope samples for all fourteen entry slots.
+docs/Evidence/Milestone33A7A2/EntryFinal-presentation.csv ? Actual prematch stage, contact and warm-up timing.
+docs/Evidence/Milestone33A7A2/EntryFinal-video-timing.csv ? Original entry footage timestamps.
+docs/Evidence/Milestone33A7A2/MovingRecovery-motion.csv ? Consecutive-frame kinematics and ball telemetry.
+docs/Evidence/Milestone33A7A2/MovingRecovery-verification.txt ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Ordinary-restart.txt ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Parity-practice-arm.jpg ? Representative Unity view or matched pose sheet.
+docs/Evidence/Milestone33A7A2/Parity-practice-hold.csv ? Consecutive-frame kinematics and ball telemetry.
+docs/Evidence/Milestone33A7A2/Penalty.txt ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Practice-regression.txt ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Prematch-Push-Off-and-Entry.png ? Representative Unity view or matched pose sheet.
+docs/Evidence/Milestone33A7A2/Prematch-Walkout.png ? Representative Unity view or matched pose sheet.
+docs/Evidence/Milestone33A7A2/Prematch-Warmup-Passing.png ? Representative Unity view or matched pose sheet.
+docs/Evidence/Milestone33A7A2/Quick-Match-Actions.txt ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Quick-Match-Crawl-and-Sprint.mp4 ? Compact advancing Unity video.
+docs/Evidence/Milestone33A7A2/Quick-Match-Grip-Surface.csv ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Quick-Match-Pool-Entry.mp4 ? Compact advancing Unity video.
+docs/Evidence/Milestone33A7A2/Quick-Match-Rear-and-Front-Recovery.mp4 ? Compact advancing Unity video.
+docs/Evidence/Milestone33A7A2/Quick-Match-Releases.csv ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Quick-Match-Replay.txt ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Quick-Match-Turn-and-Fake.mp4 ? Compact advancing Unity video.
+docs/Evidence/Milestone33A7A2/README.md ? Evidence index and limits.
+docs/Evidence/Milestone33A7A2/Rear-and-Front-Recovery.png ? Representative Unity view or matched pose sheet.
+docs/Evidence/Milestone33A7A2/SwimCycles-motion.csv ? Consecutive-frame kinematics and ball telemetry.
+docs/Evidence/Milestone33A7A2/SwimCycles-verification.txt ? Focused verification output or physical contact trace.
+docs/Evidence/Milestone33A7A2/Turn-and-Fake.png ? Representative Unity view or matched pose sheet.
+docs/Evidence/Milestone33A7A2/Verification-status.txt ? Focused verification output or physical contact trace.
+docs/MILESTONE_33A7A2_FILES.txt ? List all delivered changes.
+docs/MILESTONE_33A7A2_FINAL_REPORT.md ? Report verified results and remaining limits.
+docs/MILESTONE_33A7A2_LIVE_HANDOFF.md ? Record checkpoint, findings and continuation.
+docs/MILESTONE_33A7A2_MANUAL_TEST_GUIDE.md ? Provide normal launch, controls and manual acceptance steps.
+docs/OPENCODE_OC002_AUTOMATED_REGRESSION_TESTS.md ? Retain the historical baseline and document candidate audit use.
+docs/PRODUCTION_ATHLETE_ARCHITECTURE.md ? Record presentation parity and the actual mesh shape count.
+docs/PROFESSIONAL_BALL_HANDLING.md ? Document shared surface-recovery authority.
+docs/PROFESSIONAL_SWIMMING_BIOMECHANICS.md ? Describe synchronized stroke evaluation and narrower flutter.
+plan.md ? Prepend the current handoff and preserve the development backlog.

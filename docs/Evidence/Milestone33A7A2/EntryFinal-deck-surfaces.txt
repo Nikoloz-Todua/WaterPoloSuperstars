@@ -1,0 +1,2 @@
+West Platform Non Slip Walking Deck Center: (-12.65, 0.42, 0.00), Extents: (0.50, 0.28, 14.20) collider null
+East Platform Non Slip Walking Deck Center: (12.65, 0.42, 0.00), Extents: (0.50, 0.28, 14.20) collider null

@@ -198,7 +198,9 @@ public static class ProfessionalRestartVerification
                 await Wait(.45f);
                 await Press(keyboard, Key.Tab);
                 await Snapshot(side < 0 ? "Left-Corner" : "Right-Corner");
-                await Tap(touch, side < 0 ? MobileMatchAction.Pass : MobileMatchAction.RestartWater);
+                var action = side < 0 ? MobileMatchAction.Pass : MobileMatchAction.RestartWater;
+                await Until(() => Find<MobileMatchControls>().CanUse(action), $"Corner {side} {action} became available");
+                await Tap(touch, action);
                 var expected = side < 0 ? BallReleaseKind.Pass : BallReleaseKind.Drop;
                 await Until(() => match.IsPlaying && ball.ReleaseKind == expected, "Simulated touch releases one physical corner restart");
                 Require(ball.LastReleaser == taker.Interaction, "Selected corner taker releases physical ball");

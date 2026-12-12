@@ -30,3 +30,8 @@ The branded surface turns with the settled wrist while held. `BallController` re
 The runtime uses cached references and bounded quaternion blends. The offline fit and Unity verification read the mesh. The player does not bake meshes to solve grip. Evidence reports signed vertex clearance to the sphere, where negative indicates penetration and within 3 mm counts as a sampled contact. That sample band reflects the mesh tessellation and does not establish exact continuous surface contact between vertices.
 
 [Current milestone report](MILESTONE_33A5C1_FINAL_REPORT.md) · [Historical 33A.5B fit](MILESTONE_33A5B_FINAL_REPORT.md) · [Throwing and receiving](PROFESSIONAL_THROWING_AND_RECEIVING.md)
+
+
+## Surface recovery
+
+Direct and automatic loose-ball recovery share the calibrated scoop reach test in the swimmer physics frame. It estimates available reach from the active shoulder, arm length and fitted grip. The throwing-side lateral corridor and forward cross-body corridor preserve space for the observed approach. Physical catches, rule awards and steals retain their own eligibility. The staged opening racer can turn toward a displaced loose ball and the existing gather begins at the live sphere position. See the [production recovery comparison](MILESTONE_33A7A2_FINAL_REPORT.md).

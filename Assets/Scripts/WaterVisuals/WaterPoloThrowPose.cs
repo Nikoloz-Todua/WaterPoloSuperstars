@@ -721,6 +721,31 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             Look(facing, point - head.position, .45f * amount, 40f);
         }
 
+        internal bool CanScoop(Vector3 point, Vector3 forward, Vector3 root, float radius, bool overBall, float margin)
+        {
+            // A low lateral reach on the throwing side can extend to the shoulder
+            // plane. Across the body the palm must pass in front of the torso.
+            Vector3 across = Vector3.Cross(Up, forward);
+            Vector3 offset = point - root;
+            float lateral = Vector3.Dot(offset, across);
+            float ahead = Vector3.Dot(offset, forward);
+            float shoulderWidth = Mathf.Abs(Vector3.Dot(upper.position - chest.position, across));
+            float crossBody = Mathf.InverseLerp(0f, Mathf.Max(.10f, shoulderWidth), -lateral);
+            if (ahead < Mathf.Lerp(-shoulderWidth * .35f, shoulderWidth * .86f, crossBody))
+                return false;
+
+            var lean = Quaternion.AngleAxis(22f, across);
+            Vector3 shoulder = chest.position + lean * (upper.position - chest.position);
+            ReadScoop(forward, point, out var fingers, out var palm, out _, overBall);
+            var hand = Quaternion.LookRotation(fingers, palm) * Quaternion.Inverse(handFrame);
+            Vector3 wristTarget = point - hand * (Vector3.Scale(waterPalmLocal, wrist.lossyScale) + palmNormalLocal * radius);
+            float reach = Vector3.Distance(upper.position, forearm.position) + Vector3.Distance(forearm.position, wrist.position);
+            // The reach solve advances the shoulder from this sample through a
+            // clavicle swing and trunk lean. Reserve that reach only in front.
+            reach += reach * .18f * Mathf.InverseLerp(shoulderWidth, shoulderWidth * 2.8f, ahead);
+            return (wristTarget - shoulder).sqrMagnitude <= (reach + margin) * (reach + margin);
+        }
+
         private void ReadScoop(Vector3 facing, Vector3 contact, out Vector3 fingers, out Vector3 palm, out Vector3 pole,
             bool overBall = false)
         {

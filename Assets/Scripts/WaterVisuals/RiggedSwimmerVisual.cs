@@ -91,6 +91,18 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         public float ReceivingHandWeight => receiveWeight;
         internal bool CanReachDryCatch(Vector3 contact, Vector3 velocity) => SupportsEvaluatedGrip &&
             evaluatedPose.CanReceive(contact - (motor.Position - identity.transform.position), velocity, ball.Radius);
+        internal bool CanReachSurfaceBall(Vector3 point, float margin = 0f)
+        {
+            if (!UsesHandFit) return true;
+            // Test the current physics pose with the last evaluated anatomy in root space.
+            // This removes the positional and yaw lag of the interpolated Rigidbody.
+            var root = identity.transform;
+            var facing = motor.Facing;
+            var physicsRotation = Quaternion.LookRotation(facing);
+            var toRendered = root.rotation * Quaternion.Inverse(physicsRotation);
+            var renderedPoint = root.position + toRendered * (point - motor.Position);
+            return evaluatedPose.CanScoop(renderedPoint, root.forward, root.position, ball.Radius, keeper != null, margin);
+        }
         public Vector3 HeadPosition => head != null ? head.position : transform.position;
         public int StrokeEmissions { get; private set; }
         public int ReleaseAnimations { get; private set; }
@@ -359,7 +371,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         {
             previousFieldHand = fieldHand;
             fieldHand = default;
-            Vector3 forward = identity.transform.forward;
+            Vector3 forward = motor.RenderedFacing;
             bool active = match == null || match.IsPlaying || match.Rules != null && match.Rules.OrdinaryFreeThrow;
             if (ball.ControlsEvaluatedGrip(identity.Interaction))
             {
@@ -497,7 +509,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         {
             float target = 0f;
             if (UsesHandFit && blockWeight < .01f && motor.CenterContact.Weight < .02f &&
-                ball.CanRecoverLooseBall && ball.IsRecoveryCandidate(identity.Interaction))
+                ball.CanPreviewSurfaceRecovery(identity) && ball.IsRecoveryCandidate(identity.Interaction))
             {
                 Vector3 point = ball.PhysicsPosition;
                 Vector3 gap = Vector3.ProjectOnPlane(point - motor.Position, Vector3.up);
@@ -505,8 +517,14 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 Vector3 lane = gap.normalized;
                 float approach = Mathf.Max(Vector3.Dot(motor.Velocity, lane),
                     match != null && match.Selection.ActivePlayer == identity ? .55f : 0f);
-                target = Mathf.InverseLerp(1.55f, 1.10f, distance) *
-                    Mathf.InverseLerp(.20f, .72f, Vector3.Dot(facing, lane)) * Mathf.InverseLerp(.12f, .75f, approach);
+                if (!CanReachSurfaceBall(point, .26f))
+                {
+                    scoopWeight = 0f;
+                    return false;
+                }
+                target = Mathf.InverseLerp(1.48f, .94f, distance) *
+                    Mathf.Lerp(.68f, 1f, Mathf.InverseLerp(0f, .72f, Vector3.Dot(facing, lane))) *
+                    Mathf.InverseLerp(.03f, .55f, approach);
                 if (target > .005f) scoopPoint = point;
             }
             scoopWeight = Mathf.MoveTowards(scoopWeight, target, Time.deltaTime * (target > scoopWeight ? 11f : 15f));

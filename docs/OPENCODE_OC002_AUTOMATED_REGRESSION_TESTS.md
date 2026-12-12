@@ -249,3 +249,8 @@ Not proven:
 3. When a candidate is legitimately accepted and integrated, re-capture `Before`/`After` and **update the recorded baseline in the same change** — the current tests intentionally pin the 33A.7A `Before` capture so an unvalidated integration fails loudly.
 
 End of OC.002. No further changes were made.
+
+
+## 33A.7A.2 usage
+
+The six historical tests continue to use the original 33A.7A baseline and rejected candidate. The current isolated Curvature trial has a separate export and report. It retains the known walking regression and has not superseded the baseline. New live diagnostics and compact evidence are indexed in the [33A.7A.2 report](MILESTONE_33A7A2_FINAL_REPORT.md).

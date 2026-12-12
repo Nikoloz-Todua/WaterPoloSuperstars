@@ -86,6 +86,20 @@ public static class AnatomicalReconstructionVerification
     public static Task<string> LiveBefore() => QuickMatch("Before");
     public static Task<string> LiveAfter() => QuickMatch("After");
 
+    const string ParityEvidence = "docs/Evidence/Milestone33A7A2/";
+    const string ParityScratch = "Temp/Wps33A7A2/";
+
+    public static Task<string> ParityEntryBefore() => QuickMatch("EntryBefore", ParityEvidence, true);
+    public static Task<string> ParityEntryAfter() => QuickMatch("EntryAfter", ParityEvidence, true);
+    public static async Task<string> ParityEntryFinal()
+    {
+        var previous = Time.timeScale;
+        Time.timeScale = 1.8f;
+        try { return await QuickMatch("EntryFinal", ParityEvidence, true); }
+        finally { Time.timeScale = previous; }
+    }
+    public static Task<string> ParityTrial() => Capture("Candidate", false, ParityEvidence, ParityScratch, false, true);
+
     public static Task<string> RecoveryMatch() => QuickMatch("Production", RecoveryEvidence, true);
 
     static async Task<string> QuickMatch(string label, string evidence = Evidence, bool ceremony = false)
@@ -119,7 +133,7 @@ public static class AnatomicalReconstructionVerification
                 throw new InvalidOperationException("The opening lineup did not retain sixteen reserve actors.");
             float PeakWeight() => bodies.Max(b => contour.Max(b.GetBlendShapeWeight));
             var intro = Object.FindAnyObjectByType<PreMatchPresentation>();
-            if (ceremony) await ObservePresentation(intro, evidence);
+            if (ceremony) await ObservePresentation(intro, evidence, label);
             else intro.SkipAll();
             var match = Object.FindAnyObjectByType<PrototypeMatch>();
             await WaitFor(() => match.IsPlaying && !match.AwaitingOpeningPossession, "First live possession");
@@ -165,16 +179,24 @@ public static class AnatomicalReconstructionVerification
         }
     }
 
-    static async Task ObservePresentation(PreMatchPresentation intro, string evidence)
+    static async Task ObservePresentation(PreMatchPresentation intro, string evidence, string label)
     {
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
         var stageLog = new List<string> { "frame,stage,time,entry_contacts,warmup_balls" };
-        var footLog = new List<string> { "frame,stage_time,side,slot,delay,root_x,root_y,root_z,skin_min_y,deck_top_y,lip_x,lip_z,splashed" };
+        var footLog = new List<string> { "frame,stage_time,side,slot,delay,root_x,root_y,root_z,skin_min_y,deck_top_y,lip_x,lip_z,splashed,deck_gap_m,rope_gap_m" };
+        bool compact = evidence == ParityEvidence;
+        var pool = Object.FindAnyObjectByType<PoolBounds>();
         var decks = Object.FindObjectsByType<MeshRenderer>().Where(r=>r.name.EndsWith("Non Slip Walking Deck")).ToArray();
-        File.WriteAllLines(evidence+"Deck-surfaces.txt", decks.Select(r => $"{r.name} {r.bounds} collider {r.GetComponent<Collider>()}"));
+        File.WriteAllLines(evidence+(compact ? label+"-deck-surfaces.txt" : "Deck-surfaces.txt"), decks.Select(r => $"{r.name} {r.bounds} collider {r.GetComponent<Collider>()}"));
         var slots = new List<(object lane, Transform root, SkinnedMeshRenderer skin, int side, int index)>();
         var baked = new Mesh();
         var vertices = new List<Vector3>();
+        bool record = label == "EntryFinal";
+        string entryFrames = ParityScratch + "EntryFinal-frames/";
+        if (record) Directory.CreateDirectory(entryFrames);
+        var frameSizes = new List<string> { "index,stage_time" };
+        var reduced = record ? new RenderTexture(960, 288, 0) : null;
+        var small = record ? new Texture2D(960, 288, TextureFormat.RGB24, false) : null;
         var images = new HashSet<string>();
         int previousContacts = -1;
         float deadline = Time.realtimeSinceStartup + 240f;
@@ -191,7 +213,25 @@ public static class AnatomicalReconstructionVerification
                 string shot = stage;
                 if (intro.Stage == PreMatchStage.PoolEntry)
                 {
-                    shot += "-" + intro.AquaticPhase + "-" + contacts;
+                    if (record)
+                    {
+                        Time.timeScale = 1f;
+                        if (Time.frameCount % 4 == 0)
+                        {
+                            var screen = ScreenCapture.CaptureScreenshotAsTexture();
+                            var active = RenderTexture.active;
+                            Graphics.Blit(screen, reduced);
+                            RenderTexture.active = reduced;
+                            small.ReadPixels(new Rect(0,0,960,288),0,0,false);
+                            RenderTexture.active = active;
+                            Object.Destroy(screen);
+                            int sequence = frameSizes.Count-1;
+                            File.WriteAllBytes($"{entryFrames}{sequence:D4}.jpg",small.EncodeToJPG(78));
+                            frameSizes.Add(FormattableString.Invariant($"{sequence},{intro.StageElapsed:F4}"));
+                        }
+                    }
+                    shot += "-" + intro.AquaticPhase;
+                    if (!compact) shot += "-" + contacts;
                     if (slots.Count == 0)
                     {
                         var cast = intro.GetType().GetField("cast",flags).GetValue(intro);
@@ -209,23 +249,46 @@ public static class AnatomicalReconstructionVerification
                             }
                         }
                     }
-                    foreach(var slot in slots)
+                    if (!compact || Time.frameCount % 2 == 0) foreach(var slot in slots)
                     {
                         var t=slot.lane.GetType();
                         var lip=(Vector3)t.GetField("Lip").GetValue(slot.lane);
                         var pos=slot.root.position;
                         slot.skin.BakeMesh(baked);
                         baked.GetVertices(vertices);
-                        float low=float.PositiveInfinity;
-                        for(int v=0;v<vertices.Count;v++) low=Mathf.Min(low,slot.skin.transform.TransformPoint(vertices[v]).y);
+                        float low=float.PositiveInfinity, deckGap=float.PositiveInfinity, ropeGap=float.PositiveInfinity;
+                        var matrix=slot.skin.transform.localToWorldMatrix;
+                        float halfWidth=pool.Width*.5f, halfLength=pool.Length*.5f;
+                        Vector3 center=pool.transform.position;
+                        foreach (var vertex in vertices)
+                        {
+                            Vector3 world=matrix.MultiplyPoint3x4(vertex);
+                            low=Mathf.Min(low,world.y);
+                            foreach(var deckPart in decks)
+                            {
+                                var bounds=deckPart.bounds;
+                                if(world.x>=bounds.min.x && world.x<=bounds.max.x && world.z>=bounds.min.z && world.z<=bounds.max.z)
+                                    deckGap=Mathf.Min(deckGap,world.y-bounds.max.y);
+                            }
+                            if(Mathf.Abs(world.z-center.z)<halfLength)
+                            {
+                                float x=Mathf.Abs(world.x-center.x)-halfWidth;
+                                float y=world.y-(pool.Waterline+.025f);
+                                ropeGap=Mathf.Min(ropeGap,Mathf.Sqrt(x*x+y*y)-.055f);
+                            }
+                        }
                         var deck=decks.FirstOrDefault(r=>r.bounds.min.x<=pos.x && r.bounds.max.x>=pos.x && r.bounds.min.z<=pos.z && r.bounds.max.z>=pos.z);
                         float top=deck!=null?deck.bounds.max.y:float.NaN;
-                        footLog.Add(FormattableString.Invariant($"{Time.frameCount},{intro.StageElapsed:F4},{slot.side},{slot.index},{t.GetField("Delay").GetValue(slot.lane)},{pos.x:F5},{pos.y:F5},{pos.z:F5},{low:F5},{top:F5},{lip.x:F5},{lip.z:F5},{t.GetField("Splashed").GetValue(slot.lane)}"));
+                        footLog.Add(FormattableString.Invariant($"{Time.frameCount},{intro.StageElapsed:F4},{slot.side},{slot.index},{t.GetField("Delay").GetValue(slot.lane)},{pos.x:F5},{pos.y:F5},{pos.z:F5},{low:F5},{top:F5},{lip.x:F5},{lip.z:F5},{t.GetField("Splashed").GetValue(slot.lane)},{deckGap:F5},{ropeGap:F5}"));
                     }
                 }
-                else if (intro.Stage == PreMatchStage.Warmup) shot += "-" + intro.CurrentShot;
+                else if (intro.Stage == PreMatchStage.Warmup)
+                {
+                    if (record) Time.timeScale = 1.8f;
+                    shot += "-" + intro.CurrentShot;
+                }
                 if (intro.StageElapsed>.12f && images.Add(shot))
-                    await Screenshot("Presentation-"+shot.Replace(" ","-"),evidence);
+                    await Screenshot((compact ? label+"-Presentation-" : "Presentation-")+shot.Replace(" ","-"),compact ? ParityScratch : evidence);
                 previousContacts=Math.Max(previousContacts,contacts);
             }
             if (intro != null && intro.Active) throw new TimeoutException("Prematch completion");
@@ -234,8 +297,15 @@ public static class AnatomicalReconstructionVerification
         finally
         {
             Object.Destroy(baked);
-            File.WriteAllLines(evidence+"Presentation.csv", stageLog);
-            File.WriteAllLines(evidence+"Entry-skin.csv",footLog);
+            if (record)
+            {
+                Object.Destroy(small);
+                reduced.Release();
+                Object.Destroy(reduced);
+                File.WriteAllLines(evidence+label+"-video-timing.csv",frameSizes);
+            }
+            File.WriteAllLines(evidence+(compact ? label+"-presentation.csv" : "Presentation.csv"), stageLog);
+            File.WriteAllLines(evidence+(compact ? label+"-entry-skin.csv" : "Entry-skin.csv"),footLog);
         }
     }
 

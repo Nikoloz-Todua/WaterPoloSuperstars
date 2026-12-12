@@ -30,3 +30,8 @@ The higher, outward eggbeater knee pole keeps a clear bending plane. The two shi
 The original movement blend, time-based evaluation, hold states and gameplay transitions still drive the live presentation. The pilot drops its visual head anchor by up to 0.026 m during free strokes. Possession, gather, throw and defensive support keep their existing elevation rules. The new pitch, torso roll and neck compensation come from the Action. Water surface wash and splash synchronization are 33A.5 work.
 
 The arm and kick Actions are reusable, while the bind frame and skinning remain body-specific. Review visible axilla folds during fast forward reach. Device frame pacing and a full steering or contact matrix are still open. [33A.4 checkpoint and recorded evidence](MILESTONE_33A4_LIVE_HANDOFF.md)
+
+
+## Studio, production and ceremony stroke coordination
+
+The shared SwimGirdle samples both arm directions after clip evaluation. It distributes roll and yaw through the thoracic chain and clavicles, counter-rotates the neck and retains the forward gaze. Live Look supplies tactical context before this pass. The existing flutter solver trims only outward thigh heading in the prone blend. A complete movement cycle and upright comparison are in the [production report](MILESTONE_33A7A2_FINAL_REPORT.md).

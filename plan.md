@@ -1,5 +1,19 @@
 # Water Polo Superstars — Project Plan and Handoff
 
+## Current handoff ? Milestone 33A.6A Competition Pool Surface
+
+Boot > Play > Quick Match and Boot > Team > Athlete Studio > Practice Pool share the tuned production PoolWaterVisuals finish. The current pass deepens the blue, filters submerged limbs and tiles, and adjusts the existing normal, refraction, caustic and reflection response. The original URP shader, waterline, contact mesh, gameplay and quality tier structure remain in use. Dry Studio has no water.
+
+Stop for developer visual review. Compare the paired Unity frames and inspect the normal routes. Android hardware validation is open. Preserve all earlier anatomy, gameplay and evidence history. No later milestone is authorized. Git operations remain human-only. [Report](docs/MILESTONE_33A6A_FINAL_REPORT.md) ? [Live handoff](docs/MILESTONE_33A6A_LIVE_HANDOFF.md) ? [Manual guide](docs/MILESTONE_33A6A_MANUAL_TEST_GUIDE.md) ? [Visual evidence](docs/Evidence/Milestone33A6A/README.md)
+
+
+## Current handoff ? Milestone 33A.7A.2
+
+Normal Editor Play uses Boot. Quick Match and Practice Pool share WPS Athlete 002, the Studio Swim controller and the calibrated ball and hands. The live stroke now coordinates thoracic, clavicle and cervical motion using the evaluated pull and recovery. Horizontal kicks are narrower while the separate upright eggbeater remains available. Loose-ball claims use fitted reach in the authoritative physics frame, including automatic and AI recovery. Entry presentation follows the actual deck surface and carries soles through push-off into a deeper side-rope crossing. Review the measured limits before approving the next step. [Handoff](docs/MILESTONE_33A7A2_LIVE_HANDOFF.md) ? [Report](docs/MILESTONE_33A7A2_FINAL_REPORT.md) ? [Manual guide](docs/MILESTONE_33A7A2_MANUAL_TEST_GUIDE.md) ? [Evidence policy](docs/EVIDENCE_STORAGE_AND_CLEANUP_REVIEW.md)
+
+The committed Curvature candidate remains isolated. Keep the working athlete while the residual hip crease, shoulder/armpit fold, forearm, digit and toe articulation are investigated. Retain the current production motion and forward gaze. Future equipment work includes cap fit, realistic fabric, seams, ear guards, cap numbers and tied chin straps. Material targets include less plastic skin and softer muscle highlights while preserving wet skin. Water targets include richer blue, improved coverage across shoulders and back, stronger localized splashes, less mist-like wakes and performance work. Practice Pool still needs individual athlete selection and individual appearance and attribute testing. Future athlete collection work includes individual faces, styles, proportions, fitted briefs and caps with shared deformation and athlete-specific calibration. Future progression still includes names, positions, ratings, individual attributes, cards, squad management, starting seven and reserves. No later milestone is authorized. Git writes remain human-only.
+
+
 ## Current handoff — Milestone 33A.5E restarts and aiming cameras
 
 Unity 6000.6.7f1. In normal Play Mode from Boot, choose **Play > Quick Match**. Free throws and corners now support continuous off-ball movement with stopped clocks, eligible taker changes, visible physical self-play, passing and a behind-taker aim view. Penalties use selection before the whistle, restricted positioning, one prompt physical shot and return to live play or replay. Production retains one ball and the existing match, referee, input and camera authorities. Goal throws retain the faster broadcast presentation.

@@ -1,0 +1,15 @@
+Arena OlympicMatchArena, 14 rigs, 14 evaluated grips, controller Studio Swim, radius 0.110, mass 0.450
+Human rear command True, immediate move 0.00000 m
+Human rear owner after sequence True
+Human rear_diagonal command True, immediate move 0.00000 m
+Human rear_diagonal owner after sequence True
+Human left command True, immediate move 0.00000 m
+Human left owner after sequence True
+Human right command True, immediate move 0.00000 m
+Human right owner after sequence True
+Human front command True, immediate move 0.00000 m
+Human front owner after sequence True
+Opponent automatic behind owner True
+Opponent automatic front owner True
+Physical shot True
+Profile and backup preserved True

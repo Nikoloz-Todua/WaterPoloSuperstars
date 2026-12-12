@@ -1,0 +1,4 @@
+Arena OlympicMatchArena, 14 rigs, 14 evaluated grips, controller Studio Swim, radius 0.110, mass 0.450
+swim at 4.00 m/s rejected the rear claim, kept the sphere loose during forward motion and acquired after turning back.
+sprint at 6.00 m/s rejected the rear claim, kept the sphere loose during forward motion and acquired after turning back.
+Profile and backup preserved True

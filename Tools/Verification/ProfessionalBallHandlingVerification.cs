@@ -346,7 +346,8 @@ public static class ProfessionalBallHandlingVerification
                     0f, -8f + player.CapNumber), Quaternion.identity);
             owner.Motor.ResetPose(at, Quaternion.LookRotation(facing));
             if (owner.Team == selection.HumanTeam) Check(selection.Select(owner), "Select active field player.");
-            ball.ResetForRestart(at + facing * .42f);
+            // ResetPose can clamp the fixture's requested point to the legal pool.
+            ball.ResetForRestart(owner.Motor.Position + owner.Motor.Facing * .60f);
             await Wait(() => ball.Owner == owner.Interaction || ball.CanCollect && owner.Interaction.TryCollect(), "Physical fixture pickup");
             await Wait(() => !ball.IsGathering, "Settle physical fixture possession");
             await Awaitable.EndOfFrameAsync();
@@ -863,9 +864,36 @@ public static class ProfessionalBallHandlingVerification
         }
     }
 
-    static Dictionary<string, int[]> ReadRegions() => File.ReadLines(Scratch + "right-hand-regions.csv").Skip(1)
-        .Select(line => line.Split(',')).GroupBy(fields => fields[0])
-        .ToDictionary(group => group.Key, group => group.Select(fields => int.Parse(fields[1])).ToArray());
+    static Dictionary<string, int[]> ReadRegions()
+    {
+        string path = Scratch + "right-hand-regions.csv";
+        if (File.Exists(path))
+            return File.ReadLines(path).Skip(1).Select(line => line.Split(',')).GroupBy(fields => fields[0])
+                .ToDictionary(group => group.Key, group => group.Select(fields => int.Parse(fields[1])).ToArray());
+
+        // Fresh workspaces may lack the optional pad calibration table. Use
+        // dominant skin influences and label the samples by their bones.
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+        var body = prefab.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single(r => r.name == "AthleteBody");
+        var bones = body.bones;
+        var weights = body.sharedMesh.GetAllBoneWeights();
+        var counts = body.sharedMesh.GetBonesPerVertex();
+        var groups = new Dictionary<string, List<int>>();
+        int offset = 0;
+        for (int i = 0; i < counts.Length; i++)
+        {
+            if (counts[i] == 0) continue;
+            string name = bones[weights[offset].boneIndex].name;
+            offset += counts[i];
+            if (!name.EndsWith("_r", StringComparison.Ordinal) ||
+                !(name.StartsWith("hand", StringComparison.Ordinal) || name.StartsWith("thumb", StringComparison.Ordinal) ||
+                name.StartsWith("index", StringComparison.Ordinal) || name.StartsWith("middle", StringComparison.Ordinal) ||
+                name.StartsWith("ring", StringComparison.Ordinal) || name.StartsWith("pinky", StringComparison.Ordinal))) continue;
+            if (!groups.TryGetValue(name, out var group)) groups[name] = group = new List<int>();
+            group.Add(i);
+        }
+        return groups.ToDictionary(group => group.Key, group => group.Value.ToArray());
+    }
 
     static void Record(List<string> rows, string pose, float time, float diameter, Vector3 center,
         SkinnedMeshRenderer skin, Mesh baked, List<Vector3> points, Dictionary<string, int[]> regions)

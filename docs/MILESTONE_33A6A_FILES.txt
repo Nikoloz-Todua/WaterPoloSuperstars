@@ -1,0 +1,27 @@
+﻿Milestone 33A.6A changed-file manifest
+
+Assets/Scripts/WaterVisuals/PoolWaterVisuals.cs — Tune active depth color, normal motion, refraction, caustics and reflected light.
+Tools/Verification/CompetitionWaterVerification.cs — Exercise normal Boot routes and capture matched water and performance evidence.
+docs/REALISTIC_AQUATIC_INTERACTION.md — Document the shared runtime material binding and unchanged physical authority.
+plan.md — Record the latest water handoff and visual-review stop point.
+docs/MILESTONE_33A6A_LIVE_HANDOFF.md — Track starting state, active bindings and final verification.
+docs/MILESTONE_33A6A_FINAL_REPORT.md — Record water changes, gameplay and performance results, and open limits.
+docs/MILESTONE_33A6A_MANUAL_TEST_GUIDE.md — Give developer visual review and capture instructions.
+docs/MILESTONE_33A6A_FILES.txt — List the milestone deliverables.
+docs/Evidence/Milestone33A6A/Baseline-frames.csv — Measured Windows frame timing by quality and scene.
+docs/Evidence/Milestone33A6A/Baseline-material-values.json — Archived previous runtime material parameters for reproducible comparisons.
+docs/Evidence/Milestone33A6A/Baseline-routes.txt — Runtime binding audit or focused regression trace.
+docs/Evidence/Milestone33A6A/Broadcast.jpg — Matched previous and tuned Unity Game view.
+docs/Evidence/Milestone33A6A/Goal-Area.jpg — Matched previous and tuned Unity Game view.
+docs/Evidence/Milestone33A6A/Matched-frames.csv — Measured Windows frame timing by quality and scene.
+docs/Evidence/Milestone33A6A/Matched-routes.txt — Runtime binding audit or focused regression trace.
+docs/Evidence/Milestone33A6A/Medium.jpg — Matched previous and tuned Unity Game view.
+docs/Evidence/Milestone33A6A/Ordinary-restart.txt — Runtime binding audit or focused regression trace.
+docs/Evidence/Milestone33A6A/Practice-fixture.txt — Runtime binding audit or focused regression trace.
+docs/Evidence/Milestone33A6A/Practice-Waterline.jpg — Matched previous and tuned Unity Game view.
+docs/Evidence/Milestone33A6A/Practice.jpg — Matched previous and tuned Unity Game view.
+docs/Evidence/Milestone33A6A/Quick-Match-actions.txt — Runtime binding audit or focused regression trace.
+docs/Evidence/Milestone33A6A/Quick-Match-keeper-replay.txt — Runtime binding audit or focused regression trace.
+docs/Evidence/Milestone33A6A/README.md — Evidence index and capture conditions.
+docs/Evidence/Milestone33A6A/Swimming.jpg — Matched previous and tuned Unity Game view.
+docs/Evidence/Milestone33A6A/Waterline.jpg — Matched previous and tuned Unity Game view.

@@ -1,0 +1,46 @@
+PASS 104: Boot reached MainLobby
+PASS 467: Studio opened Practice Pool
+PASS 561: Dry render texture and preview camera released
+PASS 561: Independent practice context
+PASS 561: Cap continuity and production ball rig
+PASS 561: Free Swim alone
+PASS 561: Competition ball dimensions and mass
+PASS 663: Keyboard swim
+PASS 775: Keyboard sprint
+PASS 856: Pointer orbit
+PASS 936: Wheel zoom
+PASS 936: Orbit preserves input direction
+PASS 961: Simulated two-touch pinch
+PASS 1203: Simulated touch joystick
+PASS 1532: Wet pickup with gameplay input
+PASS 1572: Gather to evaluated hand
+PASS 1782: Keyboard progressive fake
+PASS 1987: Wet pickup with gameplay input
+PASS 2034: Gather to evaluated hand
+PASS 2186: Keyboard physical shot
+PASS 2409: Optional shooting goalkeeper enabled
+PASS 2558: Wet pickup with gameplay input
+PASS 2603: Gather to evaluated hand
+PASS 2735: Physical shot with goalkeeper
+PASS 2839: Reset Ball clears ownership and velocity
+PASS 3015: Wet pickup with gameplay input
+PASS 3060: Gather to evaluated hand
+PASS 3079: Physical outward pass
+PASS 3164: Partner received physical pass
+PASS 3278: Physical return pass
+PASS 3387: Player received return pass
+PASS 3404: Defense starts with opponent possession
+PASS 3435: Keyboard engaged live block presentation
+PASS 3539: Keyboard attempted physical steal
+Steal result OutOfRange
+PASS 3648: Field defense live shot feed
+PASS 3665: Practice goalkeeper selected without possession
+PASS 3768: Practice repeat save live shot feed
+PASS 3789: Pause stops physics
+PASS 3806: Exit restored Athlete Studio
+PASS 3935: Scene teardown removed camera, athlete and ball and restored simulation
+PASS 3935: Progression unchanged and preview kit restored
+PASS 3952: Reopened Practice Pool
+PASS 3985: Single camera, listener and water batch after reentry
+PASS 3989: Escape exited practice
+PASS 4027: Returned to MainLobby

@@ -1,0 +1,3 @@
+OlympicMatchArena | CompetitionPool_High (runtime) | UberStylizedWater | 14 roster | planar manager True | physical waterline 0.000
+Sprint speed 6.00 m/s
+PracticePool | CompetitionPool_High (runtime) | UberStylizedWater | 5 roster | planar manager False | physical waterline 0.000

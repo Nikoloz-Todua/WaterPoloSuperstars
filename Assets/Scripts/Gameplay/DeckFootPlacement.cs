@@ -57,7 +57,7 @@ namespace ToduStudios.WaterPolo
             public readonly Transform Hip, Knee, Ankle, Toe;
             public readonly Quaternion FootFrame;
             public readonly Quaternion ToeNeutral;
-            public readonly Vector3 Heel, Ball;
+            public readonly Vector3 Heel, Ball, ToeTip;
             public readonly float Side;
             public bool Planted;
             public Vector3 Station, PlantHeading;
@@ -74,7 +74,7 @@ namespace ToduStudios.WaterPolo
                 Toe = bone(toe);
                 Side = side;
                 FootFrame = ToeNeutral = Quaternion.identity;
-                Heel = Ball = Station = PlantHeading = Vector3.zero;
+                Heel = Ball = ToeTip = Station = PlantHeading = Vector3.zero;
                 Planted = false;
                 PreviousPhase = 0f;
                 if (Ankle == null || Toe == null) return;
@@ -103,6 +103,7 @@ namespace ToduStudios.WaterPolo
                 float depth = hasBind ? toeDepth - Vector3.Dot(toToe, model.up) : fallbackDepth;
                 Heel = inverse * (-level * .34f - model.up * depth);
                 Ball = inverse * (toToe - model.up * toeDepth);
+                ToeTip = Quaternion.Inverse(Toe.rotation) * (level * .48f - model.up * (toeDepth * .64f));
             }
         }
 
@@ -132,6 +133,41 @@ namespace ToduStudios.WaterPolo
             root.position -= Vector3.up * hipDrop;
             Bend(left, leftTarget.position, leftTarget.rotation, leftTarget.heading, leftTarget.toeExtension);
             Bend(right, rightTarget.position, rightTarget.rotation, rightTarget.heading, rightTarget.toeExtension);
+        }
+
+        internal Vector3 LowestSole
+        {
+            get
+            {
+                Vector3 a = Sole(left);
+                Vector3 b = Sole(right);
+                return a.y < b.y ? a : b;
+            }
+        }
+
+        private static Vector3 Sole(Foot foot)
+        {
+            Vector3 heel = foot.Ankle.position + foot.Ankle.rotation * foot.Heel;
+            Vector3 ball = foot.Ankle.position + foot.Ankle.rotation * foot.Ball;
+            return heel.y < ball.y ? heel : ball;
+        }
+
+        internal float TakeoffClearance(Vector3 lip, Vector3 inward) =>
+            Mathf.Max(Clearance(left, lip, inward), Clearance(right, lip, inward));
+
+        private static float Clearance(Foot foot, Vector3 lip, Vector3 inward)
+        {
+            if (!foot.Ready || foot.Toe == null) return 0f;
+            Vector3 heel = foot.Ankle.position + foot.Ankle.rotation * foot.Heel;
+            Vector3 pad = foot.Ankle.position + foot.Ankle.rotation * foot.Ball;
+            Vector3 tip = foot.Toe.position + foot.Toe.rotation * foot.ToeTip;
+            float Lift(Vector3 point)
+            {
+                float distance = Vector3.Dot(point - lip, inward);
+                float overDeck = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.02f, .14f, distance));
+                return Mathf.Max(0f, lip.y + .015f - point.y) * overDeck;
+            }
+            return Mathf.Max(Lift(heel), Mathf.Max(Lift(pad), Lift(tip)));
         }
 
         private static (Vector3 position, Quaternion rotation, Vector3 heading, float toeExtension) Contact(

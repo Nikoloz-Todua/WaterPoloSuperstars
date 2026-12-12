@@ -1,0 +1,26 @@
+PASS 187: Boot reached MainLobby
+PASS 371: Studio opened Practice Pool
+PASS 379: Dry render texture and preview camera released
+PASS 379: Independent practice context
+PASS 379: Cap continuity and production ball rig
+PASS 379: Free Swim alone
+PASS 379: Competition ball dimensions and mass
+PASS 396: Keyboard swim
+PASS 412: Keyboard sprint
+PASS 450: Pointer orbit
+PASS 463: Wheel zoom
+PASS 463: Orbit preserves input direction
+PASS 488: Simulated two-touch pinch
+PASS 577: Simulated touch joystick
+PASS 736: Wet pickup with gameplay input
+PASS 780: Gather to evaluated hand
+PASS 808: Keyboard progressive fake
+PASS 992: Wet pickup with gameplay input
+PASS 1038: Gather to evaluated hand
+PASS 1124: Keyboard physical shot
+PASS 1195: Optional shooting goalkeeper enabled
+PASS 1268: Wet pickup with gameplay input
+PASS 1289: Gather to evaluated hand
+PASS 1330: Physical shot with goalkeeper
+PASS 1361: Reset Ball clears ownership and velocity
+FAIL 4208: Wet pickup with gameplay input

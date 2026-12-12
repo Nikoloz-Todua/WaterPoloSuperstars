@@ -11,7 +11,7 @@ The current visual definition is `Assets/ProductionAthletes/NextGeneration/WPS_A
 
 | Asset | Role |
 | --- | --- |
-| `StudioAthleteArticulation.fbx` | 13,044-triangle integrated body, fitted cap and number carrier, 66-bone Humanoid Avatar and 69 body shape keys |
+| `StudioAthleteArticulation.fbx` | 13,044-triangle integrated body, fitted cap and number carrier, 66-bone Humanoid Avatar and 68 body shape keys |
 | `Studio Skin.mat`, `Garment Mask.png` | Source maps, fitted garment and optional stripes. The garment mask gates the recolor. |
 | `Studio Cap Fabric.mat`, `Studio Cap Trim.mat` | Shared cap materials. Field team tints and red keeper overrides use indexed renderer property blocks. |
 | `Chalk Number.mat`, `Ink Number.mat`, `CapNumbers.png` | Shared atlas. Blue and keeper caps use chalk. White field caps use ink. The active roster or presentation identity selects the atlas cell. |
@@ -39,3 +39,8 @@ The hand skin uses connected-digit weights from 33A.5C. The 33A.5C.1 anatomical 
 Keep the original model, texture set and garment in its source folder. Fit a compatible body-specific Avatar, verify joint paths and bind pose, then author that body's garment mask, cap and corrective calibration. Retarget the shared Humanoid motions and test physical reach, swimming and ceremonies before adding the definition to a roster or Studio listing. Athlete 002's current 1.90 m setup and corrective data are specific to its fitted body. Future Practice Pool can instantiate the shared visual prefab with a local presentation and control context.
 
 Use [the athlete preparation pipeline](REUSABLE_ATHLETE_PRODUCTION_PIPELINE.md) and [current development tools](CURRENT_DEVELOPMENT_TOOLS.md).
+
+
+## Milestone 33A.7A.2 verified bindings
+
+Normal Quick Match and Practice Pool resolve the same shared prefab, Studio Swim override, fitted hands, live leg driver and post-pose correctives. Studio and walking ceremonies share WPSDeckWalk. Ceremony timing follows route distance and fitted contacts. The production read confirmed 68 body shapes. The Curvature trial FBX stays isolated on verification actors. For the exact per-route pose and ball ownership comparison, see the [production report](MILESTONE_33A7A2_FINAL_REPORT.md).

@@ -87,21 +87,32 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         private static void TuneInteractiveFinish(Material material, int index)
         {
-            // Keep baked reflections, the existing depth blend and each tier's texture/keyword budget.
-            // Preserve fabric and skin contrast at waist depth while retaining absorption at the pool floor.
-            material.SetColor("_Color_Deep", new Color(.013f, .24f, .40f, .65f));
-            material.SetColor("_Color_Shallow", new Color(.064f, .46f, .59f, .12f));
-            material.SetFloat("_Water_Depth", 2.15f);
-            material.SetColor("_Specular_Color", new Color(.98f, 1.04f, 1.07f, 1f));
-            material.SetFloat("_Specular_Spread", .08f);
-            material.SetFloat("_Reflection_Strength", index == 2 ? .43f : .32f);
-            material.SetFloat("_Reflection_Distortion", .41f);
-            material.SetFloat("_Normal_Scale", index == 2 ? 2.36f : 2.05f);
-            material.SetFloat("_Normal_Pan", .038f);
-            material.SetFloat("_Normal_Strength", index == 0 ? .38f : .46f);
-            material.SetFloat("_Caustics_Strength", index == 2 ? 3.85f : 3.25f);
-            material.SetFloat("_Caustics_Pan", .06f);
-            material.SetFloat("_Refraction_Strength", index == 2 ? .027f : .019f);
+            // Let the first few centimetres transmit the ball and skin clearly,
+            // then build a cooler, denser tint toward the tiled floor.
+            material.SetColor("_Color_Shallow", new Color(.028f, .29f, .50f, .20f));
+            material.SetColor("_Color_Deep", new Color(.008f, .094f, .25f, .88f));
+            material.SetFloat("_Water_Depth", 1.28f);
+
+            // Separate broad overhead reflections from the small moving highlights.
+            material.SetColor("_Specular_Color", new Color(.80f, .91f, 1.02f, 1f));
+            material.SetFloat("_Specular_Size", .63f);
+            material.SetFloat("_Specular_Spread", .105f);
+            material.SetFloat("_Reflection_Fresnel", 4.15f);
+            material.SetFloat("_Reflection_Strength", index == 2 ? .47f : .35f);
+            material.SetFloat("_Reflection_Distortion", .32f);
+
+            // Keep the existing samples and quality keywords. Soften the
+            // broadcast-distance shimmer while keeping near-surface ripples.
+            material.SetFloat("_Normal_Scale", index == 2 ? 2.02f : 1.84f);
+            material.SetFloat("_Normal_Pan", .053f);
+            material.SetFloat("_Normal_Strength", index == 0 ? .40f : .56f);
+            material.SetFloat("_Normal_DistanceStrength", .14f);
+            material.SetFloat("_Caustics_Strength", index == 2 ? 2.80f : 2.35f);
+            material.SetFloat("_Caustics_Pan", .047f);
+            material.SetFloat("_Caustics_Scale", 1.55f);
+            material.SetFloat("_Refraction_Strength", index == 2 ? .036f : .024f);
+            material.SetFloat("_Refraction_Distance_Strength", .0045f);
+            material.SetFloat("_Refraction_Distance_Fade", 18f);
         }
 
         private void OnDisable()

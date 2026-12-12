@@ -97,6 +97,23 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 Quaternion desired = Quaternion.Inverse(authoredParent) * deltas[i] * bind[i];
                 bone.localRotation = Quaternion.Slerp(bone.localRotation, desired, weight);
             }
+            Vector3 across = Vector3.Cross(Vector3.up, facing).normalized;
+            CompactThigh(joints[1], joints[2], -across, weight);
+            CompactThigh(joints[5], joints[6], across, weight);
+        }
+
+        private static void CompactThigh(Transform thigh, Transform knee, Vector3 outward, float weight)
+        {
+            Vector3 segment = knee.position - thigh.position;
+            Vector3 flat = Vector3.ProjectOnPlane(segment, Vector3.up);
+            float spread = Vector3.Dot(flat, outward);
+            if (spread <= 0f || flat.sqrMagnitude < .0001f) return;
+
+            // Refine the horizontal heading of each femur. Preserve its vertical
+            // kick angle and apply only under the existing prone blend.
+            Vector3 inward = flat - outward * (.19f * weight * spread);
+            float turn = Vector3.SignedAngle(flat, inward, Vector3.up);
+            thigh.rotation = Quaternion.AngleAxis(turn, Vector3.up) * thigh.rotation;
         }
 
         internal static float Weight(float movement) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.48f, .95f, movement));

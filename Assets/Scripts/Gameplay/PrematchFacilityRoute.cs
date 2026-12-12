@@ -13,6 +13,7 @@ namespace ToduStudios.WaterPolo
         readonly Vector3[] access = new Vector3[2];
         readonly float[] coping = new float[2];
         readonly float[] deckStep = {1.03f,1.03f};
+        readonly float[] deckTop = {float.NaN, float.NaN};
         public readonly Vector3[] Inward = new Vector3[2];
         public readonly float[] Half = new float[2];
 
@@ -52,6 +53,7 @@ namespace ToduStudios.WaterPolo
                     float extent=HalfExtent(deck,Across);
                     coping[side]=centre-sign*extent;
                     deckStep[side]=extent*1.20f;
+                    deckTop[side]=deck.bounds.max.y;
                     break;
                 }
             }
@@ -75,7 +77,7 @@ namespace ToduStudios.WaterPolo
             float furthest=Mathf.Min(FieldHalfLength-1.10f,accessDepth-.65f);
             float closest=Mathf.Max(1.6f,furthest-1.55f*(count-1));
             float distance=Mathf.Lerp(closest,furthest,index/(float)Mathf.Max(1,count-1));
-            return FieldPoint(side,coping[side],distance,deck);
+            return FieldPoint(side,coping[side],distance,float.IsNaN(deckTop[side]) ? deck : deckTop[side]);
         }
 
         public bool Contains(Vector3 point, int side)

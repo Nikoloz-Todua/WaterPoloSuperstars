@@ -86,7 +86,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             else if (mode == Pose.Open) stroke?.Apply(1f, 40f);
         }
 
-        internal void ApplyDigits(Pose mode)
+        internal void ApplyDigits(Pose mode, float weight = 1f)
         {
             float flex = mode switch { Pose.Stroke => 2.5f, Pose.Open => 1f, Pose.Cupped => 10f, _ => 6f };
             float spread = mode switch { Pose.Open => .72f, Pose.Cupped => .40f, Pose.Stroke => .16f, _ => .25f };
@@ -95,7 +95,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 var rotation = Quaternion.AngleAxis(flex * joint.Flex, joint.Axis) * joint.Bind;
                 if (joint.Fit != null && joint.Fit.openSpread != 0f)
                     rotation = Quaternion.AngleAxis(spread * joint.Fit.openSpread, joint.Fit.spreadAxis) * rotation;
-                joint.Bone.localRotation = rotation;
+                joint.Bone.localRotation = weight >= 1f ? rotation :
+                    Quaternion.Slerp(joint.Bone.localRotation, rotation, weight);
             }
         }
 

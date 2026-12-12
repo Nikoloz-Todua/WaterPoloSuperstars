@@ -206,9 +206,13 @@ namespace ToduStudios.WaterPolo
             separation.y = 0f;
             if (separation.sqrMagnitude > claimant.PickupDistance * claimant.PickupDistance)
                 return false;
+            if (!IsAirborne && !CanAcquireSurfaceBall(claimant, body.position)) return false;
             AssignOwner(claimant);
             return true;
         }
+
+        private bool CanAcquireSurfaceBall(SwimmerBallInteraction claimant, Vector3 point) =>
+            !professionalThrows || claimant.Visual == null || claimant.Visual.CanReachSurfaceBall(point);
 
         private void AssignOwner(SwimmerBallInteraction claimant, Vector3? contact = null, bool dryPassCatch = false)
         {
@@ -257,7 +261,7 @@ namespace ToduStudios.WaterPolo
             OwnershipStartedAt = Time.time;
             State = BallState.Held;
             IsScoringShot = CanScoreGoal = false;
-            if (UsesEvaluatedGrip && Live && (match == null || match.IsPlaying))
+            if (UsesEvaluatedGrip && Live)
                 BeginGather(pickupPoint, arrivingVelocity, dryPassCatch);
             NoteMotionOrigin(body.position);
             NotifyPossessionChanged(previousOwner);
@@ -786,9 +790,27 @@ namespace ToduStudios.WaterPolo
         private bool PickupSuppressed(SwimmerBallInteraction player) =>
             player == pickupSuppressedPlayer && Time.time < pickupSuppressedUntil;
 
-        internal bool CanRecoverLooseBall => CanCollect && !IsAirborne && nettedGoal == null &&
-            Velocity.sqrMagnitude <= automaticPickupSpeed * automaticPickupSpeed &&
+        private bool CanConsiderFieldRecovery => CanCollect && !IsAirborne && nettedGoal == null &&
             (!IsScoringShot || ReleaseKind != BallReleaseKind.Shot || Velocity.sqrMagnitude <= .25f && FindPocket(PhysicsPosition) == null);
+
+        internal bool CanRecoverLooseBall => CanConsiderFieldRecovery &&
+            Velocity.sqrMagnitude <= automaticPickupSpeed * automaticPickupSpeed;
+
+        internal bool CanPreviewSurfaceRecovery(SwimmerIdentity player) =>
+            player.IsFieldPlayer ? CanConsiderFieldRecovery && EligibleSurfaceSpeed(player.Motor, PhysicsPosition, Velocity, true) :
+                CanRecoverKeeperBall || CanRecoverLooseBall;
+
+        private bool EligibleSurfaceSpeed(SwimmerMotor motor, Vector3 point, Vector3 ballVelocity, bool fitted)
+        {
+            float speedLimit = automaticPickupSpeed * automaticPickupSpeed;
+            if (ballVelocity.sqrMagnitude <= speedLimit) return true;
+            if (!fitted) return false;
+            // The body can nudge a surface ball into matching its swim speed.
+            // Judge that recovery by closing speed and a ball still ahead.
+            Vector3 gap = Vector3.ProjectOnPlane(point - motor.Position, Vector3.up);
+            return Vector3.Dot(gap, motor.Facing) > 0f && Vector3.Dot(gap, motor.Velocity) > 0f &&
+                (ballVelocity - motor.Velocity).sqrMagnitude <= speedLimit;
+        }
 
         internal bool CanRecoverKeeperBall => UsesAutomaticPickup && CanCollect && !IsAirborne &&
             nettedGoal == null && Velocity.sqrMagnitude <= automaticPickupSpeed * automaticPickupSpeed &&
@@ -1298,10 +1320,12 @@ namespace ToduStudios.WaterPolo
 
         private bool TryAutomaticPickup()
         {
-            if (!UsesAutomaticPickup || match.AwaitingOpeningPossession)
+            // A timed-out opening sprint resumes ordinary pursuit with the ball
+            // still loose and the opening clock stopped until someone collects.
+            if (!UsesAutomaticPickup)
                 return false;
 
-            bool fieldRecovery = CanRecoverLooseBall;
+            bool fieldRecovery = CanConsiderFieldRecovery;
             bool keeperRecovery = CanRecoverKeeperBall;
             if (!fieldRecovery && !keeperRecovery) return false;
             Vector3 point = body.position;
@@ -1327,11 +1351,12 @@ namespace ToduStudios.WaterPolo
                 var motor = player.Motor;
                 Vector3 gap = point - motor.Position;
                 gap.y = 0f;
-                float reach = Mathf.Min(automaticPickupDistance, interaction.PickupDistance);
+                bool fitted = professionalThrows && interaction.Visual?.UsesHandFit == true;
+                float reach = Mathf.Min(automaticPickupDistance + (fitted && player.IsFieldPlayer ? Radius : 0f), interaction.PickupDistance);
                 float distance = gap.sqrMagnitude;
-                if (distance >= best || distance > interaction.PickupDistance * interaction.PickupDistance ||
-                    (distance > .55f * .55f && Vector3.Dot(gap.normalized, motor.Facing) < .2f))
+                if (distance >= best || distance > interaction.PickupDistance * interaction.PickupDistance)
                     continue;
+                if (player.IsFieldPlayer && !EligibleSurfaceSpeed(motor, point, ballVelocity, fitted)) continue;
                 // Reserve the surface recovery before the swimmer's next kinematic step
                 // can push the ball away. Rank the candidates by current separation.
                 if (distance > reach * reach)
@@ -1342,6 +1367,9 @@ namespace ToduStudios.WaterPolo
                     float closest = Mathf.Clamp01(-Vector3.Dot(gap, step) / Mathf.Max(step.sqrMagnitude, .000001f));
                     if ((gap + step * closest).sqrMagnitude > reach * reach) continue;
                 }
+                if (!CanAcquireSurfaceBall(interaction, point)) continue;
+                if (!fitted &&
+                    distance > .55f * .55f && Vector3.Dot(gap.normalized, motor.Facing) < .2f) continue;
 
                 best = distance;
                 nearest = interaction;

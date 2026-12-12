@@ -1,0 +1,11 @@
+﻿Unity 6000.6.7f1. Strict project compilation succeeded. Final Edit Mode suite passed 6/6.
+
+Verification source dry-runs:
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":188,"executeMs":0,"assemblyName":null,"success":true,"result":null,"message":"Compiled successfully (dry run; nothing was loaded or executed)."}	{"file":"Tools/Verification/ProfessionalBallHandlingVerification.cs","entry":"ProfessionalBallHandlingVerification.LiveActions","dry_run":"true"}
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":181,"executeMs":0,"assemblyName":null,"success":true,"result":null,"message":"Compiled successfully (dry run; nothing was loaded or executed)."}	{"file":"Tools/Verification/ProfessionalRestartVerification.cs","entry":"ProfessionalRestartVerification.Corners","dry_run":"true"}
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":105,"executeMs":0,"assemblyName":null,"success":true,"result":null,"message":"Compiled successfully (dry run; nothing was loaded or executed)."}	{"file":"Tools/Verification/ProductionMotionVerification.cs","entry":"ProductionMotionVerification.After","dry_run":"true"}
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":199,"executeMs":0,"assemblyName":null,"success":true,"result":null,"message":"Compiled successfully (dry run; nothing was loaded or executed)."}	{"file":"Tools/Verification/AnatomicalReconstructionVerification.cs","entry":"AnatomicalReconstructionVerification.ParityEntryFinal","dry_run":"true"}

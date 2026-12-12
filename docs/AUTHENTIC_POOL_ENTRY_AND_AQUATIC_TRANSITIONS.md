@@ -19,3 +19,8 @@ The current production sequence ends the multi-athlete entry with a cut to the e
 
 [Editable action and setup](PROFESSIONAL_CAPTAIN_EXCHANGE_AND_PAIRED_INTERACTIONS.md) · [Water thrust](PROFESSIONAL_AQUATIC_VERTICAL_THRUST.md) · [Rendered sequence](Evidence/Milestone30K3B/Aquatic-Transition-Sequence.jpg)
 
+
+
+## Current long-side entry verification
+
+The actual green deck renderer supplies the top surface. Takeoff support uses the fitted soles and an ankle, pad and toe clearance envelope at the edge. The production route retains its feet-first outside landing and delays lateral travel while the swimmer sinks and pitches beneath the side float. The two teams use uneven launch gaps across their existing slots. Use the [current report](MILESTONE_33A7A2_FINAL_REPORT.md) for the sampled deck and rope bounds and the remaining verification limits.

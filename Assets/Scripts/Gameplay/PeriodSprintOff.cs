@@ -130,9 +130,11 @@ namespace ToduStudios.WaterPolo
             int i=(int)player.Team;bool racer=player==sprinters[i];
             if(match.PresentationTime<reaction[i]){player.Motor.SetMoveInput(Vector2.zero);return;}
             if(racer&&match.PresentationTime>=nextAIStroke[i]){Stroke(player);nextAIStroke[i]=match.PresentationTime+.31f+((match.Clock.Quarter+i)%3)*.035f;}
-            Vector3 target=racer?Center:Team(player.Team).Formation(player);
+            Vector3 target=racer ? (ball.CanCollect ? ball.PhysicsPosition : Center) : Team(player.Team).Formation(player);
             Vector3 delta=PrototypeTeamTactics.Planar(target-player.Motor.Position);
             player.Motor.ClearFacingDirection();player.Motor.SetMoveInput(new Vector2(delta.x,delta.z).normalized*Mathf.Clamp01(delta.magnitude/.8f));
+            if(racer && delta.sqrMagnitude>.0025f && delta.sqrMagnitude<2.25f)
+                player.Motor.SetFacingDirection(delta);
             player.GetComponent<SwimmerStamina>().RequestSprint(racer);
             if(ball.CanCollect)player.Interaction.TryCollect();
         }

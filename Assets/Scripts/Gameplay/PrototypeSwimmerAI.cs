@@ -222,8 +222,13 @@ namespace ToduStudios.WaterPolo
                 identity.Motor.SetFacingDirection(tacticalTeam.Carrier.Motor.Position - identity.Motor.Position);
             else if (Behaviour == SwimmerAIBehaviour.Defend && tacticalTeam.ActiveNumericalFormation == NumericalFormation.CompactZone)
                 identity.Motor.SetFacingDirection(ball.PlayPosition - identity.Motor.Position);
-            if (Behaviour == SwimmerAIBehaviour.PursueLooseBall && ball.CanCollect && !ball.UsesAutomaticPickup)
-                identity.Interaction.TryCollect();
+            if (Behaviour == SwimmerAIBehaviour.PursueLooseBall && ball.CanCollect)
+            {
+                var toBall = PrototypeTeamTactics.Planar(ball.PhysicsPosition - identity.Motor.Position);
+                if (toBall.sqrMagnitude > .0025f && toBall.sqrMagnitude < 2.25f)
+                    identity.Motor.SetFacingDirection(toBall);
+                if (!ball.UsesAutomaticPickup) identity.Interaction.TryCollect();
+            }
             if (pressing)
             {
                 identity.Motor.SetFacingDirection(ball.transform.position - identity.Motor.Position);
