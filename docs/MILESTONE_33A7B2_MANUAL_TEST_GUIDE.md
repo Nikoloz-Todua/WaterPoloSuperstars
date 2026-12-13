@@ -1,0 +1,14 @@
+﻿# Milestone 33A.7B.2 manual test guide
+
+Use Unity 6000.6.7f1. Open the saved project, press **Play**, then choose **Play > Quick Match** in the lobby. The Editor Play entry is Boot. The production arena already contains the changes. To apply the additive venue setup to a saved arena at the 33A.7B.1 checkpoint, open OlympicMatchArena in Edit Mode and choose **Tools > Water Polo > Arena > Apply Blue Competition Identity (33A.7B.2)**.
+
+1. Watch the first Quick Match introduction without tapping advance. During the arena overview, both reserve rows should be empty while spectators, the operations desk and camera crews are present.
+2. Watch the threshold shot into the walkout. Both teams should already be staged on the upper level before they move. Inspect the compact portals, recessed ceiling, signage and stairs beside the walking lanes. The athletes enter on the flat main passages. Continue through the referee introduction, greetings and pool entry.
+3. During the overhead warm-up, look for the central seven-per-team drills and four extra reserve swimmers along each side of each half. The reserve swimmers turn toward the coping near the end. Look for them to be seated during the starting-seven presentation and stay seated as the opening race gives way to live play.
+4. In live play, use **F6** for the normal camera views. Use **F8** in the Editor to cycle the venue inspection angles. Compare the main blue deck, muted concourse, technical flooring, drainage and colored referee zones. Watch the east and west perimeter boards and both upper ribbons for at least 15 seconds. Compare the holds, slide directions, segmented reveal and soft renewal.
+5. Enable automatic goal replays and score. Check the route from goal celebration to the broadcast and goal-line replay angles. Look for the goal graphic on the west perimeter during celebration. The four poolside timing displays and two desk faces should agree with the HUD. Check pause and resume and the bench reactions.
+6. In separate matches, skip immediately using **Skip Intro** or **Backspace**, then skip during warm-up. In another run, manually advance a few stages using **Tap to Advance** or **Enter**. The bench rows should fill after either skip. Restart, check halftime seating across the end switch, and attempt a field and goalkeeper substitution. Confirm each incoming player's seat clears and that excluded athletes use the assigned waiting route.
+7. Return to the lobby and start a second Quick Match. Check the empty overview seats again. Open **Team > Athlete Studio > Practice Pool**, swim, sprint and shoot, then return to Studio.
+8. Repeat the warm-up and ribbon checks at Low graphics. Compare device frame time, temperature and touch behavior separately from the Editor.
+
+Dedicated bench hand pose, walk and greeting details remain on the animation backlog. The [evidence index](Evidence/Milestone33A7B2/README.md) identifies which views and stages were recorded.

@@ -53,6 +53,7 @@ namespace ToduStudios.WaterPolo
         public bool IsPaused { get; private set; }
         private PreMatchPresentation preMatch;
         public bool IsPreMatchPresentation => Phase==MatchPhase.PreMatchPresentation;
+        internal bool ShowReserveSeats => !IsPreMatchPresentation || preMatch?.ReserveSeatsReady == true;
         internal void AttachPreMatch(PreMatchPresentation presentation) => preMatch=presentation;
 
         internal void FinishPreMatch(PreMatchPresentation presentation)

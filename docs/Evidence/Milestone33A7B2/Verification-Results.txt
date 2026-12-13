@@ -1,0 +1,111 @@
+Milestone 33A.7B.2 production verification
+Unity 6000.6.7f1. Checkpoint a2581332c8a1cc6f303c1375713624c1b773f6fa.
+Strict compilation passed. Six of six existing Edit Mode tests passed.
+
+Saved production audit
+Arena GUID 5c4d3741df6b7f54e8cfd34d391d78d1. Edit Mode, scene dirty False. Play entry Assets/Scenes/Boot.unity.
+
+Blue venue 19 renderers, 1920 triangles, 12 materials among new renderers.
+
+Blue venue 0 lights, 0 cameras and 0 colliders.
+
+Aquatic Series geometric ink atlas: 2048x256, 5615231 runtime bytes in this Editor.
+
+Resilient sports surface micrograin: 256x256, 743704 runtime bytes in this Editor.
+
+Timing faces 6, desk staff 4, broadcast operators 2.
+
+Goal at (0.00, 0.00, -12.50), mouth 3.00 x 0.90, depth 1.00.
+
+Goal at (0.00, 0.00, 12.50), mouth 3.00 x 0.90, depth 1.00.
+
+Profile exists True, backup exists True.
+
+Repeat setup returned without writing.
+
+Four build scenes, no missing scripts, fourteen arena and five practice athlete instances and 16 Studio moves. Android module available: True.
+
+Unskipped Quick Match through Boot after the final saved-scene audit
+ArenaIntro: 0.00s, benches 0, roster 14.
+TeamWalkout: 0.00s, benches 0, roster 14.
+FormalLineup: 0.00s, benches 0, roster 14.
+CaptainExchange: 0.00s, benches 0, roster 14.
+CaptainGreetings: 0.00s, benches 0, roster 14.
+PoolEntry: 0.00s, benches 0, roster 14.
+Warmup: 0.00s, benches 0, roster 14.
+Warm-up: 30 athletes, 16 unique reserve IDs, 10 balls.
+WaterHuddle: 0.00s, benches 0, roster 14.
+HumanFormation: 0.00s, benches 0, roster 14.
+OpponentFormation: 0.00s, benches 16, roster 14.
+MatchStartTransition: 0.00s, benches 16, roster 14.
+Unskipped production chronology passed with 94 entrance and 41 warm-up/return samples.
+Advancing production match, camera SidelineBroadcast, ball (0.00, 0.07, 0.00), 1776x1035.
+Existing pause / confirmation callbacks returned to the lobby.
+Real profile and backup hashes matched.
+
+Pause, both skips, restart, second match, halftime and full time
+Arena overview paused and resumed. Immediate skip and live restart both restored sixteen unique bench seats.
+Second match advanced 5 stages and skipped with all thirty warming up. Sixteen reserves seated.
+Accelerated four-period expiration, live opening possessions, single halftime end switch and full-time display zero. Physical readouts and bench assignment verified.
+Real profile and backup hashes matched.
+
+Blue venue and graphics
+Advancing production match, camera SidelineBroadcast, ball (-1.48, 0.19, -4.41), 1776x1035.
+Spectator geometry before culling: 640814 High, 265360 Low.
+Existing pause / confirmation callbacks returned to the lobby.
+Real profile and backup hashes matched.
+Two 88-frame advancing board captures in Temp/Wps33A7B2/Frames/Branding-135233200/.
+
+Live rules and replay
+Advancing stopped phase measured for 1.72s. Period clock 80.00, possession 28.00. Clear distance 1.18m.
+Near-goal free throw resumed by B. Aim target #4, real flight release by #1.
+Both physical keeper touches exited over end rope. Correct 2 m corners, selected taker and 18s. Simulated touchscreen PASS and RELEASE TO WATER. 1776x1035 actual Game view.
+Penalty taker reached -5.15 m and physically released. outcome CentreRestartSetup, score 1-0, phases Celebration, Broadcast, BehindGoal, 80 samples, goal graphic 1.00.
+Six physical timing faces tracked match data during sampled ready and replay phases. The goal sample held period time. Crowd and bench reactions advance in the footage.
+
+Roster and discipline
+#13 exchanged for #8 in the original keeper slot. Old identity returned to one seat.
+#1 exchanged for #6 in the original field slot. Old identity returned to one seat.
+Reported close-contact hold with 0 prior fouls. Temporary, sixteen seats retained during pause.
+Staged two prior fouls, then reported one close-contact hold. ThirdPersonalFoul, sixteen seats retained during pause.
+
+Focused Practice Pool fixture
+PASS 793: Boot reached MainLobby
+PASS 911: Studio opened Practice Pool
+PASS 917: Dry render texture and preview camera released
+PASS 917: Independent practice context
+PASS 917: Cap continuity and production ball rig
+PASS 917: Free Swim alone
+PASS 917: Competition ball dimensions and mass
+PASS 931: Keyboard swim
+PASS 942: Keyboard sprint
+PASS 979: Pointer orbit
+PASS 990: Wheel zoom
+PASS 990: Orbit preserves input direction
+PASS 1015: Simulated two-touch pinch
+PASS 1100: Simulated touch joystick
+PASS 1195: Wet pickup with gameplay input
+PASS 1215: Gather to evaluated hand
+PASS 1236: Keyboard progressive fake
+PASS 1335: Wet pickup with gameplay input
+PASS 1357: Gather to evaluated hand
+PASS 1404: Keyboard physical shot
+PASS 1470: Optional shooting goalkeeper enabled
+PASS 1535: Wet pickup with gameplay input
+PASS 1553: Gather to evaluated hand
+PASS 1603: Physical shot with goalkeeper
+PASS 1624: Pause stops physics
+PASS 1641: Exit restored Athlete Studio
+PASS 1651: Scene teardown removed camera, athlete and ball and restored simulation
+PASS 1651: Progression unchanged and preview kit restored
+PASS 1668: Reopened Practice Pool
+PASS 1671: Single camera, listener and water batch after reentry
+PASS 1675: Escape exited practice
+PASS 1713: Returned to MainLobby
+
+Coverage limits
+The original broad Practice Pool fixture stopped at partner reception in one run and the ownership/velocity Reset Ball assertion in another. The focused fixture omitted those assertions.
+The starting venue and intermediate candidate approach-pickup fixture did not reach a goal. The separate penalty route established physical goal and replay coverage.
+Before and after measurements are Windows Editor samples. No comparable baseline warm-up window, dedicated GPU timings, hardware touch, thermals or mobile timing were measured.
+
+Banner reference follow-up. After viewing WPS_Banner_Reference.png, the original atlas was revised for stronger navy and cyan blocks, touching split circles, broad gradient arches, stripes and dots. A fresh Boot > Play > Quick Match run captured both banks of boards over 88 advancing frames each, including live and replay coverage. The real profile and backup hashes matched. Strict compilation, shader validation and six of six Edit Mode tests passed. The arena is saved in Edit Mode with Boot as Play entry.

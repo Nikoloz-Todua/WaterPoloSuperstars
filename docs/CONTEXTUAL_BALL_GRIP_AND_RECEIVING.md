@@ -36,3 +36,9 @@ Inspect the full consecutive-frame trace, including the closest signed sample by
 ## Milestone 33A.5D keeper fit
 
 The production keeper uses the previous surface calibration with a local palm-depth adjustment and small digit-specific relaxation. The ball continues to follow the authoritative evaluated pickup and release. See [keeper biomechanics](PROFESSIONAL_GOALKEEPER_BIOMECHANICS.md) and the [measured contact evidence](Evidence/Milestone33A5D/Keeper-Grip-contact.csv).
+
+## 33A.7B.2.1 surface recovery and receiving
+
+BallController remains the possession and Rigidbody authority. Surface recovery uses the same eligibility, cooldown, boundary and velocity rules in the fixed update and after a real athlete collision. The fitted field hand keeps a hard rear exclusion and checks the current ball position against the wrist. The cross-body plane derives from arm length, so the last rendered shoulder swing cannot move the forward cutoff substantially between two otherwise identical attempts. A controlled keeper deflection can be recovered at the surface outside the goal pocket.
+
+A directed pass chooses its target from the swimmer's aim to the eligible teammate. The physical release must still point forward. This preserves an aimed short outlet when the moving palm shifts the actual flight vector. The airborne catch uses the evaluated wrist frame transformed into the physics pose and the existing swept contact order. An intended receiver has a small catch-station tolerance inside that reach check. A missed dry delivery remains eligible for normal surface recovery, and a wet-pass receiver pursues the predicted floating ball under the shared movement rules.

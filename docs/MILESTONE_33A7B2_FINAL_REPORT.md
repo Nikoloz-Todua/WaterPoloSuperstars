@@ -1,0 +1,57 @@
+# Milestone 33A.7B.2 final report
+
+The saved OlympicMatchArena now has a saturated blue competition deck, blue geometric advertising with independently timed transitions, and two smaller athlete portals. The full Quick Match introduction showed both starter groups before they began moving, kept the benches empty through the water huddle, and used all 30 roster athletes in warm-up. The first starting-seven showcase seated the same 16 reserve identities. The official match still uses 14 live slots.
+
+## Starting checkpoint and preserved architecture
+
+Work started from `a2581332c8a1cc6f303c1375713624c1b773f6fa` on main in Unity **6000.6.7f1**. The working tree already contained a local binary edit to `Assets/Arena/CompetitionVenue/Competition Venue.asset`. The authoring pass appended and updated only this milestone's generated subassets. The original asset, its Unity identity and its existing competition equipment came forward. The primary banner art reference is `SourceAssets/References/Arena/WPS_Banner_Reference.png`. The follow-up atlas emphasizes its saturated navy and cyan fields, touching split discs, broad arches, striped blocks, dot grids and controlled blue gradients. The venue takes its floor color and the hierarchy of competition, staff and spectator zones from Paris 2024 aquatic venue photography. [World Aquatics venue reference](https://www.worldaquatics.com/competitions/paris-2024-venues-aquatics-centre)
+
+The scene retains the production field, ropes, goal geometry, water, officials' routes, ball and rules authority, shared WPS Athlete 002, eight reserves per side, substitution and exclusion machinery, all four physical poolside timing units, the replay desk and its two additional timing faces, four seated staff and two ball-tracking broadcast operators. Both crowd configurations retain their existing population. Athlete Studio, Practice Pool, the original athlete assets and Android project settings have no authored changes.
+
+## Flooring and graphics
+
+- The main deck uses cobalt resilient flooring above the background concourse surface and below existing drainage and zone markings. It uses one mipmapped micrograin texture with low gloss, restrained variation and subtle joints. The wet-side strips are slightly glossier. The officials, broadcast stations and facilities use indigo rubber. Backstage uses blue aggregate and circulation behind the competition perimeter uses muted blue-gray. Existing red, yellow, green and white competition markings and the yellow ball are retained.
+- Six coordinated designs combine split and complete circles, nested arcs, angled blocks, stripes, gradients and dot fields. The shared atlas also carries the event slate. Gold curvature and decorative gold entrance trim were retired. Poolside and grandstand panels, bench walls, entrance prints, the technical desk, broadcast fascias and scoreboard edge trim use tailored layouts.
+- East perimeter boards push horizontally. West perimeter boards push vertically within their surfaces. Short panels use an arch-profile wipe. The lower ribbon steps through its segments, and the upper ribbon softens between motifs. Selected west boards blend to the goal artwork through the authoritative celebration phase. Stable holds run 7.2 to 11.3 seconds and transitions 1.15 to 1.60 seconds before stagger offsets. The same pause-aware presentation time drives all zones. Low graphics keeps the art and uses a simpler blend during transitions. The added meshes use the existing Unity native batching approach. Authoring these planar surfaces and measured portal components did not require Blender or new cameras, lights or colliders.
+
+## Entrance and chronological presentation
+
+The B.1 lower fitout provided two clear openings of roughly **6.2 × 2.5 m** and a **12.8 m** corridor inside an older shell that reached **10.70 m world height**. The rebuilt openings are approximately **3.18 × 2.28 m**, with a **2.52 m** nominal interior soffit clearance and **9.50 m** corridor depth. Its new outer header reaches about **3.69 m world height**. The flat deck heights and existing starter, coach and referee routes carry forward. Five 158 mm rises and 300 mm treads in each outside bay lead to a raised service landing with a door, guardrails and nosing. The main cast walks on the level route beside the stairs. Individual stair traversal and its foot placement remain out of this pass.
+
+Previously, the cast root was disabled during the tunnel threshold shot and activated for TeamWalkout. The prelude now samples the same starter objects at the exact walkout start marks. The audience sees them staged before movement. Both teams and officials advance through the two passages while retaining the normal greeting and entry cues. Existing foot sliding and hand release still need the dedicated animation work.
+
+The premature occupancy came from unconditional seat population in `PoolsideReserveBenches.Start`. The bench system now checks the match's prematch presentation state. It populates the rows when the starting-seven presentation begins, or when Play leaves the introduction through a skip. The thirty-athlete warm-up consists of the original fourteen drill athletes and sixteen visual-only reserves, with both reserve keepers included. Ten existing practice balls stay with the drill. Reserves join across the existing entry cut, swim or tread in the outer lanes and turn toward the coping as warm-up finishes. Their visual copies are disabled and disposed on a close huddle or formation cut before their identities are seated. Individual reserve walkout, jump, climb-out and seat approach remain off-camera staging.
+
+## Windows Editor performance
+
+These are representative 90-frame samples at 1776 × 1035. Camera headings were matched where possible. The prelude and live action naturally vary. Bytes are whole-frame managed allocations, including Editor and fixture overhead.
+
+| View | Baseline median / p95 | Final median / p95 | Draw calls baseline / final | Visible triangles baseline / final | Allocated bytes baseline / final |
+| --- | --- | --- | --- | --- | --- |
+| Overview | 17.23 / 21.95 ms | 18.49 / 21.91 ms | 1,557 / 1,319 | 2,895,751 / 2,219,254 | 11,669 / 11,626 |
+| Live | 17.72 / 21.28 ms | 18.29 / 24.54 ms | 990 / 982 | 2,227,046 / 2,226,142 | 11,377 / 11,982 |
+| Wide | 21.01 / 24.49 ms | 20.04 / 22.88 ms | 2,079 / 2,067 | 4,454,743 / 4,461,637 | 11,658 / 11,394 |
+
+The final directed warm-up sample was **20.95 ms median / 26.75 ms p95**, 833 draws, 1.76 million visible triangles and 13,523 whole-frame managed bytes. There were 16 reserve presentation animators while warming up. They reuse athlete meshes and textures and pose at up to 28 Hz or 18 Hz on Low. A same-shot baseline warm-up sample was unavailable. Medium and High crowd geometry totaled 640,814 triangles before culling, and Low used 265,360. Frame times describe this Editor run. Separate GPU timing, sustained memory, Android and iOS performance and thermals remain open. [Baseline samples](Evidence/Milestone33A7B2/Before-Performance.txt) · [Final samples](Evidence/Milestone33A7B2/Final-Performance.txt) · [Warm-up sample](Evidence/Milestone33A7B2/Walkout-Performance.txt)
+
+## Acceptance and review
+
+The gallery, deck and graphic decisions await developer visual approval. The saved wide and normal cameras, the tunnel, poolside, operations and bench views were inspected in advancing gameplay and prematch coverage. A first-load cyan transient appeared in one earlier capture and was absent in the later overview sample. Its cause remains open.
+
+Use the [manual test guide](MILESTONE_33A7B2_MANUAL_TEST_GUIDE.md) and [evidence index](Evidence/Milestone33A7B2/README.md). The professional opening sprint cinematic remains Milestone 33A.7B.3 and was deferred.
+## Verified checks and limits
+
+| Area | Windows Editor result |
+| --- | --- |
+| Saved production setup | Strict script compilation and all six existing Edit Mode tests passed. Unity reported the final graphics shader supported with zero current compiler messages. The arena GUID is `5c4d3741df6b7f54e8cfd34d391d78d1`. Boot remains the normal Editor entry. The saved-scene audit checked both 3.00 × 0.90 m goals at Z ±12.50 m with 1.00 m depth, the four build scenes, the shared athlete references, and repeat application without a scene write. |
+| Full introduction | The unskipped Quick Match covered overview, walkout, greetings, pool entry, all 30 warming up, huddle, both formations, original opening race and confirmed possession, live play and lobby exit. The visible cast used the same starter marks across the tunnel reveal and the same sixteen reserve identities across pool and bench. |
+| Skips, pause and second match | In-memory production fixtures verified pause during overview, immediate skip, restart, lobby exit, re-entry, five manually advanced stages and a warm-up skip. Both skips restored sixteen unique bench identities. Accelerated period endings confirmed a single halftime end switch, correct bench sides, existing openings and full-time clock zero. |
+| Goal and regulation restarts | Verified ordinary free throw, targeted near-goal pass release, both 2 m corners with keeper deflections and the 18 s possession rule, and a physical penalty goal. Advancing frames showed the goal celebration, crowd and bench reactions, both replay angles and centre restart. The penalty taker reached the five-metre mark. The goal artwork blend reached its full value and the period clock remained held in replay. |
+| Physical exchanges and discipline | A live field exchange replaced #1 with #6, and a live goalkeeper exchange replaced #13 with #8. Each incoming player used the original slot and each outgoing player returned to exactly one seat. The third-foul fixture staged two previous fouls, then submitted a real close-contact rules event. A separate zero-prior-foul hold produced a temporary exclusion. Both passed the paused-occupancy check. |
+| Performance and rendering | Measured the final saved venue with 19 added renderers, 12 materials across these renderers and 1,920 triangles. The 2,048 × 256 ink atlas measured 5.62 MB and the 256 × 256 sports texture measured 0.74 MB in the Windows Editor runtime-memory query. These include Editor overhead. High and Low retained the existing crowd geometry budgets. |
+
+The original baseline and an intermediate candidate approach-pickup fixture stopped before taking a shot. The separate production penalty route supplied the fresh physical goal and replay evidence. The broad Practice Pool fixture twice reached real swim, sprint, wet pickup, fake and shots before stopping, once at partner reception and once at Reset Ball. A focused follow-up passed the normal Practice Pool route, keyboard and simulated touch movement, pickup, shooting against the optional keeper, pause, return to Studio and a second Practice Pool visit. The complete Reset Ball and partner-reception sequence remains unverified. Historical baselines and athlete sources were preserved.
+
+The real profile and backup were both present. The profile-safe Quick Match fixtures reported matching hashes, and the saved-scene audit confirmed the expected files remained present. The setup is saved in Edit Mode for developer inspection. No Git writes occurred.
+
+[Verification results](Evidence/Milestone33A7B2/Verification-Results.txt) · [Changed-file manifest](MILESTONE_33A7B2_FILES.txt)

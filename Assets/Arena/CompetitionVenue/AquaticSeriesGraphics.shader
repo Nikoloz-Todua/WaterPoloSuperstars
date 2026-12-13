@@ -1,14 +1,16 @@
-﻿Shader "Water Polo/Aquatic Series Graphics"
+Shader "Water Polo/Aquatic Series Graphics"
 {
     Properties
     {
-        _BaseColor ("Field", Color) = (.024,.095,.20,1)
-        _Royal ("Royal", Color) = (.04,.28,.67,1)
-        _Aqua ("Aqua", Color) = (.12,.65,.74,1)
-        _Sand ("Accent", Color) = (.94,.80,.56,1)
-        _Speed ("Translation", Float) = .034
+        _BaseColor ("Midnight", Color) = (.012,.038,.28,1)
+        _Royal ("Cobalt", Color) = (.028,.31,.88,1)
+        _Aqua ("Aquatic", Color) = (.15,.76,1,1)
+        _Artwork ("Geometric atlas", 2D) = "black" {}
         _Tiling ("Artwork repeats", Float) = 1
         _Strength ("Display intensity", Range(0,1)) = .82
+        _Motion ("Transition type", Float) = 0
+        _Schedule ("Hold / transition / offset / first artwork", Vector) = (7,1.2,0,0)
+        _Goal ("Goal presentation", Float) = 0
     }
     SubShader
     {
@@ -22,10 +24,14 @@
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             CBUFFER_START(UnityPerMaterial)
-                half4 _BaseColor, _Royal, _Aqua, _Sand;
-                float _Speed, _Tiling, _Strength;
+                half4 _BaseColor, _Royal, _Aqua;
+                float4 _Schedule;
+                float _Tiling, _Strength, _Motion, _Goal;
             CBUFFER_END
-            float _WpsVenuePresentation;
+            TEXTURE2D(_Artwork);
+            SAMPLER(sampler_Artwork);
+            float _WpsVenuePresentation, _WpsVenueReducedMotion, _WpsVenueGoal;
+
             struct VertIn { float4 positionOS:POSITION; float2 uv:TEXCOORD0; };
             struct VertOut { float4 positionCS:SV_POSITION; float2 uv:TEXCOORD0; half fog:TEXCOORD1; };
 
@@ -38,33 +44,84 @@
                 return o;
             }
 
-            half Arc(float2 p, float2 center, float r, float width)
+            half3 Art(float2 uv, float design, float4 gradient)
             {
-                float distanceToInk = abs(length(p-center)-r)-width;
-                float edge = max(.002, fwidth(distanceToInk));
-                return 1-smoothstep(-edge,edge,distanceToInk);
+                float2 cell=float2(fmod(design,4),floor(design*.25));
+                float2 atlas=(cell+lerp(float2(.017,.039),float2(.983,.961),saturate(uv)))*float2(.25,.5);
+                // Explicit gradients avoid coarse mip selection at UV wrap and changing segment boundaries.
+                half2 ink=SAMPLE_TEXTURE2D_GRAD(_Artwork,sampler_Artwork,atlas,
+                    gradient.xy,gradient.zw).rg;
+                return lerp(lerp(_BaseColor.rgb,_Royal.rgb,ink.r),_Aqua.rgb,ink.g);
+            }
+
+            float Ease(float value)
+            {
+                return value*value*value*(value*(value*6-15)+10);
+            }
+
+            half3 Push(float2 uv,float coordinate,float design,float next,float4 gradient,bool vertical,bool reverse)
+            {
+                float blend=smoothstep(.989,1.011,coordinate);
+                float current=saturate(coordinate);
+                float incoming=saturate(coordinate-1);
+                if(reverse) { current=1-current; incoming=1-incoming; }
+                float2 oldUV=vertical ? float2(uv.x,current) : float2(current,uv.y);
+                float2 newUV=vertical ? float2(uv.x,incoming) : float2(incoming,uv.y);
+                if(blend<=0) return Art(oldUV,design,gradient);
+                if(blend>=1) return Art(newUV,next,gradient);
+                return lerp(Art(oldUV,design,gradient),Art(newUV,next,gradient),blend);
             }
 
             half4 Frag(VertOut i):SV_Target
             {
-                // The three compositions repeat as a coordinated frieze, with room for physical wordmarks.
-                float x=i.uv.x*_Tiling-_WpsVenuePresentation*_Speed;
-                float2 p=float2(frac(x)*5.1,i.uv.y);
-                float block=fmod(floor(x)+3000,3);
-                half split=smoothstep(.025,.04,abs(p.x-3.67+p.y*.82));
-                half3 col=lerp(_Royal.rgb*.74,_BaseColor.rgb,step(3.67,p.x+p.y*.82)*split);
-                float rail=p.y-(.14+.11*p.x);
-                col=lerp(col,_Royal.rgb,smoothstep(.01,.024,rail)*(1-smoothstep(.20,.23,rail)));
-                float offset=block*.23;
-                half surf=Arc(p,float2(1.26+offset,-.12),1.02,.24);
-                col=lerp(col,_Aqua.rgb,surf*.93);
-                col=lerp(col,_Royal.rgb*.72,Arc(p,float2(1.26+offset,-.12),.63,.048));
-                col=lerp(col,_Sand.rgb,Arc(p,float2(4.55-offset,1.01),.69,.059)*.87);
-                col=lerp(col,_Aqua.rgb*.70,Arc(p,float2(4.55-offset,1.01),.92,.035));
-                half fin=(1-smoothstep(.08,.10,abs(p.x-(2.97+.41*p.y))))*step(.46,p.y)*step(p.y,.93);
-                col=lerp(col,_Sand.rgb,fin*.86);
-                col*=lerp(.83,1.04,saturate(p.y))*_Strength;
-                return half4(MixFog(col,i.fog),1);
+                float2 coords=float2(i.uv.x*_Tiling,i.uv.y);
+                float x=coords.x;
+                float2 uv=float2(frac(x),saturate(coords.y));
+                float clock=_WpsVenuePresentation+_Schedule.z;
+                float cycle=max(1,_Schedule.x+_Schedule.y);
+                float turn=floor(clock/cycle);
+                float elapsed=clock-turn*cycle;
+                float tile=floor(x);
+                float design=fmod(max(0,_Schedule.w)+tile+6000,6);
+                if(_Motion>=.5) design=fmod(design+turn,6);
+                float next=fmod(design+1,6);
+                float phase=saturate((elapsed-_Schedule.x)/max(.01,_Schedule.y));
+                float mix=Ease(phase);
+                float2 gradientScale=float2(.2415,.461);
+                float4 gradient=float4(ddx(coords)*gradientScale,ddy(coords)*gradientScale);
+                half3 color;
+
+                if(_Motion<.5 || phase<=0)
+                    color=Art(uv,design,gradient);
+                else if(_WpsVenueReducedMotion>.5 || _Motion>4.5)
+                    color=lerp(Art(uv,design,gradient),Art(uv,next,gradient),mix);
+                else if(_Motion<1.5) // Horizontal push across the repeating artwork cell.
+                {
+                    color=Push(uv,uv.x+mix,design,next,gradient,false,false);
+                }
+                else if(_Motion<2.5) // Counter-facing vertical push, limited to the display plane.
+                {
+                    bool reverse=tile!=2*floor(tile*.5);
+                    float y=reverse ? 1-uv.y : uv.y;
+                    color=Push(uv,y+mix,design,next,gradient,true,reverse);
+                }
+                else if(_Motion<3.5) // The leading edge follows the same arch profile as the artwork.
+                {
+                    float shoulder=saturate(abs(uv.y-.5)*2);
+                    float cut=uv.x*.66+(1-sqrt(1-shoulder*shoulder))*.20;
+                    color=lerp(Art(uv,design,gradient),Art(uv,next,gradient),smoothstep(cut-.04,cut+.04,lerp(-.05,.91,mix)));
+                }
+                else
+                {
+                    float delay=fmod(tile+6000,4)*.12;
+                    float local=smoothstep(0,.64,saturate(phase-delay));
+                    float cut=uv.x*.82+uv.y*.10;
+                    color=lerp(Art(uv,design,gradient),Art(uv,next,gradient),smoothstep(cut-.035,cut+.035,lerp(-.05,1,local)));
+                }
+
+                if(_Goal>.5 && _WpsVenueGoal>.001)
+                    color=lerp(color,Art(uv,7,gradient),_WpsVenueGoal);
+                return half4(MixFog(color*_Strength,i.fog),1);
             }
             ENDHLSL
         }

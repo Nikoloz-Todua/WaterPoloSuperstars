@@ -30,3 +30,17 @@ The existing overlay and safespace constrain projected field coordinates. Stagge
 
 The future configurable 30K.4 reserve roster is outside this binding. Only the starting seven receive cards. Reuse the current presentation audio, portrait and position inputs as customization expands.
 
+
+## 33A.7B.2 reserve chronology
+
+The overview and walkout now use a single staged cast. The arena and walkout shots use the same level entry positions at the cut. Existing starter greetings, entry, physical drills, huddle and formation cards remain in the prematch sequence.
+
+`PoolsideReserveBenches` uses the match's existing reserve resolver and facility capacity. It defers seated copies until the first starting-seven stage or when the match leaves prematch. This gates initial load and both skips without changing the live substitutions, exclusions or team end switches. The official roster is still six field athletes and one goalkeeper per team.
+
+`PrematchReserveSwimmers` resolves those same match identities, including both reserve keepers, and binds visual copies of the shared production athlete. It samples existing swim and eggbeater presentation in outer lanes at bounded rates. The ten practice balls remain attached to the starter drill system. The reserve copies have no official body, collision, slot or match statistics. Reserve participation is framed as having joined the pool across the entry cut. At the end of warm-up they swim toward the coping. Their water copies are removed on the close huddle or formation cut, and their original reserve identities populate the chairs. The camera cuts omit individual reserve jumps and climb-outs.
+
+## 33A.7B.2.1 reserve entry and warm-up
+
+The fourteen starter walkout actors retain their ceremony roles. The sixteen reserve copies are staged for the second long-side entry wave after the existing deck travel cut. Their queued positions sit outside the starter file and they use the same measured launch, rope crossing and resurfacing trajectory. Starter and reserve surface contacts are counted independently. The roster stays fourteen and the reserve actors keep their stable identities as they move from entry to warm-up and later to the bench handoff.
+
+The warm-up has a ready-checked passing pair, two scheduled shooting stations, one shot at a time per defended goal, a goalkeeper, a retriever and a short crawl repeat. Outer reserve groups either repeat a short stroke segment or settle into eggbeater stations. Warm-up ball ownership and flights stay within the presentation. Goal and save reactions use the local drills and have no path to the official match state.

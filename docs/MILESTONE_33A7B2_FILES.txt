@@ -1,0 +1,41 @@
+Assets/Arena/CompetitionVenue/AquaticSeriesGraphics.shader - Render the shared palette, staggers, board transition styles and goal slate.
+Assets/Arena/CompetitionVenue/Competition Venue.asset - Store the authored blue floor, native architecture meshes, atlas and surface materials.
+Assets/Editor/CompetitionVenueArtwork.cs - Generate the original geometric compositions into one two-channel ink atlas.
+Assets/Editor/CompetitionVenueArtwork.cs.meta - Preserve the Unity identity of the geometric artwork generator.
+Assets/Editor/CompetitionVenueSetup.cs - Keep the existing venue builder compatible with the shared atlas and graphic shader.
+Assets/Editor/CompetitionVenueBlueIdentity.cs - Apply the deck and portal retrofit and refresh the banner atlas in the saved production venue.
+Assets/Editor/CompetitionVenueBlueIdentity.cs.meta - Preserve the Unity identity of the arena authoring script.
+Assets/Scenes/OlympicMatchArena.unity - Save the blue deck, shorter portals, service stairs and graphic surface bindings in production.
+Assets/Scripts/Gameplay/GamePreferences.cs - Expose the existing graphics tier directly to bounded presentation updates.
+Assets/Scripts/Gameplay/PreMatchPresentation.cs - Coordinate reserve swim staging, departure, bench readiness and wide warm-up framing.
+Assets/Scripts/Gameplay/PrematchAquatic.cs - Phase shared swim and tread clips from the displayed athlete cap.
+Assets/Scripts/Gameplay/PrematchCast.cs - Prepare the overview and walkout cast at the same marks and support reserve visual identity.
+Assets/Scripts/Gameplay/PrematchWarmup.cs - Animate sixteen reserve swimmers in outer lanes while preserving the starter ball drills.
+Assets/Scripts/Gameplay/PrototypeMatch.cs - Expose match-aware bench presentation availability.
+Assets/Scripts/WaterVisuals/CompetitionVenueOperations.cs - Drive the pause-aware graphic clock, Low-mode transition and goal response.
+Assets/Scripts/WaterVisuals/PoolsideReserveBenches.cs - Defer occupancy until the roster presentation permits it and supply the shared reserve snapshot.
+docs/CHAMPIONSHIP_ARENA_PREMIUM.md - Describe the blue floor, graphics zones and entrance integration.
+docs/COMPLETE_PREMATCH_CINEMATIC_ARCHITECTURE.md - Document the reserve identity lifecycle and no-duplicate warm-up handoff.
+docs/MILESTONE_33A7B2_LIVE_HANDOFF.md - Record project recovery, decisions and integrated milestone status.
+docs/MILESTONE_33A7B2_FINAL_REPORT.md - Summarize implementation, evidence, measured performance and verification limits.
+docs/MILESTONE_33A7B2_MANUAL_TEST_GUIDE.md - Give the developer the production inspection route and acceptance steps.
+docs/MILESTONE_33A7B2_FILES.txt - List intentional milestone files and their reasons.
+docs/Evidence/Milestone33A7B2/README.md - Index the retained media and numerical results.
+docs/Evidence/Milestone33A7B2/01-Deck-Comparison.jpg - Compare the original and final deck from the wide position.
+docs/Evidence/Milestone33A7B2/02-Entrance-Comparison.jpg - Compare the previous and final entrance proportions and staircase placement.
+docs/Evidence/Milestone33A7B2/03-Perimeter-and-Ribbons.jpg - Show the west and east artwork treatments in live arena views.
+docs/Evidence/Milestone33A7B2/04-Overview-Empty-Benches.jpg - Show the empty reserve rows at the start of the production introduction.
+docs/Evidence/Milestone33A7B2/05-Both-Teams-Walkout.jpg - Show both production teams and officials during the walkout.
+docs/Evidence/Milestone33A7B2/06-Thirty-Athlete-Warmup.jpg - Show all starter and reserve warm-up lanes in the overhead camera.
+docs/Evidence/Milestone33A7B2/07-Reserve-Return-and-Formation.jpg - Compare the swim-out and the occupied benches at formation.
+docs/Evidence/Milestone33A7B2/08-Occupied-Bench.jpg - Show the reserve seats in normal match presentation.
+docs/Evidence/Milestone33A7B2/09-Officials-and-Broadcast.jpg - Show the preserved staff and portable broadcast station.
+docs/Evidence/Milestone33A7B2/10-Live-Play.jpg - Show ordinary production gameplay readability.
+docs/Evidence/Milestone33A7B2/Advertising-Transitions.mp4 - Preserve advancing footage of the east and west board schedules.
+docs/Evidence/Milestone33A7B2/Prematch-Continuity.mp4 - Preserve advancing entrance, warm-up and reserve return coverage.
+docs/Evidence/Milestone33A7B2/Goal-and-Replay.mp4 - Preserve a physical goal, celebration and both replay angles.
+docs/Evidence/Milestone33A7B2/Before-Performance.txt - Retain comparable starting overview, live and wide Editor samples.
+docs/Evidence/Milestone33A7B2/Final-Performance.txt - Retain the same final venue camera performance samples.
+docs/Evidence/Milestone33A7B2/Walkout-Performance.txt - Retain directed full-roster warm-up metrics.
+docs/Evidence/Milestone33A7B2/Verification-Results.txt - Record production fixture outcomes, saved-scene checks and coverage limits.
+plan.md - Add the current production handoff and preserve the next authorized milestone backlog.

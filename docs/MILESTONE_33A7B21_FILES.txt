@@ -1,0 +1,37 @@
+﻿Assets/Arena/CompetitionVenue/AquaticSeriesGraphics.shader - Ease each hold transition and blend the translating panel seam.
+Assets/Arena/CompetitionVenue/Competition Venue.asset - Save updated blue walking finishes, compact display geometry and banner palette settings.
+Assets/Editor/CompetitionVenueArtwork.cs - Orient the goal slate text toward the spectator.
+Assets/Editor/CompetitionVenueContinuity.cs - Apply the competition blue finishes and compact display while preserving existing scoreboard wiring.
+Assets/Editor/CompetitionVenueContinuity.cs.meta - Assign the authoring script its Unity identity.
+Assets/Scenes/OlympicMatchArena.unity - Install the integrated entrance display and disable the original oversized fascia.
+Assets/Scripts/Gameplay/BallController.cs - Recheck reachable loose-ball contact, preserve legal outlet targeting and retain rebound eligibility.
+Assets/Scripts/Gameplay/PreMatchPresentation.cs - Stage the reserve entry wave and wait for the entry window before warm-up.
+Assets/Scripts/Gameplay/PrematchAquatic.cs - Run and count separate starter and reserve entries on the existing trajectory.
+Assets/Scripts/Gameplay/PrematchWarmup.cs - Assign steady reserve stations and coordinate passing readiness, stroke repeats and recovery.
+Assets/Scripts/Gameplay/WaterPoloDecision.cs - Have the intended wet receiver pursue drift as a loose ball.
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs - Transform the dry catch check into the current physics-facing frame.
+Assets/Scripts/WaterVisuals/WaterPoloThrowPose.cs - Match catch eligibility to the calibrated hand pose and stabilize the lateral scoop gate.
+Tools/Verification/CompetitionBallRecoveryVerification.cs - Provide profile-safe repeated Quick Match recovery and receiving fixtures.
+docs/CHAMPIONSHIP_ARENA_PREMIUM.md - Document the blue zones, smaller fascia and transition behavior.
+docs/COMPLETE_PREMATCH_CINEMATIC_ARCHITECTURE.md - Record both entry waves, warm-up roles and roster continuity.
+docs/CONTEXTUAL_BALL_GRIP_AND_RECEIVING.md - Explain contact recovery, directed release and the shared catch frame.
+docs/MILESTONE_33A7B21_LIVE_HANDOFF.md - Preserve the starting state, confirmed causes and final handoff.
+docs/MILESTONE_33A7B21_FINAL_REPORT.md - Record implementation, verification and limits.
+docs/MILESTONE_33A7B21_MANUAL_TEST_GUIDE.md - Give exact steps for inspection and normal-route tests.
+docs/MILESTONE_33A7B21_FILES.txt - List intentional milestone changes and their purposes.
+docs/Evidence/Milestone33A7B21/README.md - Index the compact verification evidence.
+docs/Evidence/Milestone33A7B21/01-Blue-Deck-Comparison.jpg - Compare the old and final competition-level blue coverage.
+docs/Evidence/Milestone33A7B21/02-Entrance-Display-Comparison.jpg - Compare fascia sizes and show preserved stairs.
+docs/Evidence/Milestone33A7B21/03-Both-Goal-Ends.jpg - Verify blue walking areas behind each goal.
+docs/Evidence/Milestone33A7B21/04-Both-Long-Sides.jpg - Verify continuity along both deck lengths.
+docs/Evidence/Milestone33A7B21/05-Both-Entry-Waves.jpg - Show starters and reserves using the long-side routes.
+docs/Evidence/Milestone33A7B21/06-Warmup-Drills.jpg - Show spacing, passing and goalkeeper coverage.
+docs/Evidence/Milestone33A7B21/07-Reserve-Bench-Continuity.jpg - Compare empty benches at overview and populated benches at formation.
+docs/Evidence/Milestone33A7B21/08-Operations-and-Benches.jpg - Show technical deck colors and seated reserves.
+docs/Evidence/Milestone33A7B21/09-Reference-Graphics.jpg - Show original blue compositions from the banner reference.
+docs/Evidence/Milestone33A7B21/Entry-and-Warmup.mp4 - Preserve advancing entry and organized training footage.
+docs/Evidence/Milestone33A7B21/Advertising-Motion.mp4 - Preserve advancing transitions and quality variants.
+docs/Evidence/Milestone33A7B21/Final-Performance.txt - Record normal Quick Match frame and draw samples.
+docs/Evidence/Milestone33A7B21/Walkout-Performance.txt - Record full-roster warm-up frame and draw samples.
+docs/Evidence/Milestone33A7B21/Verification-Results.txt - Record before and after pickup, pass and other regression outcomes.
+plan.md - Replace the live handoff with the verified milestone and retain the deferred sprint and presentation backlog.

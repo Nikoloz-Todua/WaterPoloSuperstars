@@ -32,6 +32,7 @@ namespace ToduStudios.WaterPolo
         private InputAction toggleCamera;
         public Values Current=>JsonUtility.FromJson<Values>(JsonUtility.ToJson(values));
         public bool SupportsCrowd=>atmosphere!=null && atmosphere.SupportsCrowdAudio;
+        internal MatchGraphicsQuality Graphics => values.graphics;
         public bool AutomaticGoalReplays => values.automaticGoalReplays;
         public void ToggleGoalReplays(){values.automaticGoalReplays=!values.automaticGoalReplays;Commit();}
         public event Action Changed;

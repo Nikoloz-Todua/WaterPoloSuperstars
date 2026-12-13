@@ -89,8 +89,14 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             return SupportsEvaluatedGrip && identity.IsFieldPlayer && current.Weight >= .40f;
         }
         public float ReceivingHandWeight => receiveWeight;
-        internal bool CanReachDryCatch(Vector3 contact, Vector3 velocity) => SupportsEvaluatedGrip &&
-            evaluatedPose.CanReceive(contact - (motor.Position - identity.transform.position), velocity, ball.Radius);
+        internal bool CanReachDryCatch(Vector3 contact, Vector3 velocity)
+        {
+            if (!SupportsEvaluatedGrip) return false;
+            var root = identity.transform;
+            var toRendered = root.rotation * Quaternion.Inverse(Quaternion.LookRotation(motor.Facing));
+            return evaluatedPose.CanReceive(root.position + toRendered * (contact - motor.Position),
+                root.forward, toRendered * velocity, ball.Radius);
+        }
         internal bool CanReachSurfaceBall(Vector3 point, float margin = 0f)
         {
             if (!UsesHandFit) return true;

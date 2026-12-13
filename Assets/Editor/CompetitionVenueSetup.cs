@@ -91,10 +91,9 @@ namespace ToduStudios.WaterPolo.Editor
             lamp.EnableKeyword("_EMISSION");
             lamp.SetColor("_EmissionColor",new Color(.72f,.59f,.38f));
             glass = Lit("Smoke polycarbonate", "LED Black", new Color(.028f,.047f,.057f), .44f);
-            ribbon = Save(new Material(Shader.Find("Water Polo/Aquatic Series Graphics")) {name="Animated Aquatic Series ribbon"});
-            artwork = Save(new Material(ribbon) {name="Printed Aquatic Series panels"});
-            artwork.SetFloat("_Speed",0);
-            artwork.SetFloat("_Strength",.72f);
+            graphicAtlas = Save(GeometricAtlas());
+            ribbon = Graphic("Animated Aquatic Series ribbon",1,8.2f,1.35f,0,0,.82f);
+            artwork = Graphic("Printed Aquatic Series panels",0,0,1,0,1,.72f);
             timing = Save(new Material(Shader.Find("Water Polo/Competition Timing Segments")) {name="Physical match timing"});
         }
 

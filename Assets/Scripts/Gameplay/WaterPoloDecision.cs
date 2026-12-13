@@ -54,7 +54,11 @@ namespace ToduStudios.WaterPolo
             if (ball.IntendedReceiver != null)
             {
                 var receiver=ball.IntendedReceiver.GetComponent<SwimmerIdentity>();
-                if(receiver==player)return new SwimmerDecision(SwimmerAIBehaviour.Support,team.Clamp(ball.PredictPosition(Mathf.Clamp(Vector3.Distance(player.Motor.Position,ball.PhysicsPosition)/Mathf.Max(1f,ball.Velocity.magnitude),0f,0.6f))));
+                if(receiver==player)
+                {
+                    float eta=Vector3.Distance(player.Motor.Position,ball.PhysicsPosition)/Mathf.Max(1f,player.Motor.MaxSpeed);
+                    return new SwimmerDecision(SwimmerAIBehaviour.PursueLooseBall,team.Clamp(ball.PredictPosition(Mathf.Min(.42f,eta))));
+                }
                 if(receiver.Team==player.Team)return new SwimmerDecision(SwimmerAIBehaviour.Support,team.Support(player,receiver));
                 if(ball.CanCollect && team.LoosePursuer==player)return new SwimmerDecision(SwimmerAIBehaviour.PursueLooseBall,team.Clamp(ball.PhysicsPosition));
                 return new SwimmerDecision(SwimmerAIBehaviour.Defend,team.Defense(player,receiver));

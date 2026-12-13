@@ -1,0 +1,8 @@
+Advancing production match, camera SidelineBroadcast, ball (0.00, 0.07, 0.00), 1776x1035.
+West: 67 advancing shots, observed median 176.93ms, p95 204.11ms.
+East: 64 advancing shots, observed median 188.93ms, p95 220.27ms.
+Variable: 69 advancing shots, observed median 175.71ms, p95 196.20ms.
+Low: 67 advancing shots, observed median 180.48ms, p95 202.18ms.
+Four advancing board captures in Temp/Wps33A7B21/Frames/Branding-170525719/.
+Existing pause / confirmation callbacks returned to the lobby.
+Real profile and backup hashes matched.

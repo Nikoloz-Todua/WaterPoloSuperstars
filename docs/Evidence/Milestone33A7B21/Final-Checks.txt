@@ -1,0 +1,4 @@
+Advancing production match, camera SidelineBroadcast, ball (1.65, 0.34, -3.17), 1776x1035.
+Spectator geometry before culling: 640814 High, 265360 Low.
+Existing pause / confirmation callbacks returned to the lobby.
+Real profile and backup hashes matched.

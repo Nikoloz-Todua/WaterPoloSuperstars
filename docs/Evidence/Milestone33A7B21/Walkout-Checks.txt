@@ -1,0 +1,17 @@
+ArenaIntro: 0.00s, benches 0, roster 14.
+TeamWalkout: 0.00s, benches 0, roster 14.
+FormalLineup: 0.00s, benches 0, roster 14.
+CaptainExchange: 0.00s, benches 0, roster 14.
+CaptainGreetings: 0.00s, benches 0, roster 14.
+PoolEntry: 0.00s, benches 0, roster 14.
+Warmup: 0.00s, benches 0, roster 14.
+Warm-up: 30 athletes, 16 unique reserve IDs, 10 balls.
+WaterHuddle: 0.00s, benches 0, roster 14.
+HumanFormation: 0.00s, benches 0, roster 14.
+OpponentFormation: 0.00s, benches 16, roster 14.
+MatchStartTransition: 0.00s, benches 16, roster 14.
+Entry contacts: 14 starters, 16 reserves. Warm-up 8/8 dry catches, 4 shots and 3 saves. Entry samples 76.
+Unskipped production chronology passed with 100 entrance and 108 warm-up/return samples.
+Advancing production match, camera SidelineBroadcast, ball (0.00, 0.07, 0.00), 1776x1035.
+Existing pause / confirmation callbacks returned to the lobby.
+Real profile and backup hashes matched.

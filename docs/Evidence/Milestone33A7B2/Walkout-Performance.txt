@@ -1,0 +1,2 @@
+Warm-up reserve animators: 16.
+Warm-up directed coverage: median 20.95 ms; p95 26.75 ms; draws 833; triangles 1763421; entire-frame managed bytes 13523.

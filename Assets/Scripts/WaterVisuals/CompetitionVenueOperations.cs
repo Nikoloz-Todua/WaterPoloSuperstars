@@ -26,6 +26,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         static readonly int ClockData = Shader.PropertyToID("_Timing");
         static readonly int PatternTime = Shader.PropertyToID("_WpsVenuePresentation");
+        static readonly int ReducedMotion = Shader.PropertyToID("_WpsVenueReducedMotion");
+        static readonly int GoalGraphic = Shader.PropertyToID("_WpsVenueGoal");
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         static readonly int Royal = Shader.PropertyToID("_Royal");
         static readonly int Aqua = Shader.PropertyToID("_Aqua");
@@ -33,7 +35,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         MaterialPropertyBlock block;
         Quaternion[] headRest, handRest;
         Vector4 lastTiming = Vector4.one * -1;
-        float nextSample;
+        float nextSample, lastGraphicsTime, goalBlend;
+        GamePreferences preferences;
         GoalPresentationPhase lastReplay = (GoalPresentationPhase)(-1);
         int lastEnds = -1;
         public int DisplayedPossession => (int)lastTiming.x;
@@ -44,7 +47,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             block ??= new MaterialPropertyBlock();
             lastTiming = Vector4.one * -1;
             lastEnds = -1;
-            nextSample = 0;
+            nextSample = goalBlend = 0;
+            lastGraphicsTime = match != null ? match.PresentationTime : 0;
+            preferences = FindAnyObjectByType<GamePreferences>();
             headRest = new Quaternion[stations.Length];
             handRest = new Quaternion[stations.Length];
             for (int i = 0; i < stations.Length; i++)
@@ -54,7 +59,12 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             }
         }
 
-        void OnDisable() => Shader.SetGlobalFloat(PatternTime, 0);
+        void OnDisable()
+        {
+            Shader.SetGlobalFloat(PatternTime, 0);
+            Shader.SetGlobalFloat(ReducedMotion, 0);
+            Shader.SetGlobalFloat(GoalGraphic, 0);
+        }
 
         void LateUpdate()
         {
@@ -81,9 +91,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                     if (bench == null || benchPanels[i] == null) continue;
                     bool blue = bench.blue.DefendedGoal.transform.position.z * bench.defendedEnd > 0;
                     block.Clear();
-                    block.SetColor(BaseColor, blue ? new Color(.038f,.14f,.36f) : new Color(.24f,.30f,.34f));
-                    block.SetColor(Royal, blue ? new Color(.06f,.31f,.60f) : new Color(.55f,.64f,.66f));
-                    block.SetColor(Aqua, blue ? new Color(.11f,.57f,.71f) : new Color(.85f,.90f,.87f));
+                    block.SetColor(BaseColor, blue ? new Color(.038f,.14f,.36f) : new Color(.045f,.10f,.22f));
+                    block.SetColor(Royal, blue ? new Color(.06f,.31f,.60f) : new Color(.32f,.51f,.73f));
+                    block.SetColor(Aqua, blue ? new Color(.11f,.57f,.71f) : new Color(.60f,.79f,.91f));
                     benchPanels[i].SetPropertyBlock(block);
                 }
             }
@@ -98,6 +108,11 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
             float now = match.PresentationTime;
             Shader.SetGlobalFloat(PatternTime, now);
+            float elapsed = Mathf.Max(0, now - lastGraphicsTime);
+            lastGraphicsTime = now;
+            goalBlend = Mathf.MoveTowards(goalBlend, stage == GoalPresentationPhase.Celebration ? 1 : 0, elapsed * 2.7f);
+            Shader.SetGlobalFloat(GoalGraphic, Mathf.SmoothStep(0, 1, goalBlend));
+            Shader.SetGlobalFloat(ReducedMotion, preferences != null && preferences.Graphics == MatchGraphicsQuality.Low ? 1 : 0);
             if (now < nextSample || match.IsPaused) return;
             float delta = nextSample <= 0 ? .1f : Mathf.Clamp(now - nextSample + .083f, .05f, .18f);
             nextSample = now + .083f;

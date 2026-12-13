@@ -300,15 +300,16 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         internal bool ReachesSurfaceBall { get; private set; }
         public void ResetContactCorrection() => correctives?.SetFieldContactWeight(0f);
 
-        public bool CanReceive(Vector3 target, Vector3 velocity, float radius)
+        public bool CanReceive(Vector3 target, Vector3 facing, Vector3 velocity, float radius)
         {
-            Vector3 palm = Vector3.ProjectOnPlane(ReceptionNormal(velocity), Up).normalized;
-            Quaternion hand = Quaternion.LookRotation(Up, palm) * Quaternion.Inverse(handFrame);
-            // Existing catch eligibility uses the approved reach pose. The visual
-            // contact fit is applied after the authoritative catch decision.
-            Vector3 wantedWrist = target - hand * Vector3.Scale(palmLocal, wrist.lossyScale) - palm * radius;
+            Vector3 palm = ReceptionNormal(velocity);
+            Vector3 fingers = Vector3.ProjectOnPlane(CatchFingers(facing), palm).normalized;
+            Quaternion hand = Quaternion.LookRotation(fingers, palm) * Quaternion.Inverse(handFrame);
+            Vector3 pivot = HasCalibratedGrip ? gripPalmLocal : palmLocal;
+            Vector3 wantedWrist = target - hand * Vector3.Scale(pivot, wrist.lossyScale) - palm * radius;
+            Vector3 shoulder = chest.position + CatchTorso(facing, velocity, target, 1f, 1f) * (upper.position - chest.position);
             float arm = Vector3.Distance(upper.position, forearm.position) + Vector3.Distance(forearm.position, wrist.position);
-            return (wantedWrist - upper.position).sqrMagnitude <= (arm - .025f) * (arm - .025f) &&
+            return (wantedWrist - shoulder).sqrMagnitude <= arm * arm &&
                 (target - head.position).sqrMagnitude >= (radius + .095f) * (radius + .095f);
         }
 
@@ -729,9 +730,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             Vector3 offset = point - root;
             float lateral = Vector3.Dot(offset, across);
             float ahead = Vector3.Dot(offset, forward);
-            float shoulderWidth = Mathf.Abs(Vector3.Dot(upper.position - chest.position, across));
-            float crossBody = Mathf.InverseLerp(0f, Mathf.Max(.10f, shoulderWidth), -lateral);
-            if (ahead < Mathf.Lerp(-shoulderWidth * .35f, shoulderWidth * .86f, crossBody))
+            float reach = Vector3.Distance(upper.position, forearm.position) + Vector3.Distance(forearm.position, wrist.position);
+            float shoulderWidth = Mathf.Clamp(reach * .29f, .13f, .21f);
+            float crossBody = Mathf.InverseLerp(0f, shoulderWidth, -lateral);
+            if (ahead < Mathf.Lerp(-.045f, .13f, crossBody))
                 return false;
 
             var lean = Quaternion.AngleAxis(22f, across);
@@ -739,7 +741,6 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             ReadScoop(forward, point, out var fingers, out var palm, out _, overBall);
             var hand = Quaternion.LookRotation(fingers, palm) * Quaternion.Inverse(handFrame);
             Vector3 wristTarget = point - hand * (Vector3.Scale(waterPalmLocal, wrist.lossyScale) + palmNormalLocal * radius);
-            float reach = Vector3.Distance(upper.position, forearm.position) + Vector3.Distance(forearm.position, wrist.position);
             // The reach solve advances the shoulder from this sample through a
             // clavicle swing and trunk lean. Reserve that reach only in front.
             reach += reach * .18f * Mathf.InverseLerp(shoulderWidth, shoulderWidth * 2.8f, ahead);

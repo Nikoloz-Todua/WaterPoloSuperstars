@@ -1,5 +1,34 @@
 # Water Polo Superstars — Project Plan and Handoff
 
+## Current handoff — Milestone 33A.7B.2.1 ball control, warm-up and competition finish
+
+**Boot > Play > Quick Match** uses the same saved OlympicMatchArena GUID. BallController retains physical possession, swept catches and rule gates. Surface recovery rechecks after athlete contact and uses a stable fitted cross-body reach plane. Short passes preserve an eligible aimed outlet across the animated release, and wet receivers use the normal pursuit behavior. The real profile remains outside the verification fixtures.
+
+Fourteen starter and sixteen reserve entry trajectories feed the same visual actors into organized drills. The ten warm-up balls and thirty swimmers are presentation-only. The official field retains fourteen slots and the bench handoff retains the sixteen reserve identities. Repeated tests and the complete unskipped and skip matrices are in the report and evidence.
+
+The competition-level floor uses coordinated rich blue surrounding materials. A compact Aquatic Series display replaces the old oversized entrance fascia. The stairs, portals and walking routes carry forward. The shared graphics atlas follows the supplied WPS_Banner_Reference.png, with eased horizontal and vertical pushes and distinct wipe, segmented and renewal modes. Use **Tools > Water Polo > Arena > Apply Competition Floor and Entrance Display (33A.7B.2.1)** on the saved arena in Edit Mode.
+
+Stop for developer visual inspection. Preserve the planned 33A.7B.3 opening sprint cinematic and all walking, bench, referee, crowd, water, anatomy, equipment and progression work listed below. Device performance remains open. Git writes remain human-only. [Live handoff](docs/MILESTONE_33A7B21_LIVE_HANDOFF.md) · [Report](docs/MILESTONE_33A7B21_FINAL_REPORT.md) · [Manual guide](docs/MILESTONE_33A7B21_MANUAL_TEST_GUIDE.md) · [Evidence](docs/Evidence/Milestone33A7B21/README.md) · [Files](docs/MILESTONE_33A7B21_FILES.txt)
+
+
+## Current handoff — Milestone 33A.7B.2 blue competition venue and prematch continuity
+
+Unity 6000.6.7f1. Normal Editor Play starts in Boot. **Play > Quick Match** uses the saved OlympicMatchArena GUID and the refreshed Aquatic Series competition deck, original blue geometric graphics, staggered board and ribbon transitions and compact athlete portals. The existing competition water, boundaries, goals, physical timing, staffed operations, operated cameras and crowd stay on their production paths. The setup is **Tools > Water Polo > Arena > Apply Blue Competition Identity (33A.7B.2)** on the saved arena in Edit Mode.
+
+The same fourteen staged starters carry from the entrance prelude through walkout, greetings and pool entry. Both reserve rows stay empty in the initial presentation. In warm-up, sixteen presentation-only swimmers join the fourteen starters and use existing reserve identities. The drill retains its ten balls. Warm-up swimmers move toward the coping and leave on the camera cut. The same sixteen reserve identities occupy the benches by the starting-seven showcase. The individual reserve walks, entries and climb-outs are elided by camera cuts. The official match retains seven active slots per side. The staircase connects to a separate raised service landing alongside the level athlete route.
+
+Stop for developer visual inspection. A first-load cyan transient appeared in one earlier capture and cleared before the later sampled overview. The focused Practice Pool route passed while the longer reset and partner reception sequence remains open. Refer to the milestone report for verified scenarios, unresolved check coverage and Windows Editor performance limits. [Live handoff](docs/MILESTONE_33A7B2_LIVE_HANDOFF.md) · [Final report](docs/MILESTONE_33A7B2_FINAL_REPORT.md) · [Manual guide](docs/MILESTONE_33A7B2_MANUAL_TEST_GUIDE.md) · [Evidence](docs/Evidence/Milestone33A7B2/README.md) · [Exact files](docs/MILESTONE_33A7B2_FILES.txt)
+
+### Next authorization
+
+- **33A.7B.3 professional opening sprint cinematic.** Reserve the designated central sprinter, temporary player-selection lock, input-driven acceleration, correct stamina cost, off-ball teammates without unnecessary sprint-stamina use and legitimate opposing contest. Retain the physical ball acquisition, a brief controlled slowdown with a broadcast cut near the ball, first pass or continued possession, seamless return to play and correct opening timing in every period.
+- **Land presentation.** Improve walking cadence, foot sliding, handshake release, seated hands, varied seated poses, referee motion and bench fittings.
+- **Arena and aquatic art.** Improve spectator models and textures, supporter accessories, water realism, splashes and wakes.
+- **Athletes and progression.** Retain remaining anatomical reconstruction, cap fabric and equipment, individual athlete collection, player attributes and ratings, collectible cards and squad management.
+
+Git writes remain human-only.
+
+
 ## Current handoff — Milestone 33A.7B.1 Aquatic Series venue
 
 Normal Editor Play starts in Boot. **Play > Quick Match** loads the original OlympicMatchArena GUID with the new arena branding, divided walkout galleries, thicker architectural and material detail, four seated desk staff, two operated camera props and four poolside electronic timing units. The desk has a replay ball schematic and two more clock faces. CompetitionVenueOperations is a presentation observer of the actual possession clock, period clock and replay director. The existing field, water, character, pose and camera authorities carry forward. Nearby crowd silhouettes were refined across the existing 23 sectors, with all Low sector allocations retained.

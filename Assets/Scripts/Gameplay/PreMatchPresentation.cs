@@ -53,6 +53,12 @@ namespace ToduStudios.WaterPolo
         private GameplayCamera gameplay;
         private PrematchCast cast;
         private PrematchWarmup warmup;
+        private PrematchReserveSwimmers reserveSwimmers;
+        private PoolsideReserveBenches reserveBenches;
+        private const float HuddleWideSeconds=1.65f;
+        internal bool ReserveSeatsReady => Stage is PreMatchStage.HumanFormation or
+            PreMatchStage.OpponentFormation or PreMatchStage.MatchStartTransition;
+        public int WarmupAthletes => Stage == PreMatchStage.Warmup ? (cast?.Count ?? 0) + (reserveSwimmers?.Count ?? 0) : 0;
         private PrematchHuddles huddles;
         private PrematchFormationCards formation;
         private InputAction next, skip;
@@ -88,10 +94,15 @@ namespace ToduStudios.WaterPolo
         public int AttemptedMovingGreetings => cast?.AttemptedGreetings ?? 0;
         public int MovingGreetings => cast?.MovingGreetings ?? 0;
         public int PoolEntryContacts => cast?.Aquatic?.EntryContacts ?? 0;
+        public int ReserveEntryContacts => cast?.Aquatic?.ReserveContacts ?? 0;
         public bool FeaturedWaterContact => cast?.Aquatic?.FocusEntryContact == true;
         public string AquaticPhase => cast?.Aquatic?.FocusPhase.ToString();
         public string CurrentShot => Stage==PreMatchStage.Warmup ? warmup?.View : currentShot?.name;
         public int PracticeBallCount => warmup?.ActiveBalls ?? 0;
+        public int WarmupPasses => warmup?.Passes ?? 0;
+        public int WarmupCatches => warmup?.Catches ?? 0;
+        public int WarmupShots => warmup?.Shots ?? 0;
+        public int WarmupSaves => warmup?.Saves ?? 0;
         public SwimmerIdentity FeaturedEntrancePlayer => humanEntrance?.Identity;
         public SwimmerIdentity FeaturedLineupPlayer => lineupFocus>=0 && cast!=null
             ? cast.StartingLine(human)[lineupFocus].Identity : null;
@@ -124,6 +135,7 @@ namespace ToduStudios.WaterPolo
             if (!match.IsPreMatchPresentation) return;
             try
             {
+                reserveBenches=FindAnyObjectByType<PoolsideReserveBenches>();
                 human = match.Selection.HumanTeam;
                 opponent = human == PrototypeTeam.Blue ? PrototypeTeam.White : PrototypeTeam.Blue;
                 castingSeed = PrematchTeamIdentity.CastingSeed();
@@ -240,6 +252,7 @@ namespace ToduStudios.WaterPolo
             lineupFocus=-1;
             warmup?.Dispose();
             warmup=null;
+            ClearReserveSwimmers();
             huddles?.Dispose();
             huddles=null;
             formation?.Dispose();
@@ -274,6 +287,12 @@ namespace ToduStudios.WaterPolo
             humanEntrance=opponentEntrance=null;
         }
 
+        private void ClearReserveSwimmers()
+        {
+            reserveSwimmers?.Dispose();
+            reserveSwimmers=null;
+        }
+
         private void Finish()
         {
             Clear();
@@ -299,7 +318,7 @@ namespace ToduStudios.WaterPolo
                 Enter(cast?.Aquatic!=null?PreMatchStage.PoolEntry:PreMatchStage.PresentationHold);
             else if(Stage==PreMatchStage.TeamRoster && cast?.Aquatic!=null) Enter(PreMatchStage.PoolEntry);
             else if(Stage==PreMatchStage.PoolEntry && cast?.Aquatic!=null)
-                Enter(StageElapsed>=cast.Aquatic.TransitSeconds+7.05f ? PreMatchStage.Warmup : PreMatchStage.HumanFormation);
+                Enter(StageElapsed>=cast.Aquatic.TransitSeconds+cast.Aquatic.EntryReadyAt ? PreMatchStage.Warmup : PreMatchStage.HumanFormation);
             else if(Stage==PreMatchStage.Warmup)
                 Enter(inWaterHuddles ? PreMatchStage.WaterHuddle : PreMatchStage.HumanFormation);
             else if(Stage==PreMatchStage.WaterHuddle) Enter(PreMatchStage.HumanFormation);
@@ -328,11 +347,18 @@ namespace ToduStudios.WaterPolo
                 formation?.Dispose();
                 formation=null;
             }
-            if(value==PreMatchStage.Warmup)
+            if(value==PreMatchStage.PoolEntry && cast.Aquatic!=null && reserveBenches!=null)
+            {
+                reserveSwimmers=new PrematchReserveSwimmers(cast,reserveBenches);
+                reserveSwimmers.PrepareEntry();
+            }
+            else if(value==PreMatchStage.Warmup)
             {
                 warmup=PrematchWarmup.Create(cast,match,roster.Members[0].Interaction.Ball,practiceBallsPerTeam,castingSeed);
                 if(warmup==null){Enter(PreMatchStage.HumanFormation);return;}
+                reserveSwimmers?.BeginWarmup();
             }
+            else if(value!=PreMatchStage.WaterHuddle) ClearReserveSwimmers();
             if(value==PreMatchStage.WaterHuddle)
                 huddles=new PrematchHuddles(cast,blueTeam,whiteTeam,(int)human);
             if(value==PreMatchStage.HumanFormation || value==PreMatchStage.OpponentFormation)
@@ -414,7 +440,8 @@ namespace ToduStudios.WaterPolo
                 ? LineupWideSeconds+cast.StartingLine(human).Count*AthleteShotSeconds : lineupSeconds,
             PreMatchStage.CaptainExchange=>exchangeSeconds,
             PreMatchStage.CaptainGreetings=>greetingsSeconds,
-            PreMatchStage.PoolEntry=>entrySeconds+1.55f+(cast?.Aquatic?.TransitSeconds ?? 0f),
+            PreMatchStage.PoolEntry=>Mathf.Max(entrySeconds+1.55f,cast?.Aquatic?.EntryReadyAt ?? 0f)+
+                (cast?.Aquatic?.TransitSeconds ?? 0f),
             PreMatchStage.Warmup=>warmupSeconds,
             PreMatchStage.WaterHuddle=>huddles.Duration,
             PreMatchStage.HumanFormation=>3.65f,
@@ -461,10 +488,14 @@ namespace ToduStudios.WaterPolo
             if(Stage==PreMatchStage.Warmup)
             {
                 warmup.Sample(StageElapsed,time-started,delta);
+                reserveSwimmers?.Sample(time-started,delta,
+                    Mathf.InverseLerp(Mathf.Max(0f,Duration-2.2f),Duration,StageElapsed));
                 coaches?.PresentWarmup(StageElapsed,warmup.Observe(0),warmup.Observe(1));
             }
             else if(Stage==PreMatchStage.WaterHuddle)
             {
+                if(StageElapsed<HuddleWideSeconds) reserveSwimmers?.Sample(time-started,delta,1f);
+                else ClearReserveSwimmers();
                 huddles.Sample(StageElapsed,time-started,delta);
                 coaches?.PresentWarmup(0f,huddles.Center(0),huddles.Center(1));
                 string chant=huddles.CurrentChant;
@@ -593,7 +624,7 @@ namespace ToduStudios.WaterPolo
             float t=StageElapsed;
             var aquatic=cast.Aquatic;
             var field=aquatic.Venue;
-            if(t<1.65f)
+            if(t<HuddleWideSeconds)
             {
                 var center=field.FieldCenter;
                 lens.transform.SetPositionAndRotation(center+Vector3.up*16.5f,Quaternion.LookRotation(Vector3.down,field.Across));
@@ -620,10 +651,10 @@ namespace ToduStudios.WaterPolo
             Vector3 inside=cast.Aquatic.Heading((int)human);
             Vector3 midfield=-field.Along*field.Half[(int)human];
             float t=StageElapsed;
-            if(t<1.52f || t>17.5f)
+            if(t<1.52f || t>Duration-1.5f)
             {
                 warmup.SetView("Both practice halves");
-                var top=field.FieldCenter+Vector3.up*18f-inside*1.3f;
+                var top=field.FieldCenter+Vector3.up*19.6f-inside*.26f;
                 lens.transform.SetPositionAndRotation(top,Quaternion.LookRotation(Vector3.down,field.Across));
                 lens.fieldOfView=68f;
                 return;
@@ -723,7 +754,7 @@ namespace ToduStudios.WaterPolo
                 lens.fieldOfView=51f;
                 return;
             }
-            if(later>=4.40f && later<5.25f || later>=11.7f && later<14.2f)
+            if(later>=4.40f && later<5.25f || later>=6.25f && later<8.9f)
             {
                 Vector3 water=venue.Water.center;
                 // Frame the full basin from below the suspended centre display.

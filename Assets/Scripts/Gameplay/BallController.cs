@@ -150,7 +150,7 @@ namespace ToduStudios.WaterPolo
         public bool IsScoringShot { get; private set; }
         public bool CanScoreGoal { get; private set; }
         private GoalAction goalAction;
-        private bool opposingTouch;
+        private bool opposingTouch, keeperDeflected;
 
         public GoalAttribution AttributeGoal(PrototypeTeam team) => goalAction.Attribute(team,opposingTouch);
 
@@ -643,10 +643,15 @@ namespace ToduStudios.WaterPolo
             target = poolBounds.ClampPosition(target, Radius);
             if (liveDirectional)
             {
-                // Recheck after lead, hand offset and pool clamping. A moving outlet can leave the accepted cone.
+                // Select by the aim from the swimmer's body and verify that the
+                // actual airborne release is still forward. On short passes the
+                // offset palm can rotate that launch vector beyond the aim cone.
                 var passing = claimant.GetComponent<SwimmerPassing>();
-                Vector3 approached = Vector3.ProjectOnPlane(target - origin, Vector3.up).normalized;
-                if (receiver == null || passing != null && !passing.InAssistCone(direction, approached))
+                Vector3 approached = PrototypeTeamTactics.Planar(target - origin).normalized;
+                Vector3 outlet = receiver != null ? PrototypeTeamTactics.Planar(
+                    receiver.Identity.Motor.Position - claimant.Identity.Motor.Position).normalized : Vector3.zero;
+                if (receiver == null || passing != null && !passing.InAssistCone(direction, outlet) ||
+                    Vector3.Dot(direction, approached) < .34f)
                 {
                     receiver = null;
                     centerEntry = null;
@@ -791,7 +796,9 @@ namespace ToduStudios.WaterPolo
             player == pickupSuppressedPlayer && Time.time < pickupSuppressedUntil;
 
         private bool CanConsiderFieldRecovery => CanCollect && !IsAirborne && nettedGoal == null &&
-            (!IsScoringShot || ReleaseKind != BallReleaseKind.Shot || Velocity.sqrMagnitude <= .25f && FindPocket(PhysicsPosition) == null);
+            (!IsScoringShot || ReleaseKind != BallReleaseKind.Shot ||
+                (Velocity.sqrMagnitude <= .25f || keeperDeflected) &&
+                FindPocket(PhysicsPosition) == null);
 
         internal bool CanRecoverLooseBall => CanConsiderFieldRecovery &&
             Velocity.sqrMagnitude <= automaticPickupSpeed * automaticPickupSpeed;
@@ -849,7 +856,7 @@ namespace ToduStudios.WaterPolo
             IsScoringShot = speed > 0f && legalRelease;
             CanScoreGoal = IsScoringShot || legalRelease && kind == BallReleaseKind.Drop && match != null && match.IsPlaying;
             goalAction = CanScoreGoal ? new GoalAction(claimant,kind) : default;
-            opposingTouch = false;
+            opposingTouch = keeperDeflected = false;
             if (CanScoreGoal) ShotSequence++;
             Owner = null;
             ClearDribble();
@@ -1022,6 +1029,9 @@ namespace ToduStudios.WaterPolo
             if (AwaitingReplacement || !(Live || match!=null && !match.IsPaused && match.Phase==MatchPhase.PenaltyFlight) || !isActiveAndEnabled || simulationPaused || Owner != null || State == BallState.Held || identity == null || !identity.EligibleForPlay || identity.IsFieldPlayer || !claimant.isActiveAndEnabled) return false;
             if (!InPlay(contact)) return false;
             NotePlayerContact(identity, true);
+            // Body contact after a save still updates officiating, but does not
+            // turn a loose rebound back into an unrecoverable original shot.
+            keeperDeflected = true;
             intendedReceiver = null; RestoreOwnerCollision();
             Vector3 incoming=Velocity;
             if(contact.y>SurfaceHeight+0.04f || outgoingVelocity.y>0.1f)BeginFlight(contact,outgoingVelocity);
@@ -1045,6 +1055,9 @@ namespace ToduStudios.WaterPolo
         {
             if(match!=null && !match.BallInMotion && !AwaitingReplacement)return;
             var athlete=collision.rigidbody != null ? collision.rigidbody.GetComponent<SwimmerIdentity>() : null;
+            // PhysX can move a floating ball into reach between fixed updates.
+            // Re-run the same contested recovery before recording an incidental touch.
+            if (athlete != null && !IsAirborne && TryAutomaticPickup()) return;
             if (!AwaitingReplacement) NotePlayerContact(athlete);
             Impact?.Invoke();
             if(collision.contactCount>0)Contact?.Invoke(new BallImpactEvent(BallImpactKind.Frame,collision.GetContact(0).point,collision.relativeVelocity,Velocity));
@@ -1259,7 +1272,8 @@ namespace ToduStudios.WaterPolo
             var visual = player.Interaction.Visual;
             bool evaluated = professionalThrows && visual != null && visual.SupportsEvaluatedGrip;
             float faceDot = Vector3.Dot(player.Motor.Facing, -arrival);
-            if ((evaluated || player.Interaction != IntendedReceiver) && faceDot < .24f) return;
+            bool intended = player.Interaction == IntendedReceiver;
+            if (faceDot < (intended ? .08f : .24f)) return;
             if ((Velocity-player.Motor.Velocity).magnitude > flight.maximumReceivingSpeed) return;
             if (evaluated && player.Interaction != IntendedReceiver && player.IsFieldPlayer)
             {
@@ -1289,7 +1303,7 @@ namespace ToduStudios.WaterPolo
                 hand.y += Mathf.Clamp(Mathf.Lerp(from.y, to.y, Mathf.Clamp01(along)) - hand.y, -.30f, .38f);
             }
             // Solve first segment/sphere contact so a defender and receiver cannot both collect.
-            float reach = evaluated ? .22f : .31f;
+            float reach = evaluated ? (intended ? .27f : .22f) : .31f;
             Vector3 delta = from-hand;
             float a = motion.sqrMagnitude;
             float b = Vector3.Dot(delta,motion);
@@ -1367,7 +1381,8 @@ namespace ToduStudios.WaterPolo
                     float closest = Mathf.Clamp01(-Vector3.Dot(gap, step) / Mathf.Max(step.sqrMagnitude, .000001f));
                     if ((gap + step * closest).sqrMagnitude > reach * reach) continue;
                 }
-                if (!CanAcquireSurfaceBall(interaction, point)) continue;
+                if (professionalThrows && interaction.Visual != null &&
+                    !interaction.Visual.CanReachSurfaceBall(point, fitted && player.IsFieldPlayer ? .035f : 0f)) continue;
                 if (!fitted &&
                     distance > .55f * .55f && Vector3.Dot(gap.normalized, motor.Facing) < .2f) continue;
 
@@ -1517,7 +1532,7 @@ namespace ToduStudios.WaterPolo
             simulationPaused = false;
             IsScoringShot = CanScoreGoal = false;
             goalAction = default;
-            opposingTouch = false;
+            opposingTouch = keeperDeflected = false;
             ReleaseKind = BallReleaseKind.None; LastReleaseSource = BallActionSource.None; LastReleaser = null; LastTouch = default;
             Owner = null;
             ClearDribble();

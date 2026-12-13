@@ -18,7 +18,7 @@ namespace ToduStudios.WaterPolo
             public Vector3 SwimStart, SwimTarget, PreviousSole, Impact, SurfacePoint;
             public float SwimSeconds, Bend, StrokePeriod;
             public float TakeoffSupport;
-            public bool TurnsBack;
+            public bool TurnsBack, Reserve;
             public bool HadSole, Splashed, Bubbles, Surfaced;
         }
 
@@ -30,6 +30,10 @@ namespace ToduStudios.WaterPolo
         readonly PrematchPairedInteractions procession;
         readonly int human;
         readonly float[] approachSeconds=new float[2];
+        readonly float entryDeck, entryDepth;
+        readonly Lane[][] reserveLanes={Array.Empty<Lane>(),Array.Empty<Lane>()};
+        public int ReserveContacts { get; private set; }
+        public float EntryReadyAt { get; private set; } = 7.05f;
         const float DeckPace=1.62f;
         public const float TravelCut=1.12f;
         bool ComingFromProcession => procession?.ProcessionStarted==true;
@@ -43,9 +47,9 @@ namespace ToduStudios.WaterPolo
 
         public void SwimPose(Athlete actor,Vector3 position,Vector3 facing,float time,float tread)
         {
-            float phase=Mathf.Repeat(time*(.69f+.04f*(actor.Identity.CapNumber%4)),1f);
+            float phase=Mathf.Repeat(time*(.69f+.04f*(actor.Cap%4)),1f);
             position.y=pool.Waterline-Mathf.Lerp(1.02f,1.39f,tread);
-            actor.Action(freestyle,phase,1f,true,eggbeater,Mathf.Repeat(time*.82f+actor.Identity.CapNumber*.119f,1f),tread);
+            actor.Action(freestyle,phase,1f,true,eggbeater,Mathf.Repeat(time*.82f+actor.Cap*.119f,1f),tread);
             actor.Pose(position,facing,time,0,0,true);
             if(tread<.999f) actor.ApplyFreestyle(1f-tread,phase,tread<.12f);
         }
@@ -53,7 +57,7 @@ namespace ToduStudios.WaterPolo
         public void TreadPose(Athlete actor,Vector3 position,Vector3 facing,float time,float rise)
         {
             position.y=pool.Waterline-1.39f+rise;
-            actor.Action(eggbeater,Mathf.Repeat(time*.82f+actor.Identity.CapNumber*.119f,1f),1f,true);
+            actor.Action(eggbeater,Mathf.Repeat(time*.82f+actor.Cap*.119f,1f),1f,true);
             actor.Pose(position,facing,time,0,0,true);
         }
         public int SideContacts(int side)
@@ -79,6 +83,8 @@ namespace ToduStudios.WaterPolo
         {
             this.pool=pool; this.effects=effects; this.freestyle=freestyle; this.eggbeater=eggbeater;
             this.procession=procession;
+            entryDeck=deck;
+            entryDepth=depth;
             this.human=(int)human;
             Venue=venue;
             for(int side=0;side<2;side++)
@@ -112,6 +118,34 @@ namespace ToduStudios.WaterPolo
                 }
             }
             feature=lanes[this.human][0].Athlete;
+        }
+
+        internal void StageReserveWave(int side, Athlete[] team)
+        {
+            var wave=reserveLanes[side]=new Lane[team.Length];
+            float delay=2.85f+(side==0 ? .12f : 0f);
+            for(int i=0;i<wave.Length;i++)
+            {
+                var lip=Venue.Lip(side,i,team.Length,entryDeck);
+                var inward=Venue.Inward[side];
+                var start=Venue.DeckMark(lip,side)-inward*.86f;
+                var approach=procession!=null ? Venue.ApproachStart(start,side,procession.ProcessionDirection(side)) : start;
+                var route=new AquaticEntryTrajectory(start,lip-inward*.315f,inward,pool.Waterline,entryDepth,true);
+                var lane=wave[i]=new Lane
+                {
+                    Athlete=team[i], Reserve=true, Route=route, Lip=lip, Delay=delay,
+                    ApproachStart=approach, ApproachEnd=start, SwimSeconds=3.2f,
+                    StrokePeriod=1.24f+.07f*(i%4)
+                };
+                route.Sample(route.SwimStart,out lane.SwimStart,out _,out _);
+                // The second file clears its landing toward a nearby outer lane.
+                float depth=Venue.FieldLocal(lip,side).y;
+                float dock=-Vector3.Dot(inward,Venue.Across);
+                float lateral=dock*(Venue.FieldHalfWidth-(i%2==0 ? 1.7f : 3.25f));
+                lane.SwimTarget=Venue.FieldPoint(side,lateral,depth,lane.SwimStart.y);
+                EntryReadyAt=Mathf.Max(EntryReadyAt,delay+route.SwimStart+.2f);
+                delay+=i%3==0 ? .24f : .15f;
+            }
         }
 
         void PlanSwimming(Lane lane,int side,int rank)
@@ -165,10 +199,24 @@ namespace ToduStudios.WaterPolo
         public void SampleEntry(float elapsed,float timeline,float delta)
         {
             for(int side=0;side<lanes.Length;side++)
-            foreach(var lane in lanes[side])
+            {
+                SampleWave(lanes[side],side,elapsed,timeline,delta);
+                SampleWave(reserveLanes[side],side,elapsed,timeline,delta);
+            }
+        }
+
+        void SampleWave(Lane[] wave,int side,float elapsed,float timeline,float delta)
+        {
+            foreach(var lane in wave)
             {
                 var actor=lane.Athlete;
-                if(ComingFromProcession && elapsed<TravelCut)
+                bool travelling=ComingFromProcession && elapsed<TravelCut;
+                if(lane.Reserve)
+                {
+                    actor.Root.gameObject.SetActive(!travelling);
+                    if(travelling) continue;
+                }
+                if(travelling)
                 {
                     Vector3 departureHeading=procession.ProcessionDirection(side);
                     actor.Pose(lane.Departure+departureHeading*(elapsed*DeckPace),departureHeading,timeline,1f,0f,true);
@@ -229,7 +277,8 @@ namespace ToduStudios.WaterPolo
                     lane.Splashed=true;
                     lane.Impact=contact;
                     if(actor==feature) FocusEntryContact=true;
-                    EntryContacts++;
+                    if(lane.Reserve) ReserveContacts++;
+                    else EntryContacts++;
                     LastContact=contact;
                     effects?.EmitCeremonyEntry(contact,velocity,
                         Mathf.Clamp(.24f+Mathf.Abs(velocity.y)*.14f,.35f,.94f));
@@ -247,6 +296,7 @@ namespace ToduStudios.WaterPolo
                 }
                 lane.PreviousSole=sole;
                 lane.HadSole=true;
+                if(lane.Reserve) actor.EvaluateDeformation();
             }
         }
 

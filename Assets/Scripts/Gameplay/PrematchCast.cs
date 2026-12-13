@@ -17,6 +17,7 @@ namespace ToduStudios.WaterPolo
             private readonly Transform[] joints=new Transform[(int)HumanBodyBones.LastBone];
             private readonly Quaternion[] rest=new Quaternion[(int)HumanBodyBones.LastBone];
             public readonly SwimmerIdentity Identity;
+            public readonly int Cap;
             public readonly Transform Root;
             public readonly Vector3 Mark;
             public readonly Vector3 Entry;
@@ -77,13 +78,14 @@ namespace ToduStudios.WaterPolo
             float previousTime, routeDistance, walkWeight;
 
             public Athlete(SwimmerIdentity player, Transform parent, Transform mark, Vector3 entry, bool captain,
-                HubCatalog catalog, bool refinedWalking, int capOverride = 0)
+                HubCatalog catalog, bool refinedWalking, int capOverride = 0, ReserveRosterMember reserve = null)
             {
                 Identity=player;
+                Cap=capOverride>0 ? capOverride : player.CapNumber;
                 Mark=mark.position;
                 Entry=entry;
                 Captain=captain;
-                characterPhase = Mathf.Repeat(player.CapNumber * .618034f + (int)player.Team * .327f, 1f);
+                characterPhase = Mathf.Repeat(Cap * .618034f + (int)player.Team * .327f, 1f);
                 DisplayName=catalog?.Player(player.CollectionDefinitionId)?.name;
                 var visual=player.GetComponentInChildren<RiggedSwimmerVisual>();
                 var bones=new Dictionary<Transform,Transform>();
@@ -122,7 +124,8 @@ namespace ToduStudios.WaterPolo
                         visual.TryGetComponent<AthletePoseCorrectives>(out var fit) && fit.Body != null &&
                         bones.TryGetValue(fit.Body.transform, out var skin))
                         deckHands = liveHands.BindPresentationCopy(deckAnimator, skin.GetComponent<SkinnedMeshRenderer>());
-                    practicePose = new WaterPoloThrowPose(deckAnimator, Root.forward, deckHands?.RightBallGrip, deckHands?.LeftBallGrip);
+                    if (reserve == null)
+                        practicePose = new WaterPoloThrowPose(deckAnimator, Root.forward, deckHands?.RightBallGrip, deckHands?.LeftBallGrip);
                     aquaticLegs = deformation.Legs;
                     if (aquaticLegs == null) flutter = new ProneFlutterPose(deckAnimator,modelRoot);
                     if (fittedStroke != null) fittedHands = new AthleteSwimHands(deckAnimator, fittedStroke.AnatomicalWrist);
@@ -659,7 +662,7 @@ namespace ToduStudios.WaterPolo
         internal void Show(PreMatchStage phase,float progress,float timeline,bool cinematicRoute,float elapsed,float delta)
         {
             if(stage==null)return;
-            stage.SetActive(phase!=PreMatchStage.ArenaIntro && phase!=PreMatchStage.MatchStartTransition &&
+            stage.SetActive(phase!=PreMatchStage.MatchStartTransition &&
                 phase!=PreMatchStage.HumanFormation && phase!=PreMatchStage.OpponentFormation);
             if (!stage.activeSelf) return;
             SampleOfficials(phase,progress);
@@ -686,16 +689,17 @@ namespace ToduStudios.WaterPolo
                 if(pairedPhase && (athlete.Captain || phase==PreMatchStage.CaptainGreetings)) continue;
                 Vector3 feet=athlete.Mark, facing=Vector3.forward;
                 float gait=0, offer=0;
-                if (phase==PreMatchStage.TeamWalkout)
+                if (phase is PreMatchStage.ArenaIntro or PreMatchStage.TeamWalkout)
                 {
-                    float p=Mathf.Clamp01(progress*1.30f-i*.047f);
+                    float walkProgress=phase==PreMatchStage.ArenaIntro ? 0 : progress;
+                    float p=Mathf.Clamp01(walkProgress*1.30f-i*.047f);
                     float bend=.58f;
                     Vector3 doorway=new Vector3(athlete.Entry.x,athlete.Mark.y,athlete.Mark.z-.95f-i*.09f);
                     feet=p<bend?Vector3.Lerp(athlete.Entry,doorway,p/bend):Vector3.Lerp(doorway,athlete.Mark,(p-bend)/(1-bend));
                     var movement=p<bend?doorway-athlete.Entry:athlete.Mark-doorway;
                     if (cinematicRoute)
                     {
-                        p = Mathf.Clamp01(progress * Mathf.Lerp(1.41f, 1.06f, i / 6f) - .010f * i);
+                        p = Mathf.Clamp01(walkProgress * Mathf.Lerp(1.41f, 1.06f, i / 6f) - .010f * i);
                         const float accelerate = .10f, brake = .86f;
                         float start = Mathf.InverseLerp(0f, accelerate, p);
                         float end = Mathf.InverseLerp(brake, 1f, p);
@@ -722,7 +726,7 @@ namespace ToduStudios.WaterPolo
                     }
                     movement.y=0;
                     facing=Vector3.Slerp(movement.normalized,Vector3.forward,Mathf.InverseLerp(refinedWalking ? .94f : .84f,1,p));
-                    gait=p<1?.92f:0f;
+                    gait=phase==PreMatchStage.TeamWalkout && p<1?.92f:0f;
                 }
                 if (athlete.Captain && phase==PreMatchStage.CaptainExchange)
                 {
@@ -785,8 +789,11 @@ namespace ToduStudios.WaterPolo
                 var motion=officialMotion[i];
                 if(motion==null || phase==PreMatchStage.TeamHuddle) continue;
                 var point=officialMarks[i];
-                if(phase==PreMatchStage.TeamWalkout)
-                    point-=Vector3.forward*(2.03f*(1f-Mathf.SmoothStep(0f,1f,Mathf.Clamp01((progress-i*.047f)/.50f))));
+                if(phase is PreMatchStage.TeamWalkout or PreMatchStage.ArenaIntro)
+                {
+                    float walk=phase==PreMatchStage.ArenaIntro ? 0 : progress;
+                    point-=Vector3.forward*(2.03f*(1f-Mathf.SmoothStep(0f,1f,Mathf.Clamp01((walk-i*.047f)/.50f))));
+                }
                 float travel=Vector3.Distance(previousOfficialFeet[i],point);
                 previousOfficialFeet[i]=point;
                 official.position=point;

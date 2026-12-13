@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Linq;
 using UnityEngine;
 using Athlete = ToduStudios.WaterPolo.PrematchCast.Athlete;
 
@@ -17,7 +18,7 @@ namespace ToduStudios.WaterPolo
             public Vector3 Station, Facing;
             public PracticeBall Held, Incoming;
             public float LoadAt=-1f, LastRelease=-10f;
-            public bool Arrived;
+            public bool Arrived, ReadyForPass;
         }
 
         sealed class PracticeBall
@@ -109,7 +110,7 @@ namespace ToduStudios.WaterPolo
                 {
                     var role=(Role)i;
                     float x=role switch {Role.Passer=>-2.6f,Role.Partner=>1.05f,Role.Shooter=>-1.65f,
-                        Role.SecondShooter=>2.05f,Role.Retriever=>4.75f,Role.Swimmer=>-6.1f,_=>0f};
+                        Role.SecondShooter=>2.05f,Role.Retriever=>4.75f,Role.Swimmer=>-5.6f,_=>0f};
                     float depth=role switch {Role.Passer=>3.8f,Role.Partner=>4.35f,Role.Shooter=>7.25f,
                         Role.SecondShooter=>7.5f,Role.Retriever=>6.95f,Role.Swimmer=>9.8f,_=>field.FieldHalfLength-.93f};
                     var point=Point(team,x,depth);
@@ -139,11 +140,11 @@ namespace ToduStudios.WaterPolo
                     model.localPosition=-Vector3.Scale(meshCentre,scale);
                     model.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh.sharedMesh;
                     model.gameObject.AddComponent<MeshRenderer>().sharedMaterials=materials;
-                    var reserve=i switch {0=>team.At(Role.Passer),1=>team.At(Role.Shooter),2=>team.At(Role.SecondShooter),3=>team.At(Role.Retriever),_=>null};
-                    Vector3 point=reserve!=null ? reserve.Station+Direction(team,reserve)*.53f : Point(team,6.05f,4.0f+(i-4)*2.0f);
+                    var reserve=i switch {0=>team.At(Role.Passer),1=>team.At(Role.Shooter),2=>team.At(Role.SecondShooter),_=>team.At(Role.Retriever)};
+                    Vector3 point=i<4 ? reserve.Station+Direction(team,reserve)*.53f : Point(team,5.35f,5.65f+(i-4)*1.6f);
                     point.y=surface;
                     team.Balls[i]=new PracticeBall{Visual=visual,Point=point,Reserved=reserve,
-                        RecoverAt=i==3?7.0f:1.55f+team.Offset,Velocity=field.Across*((i%2==0?1f:-1f)*.04f)};
+                        RecoverAt=i>=3?7.0f+(i-3)*3.4f:1.55f+team.Offset,Velocity=field.Across*((i%2==0?1f:-1f)*.04f)};
                     visual.position=point;
                 }
             }
@@ -198,8 +199,11 @@ namespace ToduStudios.WaterPolo
             }
             if(p.Role==Role.Swimmer)
             {
-                var wave=Mathf.Sin(Elapsed*.43f);
-                desired+=field.Across*(wave*1.9f)-field.Along*field.Half[team.Side]*(1.75f+wave*.9f);
+                float repeat=Mathf.Repeat((Elapsed-1f)/8.1f,1f);
+                float course=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.08f,.45f,repeat))-
+                    Mathf.SmoothStep(0,1,Mathf.InverseLerp(.62f,.94f,repeat));
+                desired-=field.Along*field.Half[team.Side]*(course*2.6f);
+                facing=repeat<.58f ? -field.Along*field.Half[team.Side] : field.Along*field.Half[team.Side];
             }
             var shot=team.Shot;
             bool blocking=p.Role==Role.Keeper && shot?.State==Motion.Air;
@@ -223,6 +227,8 @@ namespace ToduStudios.WaterPolo
             float tread=held!=null || blocking || flight!=null ? 1f : Mathf.InverseLerp(1.23f,.22f,distance);
             p.Facing=Vector3.RotateTowards(p.Facing,Vector3.Slerp(motion.sqrMagnitude>.003f?motion.normalized:facing,facing,tread),dt*4.8f,0f);
             if(p.Facing.sqrMagnitude<.1f) p.Facing=facing;
+            p.ReadyForPass=p.Arrived && distance<.48f && held==null && flight==null && offered==null &&
+                Vector3.Dot(p.Facing,facing)>.86f;
             float load=p.LoadAt<0f ? 0f : Elapsed-p.LoadAt;
             float recovery=Elapsed-p.LastRelease;
             float follow=recovery>0f && recovery<.38f ? recovery/.38f : 0f;
@@ -239,7 +245,8 @@ namespace ToduStudios.WaterPolo
             if(flight?.State==Motion.Air)
             {
                 var catchPoint=BallTrajectory.Position(flight.Point,flight.Velocity,.042f,true);
-                arm.Receive(radius,p.Facing,flight.Velocity,catchPoint,flight.Point,.95f,1f);
+                float reach=Mathf.InverseLerp(1.45f,.58f,Flat(flight.Point-point).magnitude);
+                arm.Receive(radius,p.Facing,flight.Velocity,catchPoint,flight.Point,.95f,reach);
                 return;
             }
             if(offered!=null && p.Arrived && (Flat(offered.Point-point)).sqrMagnitude<.98f)
@@ -252,8 +259,9 @@ namespace ToduStudios.WaterPolo
             var release=shooter?ThrowMotion.QuickShot:ThrowMotion.CompactPass;
             if(held!=null && p.Role==Role.Keeper)
                 facing=Flat(team.At(Role.Passer).Actor.Root.position-actor.Root.position).normalized;
-            bool passReady=(p.Role is Role.Passer or Role.Partner or Role.Retriever or Role.Keeper) && Elapsed>3.75f+team.Offset &&
-                Elapsed-p.LastRelease>2.1f;
+            var receiver=team.At(p.Role==Role.Passer ? Role.Partner : Role.Passer);
+            bool passReady=(p.Role is Role.Passer or Role.Partner or Role.Retriever or Role.Keeper) && receiver.ReadyForPass &&
+                Elapsed>3.75f+team.Offset && Elapsed-p.LastRelease>2.1f;
             bool shotReady=shooter && Elapsed>(p.Role==Role.Shooter?7.15f:13.0f)+team.Offset &&
                 Elapsed>team.NextShot && team.Shot==null;
             if(held!=null && p.LoadAt<0f && (passReady || shotReady)) p.LoadAt=Elapsed;
@@ -264,7 +272,11 @@ namespace ToduStudios.WaterPolo
             if(held!=null)
             {
                 held.Point=arm.Grip(radius);
-                if(load>=.75f) Release(team,p,held,shooter);
+                if(load>=.75f)
+                {
+                    if(shooter || receiver.ReadyForPass) Release(team,p,held,shooter);
+                    else p.LoadAt=-1f;
+                }
             }
         }
 
@@ -289,13 +301,13 @@ namespace ToduStudios.WaterPolo
             else
             {
                 var receiver=team.At(p.Role==Role.Passer?Role.Partner:Role.Passer);
-                target=receiver.Actor.Root.position+receiver.Facing*.49f+receiver.Actor.Root.right*.23f;
-                target.y=surface+.32f;
+                target=receiver.Actor.Root.position+receiver.Facing*.43f+receiver.Actor.Root.right*.17f;
+                target.y=surface+.40f;
                 ball.Receiver=receiver.Held==null?receiver:null;
                 if(ball.Receiver!=null) ball.Receiver.Incoming=ball;
                 Passes++;
             }
-            float pace=shooting?(p.Role==Role.Shooter?(team.Side==human?9f:7.1f):13.8f):6.8f;
+            float pace=shooting?(p.Role==Role.Shooter?(team.Side==human?9f:7.1f):13.8f):6.15f;
             float travel=Vector3.Distance(ball.Point,target)/pace;
             ball.Velocity=BallTrajectory.Velocity(ball.Point,target,Mathf.Max(.22f,travel));
         }
@@ -454,6 +466,132 @@ namespace ToduStudios.WaterPolo
                 foreach(var ball in team.Balls){ball.Owner=null;ball.Reserved=null;ClearReceiver(ball);}
                 foreach(var player in team.Players){player.Held=null;player.Incoming=null;player.Actor.ResetPracticeFingers();}
             }
+        }
+    }
+    // The drill balls and match roster have no references to these swimmers.
+    internal sealed class PrematchReserveSwimmers : IDisposable
+    {
+        sealed class Lane
+        {
+            internal Athlete Actor;
+            internal int Side, Index;
+            internal Vector3 Position, Facing;
+            internal float NextPose;
+        }
+
+        readonly System.Collections.Generic.List<Lane> lanes = new(16);
+        readonly PrematchAquatic aquatic;
+        readonly PrematchFacilityRoute field;
+        readonly Transform group;
+        readonly GamePreferences preferences;
+        public int Count => lanes.Count;
+
+        internal PrematchReserveSwimmers(PrematchCast cast, WaterVisuals.PoolsideReserveBenches seats)
+        {
+            aquatic=cast.Aquatic;
+            field=aquatic.Venue;
+            preferences=UnityEngine.Object.FindAnyObjectByType<GamePreferences>();
+            group=new GameObject("Prematch reserve swimmers").transform;
+            group.SetParent(cast.PresentationRoot,false);
+            try
+            {
+                for(int side=0;side<2;side++)
+                {
+                    var team=(PrototypeTeam)side;
+                    var members=seats.ResolvePrematchMembers(team);
+                    var keeper=cast.Goalkeeper(team).Identity;
+                    var starter=cast.StartingLine(team).First(a=>a.Identity.IsFieldPlayer).Identity;
+                    foreach(var member in members)
+                    {
+                        int index=lanes.Count(l=>l.Side==side);
+                        var point=Station(side,index);
+                        var actor=new Athlete(member.Goalkeeper ? keeper : starter,group,group,point,false,null,true,
+                            member.CapNumber,member);
+                        actor.Root.name=member.MatchAthleteId;
+                        var direction=-field.Along*field.Half[side];
+                        lanes.Add(new Lane{Actor=actor,Side=side,Index=index,Position=point,Facing=direction});
+                    }
+                }
+            }
+            catch
+            {
+                Dispose();
+                throw;
+            }
+        }
+
+        internal void PrepareEntry()
+        {
+            for(int side=0;side<2;side++)
+            {
+                int team=side;
+                aquatic.StageReserveWave(side,lanes.Where(l=>l.Side==team).Select(l=>l.Actor).ToArray());
+            }
+        }
+
+        internal void BeginWarmup()
+        {
+            foreach(var lane in lanes)
+            {
+                lane.Position=lane.Actor.Root.position;
+                lane.Position.y=aquatic.Waterline;
+                lane.Facing=lane.Actor.Root.forward;
+            }
+        }
+
+        Vector3 Station(int side,int index)
+        {
+            float deckSide=-Vector3.Dot(aquatic.Heading(side),field.Across);
+            bool outer=index%2==0;
+            float lateral=deckSide*(field.FieldHalfWidth-(outer ? 1.15f : 3.02f));
+            float offset=outer ? 0 : .088f;
+            return field.FieldPoint(side,lateral,field.FieldHalfLength*(.126f+offset+(index/2)*.225f),aquatic.Waterline);
+        }
+
+        internal void Sample(float timeline,float dt,float departing)
+        {
+            float interval=preferences!=null && preferences.Graphics==MatchGraphicsQuality.Low ? 1f/18f : 1f/28f;
+            foreach(var lane in lanes)
+            {
+                int side=lane.Side, index=lane.Index;
+                var target=Station(side,index);
+                var along=field.Along*field.Half[side];
+                bool laneDrill=index%2==0;
+                // The inside file treads at its station. The outside file takes short
+                // longitudinal repeats with a clear turn and a rest at each end.
+                float repeat=Mathf.Repeat(timeline*.19f+index*.31f+side*.13f,1f);
+                float stride=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.16f,.43f,repeat))-
+                    Mathf.SmoothStep(0,1,Mathf.InverseLerp(.64f,.91f,repeat));
+                if(laneDrill) target+=along*(.83f*stride*(1f-departing));
+                var outward=-aquatic.Heading(side);
+                target+=outward*(departing*(field.Width-field.FieldHalfWidth+1.05f));
+                var motion=target-lane.Position;
+                lane.Position=Vector3.MoveTowards(lane.Position,target,dt*1.47f);
+                var facing=departing>.15f ? outward : along*(index%2==0 ? -1f : 1f);
+                if(motion.sqrMagnitude>.11f) facing=motion.normalized;
+                lane.Facing=Vector3.RotateTowards(lane.Facing,facing,dt*3.4f,0f);
+                if(timeline>=lane.NextPose)
+                {
+                    float tread=(1f-departing)*Mathf.InverseLerp(.66f,.12f,motion.magnitude);
+                    aquatic.SwimPose(lane.Actor,lane.Position,lane.Facing,timeline+index*.17f,tread);
+                    lane.Actor.EvaluateDeformation();
+                    lane.NextPose=timeline+interval;
+                }
+                else
+                {
+                    var root=lane.Actor.Root;
+                    root.SetPositionAndRotation(new Vector3(lane.Position.x,root.position.y,lane.Position.z),
+                        Quaternion.LookRotation(lane.Facing));
+                }
+            }
+        }
+
+        public void Dispose()
+        {
+            group.gameObject.SetActive(false);
+            foreach(var lane in lanes) lane.Actor.Dispose();
+            lanes.Clear();
+            UnityEngine.Object.Destroy(group.gameObject);
         }
     }
 }

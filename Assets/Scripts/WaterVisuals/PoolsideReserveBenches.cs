@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -66,7 +66,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 Debug.LogError("Reserve benches require the imported Humanoid bench Actions.", this);
                 return;
             }
-            Rebuild();
+            if (match.ShowReserveSeats) Rebuild();
         }
 
         void OnEnable()
@@ -219,12 +219,22 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             var field = Source(side, true);
             var keeper = Source(side, false);
             int index = 0;
-            foreach (var member in ReserveRoster.Resolve(roster, match.Rules, side, capacity.field, capacity.goalkeepers, row.Chairs.Length))
+            foreach (var member in ResolveMembers(side, capacity, row))
             {
                 var source = member.Goalkeeper ? keeper : field;
                 if (AddActor(member, source, row.Chairs[index], index)) index++;
             }
         }
+
+        internal ReserveRosterMember[] ResolvePrematchMembers(PrototypeTeam side)
+        {
+            var row = rows == null ? null : Row(side);
+            return row == null ? Array.Empty<ReserveRosterMember>() :
+                ResolveMembers(side, side == PrototypeTeam.Blue ? blue : white, row);
+        }
+
+        ReserveRosterMember[] ResolveMembers(PrototypeTeam side, TeamCapacity capacity, SeatRow row) =>
+            ReserveRoster.Resolve(roster, match.Rules, side, capacity.field, capacity.goalkeepers, row.Chairs.Length);
 
         bool AddActor(ReserveRosterMember member, RiggedSwimmerVisual source, Transform chair, int index)
         {
@@ -259,8 +269,15 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         void LateUpdate()
         {
-            if (rows == null || !ReserveBenchPose.Ready || match.IsPaused) return;
+            if (rows == null || !ReserveBenchPose.Ready) return;
+            if (!match.ShowReserveSeats)
+            {
+                if (actors.Count > 0) ClearActors();
+                rebuild = true;
+                return;
+            }
             if (rebuild || blueRow != Row(PrototypeTeam.Blue)) Rebuild();
+            if (match.IsPaused) return;
             match.Rules.SampleExchangeContacts();
             float now = match.PresentationTime;
             if (now < nextSample) return;

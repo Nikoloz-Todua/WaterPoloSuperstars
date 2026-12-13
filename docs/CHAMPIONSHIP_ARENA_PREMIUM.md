@@ -110,3 +110,19 @@ Persistent rerun helpers: `Tools/Verification/ArenaPremiumVerification.cs` (stru
 ## Milestone 33A.7B.1 competition venue
 
 The same production scene adds the Aquatic Series visual and competition-operations layer. Stage and venue geometry, authored from the original route anchors, are documented alongside the render-only staff, physical timer observers, schematic replay monitor and revised camera platforms. The replay and match systems remain the authorities. [Technical report](MILESTONE_33A7B1_FINAL_REPORT.md) · [Verification and media](Evidence/Milestone33A7B1/README.md)
+
+## 33A.7B.2 blue competition identity
+
+`CompetitionVenueSetup.ApplyBlueIdentity` extends the saved Aquatic Series venue. Its packed content remains at the existing Competition Venue asset path. The added slip-resistant surface uses a shared mipmapped micrograin texture and separate cobalt, wet-side blue, technical indigo, backstage blue and muted concourse materials. Color and roughness distinguish the floor zones. The deck graphics lie beneath the existing joints, drainage and competition markings. No new collider, realtime light or rendering camera belongs to the authored addition.
+
+`AquaticSeriesGraphics` samples one geometric ink atlas through a navy, cobalt and aquatic palette. Static prints, horizontal push, vertical push, geometric wipe, staggered ribbon steps, soft renewal and the goal slate are assigned by material. Zones use offset schedules with stable holds. One operations observer supplies the pause-aware match clock, Low-mode transition selection and the celebration blend for the west perimeter. The primary scoreboard uses narrow graphic edge trim with its current data face and locations. The existing clocks, replay schematic, staff and camera props retain their wiring.
+
+The two lower portals frame the retained player lanes and preserve the approach and ceremony anchors. Five steps at each outside edge connect to an elevated service landing. Normal athlete traffic is staged on the level passage beside the stairs. The old large entrance shell renderers are retired in production while their anchors and saved setup history remain available.
+
+The artwork refresh uses the supplied `WPS_Banner_Reference.png` as the primary style reference for the original atlas. It uses filled split discs, solid arch blocks and contrasting saturated blue gradients. The short-display wipe has an arched leading edge. Use **Tools > Water Polo > Arena > Refresh Aquatic Series Banner Artwork** on the saved arena to rebuild the existing atlas and palette in place.
+
+## 33A.7B.2.1 competition-level finish
+
+The main cobalt deck retains its existing grain, joints, drainage, geometry and marked lanes. The visible surrounding concourse class, technical rubber and backstage floor use deeper saturated blue. Stand stairs, barriers and metalwork retain their structural finishes. The former 21.4 m × 5.7 m entrance fascia gave way to an integrated 10.7 m × 0.49 m artwork strip with a 10.85 m-wide housing. The main live scoreboards remain separate. The display uses the same shared geometric atlas as the boards and adds no camera or simulation.
+
+The horizontal and vertical paths now blend the narrow passing edge while sampling only the old or new tile elsewhere. Fifth-order easing settles at zero velocity at both ends. Holds and staggered zones still use the pause-aware per-frame clock, with a simpler fade on Low. The reference-inspired discs, arches and gradients remain the core motifs.
