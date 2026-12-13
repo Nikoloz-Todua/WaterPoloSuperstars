@@ -1,0 +1,3 @@
+Prematch: median 16.70 ms; p95 21.73 ms; draws 1484; triangles 2765170; entire-frame managed bytes 11606.
+Live: median 17.34 ms; p95 21.51 ms; draws 989; triangles 2226045; entire-frame managed bytes 11571.
+Wide: median 20.08 ms; p95 24.33 ms; draws 2079; triangles 4459788; entire-frame managed bytes 11454.

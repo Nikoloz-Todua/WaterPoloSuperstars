@@ -1,0 +1,5 @@
+Advancing production match, camera SidelineBroadcast, ball (-3.31, 0.34, -5.59), 1776x1035.
+Spectator geometry before culling: 601804 High, 265360 Low.
+Crowd attack, goal and replay cues fired. 72 advancing Game-view video samples in Temp/Wps33A7B1/Frames/Before-Replay-092436836/.
+Physical goal 3; celebration, broadcast and goal-line replay; clock stable and centre restart restored.
+Real profile and backup hashes matched.

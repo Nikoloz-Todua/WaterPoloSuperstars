@@ -1,0 +1,4 @@
+Unskipped production stages: ArenaIntro, TeamWalkout, FormalLineup, CaptainExchange, CaptainGreetings, PoolEntry, Warmup, WaterHuddle, HumanFormation, OpponentFormation, MatchStartTransition, Complete. 69 Game-view frames in Temp/Wps33A7B1/Frames/Walkout-094519666/.
+Advancing production match, camera SidelineBroadcast, ball (0.00, 0.07, 0.00), 1776x1035.
+Existing pause / confirmation callbacks returned to the lobby.
+Real profile and backup hashes matched.

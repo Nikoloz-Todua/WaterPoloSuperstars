@@ -100,6 +100,17 @@ namespace ToduStudios.WaterPolo.Editor
             return renderer;
         }
 
+        internal static void RefreshSpectatorGeometry()
+        {
+            var crowd = Object.FindAnyObjectByType<ChampionshipCrowd>();
+            if (crowd == null || crowd.SectorCount != 23)
+                throw new InvalidOperationException("Expected the saved 33A.7B audience.");
+            var material = crowd.GetComponentInChildren<MeshRenderer>().sharedMaterial;
+            var sections = Find<VenueSeatingSection>().OrderBy(s => s.tier)
+                .ThenBy(s => s.transform.position.x).ThenBy(s => s.transform.position.z).ToArray();
+            BuildSpectators(sections, crowd.transform, material, new VenueAssets(), out _, out _);
+        }
+
         static List<MeshRenderer> BuildSpectators(VenueSeatingSection[] sections, Transform root,
             Material material, VenueAssets assets, out int[] population, out Mesh[] lowDetail)
         {

@@ -1,5 +1,13 @@
 # Water Polo Superstars — Project Plan and Handoff
 
+## Current handoff — Milestone 33A.7B.1 Aquatic Series venue
+
+Normal Editor Play starts in Boot. **Play > Quick Match** loads the original OlympicMatchArena GUID with the new arena branding, divided walkout galleries, thicker architectural and material detail, four seated desk staff, two operated camera props and four poolside electronic timing units. The desk has a replay ball schematic and two more clock faces. CompetitionVenueOperations is a presentation observer of the actual possession clock, period clock and replay director. The existing field, water, character, pose and camera authorities carry forward. Nearby crowd silhouettes were refined across the existing 23 sectors, with all Low sector allocations retained.
+
+Stop at developer visual review. Device frame time, Android/iOS graphics transitions and physical touch remain open. The cyan shading artifact was not reproduced in the sampled switches. Do not start the opening sprint cinematic without explicit approval. That milestone still includes the designated controllable sprinter, legal physical contest and acquisition, controlled camera and slow motion, first-pass opportunity, preserved stamina for off-ball athletes and existing timing authority. The existing walking stutter and foot slide, delayed handshake and high-five release, seated reserve hands and pose variation, coach and referee movement, water coverage, stronger splashes and wakes, deferred anatomy and equipment, and athlete collection and progression work also remain in the backlog.
+
+[Live handoff](docs/MILESTONE_33A7B1_LIVE_HANDOFF.md) · [Final report](docs/MILESTONE_33A7B1_FINAL_REPORT.md) · [Manual guide](docs/MILESTONE_33A7B1_MANUAL_TEST_GUIDE.md) · [Evidence](docs/Evidence/Milestone33A7B1/README.md) · [Exact files](docs/MILESTONE_33A7B1_FILES.txt)
+
 ## Current handoff — Milestone 33A.7B production arena
 
 The active OlympicMatchArena now carries the Championship Venue Finish. **Boot > Play > Quick Match** uses the saved production GUID and the existing bowl, pool, actors and cameras. The pass adds stepped aisle and balcony detail, front guards, access lighting, competition deck inlays, goal and rope fittings, and contoured reactive net visuals. The existing measured field and authoritative water, movement, possession, officiating and replay systems retain their production references. Practice Pool uses its separate saved scene.

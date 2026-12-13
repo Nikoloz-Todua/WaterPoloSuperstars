@@ -1,0 +1,141 @@
+Milestone 33A.7B.1 Windows Editor results
+Editor 6000.6.7f1. Starting checkpoint 5da78f2e75757625bc69fea63f5e9efbfa617e18, starting working tree clean.
+Strict script compilation passed. All six existing Edit Mode tests passed.
+Saved OlympicMatchArena GUID 5c4d3741df6b7f54e8cfd34d391d78d1. Boot entry verified. Reapplying the setup returned without writing.
+Saved venue has 4 seated staff, 2 operated broadcast props, 6 timing readouts, 91 renderers, 41,274 static mesh vertices, and zero new lights, render cameras, colliders or missing scripts.
+Original starters 14, reserves 16, seating locations 7,586 and crowd sectors 23. Occupied crowd locations 6,142.
+Crowd triangles before culling: 640,814 Medium/High, 265,360 Low. Goals at Z -12.50 m and +12.50 m; 3.00 m x 0.90 m mouth; 1.00 m pocket.
+Scene YAML comparison retained every original component record other than intended renderer overrides and root bookkeeping. Both saved entrance paths and the existing two timing authorities matched.
+The final service front is over 1.1 m behind the original Z -43 m spawn marks. Final unskipped walkout was rerun after the geometric correction.
+Timing checks inspect rendered values after the frame update. The separate save fixture supplies a keeper contact to the existing deflection API. Halftime and full-time checks shorten the period in the test only.
+
+Quick Match, physical goal, replay and desk
+Advancing production match, camera SidelineBroadcast, ball (-2.57, 0.35, -3.74), 1776x1035.
+Spectator geometry before culling: 640814 High, 265360 Low.
+Crowd attack, goal and replay cues fired. 68 advancing Game-view video samples in Temp/Wps33A7B1/Frames/After-Replay-094500321/.
+Physical goal 3; celebration, broadcast and goal-line replay; clock stable and centre restart restored.
+Physical clock faces matched authoritative possession and displayed period seconds throughout sampled prematch, live, pause, goal, replay and centre restart. Desk schematic followed the recorded ball.
+Real profile and backup hashes matched.
+
+Unskipped walkout, both formations, opening possession and match exit
+Unskipped production stages: ArenaIntro, TeamWalkout, FormalLineup, CaptainExchange, CaptainGreetings, PoolEntry, Warmup, WaterHuddle, HumanFormation, OpponentFormation, MatchStartTransition, Complete. 69 Game-view frames in Temp/Wps33A7B1/Frames/Walkout-094519666/.
+Advancing production match, camera SidelineBroadcast, ball (0.00, 0.07, 0.00), 1776x1035.
+Existing pause / confirmation callbacks returned to the lobby.
+Real profile and backup hashes matched.
+
+Period and halftime timing, end swap and team panels
+Advancing production match, camera SidelineBroadcast, ball (0.00, 0.07, 0.00), 1776x1035.
+Accelerated four-period expiration, live opening possessions, single halftime end switch and full-time display zero. Physical readouts and bench assignment verified.
+Real profile and backup hashes matched.
+
+Editor aspect checks
+Advancing production match, camera SidelineBroadcast, ball (0.00, 0.07, 0.00), 1776x1035.
+1920x1080 production views checked for selected-player and pause-control visibility.
+2400x1080 production views checked for selected-player and pause-control visibility.
+Real profile and backup hashes matched.
+
+Physical near-miss reaction
+Advancing production match, camera SidelineBroadcast, ball (0.00, 0.07, 0.00), 1776x1035.
+Physical shot with NearMiss crowd response and unchanged score.
+Real profile and backup hashes matched.
+
+Save reaction using authoritative staged deflection
+Advancing production match, camera SidelineBroadcast, ball (0.00, 0.07, 0.00), 1776x1035.
+Physical shot with Save crowd response and unchanged score.
+Real profile and backup hashes matched.
+
+Practice Pool input and ball play
+PASS 118: Boot reached MainLobby
+PASS 236: Studio opened Practice Pool
+PASS 241: Dry render texture and preview camera released
+PASS 241: Independent practice context
+PASS 241: Cap continuity and production ball rig
+PASS 241: Free Swim alone
+PASS 241: Competition ball dimensions and mass
+PASS 254: Keyboard swim
+PASS 265: Keyboard sprint
+PASS 301: Pointer orbit
+PASS 311: Wheel zoom
+PASS 311: Orbit preserves input direction
+PASS 336: Simulated two-touch pinch
+PASS 420: Simulated touch joystick
+PASS 566: Wet pickup with gameplay input
+PASS 587: Gather to evaluated hand
+PASS 606: Keyboard progressive fake
+PASS 698: Wet pickup with gameplay input
+PASS 718: Gather to evaluated hand
+PASS 765: Keyboard physical shot
+PASS 829: Optional shooting goalkeeper enabled
+PASS 894: Wet pickup with gameplay input
+PASS 916: Gather to evaluated hand
+PASS 960: Physical shot with goalkeeper
+PASS 987: Reset Ball clears ownership and velocity
+PASS 1069: Wet pickup with gameplay input
+PASS 1087: Gather to evaluated hand
+PASS 1097: Physical outward pass
+PASS 1101: Partner received physical pass
+PASS 1157: Physical return pass
+PASS 1205: Player received return pass
+PASS 1222: Defense starts with opponent possession
+PASS 1229: Keyboard engaged live block presentation
+PASS 1252: Keyboard attempted physical steal
+Steal result OutOfRange
+PASS 1310: Field defense live shot feed
+PASS 1327: Practice goalkeeper selected without possession
+PASS 1379: Practice repeat save live shot feed
+PASS 1400: Pause stops physics
+PASS 1417: Exit restored Athlete Studio
+PASS 1426: Scene teardown removed camera, athlete and ball and restored simulation
+PASS 1426: Progression unchanged and preview kit restored
+PASS 1443: Reopened Practice Pool
+PASS 1446: Single camera, listener and water batch after reentry
+PASS 1450: Escape exited practice
+PASS 1488: Returned to MainLobby
+
+Ordinary free throw
+Advancing stopped phase measured for 1.79s. Period clock 80.00, possession 28.00. Clear distance 1.20m.
+Blue #1 CentreForward (0.65, 0.00, 7.90) to (-0.10, 0.00, 9.55), 1.82m
+Blue #2 LeftWing (0.00, 0.00, 0.00) to (0.00, 0.00, 0.04), 0.04m
+Blue #7 RightWing (5.00, 0.00, -6.00) to (6.26, 0.00, -1.70), 4.48m
+Blue #3 CentreBack (-6.00, 0.00, -4.50) to (-2.27, 0.00, -3.52), 3.86m
+Blue #4 LeftFlat (7.00, 0.00, -3.00) to (3.32, 0.00, -0.42), 4.49m
+Blue #5 RightFlat (-3.00, 0.00, -1.50) to (-0.21, 0.00, 1.93), 4.42m
+White #3 CentreForward (0.00, 0.00, -0.70) to (0.00, 0.00, -1.16), 0.46m
+White #4 LeftWing (-5.00, 0.00, 1.50) to (-0.84, 0.00, 3.23), 4.51m
+White #7 RightWing (6.00, 0.00, 3.00) to (3.24, 0.00, 2.78), 2.77m
+White #1 CentreBack (1.35, 0.00, 9.30) to (0.05, 0.00, 10.26), 1.62m
+White #2 LeftFlat (3.00, 0.00, 6.00) to (2.83, 0.00, 3.27), 2.73m
+White #5 RightFlat (-4.00, 0.00, 7.50) to (-3.24, 0.00, 3.12), 4.45m
+Blue #13 CentreForward (0.00, 0.00, -12.50) to (0.00, 0.00, -11.10), 1.40m
+White #13 CentreForward (0.00, 0.00, 12.50) to (0.00, 0.00, 11.10), 1.40m
+
+Both physical corners
+Both physical keeper touches exited over end rope. Correct 2 m corners, selected taker and 18s. Simulated touchscreen PASS and RELEASE TO WATER. 1776x1035 actual Game view.
+
+Physical penalty
+Taker #2, position -5.21m, shot origin -5.00m, outcome GoalRestart, score 1-0.
+
+Quick Match ball actions
+Parent scale (1.000000, 1.000000, 1.000000), ball local scale (1.000000, 1.000000, 1.000000), ball world scale (1.000000, 1.000000, 1.000000), visual world scale (0.220187, 0.220187, 0.220187), mesh diameter (0.219552, 0.220000, 0.219746), collider world diameter 0.220000, rigidbody mass 0.450 kg.
+Boot > Play > Quick Match reached live frames with 14 shared bodies and 16 reserve actors.
+Short-Pass: 3.4 m dry pass caught, catch-frame grip-centre delta 0.0 mm.
+Long-Pass: 8.5 m dry pass caught, catch-frame grip-centre delta 0.0 mm.
+The active receiver caught the pass and issued a physical quick shot.
+AI pass: 6.2 m dry pass caught, catch-frame grip-centre delta 0.0 mm.
+Quick shot: charged 0.05 s and launched once. Mode Normal.
+Medium charge: charged 0.34 s and launched once. Mode Normal.
+High charge: charged 0.73 s and launched once. Mode Powerful.
+Fake to shot: charged 0.26 s and launched once. Mode Normal.
+Canceled charge retained possession. Staged legal steal transferred the ball once through the ball API.
+Staged wet entry was picked up by the center and released through the existing backhand motion.
+Verified 4 authoritative pass launches and 6 shot launches. Incomplete probes: none.
+
+Production goalkeeper substitution
+OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.
+Keeper #13 was replaced by #8 in the original goalkeeper slot and rig.
+Real profile and backup hashes unchanged.
+
+Normal Quick Match exclusion and clock readouts
+OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.
+An off-ball hold entered the existing exclusion system and removed the defender from eligibility.
+Real profile and backup hashes unchanged.

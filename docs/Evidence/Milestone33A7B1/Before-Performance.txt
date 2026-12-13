@@ -1,0 +1,2 @@
+Live: median 17.74 ms; p95 23.45 ms; draws 929; triangles 2079231; entire-frame managed bytes 11398.
+Wide: median 20.47 ms; p95 23.63 ms; draws 2035; triangles 4258502; entire-frame managed bytes 11888.

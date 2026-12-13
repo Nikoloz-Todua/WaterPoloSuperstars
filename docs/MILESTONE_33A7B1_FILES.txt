@@ -1,0 +1,51 @@
+﻿Assets/Arena/ChampionshipVenue/Venue Geometry.asset - Regenerated the saved crowd sectors with refined close silhouettes.
+Assets/Arena/CompetitionVenue.meta - Unity identity for the competition art directory.
+Assets/Arena/CompetitionVenue/AquaticSeriesGraphics.shader - Original printed and animated Aquatic Series graphic compositions.
+Assets/Arena/CompetitionVenue/AquaticSeriesGraphics.shader.meta - Unity identity for the venue graphics shader.
+Assets/Arena/CompetitionVenue/Competition Venue.asset - Packed generated meshes, deck textures and materials for the arena.
+Assets/Arena/CompetitionVenue/Competition Venue.asset.meta - Unity identity for the packed competition art.
+Assets/Arena/CompetitionVenue/CompetitionTiming.shader - Physical possession and period digits rendered on a shared material.
+Assets/Arena/CompetitionVenue/CompetitionTiming.shader.meta - Unity identity for the timing shader.
+Assets/Editor/ChampionshipSpectatorMesh.cs - Refined clothing silhouettes, faces and hair in the nearest rows.
+Assets/Editor/ChampionshipVenueSetup.cs - Rebuilds spectator sector geometry under existing mesh identities.
+Assets/Editor/CompetitionVenueFacilities.cs - Authors the staffed desk, replay station, broadcast props and four display housings.
+Assets/Editor/CompetitionVenueFacilities.cs.meta - Unity identity for the facility authoring implementation.
+Assets/Editor/CompetitionVenueSetup.cs - Authors the original branding, tunnel, floor and team facility finishes.
+Assets/Editor/CompetitionVenueSetup.cs.meta - Unity identity for the repeat-safe production venue authoring menu.
+Assets/Scenes/OlympicMatchArena.unity - Saves the competition venue and renderer changes in the production scene.
+Assets/Scripts/WaterVisuals/CompetitionVenueOperations.cs - Drives the six physical clock faces, replay diagram, staff and decorative cameras.
+Assets/Scripts/WaterVisuals/CompetitionVenueOperations.cs.meta - Unity identity for the venue observer.
+Tools/Verification/CompetitionVenueVerification.cs - Profile-safe production camera, timing, walkout and quality verification.
+docs/CHAMPIONSHIP_ARENA_PREMIUM.md - Links established arena architecture to the 33A.7B.1 presentation layer.
+docs/Evidence/Milestone33A7B1/01-Wide-Comparison.jpg - Matched wide arena before and after.
+docs/Evidence/Milestone33A7B1/02-Twin-Entrance.jpg - Matched tunnel before and after, showing portals, material transitions and floor.
+docs/Evidence/Milestone33A7B1/03-Normal-Walkout.jpg - Actual production walkout through the rebuilt entrance.
+docs/Evidence/Milestone33A7B1/04-Team-Facilities.jpg - Matched team bench comparison.
+docs/Evidence/Milestone33A7B1/05-Operations-and-Replay.jpg - Four seated officials and the replay analyst's active schematic.
+docs/Evidence/Milestone33A7B1/06-Broadcast-Comparison.jpg - Old platform against the compact camera station and operator.
+docs/Evidence/Milestone33A7B1/07-Synchronized-Timing.jpg - Physical shot and period digits with the real HUD visible.
+docs/Evidence/Milestone33A7B1/08-Nearby-Spectators.jpg - Matched stands and new nearby spectator forms.
+docs/Evidence/Milestone33A7B1/09-Live-and-Replay.jpg - Production live, prematch, sideline replay and goal-line replay views.
+docs/Evidence/Milestone33A7B1/10-Crowd-Goal-Reaction.jpg - Paired idle and confirmed-goal spectator views.
+docs/Evidence/Milestone33A7B1/11-Wide-Mobile-Aspect.jpg - Advancing production frame at the tested 20:9 Editor aspect.
+docs/Evidence/Milestone33A7B1/After-Checks.txt - Main production match, timing, crowd and replay observations.
+docs/Evidence/Milestone33A7B1/After-Performance.txt - Candidate Editor frame-time, draw-call and triangle samples.
+docs/Evidence/Milestone33A7B1/Animated-Perimeter-Branding.mp4 - Advancing frames from a fixed production lens.
+docs/Evidence/Milestone33A7B1/Aspect-Checks.txt - Both camera modes tested at 16:9 and 20:9 Editor aspect ratios.
+docs/Evidence/Milestone33A7B1/Before-Checks.txt - Profile-safe starting venue observations.
+docs/Evidence/Milestone33A7B1/Before-Performance.txt - Baseline live and wide Editor measurements.
+docs/Evidence/Milestone33A7B1/Branding-Checks.txt - Fixed-lens motion recording details.
+docs/Evidence/Milestone33A7B1/Goal-And-Replays.mp4 - Advancing production celebration and both replays.
+docs/Evidence/Milestone33A7B1/Halftime-Checks.txt - Period clocks, halftime end reversal and associated venue state.
+docs/Evidence/Milestone33A7B1/NearMiss-Checks.txt - Physical near miss, crowd reaction and unchanged-score check.
+docs/Evidence/Milestone33A7B1/Normal-Team-Walkout.mp4 - Advancing production players and officials entering from the rebuilt tunnel.
+docs/Evidence/Milestone33A7B1/Quality-Switch-Checks.txt - Baseline and candidate quality-transition samples with prior cyan image as control.
+docs/Evidence/Milestone33A7B1/README.md - Visual review index and telemetry links.
+docs/Evidence/Milestone33A7B1/Save-Checks.txt - Existing authoritative deflection, crowd reaction and unchanged-score check.
+docs/Evidence/Milestone33A7B1/Verification-Results.txt - Saved scene audit and representative fresh regression outputs.
+docs/Evidence/Milestone33A7B1/Walkout-Checks.txt - Entire natural ceremony, opening pickup and exit verification.
+docs/MILESTONE_33A7B1_FILES.txt - Inventory of every changed file with a one-line reason.
+docs/MILESTONE_33A7B1_FINAL_REPORT.md - Implementation details, known limitations, validation and approval status.
+docs/MILESTONE_33A7B1_LIVE_HANDOFF.md - Starting state, implementation progress and final integration record.
+docs/MILESTONE_33A7B1_MANUAL_TEST_GUIDE.md - Developer review steps for the production arena.
+plan.md - Latest handoff and untouched future sprint, actor and presentation backlog.

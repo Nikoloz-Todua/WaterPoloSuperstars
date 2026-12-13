@@ -80,11 +80,20 @@ namespace ToduStudios.WaterPolo.Editor
                 return;
             }
 
-            Oval(new Vector3(0, .83f + standing, .01f + lean), new Vector3(chestWidth, .55f, .29f), shirt, 8, 4);
+            Oval(new Vector3(0, .82f + standing, .013f + lean), new Vector3(chestWidth, .57f, .285f), shirt,
+                8, 4, tailored: true);
             Oval(new Vector3(0, 1.09f + standing, lean * 1.3f), new Vector3(.105f, .15f, .11f), skin, 6, 2);
-            Oval(new Vector3(0, 1.23f + standing, .01f + lean * 1.45f), new Vector3(.213f, .264f, .218f), skin,
-                8, 4, crown: hair);
-            Oval(new Vector3(0, 1.22f + standing, .123f + lean * 1.45f), new Vector3(.055f, .052f, .045f), skin * .94f, 4, 2);
+            float headWidth = Mathf.Lerp(.183f,.223f,orientation.z);
+            float headDepth = .205f + .019f * orientation.z;
+            float headZ = .014f + lean * 1.45f;
+            Oval(new Vector3(0,1.23f + standing,headZ), new Vector3(headWidth,.258f,headDepth), skin,
+                10, 5, crown:hair, face:true);
+            Oval(new Vector3(0,1.215f + standing,headZ + headDepth * .5f), new Vector3(.041f,.054f,.048f), skin*.94f,5,2);
+            if (orientation.z > .24f)
+            {
+                float eyeZ=headZ + headDepth * .45f + .003f;
+                for(int side=-1;side<=1;side+=2) Eye(side*headWidth*.217f,1.253f+standing,eyeZ,skin*.53f);
+            }
             bool longSleeves = Next() < .48f;
             for (int arm = -1; arm <= 1; arm += 2)
             {
@@ -156,8 +165,18 @@ namespace ToduStudios.WaterPolo.Editor
             }
         }
 
+        void Eye(float x,float y,float z,Color shade)
+        {
+            int start=vertices.Count;
+            Vertex(new Vector3(x-.012f,y,z-.002f),Vector3.forward,shade,0);
+            Vertex(new Vector3(x+.011f,y-.002f,z-.001f),Vector3.forward,shade,0);
+            Vertex(new Vector3(x,y+.005f,z+.002f),Vector3.forward,shade,0);
+            Triangle(start,start+1,start+2);
+        }
+
         void Oval(Vector3 center, Vector3 size, Color body, int sides, int rings,
-            float part = 0, Quaternion localRotation = default, Color? crown = null)
+            float part = 0, Quaternion localRotation = default, Color? crown = null,
+            bool face = false, bool tailored = false)
         {
             if (localRotation == default) localRotation = Quaternion.identity;
             int top = vertices.Count;
@@ -170,9 +189,13 @@ namespace ToduStudios.WaterPolo.Editor
                     float angle = Mathf.PI * 2 * i / sides;
                     var direction = new Vector3(Mathf.Sin(vertical) * Mathf.Cos(angle), Mathf.Cos(vertical),
                         Mathf.Sin(vertical) * Mathf.Sin(angle));
-                    bool isHair = crown.HasValue && (j == 1 && (rings >= 4 || direction.z < .50f) ||
-                        j == 2 && direction.z < -.24f);
-                    AddPoint(direction, isHair ? crown.Value : body);
+                    bool isHair = crown.HasValue && (face
+                        ? j == 1 || j == 2 && direction.z < Mathf.Lerp(-.10f,.43f,orientation.z) ||
+                          j == 3 && direction.z < -.56f && orientation.z > .45f
+                        : j == 1 && direction.z < .50f || j == 2 && direction.z < -.24f);
+                    Color tint = isHair ? crown.Value : body;
+                    if(tailored && j==1) tint = Color.Lerp(tint,tint*.66f,direction.z>.29f?.54f:.2f);
+                    AddPoint(direction,tint);
                 }
             }
             int bottom = vertices.Count;
@@ -193,6 +216,16 @@ namespace ToduStudios.WaterPolo.Editor
             void AddPoint(Vector3 direction, Color color)
             {
                 var shape = Vector3.Scale(direction, size * .5f);
+                if(tailored)
+                {
+                    shape.x *= Mathf.Lerp(.80f,1.35f,Mathf.InverseLerp(-.6f,.72f,direction.y));
+                    if(direction.y < -.72f) shape.y *= .96f;
+                }
+                if(face)
+                {
+                    shape.x *= 1f-.16f*Mathf.Max(0,-direction.y);
+                    shape.z += Mathf.Max(0,direction.z)*Mathf.Max(0,-direction.y)*.015f;
+                }
                 var normal = new Vector3(direction.x / size.x, direction.y / size.y, direction.z / size.z).normalized;
                 Vertex(center + localRotation * shape, localRotation * normal, color * Mathf.Lerp(.78f, 1f, .5f + direction.y * .5f), part);
             }

@@ -1,0 +1,4 @@
+Advancing production match, camera SidelineBroadcast, ball (0.00, 0.07, 0.00), 1776x1035.
+1920x1080 production views checked for selected-player and pause-control visibility.
+2400x1080 production views checked for selected-player and pause-control visibility.
+Real profile and backup hashes matched.
