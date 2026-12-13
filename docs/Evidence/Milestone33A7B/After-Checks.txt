@@ -1,0 +1,5 @@
+Advancing production match, camera SidelineBroadcast, ball (-0.63, 0.09, -1.88), 1776x1035.
+Quality swap with stable sector count: 601,804 Medium/High and 265,360 Low crowd triangles before culling.
+Crowd attack, goal and replay cues fired. 101 advancing Game-view video samples in Temp/Wps33A7B/Final/Replay-084048532/.
+Physical goal 1; celebration, broadcast and goal-line replay; clock stable and centre restart restored.
+Real profile and backup hashes matched.

@@ -1,0 +1,14 @@
+﻿Windows Unity 6000.6.7f1
+Strict script compilation passed without warnings. Edit Mode tests passed 6 of 6.
+Final current Console reported zero errors and zero warnings.
+Saved scene GUID: 5c4d3741df6b7f54e8cfd34d391d78d1
+Boot Play entry verified. Repeat venue setup returned without changing the saved scene.
+Arena: 90 sections, 7,586 seats, 14 athletes, one GameplayCamera, five production rope meshes.
+Goals: Z -12.50 m and +12.50 m; each 3.00 m wide, 0.90 m high and 1.00 m deep.
+Venue root: zero missing scripts, colliders, lights or cameras.
+Crowd: 6,142 authored spectators (1,968 / 2,279 / 1,895); 23 sectors, including eight Low mesh substitutions.
+Crowd submitted content before culling: Medium/High 601,804 triangles; Low 265,360 triangles.
+Retired crowd geometry: 20 renderer batches, 469,664 referenced triangles across original quality groups before culling.
+New non-crowd venue geometry: 116,304 referenced triangles before culling.
+Detailed crowd vertex/index buffers total 15,119,368 bytes by serialized stream stride and index format.
+The upper/lower crowd geometry and timing counts are authoring measurements, not GPU timings or Android profiling.

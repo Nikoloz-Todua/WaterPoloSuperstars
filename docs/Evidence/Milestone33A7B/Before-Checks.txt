@@ -1,0 +1,2 @@
+Advancing production match, camera SidelineBroadcast, ball (-1.46, 0.07, -3.84), 1776x1035.
+Real profile and backup hashes matched.

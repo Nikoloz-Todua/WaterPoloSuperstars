@@ -1,0 +1,22 @@
+﻿ORDINARY FREE THROW
+Advancing stopped phase measured for 1.71s. Period clock 80.00, possession 28.00. Clear distance 1.12m.
+Blue #1 CentreForward (0.65, 0.00, 7.90) to (-0.10, 0.00, 9.54), 1.81m
+Blue #2 LeftWing (0.00, 0.00, 0.00) to (0.00, 0.00, 0.04), 0.04m
+Blue #7 RightWing (5.00, 0.00, -6.00) to (6.20, 0.00, -1.80), 4.36m
+Blue #3 CentreBack (-6.00, 0.00, -4.50) to (-2.26, 0.00, -3.52), 3.87m
+Blue #4 LeftFlat (7.00, 0.00, -3.00) to (3.47, 0.00, -0.40), 4.38m
+Blue #5 RightFlat (-3.00, 0.00, -1.50) to (-0.25, 0.00, 1.80), 4.30m
+White #3 CentreForward (0.00, 0.00, -0.70) to (0.00, 0.00, -1.08), 0.38m
+White #4 LeftWing (-5.00, 0.00, 1.50) to (-0.94, 0.00, 3.18), 4.39m
+White #7 RightWing (6.00, 0.00, 3.00) to (3.26, 0.00, 2.80), 2.75m
+White #1 CentreBack (1.35, 0.00, 9.30) to (0.06, 0.00, 10.24), 1.60m
+White #2 LeftFlat (3.00, 0.00, 6.00) to (2.84, 0.00, 3.28), 2.72m
+White #5 RightFlat (-4.00, 0.00, 7.50) to (-3.27, 0.00, 3.21), 4.35m
+Blue #13 CentreForward (0.00, 0.00, -12.50) to (0.00, 0.00, -11.10), 1.40m
+White #13 CentreForward (0.00, 0.00, 12.50) to (0.00, 0.00, 11.10), 1.40m
+
+CORNERS
+Both physical keeper touches exited over end rope. Correct 2 m corners, selected taker and 18s. Simulated touchscreen PASS and RELEASE TO WATER. 1776x1035 actual Game view.
+
+PENALTY
+Taker #2, position -5.18m, shot origin -5.00m, outcome GoalRestart, score 1-0.

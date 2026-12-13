@@ -1,0 +1,46 @@
+﻿Assets/Arena/ChampionshipVenue.meta — Unity GUID for the new venue asset folder.
+Assets/Arena/ChampionshipVenue/ChampionshipSpectators.shader — URP shader for packed spectator geometry, idle movement and contextual reactions.
+Assets/Arena/ChampionshipVenue/ChampionshipSpectators.shader.meta — Unity GUID for the spectator shader.
+Assets/Arena/ChampionshipVenue/Venue Geometry.asset — Packed spectator sectors and Low variants, venue meshes, net mesh and materials.
+Assets/Arena/ChampionshipVenue/Venue Geometry.asset.meta — Unity GUID and import metadata for the venue assets.
+Assets/Editor/ChampionshipSpectatorMesh.cs — Authors varied near and far spectator geometry in a packed vertex format.
+Assets/Editor/ChampionshipSpectatorMesh.cs.meta — Unity GUID for the spectator authoring script.
+Assets/Editor/ChampionshipVenueSetup.cs — Builds and wires the venue finish into the saved production scene.
+Assets/Editor/ChampionshipVenueSetup.cs.meta — Unity GUID for the venue setup menu script.
+Assets/Scenes/OlympicMatchArena.unity — Saves the production venue upgrade and the spectator observer and render references.
+Assets/Scripts/WaterVisuals/ChampionshipCrowd.cs — Observes existing match signals and applies crowd reactions and quality variants.
+Assets/Scripts/WaterVisuals/ChampionshipCrowd.cs.meta — Unity GUID for the scene-bound crowd observer.
+Assets/Scripts/WaterVisuals/ChampionshipVenueGeometry.cs — Keeps the generated native mesh bundle in binary serialization.
+Assets/Scripts/WaterVisuals/ChampionshipVenueGeometry.cs.meta — Unity GUID for the native geometry asset type.
+Tools/Verification/ChampionshipVenueVerification.cs — Replays isolated Quick Match checks and captures required production views.
+docs/Evidence/Milestone33A7B/After-AttackingHalf.jpg — Production attacking-half gameplay evidence.
+docs/Evidence/Milestone33A7B/After-Checks.txt — Advancing Quick Match, crowd quality, goal and replay results.
+docs/Evidence/Milestone33A7B/After-CrowdGoalDetail.jpg — Fixed close view of the crowd after the confirmed goal.
+docs/Evidence/Milestone33A7B/After-CrowdIdleDetail.jpg — Companion fixed close view of the calm live crowd.
+docs/Evidence/Milestone33A7B/After-GoalCelebration.jpg — Production celebration camera after a physical goal.
+docs/Evidence/Milestone33A7B/After-GoalDetail.jpg — Inspection view of net shape, frame fittings and ropes.
+docs/Evidence/Milestone33A7B/After-LiveIdle.jpg — Normal advancing match with the idle crowd.
+docs/Evidence/Milestone33A7B/After-LowLive.jpg — Settled Low graphics in normal live gameplay.
+docs/Evidence/Milestone33A7B/After-Prematch.jpg — Candidate venue from the production opening presentation.
+docs/Evidence/Milestone33A7B/After-ReplayBroadcast.jpg — Actual sideline replay view.
+docs/Evidence/Milestone33A7B/After-ReplayGoalLine.jpg — Actual goal-line replay near decisive ball contact.
+docs/Evidence/Milestone33A7B/After-Stands.jpg — Inspection view of seating, stairs and crowd across tiers.
+docs/Evidence/Milestone33A7B/After-Wide.jpg — Full-pool inspection framed for wide broadcast review.
+docs/Evidence/Milestone33A7B/After-WideComparison.jpg — Candidate venue from the baseline inspection pose.
+docs/Evidence/Milestone33A7B/Before-Checks.txt — Baseline production route and real-profile check.
+docs/Evidence/Milestone33A7B/Before-GoalDetail.jpg — Baseline goal and net at the comparison pose.
+docs/Evidence/Milestone33A7B/Before-LiveIdle.jpg — Baseline normal gameplay.
+docs/Evidence/Milestone33A7B/Before-Prematch.jpg — Baseline production opening view.
+docs/Evidence/Milestone33A7B/Before-Stands.jpg — Baseline spectator seating and stair comparison.
+docs/Evidence/Milestone33A7B/Before-Wide.jpg — Baseline venue at the paired inspection pose.
+docs/Evidence/Milestone33A7B/Goal-And-Replays.mp4 — Advancing Game-view samples through celebration, sideline and goal-line replay.
+docs/Evidence/Milestone33A7B/NearMiss-Checks.txt — Physical near-miss crowd response and score check.
+docs/Evidence/Milestone33A7B/Practice-Checks.txt — Existing Practice Pool regression fixture results.
+docs/Evidence/Milestone33A7B/README.md — Index of baseline, candidate and replay evidence.
+docs/Evidence/Milestone33A7B/Restart-Checks.txt — Fresh ordinary free-throw, both-corners and penalty results.
+docs/Evidence/Milestone33A7B/Save-Checks.txt — Staged authoritative deflection, crowd cue and unchanged-score check.
+docs/Evidence/Milestone33A7B/Structural-Checks.txt — Saved scene, geometry budget, compilation and Edit Mode test results.
+docs/MILESTONE_33A7B_FILES.txt — One-line reason for every deliverable and touched file.
+docs/MILESTONE_33A7B_FINAL_REPORT.md — Implementation, verification results, performance evidence and limits.
+docs/MILESTONE_33A7B_MANUAL_TEST_GUIDE.md — Normal-route developer visual and interaction review instructions.
+plan.md — Current milestone handoff and preserved athlete backlog.

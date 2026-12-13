@@ -1,5 +1,15 @@
 # Water Polo Superstars — Project Plan and Handoff
 
+## Current handoff — Milestone 33A.7B production arena
+
+The active OlympicMatchArena now carries the Championship Venue Finish. **Boot > Play > Quick Match** uses the saved production GUID and the existing bowl, pool, actors and cameras. The pass adds stepped aisle and balcony detail, front guards, access lighting, competition deck inlays, goal and rope fittings, and contoured reactive net visuals. The existing measured field and authoritative water, movement, possession, officiating and replay systems retain their production references. Practice Pool uses its separate saved scene.
+
+One pause-aware ChampionshipCrowd observer drives 6,142 spectators in 23 independently culled meshes. It observes threatening possession, shots, saves, near misses, confirmed goals and the existing replay stages. Low graphics swaps eight lower-tier sectors to cheaper seated silhouettes and reduces the crowd geometry from 601,804 to 265,360 triangles before culling. The scene adds no realtime lights, cameras or colliders. The Windows verification covered the normal Quick Match and Practice Pool routes, a physical goal and both replay angles, and focused crowd reactions and restart scenarios. See the report for exact fixture methods and evidence limits.
+
+Stop at developer visual review. Android and iOS device measurements are open. The opening sprint cinematic and prematch/referee overhaul are still outside scope. Git writes remain human-only. The historical athlete equipment and land-animation backlog below remains separate from the venue milestone.
+
+[Final report](docs/MILESTONE_33A7B_FINAL_REPORT.md) · [Manual guide](docs/MILESTONE_33A7B_MANUAL_TEST_GUIDE.md) · [Screenshots and video](docs/Evidence/Milestone33A7B/README.md) · [Changed files](docs/MILESTONE_33A7B_FILES.txt)
+
 ## Current handoff ? Milestone 33A.6A Competition Pool Surface
 
 Boot > Play > Quick Match and Boot > Team > Athlete Studio > Practice Pool share the tuned production PoolWaterVisuals finish. The current pass deepens the blue, filters submerged limbs and tiles, and adjusts the existing normal, refraction, caustic and reflection response. The original URP shader, waterline, contact mesh, gameplay and quality tier structure remain in use. Dry Studio has no water.
@@ -38,7 +48,7 @@ See [final report](docs/MILESTONE_33A6_FINAL_REPORT.md) for actual results, perf
 2. **33A.6 ? Realistic aquatic interaction and interactive Practice Pool.** Stop here for developer inspection. Device performance and device touch validation remain separate from Windows Editor coverage.
 3. **33A.5E — Professional restarts and aiming cameras.** Current delivery. Keep the saved Quick Match route and review the reported Windows evidence and remaining rules, device and visual limits before authorizing later work.
 4. **33A.7A ? Remaining anatomical corrections.** The developer still rejects the inward crease below the garment, upper thigh transition, muscle volume loss, gluteal/garment deformation and seated compression. Shoulder contour, armpit folds, biceps and forearm shape, wrist and trapezius coordination, palm fit, finger penetration, contextual digits and toe articulation remain open.
-5. **33A.7B ? Equipment and land-animation polish.** Refine cap fabric and seams, ear guards, selectable cap numbers and tied chin straps. Improve walking, sitting, breathing, entry and exit.
+5. **Deferred athlete equipment and land-animation polish.** Refine cap fabric and seams, ear guards, selectable cap numbers and tied chin straps. Improve walking, sitting, breathing, entry and exit.
 6. **33B ? Prepare and integrate the remaining athlete collection.** Preserve original Meshy and editable Blender sources. Calibrate future rigs and individual fitted swimwear, caps, hands and body proportions as part of production binding.
 
 Git writes remain human-only.
