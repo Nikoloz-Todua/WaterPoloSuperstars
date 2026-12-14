@@ -55,6 +55,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         float throwAt, throwTurn;
         WaterPoloThrowPose evaluatedPose;
         ThrowMotion followMotion;
+        Vector3 openingFlickPoint, openingFlickDirection;
+        float openingFlickUntil;
         ShotPresentation followShot;
         Vector3 followAim;
         float followAt, loadedWeight, carryWeight;
@@ -81,6 +83,12 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             ? evaluatedPose.Grip(ball.Radius) : transform.position;
         public Vector3 EvaluatedPalm => SupportsEvaluatedGrip ? evaluatedPose.ContactPalmPosition : transform.position;
         public Vector3 EvaluatedPalmNormal => SupportsEvaluatedGrip ? evaluatedPose.PalmDirection : Vector3.zero;
+        internal void BeginOpeningFlick(Vector3 contact, Vector3 direction)
+        {
+            openingFlickPoint = contact;
+            openingFlickDirection = direction;
+            openingFlickUntil = Time.time + .18f;
+        }
         internal Vector3 UpperTorso => SupportsEvaluatedGrip ? evaluatedPose.UpperTorso : HeadPosition - Vector3.up * .25f;
         internal bool TryReadFieldContact(out DefensiveHand current, out DefensiveHand previous)
         {
@@ -378,7 +386,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             previousFieldHand = fieldHand;
             fieldHand = default;
             Vector3 forward = motor.RenderedFacing;
-            bool active = match == null || match.IsPlaying || match.Rules != null && match.Rules.OrdinaryFreeThrow;
+            bool active = match == null || match.CanSwim || match.Rules != null && match.Rules.OrdinaryFreeThrow;
             if (ball.ControlsEvaluatedGrip(identity.Interaction))
             {
                 scoopWeight = 0f;
@@ -449,6 +457,16 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 scoopWeight = 0f;
                 evaluatedPose.ResetFingers();
                 return;
+            }
+            if (Time.time < openingFlickUntil)
+            {
+                float follow = Mathf.Clamp01((openingFlickUntil - Time.time) / .18f);
+                Vector3 point = openingFlickPoint + openingFlickDirection * ((1f - follow) * .18f);
+                if (CanReachSurfaceBall(point, .11f))
+                {
+                    evaluatedPose.ApproachSurfaceBall(ball.Radius, forward, point, follow, false);
+                    return;
+                }
             }
             Vector3 reachPoint = default;
             float reaching = combat != null ? combat.ReachPose(out reachPoint) : 0f;

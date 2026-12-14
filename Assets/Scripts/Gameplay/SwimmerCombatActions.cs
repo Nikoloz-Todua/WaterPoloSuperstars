@@ -47,6 +47,9 @@ namespace ToduStudios.WaterPolo
         private const float StealDuration = .53f;
         private const float PushDuration = .38f;
         private float Now => match.PresentationTime;
+        private bool SprintContact => match.IsSprintRace && !match.IsPaused && athlete.EligibleForPlay;
+        private SwimmerIdentity SprintOpponent => match.SprintOff?.Sprinter(athlete.Team == PrototypeTeam.Blue ?
+            PrototypeTeam.White : PrototypeTeam.Blue);
         private bool Live => match != null && match.IsPlaying && !match.AwaitingOpeningPossession &&
             athlete.EligibleForPlay && athlete.Motor.isActiveAndEnabled;
         private bool Human => Live && !selection.InputLocked && selection.ActivePlayer == athlete;
@@ -57,7 +60,9 @@ namespace ToduStudios.WaterPolo
         public bool CanBlock => athlete.IsFieldPlayer && Defending && (Human ||
             match.Rules != null && match.Rules.OrdinaryFreeThrow && !match.Rules.HumanRestart &&
             !selection.InputLocked && selection.ActivePlayer == athlete && athlete.EligibleForPlay);
-        public bool CanChallenge => Human && athlete.IsFieldPlayer && Opponent != null && Defending;
+        public bool CanChallenge => Human && athlete.IsFieldPlayer && Opponent != null && Defending ||
+            SprintContact && selection.ActivePlayer == athlete && SprintOpponent is { EligibleForPlay: true } opponent &&
+            (opponent.Motor.Position - athlete.Motor.Position).sqrMagnitude < 2.35f;
         public bool CanSteal => Human && athlete.IsFieldPlayer && (Opponent != null && Defending || LooseReachAvailable);
         private bool LooseReachAvailable => ball.Owner == null && (ball.CanRecoverLooseBall ||
             ball.IsAirbornePass && ball.LastReleaser.Identity.Team != athlete.Team) &&
@@ -293,7 +298,7 @@ namespace ToduStudios.WaterPolo
             if (push && !tactical && match.Rules.ProfessionalExclusions && paired != null && paired != Opponent &&
                 PrototypeTeamTactics.Planar(paired.Motor.Position - athlete.Motor.Position).sqrMagnitude < .90f)
                 return BeginCenterContact(paired, IllegalContact.Hold);
-            challenged = Opponent;
+            challenged = push && SprintContact ? SprintOpponent : Opponent;
             pursuingLiveBall = !push && challenged == null;
             reachMotion = ball.MotionRevision;
             stealPoint = ball.PhysicsPosition;
@@ -327,7 +332,7 @@ namespace ToduStudios.WaterPolo
         {
             point = default;
             float t = Now - challengeAt;
-            if (!Live || challenged == null && !pursuingLiveBall || t >= (pushing ? PushDuration : StealDuration)) return 0f;
+            if ((!Live && !SprintContact) || challenged == null && !pursuingLiveBall || t >= (pushing ? PushDuration : StealDuration)) return 0f;
             if (pushing)
             {
                 Vector3 nearSide = PrototypeTeamTactics.Planar(athlete.Motor.Position - challenged.Motor.Position).normalized;
@@ -392,14 +397,16 @@ namespace ToduStudios.WaterPolo
         {
             float elapsed = Now - challengeAt;
             if (challengeResolved || challenged == null || (centerContactIntent.HasValue ?
-                !Human || !challenged.EligibleForPlay : ball.Owner != challenged.Interaction) ||
+                !Human || !challenged.EligibleForPlay : !SprintContact && ball.Owner != challenged.Interaction) ||
                 elapsed < .09f || elapsed > .27f) return;
             Vector3 delta = PrototypeTeamTactics.Planar(challenged.Motor.Position - athlete.Motor.Position);
             if (delta.sqrMagnitude < .04f || Vector3.Dot(athlete.Motor.Facing, delta.normalized) < .34f) return;
             float pad = athlete.Motor.CenterContact.Opponent == challenged ? .145f : .12f;
             if (delta.sqrMagnitude > 1.18f * 1.18f || (palm - point).sqrMagnitude > pad * pad) return;
             challengeResolved = true;
-            if (centerContactIntent.HasValue)
+            if (SprintContact)
+                match.Rules.TrySprintInterference(athlete, challenged, palm);
+            else if (centerContactIntent.HasValue)
                 match.Rules.ReportCenterContact(athlete, challenged, centerContactIntent.Value, palm);
             else match.Rules.TryContactChallenge(athlete, challenged, palm);
         }
@@ -425,7 +432,7 @@ namespace ToduStudios.WaterPolo
                 }
             }
 
-            if (!Live || challenged != null && (centerContactIntent.HasValue ?
+            if ((!Live && !SprintContact) || !SprintContact && challenged != null && (centerContactIntent.HasValue ?
                     !Human || !challenged.EligibleForPlay : ball.Owner != challenged.Interaction && (pushing || !challengeResolved)) ||
                 Now > challengeAt + (pushing ? PushDuration : StealDuration))
             {

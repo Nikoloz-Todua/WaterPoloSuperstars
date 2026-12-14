@@ -84,6 +84,8 @@ namespace ToduStudios.WaterPolo
         [SerializeField,Range(40f,70f)] private float openingFieldOfView=60f;
         [SerializeField,Range(.2f,1.5f)] private float openingBlendSeconds=.85f;
         private float openingWeight;
+        private float raceWeight, contestWeight;
+        private Vector3 raceLook;
         private MatchCameraView view;
         private float viewBlend,legacyFieldOfView,sideHeight,sideHeightVelocity;
         private bool capturedLens,sideInitialized;
@@ -311,7 +313,11 @@ namespace ToduStudios.WaterPolo
                 return;
             if (!initialized)
                 SnapToTarget();
-            if(match!=null&&match.IsPaused){ApplyPose();return;}
+            if (match != null && match.IsPaused)
+            {
+                if (raceWeight <= 0f) ApplyPose();
+                return;
+            }
             var profile=Profile;Vector3 desired=DesiredFocus();float zoom=FramingZoom(desired,profile);
             float framingDamping=(adaptiveBroadcast?profile.damping:framingSmoothTime)*UserSmoothing;
             currentDistance = Mathf.SmoothDamp(currentDistance, (keeperTarget ? keeperDistance : distance)*zoom,
@@ -344,8 +350,50 @@ namespace ToduStudios.WaterPolo
                 rotation=Quaternion.Slerp(rotation,openingOverview.rotation,t);lens.fieldOfView=Mathf.Lerp(lens.fieldOfView,openingFieldOfView,t);
             }
             broadcastMovementFrame = rotation;
+            ApplyOpeningRace(ref position, ref rotation);
             ApplyRestartFraming(ref position, ref rotation);
             transform.SetPositionAndRotation(position,rotation);
+        }
+
+        private void ApplyOpeningRace(ref Vector3 position, ref Quaternion rotation)
+        {
+            var sprint = match != null ? match.SprintOff : null;
+            if (sprint == null) return;
+            float dt = match.IsPaused ? 0f : Time.unscaledDeltaTime;
+            var human = sprint.HumanSprinter;
+            var opponent = sprint.Sprinter(match.Selection.HumanTeam == PrototypeTeam.Blue ? PrototypeTeam.White : PrototypeTeam.Blue);
+            bool forming = Opening && sprint.FormationSettled;
+            bool outcome = match.IsPlaying && sprint.RecentContact;
+            bool race = match.IsSprintRace || outcome || forming;
+            bool close = sprint.CloseApproach || outcome && contestWeight > .02f;
+            raceWeight = Mathf.MoveTowards(raceWeight, race ? 1f : 0f, dt * (forming ? 4f : 2.8f));
+            contestWeight = Mathf.MoveTowards(contestWeight, close ? 1f : 0f, dt * 3.4f);
+            if (raceWeight <= 0f || human == null) return;
+            Vector3 forward = match.Team(human.Team).AttackDirection;
+            Vector3 side = Vector3.Cross(Vector3.up, forward);
+            // Use the same side of the pool as ordinary sideline play at both ends.
+            if (Vector3.Dot(side, Vector3.right) < 0f) side = -side;
+            Vector3 first = human.Motor.Position;
+            Vector3 second = opponent != null ? opponent.Motor.Position : first;
+            Vector3 ballPoint = ball.PlayPosition;
+            Vector3 desired = forming ? first + forward * .45f : (first + second + ballPoint * 2f) * .25f;
+            if (outcome)
+                desired = ball.IntendedReceiver != null
+                    ? Vector3.Lerp(ballPoint, ball.IntendedReceiver.transform.position, .34f)
+                    : Vector3.Lerp(ballPoint, first, .24f);
+            desired.y = poolBounds.Waterline + .19f;
+            if (raceWeight < .05f) raceLook = desired;
+            raceLook = Vector3.Lerp(raceLook, desired, 1f - Mathf.Exp(-dt * 8f));
+            float spread = Vector3.ProjectOnPlane(second - first, Vector3.up).magnitude;
+            float near = Mathf.SmoothStep(0f, 1f, contestWeight);
+            float distance = forming ? 5.2f : Mathf.Lerp(Mathf.Clamp(4.5f + spread * .65f, 6f, 20f), 5.8f, near);
+            float lift = forming ? 2.8f : Mathf.Lerp(Mathf.Clamp(spread * .48f, 3.6f, 15f), 2.05f, near);
+            Vector3 eye = raceLook + side * distance + Vector3.up * lift +
+                (forming ? forward * 2.7f : Vector3.Cross(side, Vector3.up) * Mathf.Lerp(1.2f, 1.55f, near));
+            float weight = Mathf.SmoothStep(0f, 1f, raceWeight);
+            position = Vector3.Lerp(position, eye, weight);
+            rotation = Quaternion.Slerp(rotation, Quaternion.LookRotation(raceLook - eye), weight);
+            lens.fieldOfView = Mathf.Lerp(lens.fieldOfView, Mathf.Lerp(58f, 53f, near), weight);
         }
 
         private void ApplyRestartFraming(ref Vector3 position, ref Quaternion rotation)

@@ -102,6 +102,17 @@ namespace ToduStudios.WaterPolo
             return point;
         }
 
+        public float ShortWall(int side) => Vector3.Dot(Water.center - FieldCenter, Along) * Half[side] + Length;
+
+        public Vector3 ReserveStation(int side, int index, float waterline)
+        {
+            float max = Mathf.Min(FieldHalfWidth - .8f, Width - .95f);
+            float inner = 3.05f;
+            float lateral = index < 4 ? -Mathf.Lerp(max, inner, index / 3f) :
+                Mathf.Lerp(inner, max, (index - 4) / 3f);
+            return FieldPoint(side, lateral, Mathf.Lerp(FieldHalfLength + .30f, ShortWall(side), .53f), waterline);
+        }
+
         public Vector3 DeckMark(Vector3 lip,int side) => lip-Inward[side]*deckStep[side];
 
         public Vector3 ApproachStart(Vector3 deckMark,int side,Vector3 processionDirection)

@@ -69,8 +69,15 @@ namespace ToduStudios.WaterPolo
         public void SetMovementBounds(ISwimmerMovementBounds bounds) => movementBounds = bounds;
         private Vector3 ClampMovement(Vector3 position, bool protectRestart = true)
         {
+            if (identity != null && interaction?.Ball?.Match?.Phase == MatchPhase.SprintSetup && poolBounds.HasPhysicalBasin)
+                return poolBounds.ClampSwimmer(body.position, position, swimRadius);
             if(leavingPeriodLine)
             {
+                if (poolBounds.HasPhysicalBasin)
+                {
+                    leavingPeriodLine = !poolBounds.ContainsPartOfBall(position, -boundaryClearance);
+                    return poolBounds.ClampSwimmer(body.position, position, swimRadius);
+                }
                 if(Mathf.Abs(position.z-poolBounds.transform.position.z)>poolBounds.Length*.5f-boundaryClearance)return poolBounds.ClampPosition(position,0f);
                 leavingPeriodLine=false;
             }

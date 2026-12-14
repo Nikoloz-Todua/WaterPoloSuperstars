@@ -84,6 +84,12 @@ namespace ToduStudios.WaterPolo
             if (Time.frameCount == enabledFrame) return;
             var match = interaction.Ball.Match;
             var rules = match != null ? match.Rules : null;
+            if (match != null && match.IsPeriodSprint)
+            {
+                if (match.IsSprintRace && pass.WasPressedThisFrame()) passing?.TryPass();
+                if (match.IsSprintRace && foul.WasPressedThisFrame()) combat?.BeginChallenge(true);
+                return;
+            }
             if (rules != null && rules.IsRulePhase)
             {
                 using var sample = RestartInput.Auto();

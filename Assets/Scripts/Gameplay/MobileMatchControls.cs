@@ -32,16 +32,18 @@ namespace ToduStudios.WaterPolo
         public bool Contextual => interfaceVersion >= 2;
         public bool Attacking => (ball.Owner != null ? ball.Owner.Identity.Team : match.ShotClock.PossessionTeam) == selection.HumanTeam;
         private bool Usable=>!match.IsPaused && (menus == null || !menus.Visible) && !selection.InputLocked && observed!=null && observed==selection.ActivePlayer && observed.EligibleForPlay;
-        public bool CanMove => Usable && (match.CanSwim || match.Phase == MatchPhase.PenaltyReady ||
+        public bool CanMove => Usable && !match.IsPeriodSprint && (match.CanSwim || match.Phase == MatchPhase.PenaltyReady ||
             match.Rules.HumanRestart || match.Rules.OrdinaryFreeThrow && match.Rules.CanMove(observed));
         internal bool RestartMode => match.Rules.IsRulePhase;
         public float KeeperLean => !match.IsPaused && match.Phase == MatchPhase.PenaltyReady ? joystick.Value.x : 0f;
         public Vector2 MovementFor(SwimmerMotor motor)=>CanMove && observed.Motor==motor?joystick.Value:Vector2.zero;
-        public bool SprintFor(SwimmerMotor motor)=>CanMove && observed.Motor==motor && SprintHeld;
+        public bool SprintFor(SwimmerMotor motor)=>Usable && (match.IsSprintRace || CanMove) && observed.Motor==motor && SprintHeld;
+        internal bool OpeningPass => Usable && match.SprintOff?.CanQuickPass(observed) == true;
         internal bool IsPassAiming(SwimmerMotor motor) => passAim && Usable && observed.Motor == motor;
         internal void SetPassAim(Vector2 screenDirection)
         {
             if (!CanUse(MobileMatchAction.Pass)) return;
+            if (OpeningPass) return;
             if (match.Rules.HumanRestart)
             {
                 Vector2 aimed = match.GameplayView.ScreenToRestartDirection(screenDirection.normalized);
@@ -75,6 +77,8 @@ namespace ToduStudios.WaterPolo
             bool visible=!match.IsPreMatchPresentation && !match.GoalPresentationActive && (menus == null || !menus.Visible) && !match.IsPaused && match.Phase!=MatchPhase.PreMatch && match.Phase!=MatchPhase.FullTime;
             if(gameplayRoot.activeSelf!=visible)gameplayRoot.SetActive(visible);
             if(!CanMove)joystick.ResetInput();
+            if (joystick.gameObject.activeSelf == match.IsPeriodSprint)
+                joystick.gameObject.SetActive(!match.IsPeriodSprint);
             if (Contextual)
             {
                 if (menus != null && menus.Page == MatchMenuPage.Controls)
@@ -101,8 +105,8 @@ namespace ToduStudios.WaterPolo
                 bool ballDrill = !match.IsPractice || ball.isActiveAndEnabled;
                 UpdateSlot(0, attackingContext ? MobileMatchAction.Shoot : MobileMatchAction.Foul,
                     !sprint && (!match.IsPractice || attackingContext) && (!penalty || match.Rules.Taker?.Team == selection.HumanTeam));
-                UpdateSlot(1, attackingContext && !reachingLooseBall ? MobileMatchAction.Pass : MobileMatchAction.Steal,
-                    ballDrill && !sprint && !penalty);
+                UpdateSlot(1, OpeningPass || attackingContext && !reachingLooseBall ? MobileMatchAction.Pass : MobileMatchAction.Steal,
+                    OpeningPass || ballDrill && !sprint && !penalty);
                 UpdateSlot(2, attackingContext ? MobileMatchAction.Fake : MobileMatchAction.Block, ballDrill && !sprint && !penalty);
                 UpdateSlot(3, MobileMatchAction.Sprint, !penalty);
                 if (restartInstruction.text.Length != 0) restartInstruction.text = "";
@@ -120,7 +124,7 @@ namespace ToduStudios.WaterPolo
                     b.Action==MobileMatchAction.ShotMode?hasBall && !centre:
                     b.Action==MobileMatchAction.Collect?ball.Owner==null && match.IsPlaying:true;
                 if (match.Rules != null && match.Rules.IsPenalty) show = b.Action == MobileMatchAction.Shoot && match.Rules.Taker.Team == selection.HumanTeam;
-                if(match.IsPeriodSprint)show=b.Action==MobileMatchAction.Sprint||b.Action==MobileMatchAction.Collect&&ball.CanCollect;
+                if(match.IsPeriodSprint)show=b.Action==MobileMatchAction.Sprint||b.Action==MobileMatchAction.Pass&&OpeningPass;
                 if(b.gameObject.activeSelf!=show)b.gameObject.SetActive(show);
                 b.SetAvailable(CanUse(b.Action));
                 if(b.Action==MobileMatchAction.ShotMode)b.SetCaption(ShotMode==ShotType.Skip?"SKIP":ShotMode==ShotType.High?"HIGH":"NORMAL");
@@ -163,7 +167,7 @@ namespace ToduStudios.WaterPolo
             if(action==MobileMatchAction.Switch&&selection.SwitchingLocked)return false;
             bool hasBall=observed.Interaction.HasBall;
             if(action==MobileMatchAction.Shoot || action==MobileMatchAction.ShotMode)return hasBall && match.Rules.CanRelease(observed.Interaction,BallReleaseKind.Shot);
-            if(action==MobileMatchAction.Pass)return hasBall && match.Rules.CanRelease(observed.Interaction,BallReleaseKind.Pass);
+            if(action==MobileMatchAction.Pass)return OpeningPass || hasBall && match.Rules.CanRelease(observed.Interaction,BallReleaseKind.Pass);
             if(action==MobileMatchAction.Lob)return hasBall && match.Rules.CanRelease(observed.Interaction,BallReleaseKind.Lob);
             if(match.IsSprintRace)return action==MobileMatchAction.Sprint&&stamina!=null&&stamina.SprintAllowed || action==MobileMatchAction.Collect&&ball.CanCollect;
             if(!match.IsPlaying)return false;
@@ -194,7 +198,7 @@ namespace ToduStudios.WaterPolo
                     if (match.Rules.IsPenalty) return match.Rules.TryHumanPenaltyShot();
                     if (charge.BeginCharge(ShotMode, this)) { heldCharge = charge; return true; }
                     return false;
-                case MobileMatchAction.Sprint:SprintHeld=true;if(match.IsSprintRace)match.SprintOff.Stroke(observed);return true;
+                case MobileMatchAction.Sprint:SprintHeld=true;return true;
                 case MobileMatchAction.Pass:return ReleasePass(false);
                 case MobileMatchAction.Lob:charge.CancelCharge();return lob.TryPass();
                 case MobileMatchAction.Switch:selection.SelectNext();return true;

@@ -70,7 +70,8 @@ namespace ToduStudios.WaterPolo
                 e.Decision==RefereeDecision.PenaltyRetake?$"PENALTY RETAKE | encroachment by {player}":
                 e.Decision==RefereeDecision.RestartDelay?$"DELAY | FREE THROW {e.AwardedTeam}":
                 e.Decision==RefereeDecision.BallOut?$"{rules.BoundaryRestart?.Caption} | {e.AwardedTeam}":
-                e.Decision==RefereeDecision.Reentry?$"RE-ENTRY | {player}":$"FREE THROW | {player} | B / L to pass";
+                e.Decision==RefereeDecision.Reentry?$"RE-ENTRY | {player}":
+                e.Decision==RefereeDecision.NeutralThrow?"NEUTRAL THROW":$"FREE THROW | {player} | B / L to pass";
             Say(message);
             if(e.Decision is not (RefereeDecision.Reentry or RefereeDecision.FreeThrow or RefereeDecision.PenaltyWarning))
                 Play(whistle,e.Decision==RefereeDecision.Ordinary?whistleCue:strongWhistleCue);

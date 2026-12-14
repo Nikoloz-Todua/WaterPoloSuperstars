@@ -67,6 +67,11 @@ namespace ToduStudios.WaterPolo
             if(pointer!=int.MinValue || e.button!=PointerEventData.InputButton.Left || !available || !controls.CanUse(action))return;
             passStart=e.position;
             lobGesture=false;
+            if (action == MobileMatchAction.Pass && controls.OpeningPass)
+            {
+                controls.ReleasePass(true);
+                return;
+            }
             if(action==MobileMatchAction.Pass){passPressedAt=Time.unscaledTime;directedPass=false;}
             else if(!controls.Begin(action))return;
             pointer=e.pointerId;

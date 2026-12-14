@@ -335,6 +335,12 @@ namespace ToduStudios.WaterPolo
         }
 
         static string AthleteCaption(MatchAthlete athlete) => $"#{athlete.Cap} {athlete.Definition?.name ?? "Player"}";
+        internal string OpeningAthleteCaption(SwimmerIdentity player)
+        {
+            if (player == null) return "No eligible sprinter";
+            PrepareBench();
+            return occupants.TryGetValue(player, out var athlete) ? AthleteCaption(athlete) : $"#{player.CapNumber}";
+        }
 
         public string ActiveAthleteDetails(SwimmerIdentity slot)
         {

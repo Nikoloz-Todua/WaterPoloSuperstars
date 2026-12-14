@@ -106,11 +106,12 @@ namespace ToduStudios.WaterPolo.Hub
             if(shell!=null&&page!="Play"&&page!="Mode Details"&&page!="Season Pass")HubWidgets.Panel(content,"PageSurface",0,0,1,1,new Color(.018f,.05f,.115f,.96f));
             if(shell==null&&page!="Lobby")HubWidgets.Button(content,"Back","X  LOBBY",0,.9f,.16f,.09f,Back);
             if(shell==null&&page!="Lobby")HubWidgets.Text(content,"PageTitle",page.ToUpperInvariant(),.2f,.9f,.77f,.09f,37,HubWidgets.Cyan);
-            if(page=="Tactics"||page=="Collection")TeamTabs();
+            if(page=="Tactics"||page=="Collection"||page=="Sprinter")TeamTabs();
             switch(page)
             {
                 case "Lobby":Lobby(p);break;case "Play":GameModes();break;case "Mode Details":ModeDetails(p);break;case "Collection":Collection(p);break;case "Details":Details(p);break;
                 case "Tactics":Tactics(p);break;case "Shop":Shop(p);break;case "Season Pass":Season(p);break;case "Profile":Profile(p);break;
+                case "Sprinter": Sprinter(p); break;
                 case "Trophies":Trophies(p);break;case "Missions":Achievements(p,.94f);break;case "Friends":ShowComingSoon("Friends");break;case "Clubs":ShowComingSoon("Clubs");break;case "Settings":Settings();break;case "Result":Result(p);break;
                 case "Athlete Studio":ShowAthleteStudio();break;
             }

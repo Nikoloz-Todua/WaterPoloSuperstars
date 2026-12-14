@@ -72,6 +72,11 @@ namespace ToduStudios.WaterPolo
         private void Acquired(SwimmerBallInteraction previous,SwimmerBallInteraction next)
         {
             if(next==null || !match.IsPlaying)return;
+            RegisterAcquisition(next);
+        }
+
+        internal void RegisterAcquisition(SwimmerBallInteraction next)
+        {
             PrototypeTeam team = next.Identity.Team;
             bool recovering = AwaitingShotRecovery;
             AwaitingShotRecovery = false;

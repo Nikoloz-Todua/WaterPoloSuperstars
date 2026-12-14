@@ -11,6 +11,9 @@ namespace ToduStudios.WaterPolo.Hub
         readonly IProfileRepository repository; readonly Func<long> utc; LocalProfile profile;
         public HubCatalog Catalog {get;} public event Action Changed;
         public LocalProfile Snapshot=>Copy(profile);
+        public string OpeningSprinterId => Catalog.Player(profile.openingSprinterId) is { goalkeeper: false } &&
+            profile.collection.Any(owned => owned.playerId == profile.openingSprinterId)
+            ? profile.openingSprinterId : null;
         static LocalProfile Copy(LocalProfile p)=>LocalProfileCodec.Copy(p);
         public HubProgression(HubCatalog catalog,IProfileRepository repository,Func<long> clock=null,DivisionCatalog divisions=null)
         {
@@ -72,6 +75,13 @@ namespace ToduStudios.WaterPolo.Hub
             int previous=p.lineup.IndexOf(id);string old=p.lineup[slot];p.lineup[slot]=id;if(previous>=0)p.lineup[previous]=old;
         },out message);
         public bool SetTactics(string value,out string message)=>Transaction("tactics:"+Guid.NewGuid().ToString("N"),p=>{if(value!="Press"&&value!="Zone")throw new InvalidOperationException("Unsupported tactic.");p.tactics=value;},out message);
+        public bool AssignOpeningSprinter(string id, out string message) =>
+            Transaction("sprinter:" + Guid.NewGuid().ToString("N"), p =>
+            {
+                if (Catalog.Player(id) is not { goalkeeper: false } || !p.lineup.Contains(id))
+                    throw new InvalidOperationException("Choose a starting field player.");
+                p.openingSprinterId = id;
+            }, out message);
         public bool Customize(string name,string avatar,int cap,int suit,int accent,out string message)=>Transaction("profile:"+Guid.NewGuid().ToString("N"),p=>
         {
             name=(name??"").Trim();if(name.Length<2||name.Length>18||name.Any(char.IsControl)||name.Contains("<")||name.Contains(">"))throw new InvalidOperationException("Use 2–18 plain-text characters.");

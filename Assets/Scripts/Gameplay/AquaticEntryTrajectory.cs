@@ -11,9 +11,11 @@ namespace ToduStudios.WaterPolo
         const float Gravity=9.81f, Drag=1.98f, SpeedAfterDrag=1.08f;
         readonly Vector3 start, launch, heading;
         readonly float line, depth, flight;
+        readonly float maximumTravel;
         readonly bool crossingRope;
 
-        public AquaticEntryTrajectory(Vector3 start,Vector3 launch,Vector3 heading,float waterline,float depth,bool crossingRope=false)
+        public AquaticEntryTrajectory(Vector3 start,Vector3 launch,Vector3 heading,float waterline,float depth,
+            bool crossingRope=false, float maximumTravel = float.PositiveInfinity)
         {
             this.start=start;
             this.launch=launch;
@@ -21,6 +23,7 @@ namespace ToduStudios.WaterPolo
             line=waterline;
             this.depth=depth;
             this.crossingRope=crossingRope;
+            this.maximumTravel=maximumTravel;
             flight=(UpSpeed+Mathf.Sqrt(UpSpeed*UpSpeed+2f*Gravity*Mathf.Max(0f,launch.y-line)))/Gravity;
         }
 
@@ -61,6 +64,12 @@ namespace ToduStudios.WaterPolo
                 float braking=Mathf.SmoothStep(0f,1f,wet/.48f);
                 float glide=Mathf.SmoothStep(0f,1f,(wet-.62f)/.78f);
                 travel-=.53f*braking*(1f-glide);
+            }
+            if (!float.IsPositiveInfinity(maximumTravel))
+            {
+                float airborneTravel = AirSpeed * flight;
+                float remaining = Mathf.Max(.05f, maximumTravel - airborneTravel);
+                travel = airborneTravel + remaining * (1f - Mathf.Exp(-(travel - airborneTravel) / remaining));
             }
             point=launch+heading*travel;
             // An entry pivot roughly 0.95 m above the root is shared with the authored rotation.

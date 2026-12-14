@@ -109,7 +109,7 @@ namespace ToduStudios.WaterPolo
         public BallState State { get; private set; } = BallState.Free;
         public SwimmerBallInteraction Owner { get; private set; }
         public bool IsDribbling { get; private set; }
-        internal bool UsesAutomaticPickup => automaticPickup && roster != null && match != null && match.IsPlaying;
+        internal bool UsesAutomaticPickup => automaticPickup && roster != null && match != null && match.CanSwim;
         public float OwnershipStartedAt { get; private set; }
         public int MotionRevision { get; private set; }
         public Vector3 MotionOrigin { get; private set; }
@@ -162,6 +162,7 @@ namespace ToduStudios.WaterPolo
                 && player.Team != releaser.Team;
             if (CanScoreGoal && goalAction.Actor != null && player.Team != goalAction.Team) opposingTouch = true;
             LastTouch = new BallTouch(player, false, intentional, opponent && ReleaseKind == BallReleaseKind.Shot);
+            match?.RegisterNeutralTouch();
             match?.Rules?.RestartPlayerTouch(player, intentional);
         }
         public SwimmerBallInteraction IntendedReceiver => intendedReceiver != null ? intendedReceiver.Interaction : null;
@@ -207,6 +208,8 @@ namespace ToduStudios.WaterPolo
             if (separation.sqrMagnitude > claimant.PickupDistance * claimant.PickupDistance)
                 return false;
             if (!IsAirborne && !CanAcquireSurfaceBall(claimant, body.position)) return false;
+            if (match != null && match.IsSprintRace)
+                return !IsAirborne && TryAutomaticPickup() && Owner == claimant;
             AssignOwner(claimant);
             return true;
         }
@@ -596,6 +599,36 @@ namespace ToduStudios.WaterPolo
             return true;
         }
 
+        internal bool TryOpeningRelease(SwimmerBallInteraction player, Vector3 target, SwimmerPassing receiver,
+            BallActionSource source)
+        {
+            bool held = Owner == player;
+            if (player.Visual?.UsesHandFit != true || !Eligible(player) ||
+                held && !CanRequestThrow(player, BallReleaseKind.Pass, source) ||
+                !held && (!match.IsSprintRace || !CanConsiderFieldRecovery || PickupSuppressed(player))) return false;
+
+            Vector3 origin = PhysicsPosition;
+            // Use an evaluated hand and the current ball position. A request may wait for the
+            // existing scoop pose to arrive, and expires if the stroke cannot make contact.
+            float palmReach = Radius + .11f;
+            if ((player.Visual.EvaluatedPalm - origin).sqrMagnitude > palmReach * palmReach ||
+                !held && !CanAcquireSurfaceBall(player, origin)) return false;
+
+            target = poolBounds.ClampPosition(target, Radius);
+            target.y = SurfaceHeight;
+            float distance = Vector3.ProjectOnPlane(target - origin, Vector3.up).magnitude;
+            if (distance < .95f || distance > 6.5f) return false;
+            if (receiver != null && !receiver.CanReceiveFrom(player)) return false;
+            if (receiver != null) receivingCentre = receiver.Identity.Motor.Position;
+            match.RegisterOpeningTouch(player.Identity, origin, true);
+            player.Visual.BeginOpeningFlick(origin, Vector3.ProjectOnPlane(target - origin, Vector3.up).normalized);
+            LaunchPass(player, origin, target, Mathf.Clamp(distance / 6.3f, .27f, .69f), receiver,
+                PassDelivery.Wet, .08f, 1.2f, source, held);
+            IsScoringShot = CanScoreGoal = false;
+            goalAction = default;
+            return true;
+        }
+
         private void LaunchDirectedPass(SwimmerBallInteraction claimant, Vector3 direction, float speed,
             SwimmerPassing receiver, float minimumFlightTime, float receivingWindow, PassDelivery delivery, Vector3 origin,
             BallActionSource source, Vector3? centerEntry = null)
@@ -694,7 +727,8 @@ namespace ToduStudios.WaterPolo
         }
 
         private void LaunchPass(SwimmerBallInteraction player, Vector3 origin, Vector3 target, float duration,
-            SwimmerPassing receiver, PassDelivery delivery, float minimumFlight, float window, BallActionSource source)
+            SwimmerPassing receiver, PassDelivery delivery, float minimumFlight, float window, BallActionSource source,
+            bool releasePossession = true)
         {
             var kind = delivery == PassDelivery.Lob ? BallReleaseKind.Lob : BallReleaseKind.Pass;
             Vector3 velocity = BallTrajectory.Velocity(origin,target,duration);
@@ -706,7 +740,7 @@ namespace ToduStudios.WaterPolo
             receiveUntil = Time.time + Mathf.Max(duration+.16f, window);
             previousPassPosition = origin;
             BeginFlight(origin,velocity);
-            CompleteRelease(player,kind,source);
+            CompleteRelease(player,kind,source,releasePossession);
         }
 
         private void RestoreSurfacePhysics(Vector3? at = null)
@@ -872,10 +906,11 @@ namespace ToduStudios.WaterPolo
             body.angularVelocity = Vector3.zero;
         }
 
-        private void CompleteRelease(SwimmerBallInteraction claimant, BallReleaseKind kind, BallActionSource source)
+        private void CompleteRelease(SwimmerBallInteraction claimant, BallReleaseKind kind, BallActionSource source,
+            bool releasePossession = true)
         {
             LastReleaseSource = source;
-            NotifyPossessionChanged(claimant);
+            if (releasePossession) NotifyPossessionChanged(claimant);
             Released?.Invoke(claimant,kind);
         }
 
@@ -1058,7 +1093,21 @@ namespace ToduStudios.WaterPolo
             // PhysX can move a floating ball into reach between fixed updates.
             // Re-run the same contested recovery before recording an incidental touch.
             if (athlete != null && !IsAirborne && TryAutomaticPickup()) return;
-            if (!AwaitingReplacement) NotePlayerContact(athlete);
+            if (!AwaitingReplacement)
+            {
+                NotePlayerContact(athlete);
+                if (athlete != null && athlete.EligibleForPlay && !periodSupported && !periodDropping &&
+                    match != null && match.AwaitingOpeningPossession)
+                {
+                    Vector3 offset = PrototypeTeamTactics.Planar(PhysicsPosition - match.PeriodCenter);
+                    // The period starts on a real touch. A meaningful deflection also ends the
+                    // straight-line command, while a glancing capsule contact leaves it active.
+                    Vector3 forward = match.Team(athlete.Team).AttackDirection;
+                    bool deflected = offset.sqrMagnitude > .32f ||
+                        Mathf.Abs(Vector3.Dot(Velocity, Vector3.Cross(Vector3.up, forward))) > .70f;
+                    match.RegisterOpeningTouch(athlete, PhysicsPosition, deflected);
+                }
+            }
             Impact?.Invoke();
             if(collision.contactCount>0)Contact?.Invoke(new BallImpactEvent(BallImpactKind.Frame,collision.GetContact(0).point,collision.relativeVelocity,Velocity));
         }
@@ -1076,6 +1125,7 @@ namespace ToduStudios.WaterPolo
 
         private void ResolveWaterImpact(Vector3 contact, float fraction)
         {
+            bool openingDrop = periodDropping;
             periodDropping=false;
             Vector3 incoming=Velocity;
             Vector3 outgoing=WaterResponse(incoming,contact,WaterBounces,out bool skip);
@@ -1099,6 +1149,7 @@ namespace ToduStudios.WaterPolo
                 previousPassPosition=contact;
             }
             Contact?.Invoke(new BallImpactEvent(skip?BallImpactKind.Skip:BallImpactKind.Water,contact,incoming,outgoing));
+            if (openingDrop) match?.Rules?.ReviewOpeningRelease(contact);
         }
         private Vector3 WaterResponse(Vector3 incoming, Vector3 contact, int bounces, out bool skip)
         {
@@ -1334,8 +1385,6 @@ namespace ToduStudios.WaterPolo
 
         private bool TryAutomaticPickup()
         {
-            // A timed-out opening sprint resumes ordinary pursuit with the ball
-            // still loose and the opening clock stopped until someone collects.
             if (!UsesAutomaticPickup)
                 return false;
 
@@ -1352,11 +1401,13 @@ namespace ToduStudios.WaterPolo
             SwimmerBallInteraction nearest = null;
             float best = float.PositiveInfinity;
             Vector3 ballVelocity = Velocity;
+            bool racing = match.IsSprintRace;
             var members = roster.Members;
             for (int i = 0; i < members.Count; i++)
             {
                 var player = members[i];
                 if (player == null || !player.EligibleForPlay) continue;
+                if (racing && player != match.SprintOff.Sprinter(player.Team)) continue;
                 if (player.IsFieldPlayer ? !fieldRecovery || fringe :
                     !keeperRecovery || pocket != null && player.Team == pocket.ScoringTeam) continue;
                 var interaction = player.Interaction;
@@ -1368,7 +1419,7 @@ namespace ToduStudios.WaterPolo
                 bool fitted = professionalThrows && interaction.Visual?.UsesHandFit == true;
                 float reach = Mathf.Min(automaticPickupDistance + (fitted && player.IsFieldPlayer ? Radius : 0f), interaction.PickupDistance);
                 float distance = gap.sqrMagnitude;
-                if (distance >= best || distance > interaction.PickupDistance * interaction.PickupDistance)
+                if (distance > interaction.PickupDistance * interaction.PickupDistance)
                     continue;
                 if (player.IsFieldPlayer && !EligibleSurfaceSpeed(motor, point, ballVelocity, fitted)) continue;
                 // Reserve the surface recovery before the swimmer's next kinematic step
@@ -1386,10 +1437,17 @@ namespace ToduStudios.WaterPolo
                 if (!fitted &&
                     distance > .55f * .55f && Vector3.Dot(gap.normalized, motor.Facing) < .2f) continue;
 
-                best = distance;
+                // At halfway, compare available hands after both candidates pass the reach gates.
+                // Ordinary play preserves its established body-distance ranking.
+                float fit = racing && fitted
+                    ? (interaction.Visual.EvaluatedPalm - point).sqrMagnitude + distance * .08f
+                    : distance;
+                if (fit >= best) continue;
+                best = fit;
                 nearest = interaction;
             }
             if (nearest == null) return false;
+            if (racing && match.SprintOff.TryBufferedRelease(nearest.Identity)) return true;
             AssignOwner(nearest, point);
             return true;
         }

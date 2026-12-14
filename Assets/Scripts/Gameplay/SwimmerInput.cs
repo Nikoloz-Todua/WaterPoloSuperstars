@@ -20,7 +20,6 @@ namespace ToduStudios.WaterPolo
         private PrototypeMatch match;
         private SwimmerCombatActions combat;
         [SerializeField] private MobileMatchControls mobileControls;
-        private bool sprintTapArmed;
         private Keyboard movementKeyboard;
         private string movementLayout;
         private const string DisplayKeyPrefix="<Keyboard>/#(";
@@ -62,12 +61,23 @@ namespace ToduStudios.WaterPolo
             sprintAction.Enable();
             aimAction.Enable();
             independentAim.Enable();
-            sprintTapArmed=false;
         }
 
         private void Update()
         {
             if (match != null && match.IsPaused) return;
+            bool sprint = sprintAction.IsPressed() || mobileControls != null && mobileControls.SprintFor(motor);
+            if (match != null && match.IsPeriodSprint)
+            {
+                if (match.IsSprintRace)
+                {
+                    motor.ClearFacingDirection();
+                    motor.ClearControlAim();
+                    motor.SetMoveInput(match.SprintOff.HumanMovement(Vector2.zero, sprint));
+                    stamina?.RequestSprint(sprint);
+                }
+                return;
+            }
             RefreshKeyboardLayout();
             Vector2 keyboard=moveAction.ReadValue<Vector2>();
             Vector2 direction=keyboard.sqrMagnitude>0.0001f?keyboard:mobileControls!=null?mobileControls.MovementFor(motor):Vector2.zero;
@@ -111,14 +121,6 @@ namespace ToduStudios.WaterPolo
             else motor.ClearControlAim();
             if (combat != null && combat.BlockPose(out Vector3 blockingAt) > .06f && direction.sqrMagnitude < .12f)
                 motor.SetFacingDirection(blockingAt - motor.Position);
-            bool sprint=sprintAction.IsPressed() || mobileControls!=null && mobileControls.SprintFor(motor);
-            if(!sprintAction.IsPressed())sprintTapArmed=true;
-            if(match!=null&&match.IsSprintRace)
-            {
-                if(sprintTapArmed&&sprintAction.WasPressedThisFrame())match.SprintOff.Stroke(GetComponent<SwimmerIdentity>());
-                direction=match.SprintOff.HumanMovement(direction,sprint);sprint|=match.SprintOff.HumanSprint;
-                match.SprintOff.TryHumanPickup();
-            }
             motor.SetMoveInput(direction, usePossessionFacing: true, explicitAim: explicitAim);
             if(stamina!=null)stamina.RequestSprint(sprint);
         }
@@ -146,7 +148,7 @@ namespace ToduStudios.WaterPolo
         }
 
         public void ResetAfterMenu()
-        { sprintTapArmed=false;motor.ClearFacingDirection(); motor.ClearControlAim(); motor.SetMoveInput(Vector2.zero); stamina?.RequestSprint(false); }
+        { motor.ClearFacingDirection(); motor.ClearControlAim(); motor.SetMoveInput(Vector2.zero); stamina?.RequestSprint(false); }
 
         private void OnDisable()
         {

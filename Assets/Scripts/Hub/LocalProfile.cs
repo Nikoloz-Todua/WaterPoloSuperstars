@@ -13,6 +13,7 @@ namespace ToduStudios.WaterPolo.Hub
         public int schemaVersion=2; public long revision; public string profileId, displayName="Captain", avatarId="wave", seasonId="tidebreak-01";
         public int level=1,xp,trophies,coins=600,gems=20,seasonXp,played,wins,draws,goals,upgrades,packsOpened;
         public string tactics="Zone",formation="Classic Six"; public int capColor,swimwearColor=1,accentColor=2;
+        public string openingSprinterId;
         public List<OwnedAthlete> collection=new List<OwnedAthlete>(); public List<string> lineup=new List<string>();
         public List<RewardPack> packs=new List<RewardPack>(); public List<string> transactions=new List<string>();
         public List<string> claimedRewards=new List<string>(); public List<MatchReceipt> history=new List<MatchReceipt>();

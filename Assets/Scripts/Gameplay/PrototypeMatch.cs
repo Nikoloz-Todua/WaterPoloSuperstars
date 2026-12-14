@@ -24,7 +24,7 @@ namespace ToduStudios.WaterPolo
         }
     }
 
-    /// <summary>Authoritative phases, score evaluation and transitions. Clocks advance only in Playing.</summary>
+    /// <summary>Authoritative phases, clocks, scoring and restarts.</summary>
     [DefaultExecutionOrder(-100), DisallowMultipleComponent]
     public sealed class PrototypeMatch : MonoBehaviour
     {
@@ -68,6 +68,7 @@ namespace ToduStudios.WaterPolo
         public Vector3 PeriodCenter=>new Vector3(ballStart.position.x,ball.SurfaceHeight,ballStart.position.z);
         public bool IsSprintRace=>Phase==MatchPhase.SprintRace;
         private bool awaitingOpeningPossession;
+        private bool openingBallTouched;
         private bool awaitingNeutralTouch;
         public bool AwaitingOpeningPossession=>awaitingOpeningPossession;
         public bool IsPeriodSprint=>Phase==MatchPhase.SprintSetup||IsSprintRace;
@@ -158,10 +159,15 @@ namespace ToduStudios.WaterPolo
         }
         private void BeginPeriodSprint()
         {
-            Phase=MatchPhase.SprintSetup;awaitingOpeningPossession=true;awaitingNeutralTouch=false;CentreTaker=CentreReceiver=null;restartTeam=null;
+            Phase=MatchPhase.SprintSetup;awaitingOpeningPossession=true;openingBallTouched=false;awaitingNeutralTouch=false;CentreTaker=CentreReceiver=null;restartTeam=null;
             StopPlay(true);shotClock.ResetPossession();periodSprint.Prepare();
+            roster.SetSimulationPaused(false);
             playerSelection.SetInputLocked(false);if(periodSprint.HumanSprinter!=null)playerSelection.Select(periodSprint.HumanSprinter);playerSelection.SetInputLocked(true);
             Changed?.Invoke();
+        }
+        internal void RefreshOpeningLineup()
+        {
+            if (Phase == MatchPhase.SprintSetup) BeginPeriodSprint();
         }
         private void ReleasePeriodSprint()
         {
@@ -174,13 +180,31 @@ namespace ToduStudios.WaterPolo
         {
             if (next != null) awaitingNeutralTouch = false;
             if(!awaitingOpeningPossession||IsPaused||next==null)return;
-            Phase=MatchPhase.Playing;awaitingOpeningPossession=false;periodSprint.Finish();
+            RegisterOpeningTouch(next.Identity, ball.PhysicsPosition, true);
+            awaitingOpeningPossession=false;periodSprint.Finish();
+            shotClock.RegisterAcquisition(next);
             playerSelection.RestorePossessionSelection();
             previousPosition=ballBody.position;previousMotion=ball.MotionRevision;Changed?.Invoke();
         }
+        internal void RegisterOpeningTouch(SwimmerIdentity athlete, Vector3 point, bool endsRace)
+        {
+            if (!awaitingOpeningPossession || IsPaused || athlete == null) return;
+            openingBallTouched = true;
+            periodSprint.NotePhysicalTouch(athlete);
+            if (!endsRace) return;
+            periodSprint.NoteContact(athlete, point);
+            if (!IsSprintRace) return;
+            Phase = MatchPhase.Playing;
+            playerSelection.RefreshEligibility();
+            Changed?.Invoke();
+        }
+        internal void RegisterNeutralTouch()
+        {
+            if (IsPlaying) awaitingNeutralTouch = false;
+        }
         private void EndUnclaimedSprint()
         {
-            // Keep the real loose ball and stopped opening clocks; unlock selection and ordinary pursuit.
+            // Keep the existing loose ball and restore ordinary pursuit.
             Phase=MatchPhase.Playing;periodSprint.EndUnclaimedContest();playerSelection.RefreshEligibility();Changed?.Invoke();
         }
 
@@ -218,7 +242,7 @@ namespace ToduStudios.WaterPolo
                 if (rules.ResolvePendingPenalty() || rules.AwardBoundaryRestart(exit)) return;
             }
             // A completed crossing observed this step wins over the quarter/shot-clock deadline.
-            if(!IsPlaying)return;
+            if (!IsPlaying && !IsSprintRace) return;
             AdvanceLiveTime(Time.fixedDeltaTime);
         }
 
@@ -226,7 +250,9 @@ namespace ToduStudios.WaterPolo
         internal bool EndingPenalty { get; private set; }
         public void AdvanceLiveTime(float seconds)
         {
-            if(practice || !IsPlaying || awaitingOpeningPossession || awaitingNeutralTouch || seconds<=0f || float.IsNaN(seconds) || float.IsInfinity(seconds))return;
+            if (practice || IsPaused || !IsPlaying && !IsSprintRace ||
+                awaitingOpeningPossession && !openingBallTouched || awaitingNeutralTouch ||
+                seconds<=0f || float.IsNaN(seconds) || float.IsInfinity(seconds)) return;
             float step=Mathf.Min(seconds,clock.Remaining);
             if(shotClock!=null)step=Mathf.Min(step,shotClock.LiveSecondsRemaining);
             if(rules!=null)rules.TickLive(step);
@@ -243,6 +269,7 @@ namespace ToduStudios.WaterPolo
 
         private void FinishPeriod()
         {
+            periodSprint?.Cancel();
             EndingPenalty = false;
             Phase = clock.Quarter >= clock.Quarters ? MatchPhase.FullTime :
                 clock.Quarter == 2 ? MatchPhase.HalfTime : MatchPhase.QuarterBreak;
@@ -304,13 +331,19 @@ namespace ToduStudios.WaterPolo
 
         public void BeginRuleRestart(bool penalty, bool keepAthletesMoving = false)
         {
-            if (!IsPlaying) return;
+            if (!IsPlaying && !IsSprintRace) return;
+            if (awaitingOpeningPossession)
+            {
+                awaitingOpeningPossession = false;
+                periodSprint?.Cancel();
+            }
             Phase = penalty ? MatchPhase.PenaltySetup : MatchPhase.FreeThrowSetup;
             StopPlay(true, keepAthletesMoving);
         }
         internal void BeginBoundaryStoppage()
         {
             if (IsSprintRace) periodSprint.EndUnclaimedContest();
+            periodSprint?.Cancel();
             awaitingOpeningPossession = false;
             awaitingNeutralTouch = false;
             restartTeam = null;
@@ -404,8 +437,14 @@ namespace ToduStudios.WaterPolo
                 gameplayCamera?.SnapToTarget();
             }
             if(Phase==MatchPhase.SprintSetup&&periodSprint!=null)
-            {if(periodSprint.NeedsRestage)BeginPeriodSprint();if(periodSprint.Ready)ReleasePeriodSprint();}
-            if(IsSprintRace){periodSprint.Tick();if(periodSprint.ContestExpired)EndUnclaimedSprint();}
+            {
+                if(periodSprint.NeedsRestage)BeginPeriodSprint();
+                periodSprint.TickPreparation();
+                if(periodSprint.Ready)ReleasePeriodSprint();
+            }
+            if (IsSprintRace && periodSprint.ContestExpired) EndUnclaimedSprint();
+            if (IsPlaying && periodSprint != null && periodSprint.RecentContact) periodSprint.TryOwnedRelease();
+            periodSprint?.TickPresentation();
             if (GoalRecoveryActive) DriveGoalRecovery();
             if (IsRestarting && !GoalPresentationActive && PresentationTime>=restartAt)
             {
@@ -627,6 +666,7 @@ namespace ToduStudios.WaterPolo
             if (paused == IsPaused || (paused && (Phase == MatchPhase.PreMatch || Phase == MatchPhase.FullTime))) return;
             if (paused)
             {
+                periodSprint?.RestoreSpeed();
                 pausedAt = Time.unscaledTime; resumeTimeScale = Time.timeScale; resumeAudioPause = AudioListener.pause;
                 IsPaused = true; Time.timeScale = 0f; AudioListener.pause = true;
             }

@@ -17,6 +17,7 @@ namespace ToduStudios.WaterPolo
         private Vector3[] scales;
         private int active=-1;
         private float switchedAt;
+        private float controlOpacity;
         private void Awake(){scales=new Vector3[rings.Length];for(int i=0;i<rings.Length;i++)if(rings[i]!=null)scales[i]=rings[i].localScale;}
         private void OnEnable(){preferences.Changed+=Apply;Apply();}
         private void OnDisable(){preferences.Changed-=Apply;Restore();}
@@ -24,11 +25,14 @@ namespace ToduStudios.WaterPolo
         {
             var value=preferences.Current;float size=value.controlSize==0?0.85f:value.controlSize==2?1.12f:1f;
             leftControls.transform.localScale=rightControls.transform.localScale=Vector3.one*size;
-            leftControls.alpha=rightControls.alpha=value.controlOpacity;
+            controlOpacity=value.controlOpacity;
+            leftControls.alpha=rightControls.alpha=controlOpacity;
         }
         private void Restore(){if(active>=0 && scales!=null && rings[active]!=null)rings[active].localScale=scales[active];}
         private void LateUpdate()
         {
+            float leftOpacity = match.IsPeriodSprint ? 0f : controlOpacity;
+            if (leftControls.alpha != leftOpacity) leftControls.alpha = leftOpacity;
             bool visible=!menus.Visible && match.Phase!=MatchPhase.PreMatch && match.Phase!=MatchPhase.FullTime;
             foreach(var info in gameplayInformation)if(info.activeSelf!=visible)info.SetActive(visible);
             if(active<0 || athletes[active]!=selection.ActivePlayer)

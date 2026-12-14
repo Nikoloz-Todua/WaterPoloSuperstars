@@ -1,5 +1,23 @@
 # Water Polo Superstars — Project Plan and Handoff
 
+## Milestone 33A.7B.3 — Interactive opening sprint
+
+The saved `OlympicMatchArena` uses `PrototypeMatch` for all period starts and `PeriodSprintOff` for roster selection, legal staging, automatic swimming and contextual PASS. Team preferences use the existing collection identity and atomic profile store. The in-match pause override is local to the current match. Eligibility is checked at each start. Both teams race from their current defended end, with a central field sprinter, outside-post keeper and organised support lanes. Left Shift and the mobile Sprint button build speed through the normal motor and consume only the active racer's sprint stamina. First touch and possession are distinct timing events.
+
+The production camera follows the actual race and can briefly slow a close contest while retaining the original physics timestep. The real ball and referee keep their existing authority. Reserve training has moved into the short-end water behind both goals, using the starter art, swim and passing foundation. The normal entry remains Boot. Preserve the existing arena finish and fixed decorative poolside **30** displays.
+
+Current evidence, verification limits and exact developer review steps are in the [final report](docs/MILESTONE_33A7B3_FINAL_REPORT.md), [live handoff](docs/MILESTONE_33A7B3_LIVE_HANDOFF.md), [manual test guide](docs/MILESTONE_33A7B3_MANUAL_TEST_GUIDE.md) and [evidence index](docs/Evidence/Milestone33A7B3/). Stop for visual review after 33A.7B.3. Git writes remain human-only.
+
+### Backlog retained for later authorization
+
+- Prematch animation needs natural walking cadence, reduced foot slide and stutter, better greeting preparation, immediate hand release after greetings, and additional entrance choreography.
+- Bench and poolside work includes relaxed seated hands, posture variation, bench reactions, coaching, referee walking, turning and gestures, and land-to-water transitions.
+- Aquatic realism includes richer water colour, depth-based attenuation, surface waves, stroke splashes, stronger sprint wakes, foam, ball-entry splashes and water wash over athletes.
+- Future arena art includes spectator heads, clothing and seating, supporter accessories, upper seating gaps, architecture and lighting, independently animated shapes, modular ribbons, bench equipment and live presentation for the decorative timing boards.
+- Anatomy retains hip and upper-thigh compression, glute and suit transitions, shoulders, armpits, wrists, elbows, hand and toe articulation, and the reusable deformation pipeline.
+- Athlete equipment and collection retains cap fabric, ear guards, chin straps and cap numbers, individual faces, body types, hair, skin and the remaining athlete collection.
+- Future Team and Practice Pool work includes individual identities, positions and attributes for speed, acceleration, stamina, shooting, passing, receiving, defence and goalkeeping. Collectible cards, individual Practice Pool selection, starting-seven and reserve management, and progression are separate future scopes.
+
 ## Current handoff — Compact clocks, rail-free sidelines and upper aisles
 
 The saved production `OlympicMatchArena` uses four matching 825 mm floor cases at mirrored positions on the long sides. All four face the water with a slight turn toward midfield and display **30**. The HUD, main scoreboards and officials’ desk keep their live timing feeds.

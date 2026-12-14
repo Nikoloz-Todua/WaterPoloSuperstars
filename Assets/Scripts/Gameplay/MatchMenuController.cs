@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 namespace ToduStudios.WaterPolo
 {
-    public enum MatchMenuPage { None, Pause, Settings, RestartConfirmation, ExitConfirmation, Landing, Transition, Controls, Substitutions }
+    public enum MatchMenuPage { None, Pause, Settings, RestartConfirmation, ExitConfirmation, Landing, Transition, Controls, Substitutions, Sprinter }
     /// <summary>UI navigation only. PrototypeMatch owns suspension, resets and all competitive phases.</summary>
     [DefaultExecutionOrder(-110), DisallowMultipleComponent]
     public sealed class MatchMenuController : MonoBehaviour
@@ -21,11 +21,57 @@ namespace ToduStudios.WaterPolo
         [SerializeField] private TMP_Text pauseSummary;
         [SerializeField] private GameObject substitutionPanel;
         [SerializeField] private TMP_Text outgoingLabel, incomingLabel, substitutionMessage;
+        [SerializeField] private GameObject sprinterPanel;
+        [SerializeField] private TMP_Text sprinterCurrent, sprinterCandidate, sprinterStatus;
+        [SerializeField] private UnityEngine.UI.Button sprinterButton, sprinterApply;
+        private SwimmerIdentity[] sprinterCandidates;
+        private int sprinterIndex;
         private SwimmerIdentity[] substitutionSlots;
         private string[] available;
         private int outgoingIndex, incomingIndex;
         private SubstitutionRoute route;
         private TMP_Text modeLabel, routeLabel;
+
+        public void OpenSprinter()
+        {
+            var sprint = match.SprintOff;
+            if (!match.IsPaused || sprinterPanel == null || sprint == null) return;
+            returnPage = MatchMenuPage.Pause;
+            sprinterCandidates = sprint.HumanCandidates.ToArray();
+            sprinterIndex = 0;
+            Show(MatchMenuPage.Sprinter);
+            RefreshSprinter();
+        }
+
+        public void NextSprinter()
+        {
+            if (sprinterCandidates == null || sprinterCandidates.Length == 0) return;
+            sprinterIndex = (sprinterIndex + 1) % sprinterCandidates.Length;
+            RefreshSprinter();
+        }
+
+        public void AssignSprinter()
+        {
+            if (sprinterCandidates == null || sprinterCandidates.Length == 0) return;
+            bool assigned = match.SprintOff.AssignNextPeriod(sprinterCandidates[sprinterIndex]);
+            RefreshSprinter();
+            if (assigned) sprinterStatus.text = "Assigned for the next eligible period of this match.";
+        }
+
+        private void RefreshSprinter()
+        {
+            var sprint = match.SprintOff;
+            var preferred = sprinterCandidates.FirstOrDefault(p => PeriodSprintOff.AthleteKey(p) == sprint.PreferredAthleteId);
+            var last = sprint.HumanSprinter;
+            string current = last != null ? match.Rules.ActiveAthleteDetails(last) : "Awaiting formation";
+            sprinterCurrent.text = $"PERIOD SPRINTER\n{current}";
+            var candidate = sprinterCandidates.Length > 0 ? sprinterCandidates[sprinterIndex] : null;
+            sprinterCandidate.text = candidate != null ? match.Rules.ActiveAthleteDetails(candidate) : "No eligible field players";
+            sprinterApply.interactable = candidate != null && sprint.CanAssign;
+            sprinterStatus.text = !sprint.CanAssign ? "The current race is locked." :
+                (preferred == null ? "Choose an active field player. " : $"Next preference: #{preferred.CapNumber}. ") +
+                "Changes apply at the next period start.";
+        }
 
         public void OpenSubstitutions()
         {
@@ -155,6 +201,8 @@ namespace ToduStudios.WaterPolo
                 pauseSummary.text=$"BLUE {match.BlueScore} : {match.WhiteScore} WHITE   •   Q{match.Clock.Quarter}  {seconds/60:0}:{seconds%60:00}";
             }
             if (substitutionPanel != null) substitutionPanel.SetActive(page == MatchMenuPage.Substitutions);
+            if (sprinterPanel != null) sprinterPanel.SetActive(page == MatchMenuPage.Sprinter);
+            if (sprinterButton != null) sprinterButton.gameObject.SetActive(match.SprintOff != null && !match.IsPractice);
             Page=page;pausePanel.SetActive(page==MatchMenuPage.Pause);settingsPanel.SetActive(page==MatchMenuPage.Settings);
             confirmationPanel.SetActive(page==MatchMenuPage.RestartConfirmation || page==MatchMenuPage.ExitConfirmation);
             if(controlsPanel!=null)controlsPanel.SetActive(page==MatchMenuPage.Controls);
@@ -207,7 +255,7 @@ namespace ToduStudios.WaterPolo
         }
         public void Back()
         {
-            if(Page==MatchMenuPage.Substitutions || Page==MatchMenuPage.Settings || Page==MatchMenuPage.Controls || Page==MatchMenuPage.RestartConfirmation || Page==MatchMenuPage.ExitConfirmation)Cancel();
+            if(Page==MatchMenuPage.Sprinter || Page==MatchMenuPage.Substitutions || Page==MatchMenuPage.Settings || Page==MatchMenuPage.Controls || Page==MatchMenuPage.RestartConfirmation || Page==MatchMenuPage.ExitConfirmation)Cancel();
             else if(match.IsPaused)Resume();
             else if(Page==MatchMenuPage.None)OpenPause();
             else if(Page==MatchMenuPage.Transition)Continue();

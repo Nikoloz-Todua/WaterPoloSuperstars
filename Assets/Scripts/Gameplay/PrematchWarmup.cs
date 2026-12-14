@@ -39,10 +39,12 @@ namespace ToduStudios.WaterPolo
             public GoalMouth Goal;
             public PracticeBall Shot;
             public float Offset, NextShot, LastSave=-10f;
+            public bool BehindGoal;
             public Player At(Role role) => Players[(int)role];
         }
 
         readonly TeamDrill[] drills=new TeamDrill[2];
+        readonly TeamDrill[] reserveDrills = new TeamDrill[2];
         readonly PrematchAquatic aquatic;
         readonly PrematchFacilityRoute field;
         readonly Transform rack;
@@ -58,6 +60,8 @@ namespace ToduStudios.WaterPolo
         public int Goals { get; private set; }
         public int Frames { get; private set; }
         public int ActiveBalls { get; private set; }
+        public int ReservePasses { get; private set; }
+        public int ReserveCatches { get; private set; }
         public GoalMouth RecentGoal => Elapsed<showGoalUntil ? recentGoal : null;
         public Vector3 RecentGoalBall => recentGoalBall.Point;
         public string View { get; private set; }
@@ -67,6 +71,8 @@ namespace ToduStudios.WaterPolo
         public Transform PassingAthlete => drills[human].At(Role.Passer).Actor.Root;
         public Transform Receiver => drills[human].At(Role.Partner).Actor.Root;
         public Transform Keeper => drills[human].At(Role.Keeper).Actor.Root;
+        public Transform OpponentSwimmer => drills[1-human].At(Role.Swimmer).Actor.Root;
+        internal Transform ReservePair(int side) => reserveDrills[side]?.At(Role.Passer).Actor.Root;
         public Vector3 ShotPoint => drills[human].Shot?.Point ?? Keeper.position;
         public bool ShotInFlight => drills[human].Shot?.State==Motion.Air;
         public bool ShowingSave => Elapsed-drills[human].LastSave<.44f;
@@ -75,15 +81,17 @@ namespace ToduStudios.WaterPolo
         PracticeBall recentGoalBall;
         float showGoalUntil;
 
-        public static PrematchWarmup Create(PrematchCast cast,PrototypeMatch match,BallController source,int count,int seed)
+        public static PrematchWarmup Create(PrematchCast cast,PrototypeMatch match,BallController source,int count,int seed,
+            PrematchReserveSwimmers reserves)
         {
             if(cast.Aquatic==null || source==null) return null;
             var mesh=source.transform.Find("Visual")?.GetComponent<MeshFilter>();
             if(mesh==null || mesh.sharedMesh==null || !mesh.TryGetComponent<MeshRenderer>(out var renderer)) return null;
-            return new PrematchWarmup(cast,match,source,mesh,renderer,Mathf.Clamp(count,3,6),seed);
+            return new PrematchWarmup(cast,match,source,mesh,renderer,Mathf.Clamp(count,3,6),seed,reserves);
         }
 
-        PrematchWarmup(PrematchCast cast,PrototypeMatch match,BallController source,MeshFilter mesh,MeshRenderer renderer,int count,int seed)
+        PrematchWarmup(PrematchCast cast,PrototypeMatch match,BallController source,MeshFilter mesh,MeshRenderer renderer,
+            int count,int seed, PrematchReserveSwimmers reserves)
         {
             aquatic=cast.Aquatic;
             field=aquatic.Venue;
@@ -132,14 +140,7 @@ namespace ToduStudios.WaterPolo
                 }
                 for(int i=0;i<count;i++)
                 {
-                    var visual=new GameObject("Practice ball "+(side*count+i+1)).transform;
-                    visual.SetParent(rack,false);
-                    var model=new GameObject("Shared competition ball mesh").transform;
-                    model.SetParent(visual,false);
-                    model.localScale=scale;
-                    model.localPosition=-Vector3.Scale(meshCentre,scale);
-                    model.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh.sharedMesh;
-                    model.gameObject.AddComponent<MeshRenderer>().sharedMaterials=materials;
+                    var visual = CreateBallVisual("Practice ball " + (side * count + i + 1));
                     var reserve=i switch {0=>team.At(Role.Passer),1=>team.At(Role.Shooter),2=>team.At(Role.SecondShooter),_=>team.At(Role.Retriever)};
                     Vector3 point=i<4 ? reserve.Station+Direction(team,reserve)*.53f : Point(team,5.35f,5.65f+(i-4)*1.6f);
                     point.y=surface;
@@ -147,13 +148,43 @@ namespace ToduStudios.WaterPolo
                         RecoverAt=i>=3?7.0f+(i-3)*3.4f:1.55f+team.Offset,Velocity=field.Across*((i%2==0?1f:-1f)*.04f)};
                     visual.position=point;
                 }
+                if (reserves == null || !reserves.TryGetPair(side, out var passer, out var receiver)) continue;
+                var reserveTeam = new TeamDrill { Side = side, BehindGoal = true, Offset = side * .8f,
+                    Players = new Player[2], Balls = new PracticeBall[1] };
+                var a = field.ReserveStation(side, 1, water);
+                var b = field.ReserveStation(side, 2, water);
+                reserveTeam.Players[0] = new Player { Actor = passer, Role = Role.Passer, Station = a, Facing = (b - a).normalized };
+                reserveTeam.Players[1] = new Player { Actor = receiver, Role = Role.Partner, Station = b, Facing = (a - b).normalized };
+                var root = CreateBallVisual("Reserve practice ball " + side);
+                Vector3 servePoint = a + reserveTeam.Players[0].Facing * .44f;
+                servePoint.y = surface;
+                root.position = servePoint;
+                reserveTeam.Balls[0] = new PracticeBall { Visual = root, Point = servePoint,
+                    Reserved = reserveTeam.Players[0], RecoverAt = .8f + reserveTeam.Offset };
+                reserveDrills[side] = reserveTeam;
+                ActiveBalls++;
             }
-            ActiveBalls=count*2;
+            ActiveBalls+=count*2;
+
+            Transform CreateBallVisual(string name)
+            {
+                var visual = new GameObject(name).transform;
+                visual.SetParent(rack, false);
+                var model = new GameObject("Shared competition ball mesh").transform;
+                model.SetParent(visual, false);
+                model.localScale = scale;
+                model.localPosition = -Vector3.Scale(meshCentre, scale);
+                model.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh.sharedMesh;
+                model.gameObject.AddComponent<MeshRenderer>().sharedMaterials = materials;
+                return visual;
+            }
         }
 
         Vector3 Point(TeamDrill team,float x,float depth) => field.FieldPoint(team.Side,
-            Mathf.Clamp(x,-field.FieldHalfWidth+.8f,field.FieldHalfWidth-.8f),
-            Mathf.Clamp(depth,1.1f,field.FieldHalfLength-.8f),water);
+            team.BehindGoal ? Mathf.Clamp(x, -field.FieldHalfWidth + .8f, -2.65f) :
+                Mathf.Clamp(x,-field.FieldHalfWidth+.8f,field.FieldHalfWidth-.8f),
+            team.BehindGoal ? Mathf.Clamp(depth, field.FieldHalfLength + .56f, field.ShortWall(team.Side) - .33f) :
+                Mathf.Clamp(depth,1.1f,field.FieldHalfLength-.8f),water);
         Vector3 Direction(TeamDrill team,Player p)
         {
             Vector3 target=p.Role switch {Role.Passer=>team.At(Role.Partner).Station,Role.Partner=>team.At(Role.Passer).Station,
@@ -162,7 +193,7 @@ namespace ToduStudios.WaterPolo
             return Flat(target-p.Station).normalized;
         }
 
-        public void Sample(float time,float timeline,float delta)
+        public void Sample(float time,float timeline,float delta, bool reservesDeparting)
         {
             Elapsed=time;
             Shooter=null;
@@ -170,6 +201,18 @@ namespace ToduStudios.WaterPolo
             {
                 foreach(var player in team.Players) Pose(team,player,timeline,delta);
                 foreach(var ball in team.Balls) Step(team,ball,delta);
+            }
+            foreach (var team in reserveDrills)
+            {
+                if (team == null) continue;
+                if (reservesDeparting)
+                {
+                    var ball = team.Balls[0].Visual.gameObject;
+                    if (ball.activeSelf) { ball.SetActive(false); ActiveBalls--; }
+                    continue;
+                }
+                foreach (var player in team.Players) Pose(team, player, timeline, delta);
+                Step(team, team.Balls[0], delta);
             }
         }
 
@@ -306,6 +349,7 @@ namespace ToduStudios.WaterPolo
                 ball.Receiver=receiver.Held==null?receiver:null;
                 if(ball.Receiver!=null) ball.Receiver.Incoming=ball;
                 Passes++;
+                if (team.BehindGoal) ReservePasses++;
             }
             float pace=shooting?(p.Role==Role.Shooter?(team.Side==human?9f:7.1f):13.8f):6.15f;
             float travel=Vector3.Distance(ball.Point,target)/pace;
@@ -323,6 +367,7 @@ namespace ToduStudios.WaterPolo
                 {
                     Acquire(ball,ball.Receiver);
                     Catches++;
+                    if (team.BehindGoal) ReserveCatches++;
                 }
                 else if(ball.Shot && HandContact(team.At(Role.Keeper),previous,ball.Point,true) &&
                     Vector3.Dot(ball.Velocity,field.Along*field.Half[team.Side])>0f)
@@ -438,7 +483,7 @@ namespace ToduStudios.WaterPolo
             ball.State=Motion.Water;
             ball.Recoverable=true;
             ball.RecoverAt=Elapsed+.45f;
-            var reserved=receiver!=null && receiver.Held==null ? receiver : team.At(Role.Retriever);
+            var reserved=receiver!=null && receiver.Held==null ? receiver : team.At(team.BehindGoal ? Role.Passer : Role.Retriever);
             foreach(var other in team.Balls)
                 if(other!=ball && other.Reserved==reserved) return;
             ball.Reserved=reserved.Held==null?reserved:null;
@@ -525,7 +570,7 @@ namespace ToduStudios.WaterPolo
             for(int side=0;side<2;side++)
             {
                 int team=side;
-                aquatic.StageReserveWave(side,lanes.Where(l=>l.Side==team).Select(l=>l.Actor).ToArray());
+                aquatic.StageReserveEntries(side,lanes.Where(l=>l.Side==team).Select(l=>l.Actor).ToArray());
             }
         }
 
@@ -541,39 +586,55 @@ namespace ToduStudios.WaterPolo
 
         Vector3 Station(int side,int index)
         {
-            float deckSide=-Vector3.Dot(aquatic.Heading(side),field.Across);
-            bool outer=index%2==0;
-            float lateral=deckSide*(field.FieldHalfWidth-(outer ? 1.15f : 3.02f));
-            float offset=outer ? 0 : .088f;
-            return field.FieldPoint(side,lateral,field.FieldHalfLength*(.126f+offset+(index/2)*.225f),aquatic.Waterline);
+            return field.ReserveStation(side, index, aquatic.Waterline);
+        }
+
+        internal bool TryGetPair(int side, out Athlete passer, out Athlete receiver)
+        {
+            passer = lanes.Find(lane => lane.Side == side && lane.Index == 1)?.Actor;
+            receiver = lanes.Find(lane => lane.Side == side && lane.Index == 2)?.Actor;
+            return passer != null && receiver != null;
         }
 
         internal void Sample(float timeline,float dt,float departing)
         {
-            float interval=preferences!=null && preferences.Graphics==MatchGraphicsQuality.Low ? 1f/18f : 1f/28f;
+            float interval=preferences!=null && preferences.Graphics==MatchGraphicsQuality.Low ? 1f/25f : 0f;
             foreach(var lane in lanes)
             {
                 int side=lane.Side, index=lane.Index;
+                bool pair = index is 1 or 2;
+                if (pair && departing <= 0f)
+                {
+                    lane.Position = lane.Actor.Root.position;
+                    lane.Position.y = aquatic.Waterline;
+                    lane.Facing = lane.Actor.Root.forward;
+                    continue;
+                }
                 var target=Station(side,index);
                 var along=field.Along*field.Half[side];
-                bool laneDrill=index%2==0;
-                // The inside file treads at its station. The outside file takes short
-                // longitudinal repeats with a clear turn and a rest at each end.
+                bool laneDrill=index is 0 or 7;
+                // Short crawl efforts run parallel to the rope with room to turn.
                 float repeat=Mathf.Repeat(timeline*.19f+index*.31f+side*.13f,1f);
                 float stride=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.16f,.43f,repeat))-
                     Mathf.SmoothStep(0,1,Mathf.InverseLerp(.64f,.91f,repeat));
-                if(laneDrill) target+=along*(.83f*stride*(1f-departing));
-                var outward=-aquatic.Heading(side);
-                target+=outward*(departing*(field.Width-field.FieldHalfWidth+1.05f));
+                if(laneDrill) target += field.Across * ((index == 0 ? -1f : 1f) * stride * .90f * (1f-departing));
+                var outward=along;
+                target+=outward*(departing*(field.ShortWall(side)-field.FieldLocal(target, side).y-.29f));
                 var motion=target-lane.Position;
                 lane.Position=Vector3.MoveTowards(lane.Position,target,dt*1.47f);
-                var facing=departing>.15f ? outward : along*(index%2==0 ? -1f : 1f);
+                var facing=departing>.15f ? outward : -along;
                 if(motion.sqrMagnitude>.11f) facing=motion.normalized;
                 lane.Facing=Vector3.RotateTowards(lane.Facing,facing,dt*3.4f,0f);
                 if(timeline>=lane.NextPose)
                 {
                     float tread=(1f-departing)*Mathf.InverseLerp(.66f,.12f,motion.magnitude);
-                    aquatic.SwimPose(lane.Actor,lane.Position,lane.Facing,timeline+index*.17f,tread);
+                    if (!laneDrill && departing <= 0f && tread > .96f)
+                    {
+                        float phase = Mathf.Repeat(timeline * .22f + index * .27f + side * .13f, 1f);
+                        float lift = Mathf.Sin(Mathf.PI * Mathf.InverseLerp(.22f, .42f, phase)) * .18f;
+                        aquatic.TreadPose(lane.Actor, lane.Position, lane.Facing, timeline, lift);
+                    }
+                    else aquatic.SwimPose(lane.Actor,lane.Position,lane.Facing,timeline+index*.17f,tread);
                     lane.Actor.EvaluateDeformation();
                     lane.NextPose=timeline+interval;
                 }

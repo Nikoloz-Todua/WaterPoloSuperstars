@@ -17,7 +17,7 @@ namespace ToduStudios.WaterPolo.Hub
         public void Present(string page,LocalProfile p)
         {
             bool visible=page!="Lobby";gameObject.SetActive(visible);backdrop.SetActive(visible);if(!visible)return;
-            title.text=page=="Play"?"GAME MODE":page=="Mode Details"?"MODE DETAILS":page=="Tactics"||page=="Collection"||page=="Details"?"TEAM":page=="Trophies"?"RANKING":page=="Season Pass"?"BATTLE PASS":page.ToUpperInvariant();
+            title.text=page=="Play"?"GAME MODE":page=="Mode Details"?"MODE DETAILS":page is "Tactics" or "Collection" or "Details" or "Sprinter"?"TEAM":page=="Trophies"?"RANKING":page=="Season Pass"?"BATTLE PASS":page.ToUpperInvariant();
             profile.text=p.displayName+"\nLEVEL "+p.level;coins.text=p.coins.ToString("N0");diamonds.text=p.gems.ToString("N0");
             background.sprite=page=="Season Pass"?art.battlePassBackground:page=="Play"||page=="Mode Details"?art.gameModesBackground:hub.home.art.background;
             backgroundFit.aspectRatio=background.sprite.rect.width/background.sprite.rect.height;

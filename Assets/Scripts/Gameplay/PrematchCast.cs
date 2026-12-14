@@ -124,8 +124,7 @@ namespace ToduStudios.WaterPolo
                         visual.TryGetComponent<AthletePoseCorrectives>(out var fit) && fit.Body != null &&
                         bones.TryGetValue(fit.Body.transform, out var skin))
                         deckHands = liveHands.BindPresentationCopy(deckAnimator, skin.GetComponent<SkinnedMeshRenderer>());
-                    if (reserve == null)
-                        practicePose = new WaterPoloThrowPose(deckAnimator, Root.forward, deckHands?.RightBallGrip, deckHands?.LeftBallGrip);
+                    practicePose = new WaterPoloThrowPose(deckAnimator, Root.forward, deckHands?.RightBallGrip, deckHands?.LeftBallGrip);
                     aquaticLegs = deformation.Legs;
                     if (aquaticLegs == null) flutter = new ProneFlutterPose(deckAnimator,modelRoot);
                     if (fittedStroke != null) fittedHands = new AthleteSwimHands(deckAnimator, fittedStroke.AnatomicalWrist);

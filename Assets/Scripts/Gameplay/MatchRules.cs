@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ToduStudios.WaterPolo
 {
     public enum IllegalContact { Push, Hold, Misconduct, PenaltyInterference, ViolentAction, RestartInterference, PerimeterContact }
-    public enum RefereeDecision { Ordinary, Exclusion, Penalty, Reentry, FreeThrow, BallOut, PenaltyWarning, PenaltyRetake, RestartDelay }
+    public enum RefereeDecision { Ordinary, Exclusion, Penalty, Reentry, FreeThrow, BallOut, PenaltyWarning, PenaltyRetake, RestartDelay, NeutralThrow }
     public readonly struct RefereeEvent
     {
         public readonly RefereeDecision Decision;
@@ -137,7 +137,7 @@ namespace ToduStudios.WaterPolo
             (match.Phase is MatchPhase.PenaltyReady or MatchPhase.PenaltyFlight) && keeper == penaltyKeeper;
         internal bool HoldOutsideAtHorn(SwimmerIdentity player) => match.EndingPenalty && player != taker && (penaltyKeeper == null || player != penaltyKeeper.Identity);
         public bool PenaltyStation(PrototypeGoalkeeper keeper) => IsPenalty && keeper == penaltyKeeper;
-        public bool CanMove(SwimmerIdentity player) => match.IsPlaying || match.IsSprintRace && player.IsFieldPlayer ||
+        public bool CanMove(SwimmerIdentity player) => match.IsPlaying || match.IsPeriodSprint ||
             match.GoalRecoveryActive && player.IsFieldPlayer || OrdinaryFreeThrow && (!player.IsFieldPlayer || player != taker ||
                 match.Phase == MatchPhase.FreeThrowSetup) || match.Phase == MatchPhase.PenaltySetup && !match.EndingPenalty ||
             match.Phase == MatchPhase.PenaltySetup && player == taker ||
@@ -186,6 +186,34 @@ namespace ToduStudios.WaterPolo
             if (offender.Motor.CenterContact.Opponent == carrier)
                 return ReportCenterContact(offender, carrier, IllegalContact.Push, contact);
             return ReportContact(offender, carrier, IllegalContact.Push);
+        }
+
+        internal bool TrySprintInterference(SwimmerIdentity offender, SwimmerIdentity victim, Vector3 point)
+        {
+            if (!match.IsSprintRace || match.IsPaused || ball.Owner != null || !victim.EligibleForPlay ||
+                offender != match.SprintOff.Sprinter(offender.Team) || victim != match.SprintOff.Sprinter(victim.Team) ||
+                offender.Team == victim.Team || !pool.ContainsPartOfBall(point, 0f)) return false;
+            Vector3 against = offender.Motor.Facing;
+            if (Vector3.Dot(victim.Motor.Velocity, against) > -.25f) return false;
+            // The evaluated arm deliberately crosses the incoming swimmer's path.
+            // The competition rule treats impeding an opponent without the ball as an exclusion.
+            if (!ProfessionalExclusions && !ordinaryFouls) return false;
+            return Award(offender, victim, victim, false, ProfessionalExclusions, contact: IllegalContact.Push);
+        }
+
+        internal void ReviewOpeningRelease(Vector3 landing)
+        {
+            if (!match.IsSprintRace || match.IsPaused) return;
+            float displacement = Mathf.Abs(Vector3.Dot(landing - match.PeriodCenter, teams[0].AttackDirection));
+            if (displacement < .60f) return;
+            match.BeginRuleRestart(false);
+            penalty = false;
+            taker = null;
+            neutralExclusionRestart = true;
+            neutralExclusionMark = match.PeriodCenter;
+            readyAt = match.PresentationTime + setupSeconds;
+            match.ShotClock.ResetPossession();
+            Emit(RefereeDecision.NeutralThrow, null, default, landing, neutralExclusionMark);
         }
 
         private static readonly Unity.Profiling.ProfilerMarker TackleReview = new("WaterPolo.TackleReview");

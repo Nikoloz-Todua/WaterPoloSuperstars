@@ -15,6 +15,8 @@ namespace ToduStudios.WaterPolo.Hub
             if(p.activeMatch==null){enabled=false;return;}sessionId=p.activeMatch.id;mode=p.activeMatch.mode;divisionId=p.activeMatch.divisionId;
             var roster=FindAnyObjectByType<PrototypeRoster>();var blue=roster.Members.Where(x=>x.Team==PrototypeTeam.Blue).OrderBy(x=>x.IsFieldPlayer?1:0).ThenBy(x=>(int)x.FieldPosition).ToArray();
             for(int i=0;i<blue.Length&&i<p.activeMatch.lineup.Count;i++)blue[i].SetCollectionDefinition(p.activeMatch.lineup[i]);
+            match.SprintOff?.SetTeamPreference(HubApplication.Instance.Progression.OpeningSprinterId);
+            match.RefreshOpeningLineup();
             foreach(var tactics in FindObjectsByType<PrototypeTeamTactics>())if(tactics.Team==PrototypeTeam.Blue)tactics.SetDefense(p.tactics=="Press"?DefenseStrategy.Press:DefenseStrategy.Zone);
             match.Changed+=Observe;match.NewMatch+=Restarted;Observe();
         }

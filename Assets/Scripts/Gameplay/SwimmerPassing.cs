@@ -32,12 +32,34 @@ namespace ToduStudios.WaterPolo
         public bool TryPass(PassDelivery delivery = PassDelivery.Dry, BallActionSource source = BallActionSource.HumanInput)
         {
             if(Interaction.Ball.Match!=null && Interaction.Ball.Match.IsCentreRestart)return Interaction.Ball.Match.TryCentrePass(Identity, source);
+            if (source == BallActionSource.HumanInput &&
+                Interaction.Ball.Match?.SprintOff?.RequestQuickPass(Identity) == true) return true;
             if (!Interaction.HasBall || roster == null) return false;
             var match = Interaction.Ball.Match;
             Vector3 forward = source == BallActionSource.HumanInput && match != null && match.Rules != null && match.Rules.HumanRestart
                 ? match.Rules.RestartAim : source == BallActionSource.HumanInput && match != null && match.IsPlaying
                 ? Identity.Motor.ControlAim : Identity.Motor.Facing;
             return Launch(forward, FindTarget(forward), delivery, source);
+        }
+
+        internal SwimmerPassing FindOpeningOutlet(Vector3 origin, Vector3 backward)
+        {
+            SwimmerPassing best = null;
+            float bestScore = float.NegativeInfinity;
+            foreach (var teammate in roster.FieldPlayers)
+            {
+                if (!roster.AreTeammates(Identity, teammate) ||
+                    !teammate.TryGetComponent<SwimmerPassing>(out var candidate) || !candidate.CanReceiveFrom(Interaction)) continue;
+                Vector3 target = AimPoint(teammate);
+                Vector3 delta = Vector3.ProjectOnPlane(target - origin, Vector3.up);
+                float range = delta.magnitude;
+                if (range < 1.25f || range > 6.2f || Vector3.Dot(backward, delta / range) < .32f) continue;
+                float score = Vector3.Dot(backward, delta / range) - range * .06f - (LaneOpen(origin, target) ? 0f : .85f);
+                if (score <= bestScore) continue;
+                best = candidate;
+                bestScore = score;
+            }
+            return best;
         }
 
         internal SwimmerPassing FindTarget(Vector3 forward)

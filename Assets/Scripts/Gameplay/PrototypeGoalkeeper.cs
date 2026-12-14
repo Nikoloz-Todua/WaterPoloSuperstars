@@ -245,6 +245,11 @@ namespace ToduStudios.WaterPolo
         private void Update()
         {
             if (match.IsPaused) return;
+            if (match.IsSprintRace)
+            {
+                if (Identity.EligibleForPlay) ReturnFromSprintStart();
+                return;
+            }
             if (!PenaltyPosition && match.Rules != null && match.Rules.RepositionAtPenalty(Identity)) return;
             if (Stopped) return;
             if (HumanControlled)
@@ -321,6 +326,18 @@ namespace ToduStudios.WaterPolo
             Vector3 towardPlay = PrototypeTeamTactics.Planar(ballPoint - Identity.Motor.Position).normalized;
             Identity.Motor.SetFacingDirection(animated && Vector3.Dot(towardPlay, poolFacing) > .35f
                 ? Vector3.RotateTowards(poolFacing, towardPlay, .50f, 0f) : poolFacing);
+        }
+
+        private void ReturnFromSprintStart()
+        {
+            Vector3 forward = -defendedGoal.transform.forward;
+            var sprinter = match.SprintOff.Sprinter(Identity.Team);
+            if (sprinter != null &&
+                Vector3.Dot(sprinter.Motor.Position - defendedGoal.transform.position, forward) < .85f) return;
+            Vector3 station = defendedGoal.transform.position + forward * stationDepth;
+            Vector3 delta = PrototypeTeamTactics.Planar(station - Identity.Motor.Position);
+            Identity.Motor.SetMoveInput(Vector2.ClampMagnitude(new Vector2(delta.x, delta.z) * 1.8f, .82f));
+            Identity.Motor.SetFacingDirection(forward);
         }
 
         private void ObserveThrowPreparation()

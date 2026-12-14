@@ -30,7 +30,8 @@ namespace ToduStudios.WaterPolo
             if(shot!=displayedShot){displayedShot=shot;shotClockLabel.text=shot<0?"—":$"{(periodLabel==null?"SHOT ":"")}{shot:00}";shotClockLabel.color=shot<=5?new Color(1f,0.39f,0.28f):shot<=10?new Color(1f,0.77f,0.3f):Color.white;}
             if(stateLabel!=null)
             {
-                string state=match.IsPaused?"PAUSED":match.IsSprintRace?"SPRINT":match.IsPeriodSprint?"READY":match.AwaitingOpeningPossession?"LOOSE BALL":match.IsPlaying?"LIVE":match.Phase==MatchPhase.FullTime?"FINAL":
+                string state=match.IsPaused?"PAUSED":match.IsSprintRace?"SPRINT":match.IsPeriodSprint?
+                    match.SprintOff.FormationSettled ? "READY" : "FORMING UP" :match.AwaitingOpeningPossession?"LOOSE BALL":match.IsPlaying?"LIVE":match.Phase==MatchPhase.FullTime?"FINAL":
                     match.Phase==MatchPhase.HalfTime?"HALFTIME":match.Phase==MatchPhase.QuarterBreak?"PERIOD END":"STOPPED";
                 if(stateLabel.text!=state)stateLabel.text=state;
             }

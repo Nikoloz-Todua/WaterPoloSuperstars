@@ -46,7 +46,7 @@ namespace ToduStudios.WaterPolo
 
         internal void Step()
         {
-            bool contact = match != null && ((match.IsPlaying && !match.AwaitingOpeningPossession) ||
+            bool contact = match != null && (match.IsPlaying || match.IsPeriodSprint ||
                 match.Rules != null && match.Rules.OrdinaryFreeThrow);
             for (int i = 0; i < bodies.Length; i++)
             {

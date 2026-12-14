@@ -1,0 +1,68 @@
+Assets/Editor/OpeningSprintMenuSetup.cs — Reapplies saved pause and sprint instruction wiring without duplicating controls.
+Assets/Editor/OpeningSprintMenuSetup.cs.meta — Unity identity for the menu setup script.
+Assets/Scenes/OlympicMatchArena.unity — Saves the additional pause page, button links and held-sprint instruction.
+Assets/Scripts/Gameplay/AquaticEntryTrajectory.cs — Allows a short, bounded water entry for the narrow end strip.
+Assets/Scripts/Gameplay/BallController.cs — Resolves opening touches, pickup candidates, wet redirects and release review using the physical ball.
+Assets/Scripts/Gameplay/BallInteractionInput.cs — Routes existing PASS and challenge actions during the opening.
+Assets/Scripts/Gameplay/GameplayActionButton.cs — Sends the contextual touch PASS at pointer down while the reach window is valid.
+Assets/Scripts/Gameplay/GameplayCamera.cs — Frames the formation, race, contest and exit on the production camera.
+Assets/Scripts/Gameplay/MatchAtmosphere.cs — Presents the opening neutral-throw whistle and cue.
+Assets/Scripts/Gameplay/MatchControlPresentation.cs — Hides the direction-control presentation during the race using the cached opacity preference.
+Assets/Scripts/Gameplay/MatchHUD.cs — Distinguishes team staging from whistle readiness.
+Assets/Scripts/Gameplay/MatchMenuController.cs — Adds the match-only next-sprinter selection within Pause.
+Assets/Scripts/Gameplay/MatchNotificationBanner.cs — Displays actual sprinter identities, current sprint controls and neutral restart.
+Assets/Scripts/Gameplay/MatchRules.cs — Reviews deliberate physical interference and biased opening release through existing restarts.
+Assets/Scripts/Gameplay/MatchRules.Substitutions.cs — Reads the existing authoritative athlete captions for opening presentation.
+Assets/Scripts/Gameplay/MobileMatchControls.cs — Gates touch steering, switching and contextual actions during the automatic swim.
+Assets/Scripts/Gameplay/PeriodSprintOff.cs — Resolves identities, formation, commands, support lanes, timing presentation and backward outlets.
+Assets/Scripts/Gameplay/PossessionShotClock.cs — Makes opening ownership registration idempotent across callback order.
+Assets/Scripts/Gameplay/PreMatchPresentation.cs — Wires reserve drills, their exit, the reserve camera shots and opposition cutaway.
+Assets/Scripts/Gameplay/PrematchAquatic.cs — Arranges staggered reserve entries from the physical short ends.
+Assets/Scripts/Gameplay/PrematchCast.cs — Enables the calibrated handling pose on reserve copies.
+Assets/Scripts/Gameplay/PrematchFacilityRoute.cs — Derives short-end stations from the arena water and field geometry.
+Assets/Scripts/Gameplay/PrematchWarmup.cs — Adds isolated reserve pairs, wet recovery and varied short-end activity.
+Assets/Scripts/Gameplay/PrototypeGoalkeeper.cs — Drives the keeper toward its defensive station after the sprinter clears.
+Assets/Scripts/Gameplay/PrototypeMatch.cs — Separates whistle, first touch, ownership, restart and time-restoration transitions.
+Assets/Scripts/Gameplay/SprintBallReleaseVisual.cs — Uses the existing selection ring for the human sprinter and keeps a cue for the opponent.
+Assets/Scripts/Gameplay/SwimmerCombatActions.cs — Feeds an evaluated challenge hand into sprint officiating.
+Assets/Scripts/Gameplay/SwimmerContactSolver.cs — Applies existing physical separation while staging and contesting.
+Assets/Scripts/Gameplay/SwimmerInput.cs — Runs the locked straight-line command with existing held Sprint input.
+Assets/Scripts/Gameplay/SwimmerMotor.cs — Allows safe defended-line preparation through the physical basin.
+Assets/Scripts/Gameplay/SwimmerPassing.cs — Scores reachable backward wet-pass outlets through roster and lane data.
+Assets/Scripts/Hub/FrontendShell.cs — Routes the Sprinter tab under the existing Team header.
+Assets/Scripts/Hub/HubCollectionViews.cs — Renders the compact starting-athlete assignment choices.
+Assets/Scripts/Hub/HubMatchBridge.cs — Supplies the saved sprinter preference to the bound production roster.
+Assets/Scripts/Hub/HubModeViews.cs — Adds Sprinter as a sibling Team tab.
+Assets/Scripts/Hub/HubProgression.cs — Validates and saves the sprinter transaction.
+Assets/Scripts/Hub/HubView.cs — Renders the new Team sibling page.
+Assets/Scripts/Hub/LocalProfile.cs — Adds the optional stable athlete preference to existing profiles.
+Assets/Scripts/WaterVisuals/RiggedSwimmerVisual.cs — Enables opening surface reach and the short physical flick follow-through.
+Tools/Verification/OpeningSprintVerification.cs — Exercises isolated Quick Match, contact, warm-up and frame samples.
+docs/MILESTONE_33A7B3_LIVE_HANDOFF.md — Records the starting state, implementation, verification and outstanding review.
+docs/MILESTONE_33A7B3_FINAL_REPORT.md — Documents delivered behaviour, validation and open coverage.
+docs/MILESTONE_33A7B3_MANUAL_TEST_GUIDE.md — Gives the normal production review and controls.
+docs/MILESTONE_33A7B3_FILES.txt — Lists delivered changes with individual reasons.
+docs/PROFESSIONAL_OPENING_SPRINT_SYSTEM.md — Documents the gameplay, presentation and persistence responsibilities.
+docs/Evidence/Milestone33A7B3/README.md — Indexes the advancing clips, stills and measurements.
+docs/Evidence/Milestone33A7B3/Team-sprinter.jpg — Shows the Team selection page in the Game view.
+docs/Evidence/Milestone33A7B3/Pause-sprinter.jpg — Shows the pause selection and active-race assignment lock.
+docs/Evidence/Milestone33A7B3/Opening-formation.jpg — Shows both teams at the goal lines.
+docs/Evidence/Milestone33A7B3/Opening-outcome.jpg — Shows physical possession and the restored controls.
+docs/Evidence/Milestone33A7B3/Halftime-opening.jpg — Shows the start after the Q3 reversal.
+docs/Evidence/Milestone33A7B3/Close-contest.jpg — Shows the proximity-triggered contest camera.
+docs/Evidence/Milestone33A7B3/Warmup-overview.jpg — Shows both reserve groups behind the goals.
+docs/Evidence/Milestone33A7B3/Reserve-passing.jpg — Shows the calibrated reserve passing pair.
+docs/Evidence/Milestone33A7B3/Opposition-warmup.jpg — Shows the opposition warm-up shot.
+docs/Evidence/Milestone33A7B3/Interactive-opening.mp4 — Shows the touch-driven Q2 race and Blue possession.
+docs/Evidence/Milestone33A7B3/Opponent-opening.mp4 — Shows a Q1 race won by White.
+docs/Evidence/Milestone33A7B3/Halftime-opening.mp4 — Shows the reversed Q3 opening in motion.
+docs/Evidence/Milestone33A7B3/Contest-and-backward-release.mp4 — Shows the close contest and staged real backward pass.
+docs/Evidence/Milestone33A7B3/Reserve-entry-and-warmup.mp4 — Shows advancing reserve entry and warm-up.
+docs/Evidence/Milestone33A7B3/Opening-telemetry.txt — Records measured movement, stamina, timing and period outcomes.
+docs/Evidence/Milestone33A7B3/Contact-lab.txt — Records authoritative contact, ball launch and referee outcomes.
+docs/Evidence/Milestone33A7B3/Warmup-telemetry.txt — Records entries, balls, catches and final bench occupancy.
+docs/Evidence/Milestone33A7B3/Editor-performance.txt — Records representative Windows Editor frame samples.
+docs/Evidence/Milestone33A7B3/Gameplay-smoke.txt — Records the ordinary goal, replay, centre restart and Practice Pool smoke checks.
+docs/Evidence/Milestone33A7B3/Regression-acquisition.csv — Preserves fresh results for the 30 historical physical pickup trials.
+docs/Evidence/Milestone33A7B3/Regression-passes.csv — Preserves fresh results for the 12 historical pass and receiving trials.
+plan.md — Records the milestone delivery, review status and future roadmap.

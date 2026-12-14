@@ -57,10 +57,11 @@ namespace ToduStudios.WaterPolo.Hub
         }
         void TeamTabs()
         {
-            HubWidgets.Button(content,"TeamLineup","LINEUP & TACTICS",.02f,.91f,.30f,.085f,()=>ShowSibling("Tactics"),page=="Tactics"?HubWidgets.Palette[0]:HubWidgets.Card);
-            HubWidgets.Button(content,"TeamCollection","COLLECTION",.34f,.91f,.30f,.085f,()=>ShowSibling("Collection"),page=="Collection"?HubWidgets.Palette[0]:HubWidgets.Card);
+            HubWidgets.Button(content,"TeamLineup","LINEUP & TACTICS",.02f,.91f,.23f,.085f,()=>ShowSibling("Tactics"),page=="Tactics"?HubWidgets.Palette[0]:HubWidgets.Card);
+            HubWidgets.Button(content,"TeamCollection","COLLECTION",.26f,.91f,.23f,.085f,()=>ShowSibling("Collection"),page=="Collection"?HubWidgets.Palette[0]:HubWidgets.Card);
+            HubWidgets.Button(content,"TeamSprinter","SPRINTER",.50f,.91f,.23f,.085f,()=>ShowSibling("Sprinter"),page=="Sprinter"?HubWidgets.Palette[0]:HubWidgets.Card);
             if (athleteStudio != null)
-                HubWidgets.Button(content, "OpenAthleteStudio", "ATHLETE STUDIO", .66f, .91f, .32f, .085f,
+                HubWidgets.Button(content, "OpenAthleteStudio", "ATHLETE STUDIO", .74f, .91f, .24f, .085f,
                     () => Show("Athlete Studio"), HubWidgets.Card);
         }
     }

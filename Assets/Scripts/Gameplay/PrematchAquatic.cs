@@ -120,31 +120,33 @@ namespace ToduStudios.WaterPolo
             feature=lanes[this.human][0].Athlete;
         }
 
-        internal void StageReserveWave(int side, Athlete[] team)
+        internal void StageReserveEntries(int side, Athlete[] team)
         {
             var wave=reserveLanes[side]=new Lane[team.Length];
-            float delay=2.85f+(side==0 ? .12f : 0f);
+            Vector3 inward = -Venue.Along * Venue.Half[side];
+            float wall = Venue.ShortWall(side);
+            float delay = .32f + side * .12f;
             for(int i=0;i<wave.Length;i++)
             {
-                var lip=Venue.Lip(side,i,team.Length,entryDeck);
-                var inward=Venue.Inward[side];
-                var start=Venue.DeckMark(lip,side)-inward*.86f;
-                var approach=procession!=null ? Venue.ApproachStart(start,side,procession.ProcessionDirection(side)) : start;
-                var route=new AquaticEntryTrajectory(start,lip-inward*.315f,inward,pool.Waterline,entryDepth,true);
+                Vector3 target = Venue.ReserveStation(side, i, pool.Waterline);
+                float lateral = Venue.FieldLocal(target, side).x;
+                var lip = Venue.FieldPoint(side, lateral, wall, pool.DeckHeight);
+                var start = lip - inward * (1.02f + (i % 3) * .18f);
+                var approach = start - inward * (1.25f + (i % 2) * .4f);
+                float launchTravel = wall - Venue.FieldLocal(target, side).y + .24f;
+                var route = new AquaticEntryTrajectory(start, lip - inward * .16f, inward, pool.Waterline,
+                    entryDepth, maximumTravel: launchTravel);
                 var lane=wave[i]=new Lane
                 {
                     Athlete=team[i], Reserve=true, Route=route, Lip=lip, Delay=delay,
-                    ApproachStart=approach, ApproachEnd=start, SwimSeconds=3.2f,
+                    ApproachStart=approach, ApproachEnd=start, SwimSeconds=1.35f,
                     StrokePeriod=1.24f+.07f*(i%4)
                 };
                 route.Sample(route.SwimStart,out lane.SwimStart,out _,out _);
-                // The second file clears its landing toward a nearby outer lane.
-                float depth=Venue.FieldLocal(lip,side).y;
-                float dock=-Vector3.Dot(inward,Venue.Across);
-                float lateral=dock*(Venue.FieldHalfWidth-(i%2==0 ? 1.7f : 3.25f));
-                lane.SwimTarget=Venue.FieldPoint(side,lateral,depth,lane.SwimStart.y);
+                lane.SwimTarget = target;
+                lane.SwimTarget.y = lane.SwimStart.y;
                 EntryReadyAt=Mathf.Max(EntryReadyAt,delay+route.SwimStart+.2f);
-                delay+=i%3==0 ? .24f : .15f;
+                delay += i % 4 == 1 ? .36f : .15f;
             }
         }
 

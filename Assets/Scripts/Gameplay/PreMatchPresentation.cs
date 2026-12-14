@@ -101,6 +101,8 @@ namespace ToduStudios.WaterPolo
         public int PracticeBallCount => warmup?.ActiveBalls ?? 0;
         public int WarmupPasses => warmup?.Passes ?? 0;
         public int WarmupCatches => warmup?.Catches ?? 0;
+        public int ReserveWarmupPasses => warmup?.ReservePasses ?? 0;
+        public int ReserveWarmupCatches => warmup?.ReserveCatches ?? 0;
         public int WarmupShots => warmup?.Shots ?? 0;
         public int WarmupSaves => warmup?.Saves ?? 0;
         public SwimmerIdentity FeaturedEntrancePlayer => humanEntrance?.Identity;
@@ -354,7 +356,8 @@ namespace ToduStudios.WaterPolo
             }
             else if(value==PreMatchStage.Warmup)
             {
-                warmup=PrematchWarmup.Create(cast,match,roster.Members[0].Interaction.Ball,practiceBallsPerTeam,castingSeed);
+                warmup=PrematchWarmup.Create(cast, match, roster.Members[0].Interaction.Ball, practiceBallsPerTeam,
+                    castingSeed, reserveSwimmers);
                 if(warmup==null){Enter(PreMatchStage.HumanFormation);return;}
                 reserveSwimmers?.BeginWarmup();
             }
@@ -487,9 +490,9 @@ namespace ToduStudios.WaterPolo
             cast.Show(Stage,t,time-started,shotList!=null,StageElapsed,delta);
             if(Stage==PreMatchStage.Warmup)
             {
-                warmup.Sample(StageElapsed,time-started,delta);
-                reserveSwimmers?.Sample(time-started,delta,
-                    Mathf.InverseLerp(Mathf.Max(0f,Duration-2.2f),Duration,StageElapsed));
+                float departing = Mathf.InverseLerp(Mathf.Max(0f, Duration - 2.2f), Duration, StageElapsed);
+                warmup.Sample(StageElapsed, time-started, delta, departing > 0f);
+                reserveSwimmers?.Sample(time-started, delta, departing);
                 coaches?.PresentWarmup(StageElapsed,warmup.Observe(0),warmup.Observe(1));
             }
             else if(Stage==PreMatchStage.WaterHuddle)
@@ -654,9 +657,26 @@ namespace ToduStudios.WaterPolo
             if(t<1.52f || t>Duration-1.5f)
             {
                 warmup.SetView("Both practice halves");
-                var top=field.FieldCenter+Vector3.up*19.6f-inside*.26f;
+                var top=field.FieldCenter+Vector3.up*23.5f-inside*.26f;
                 lens.transform.SetPositionAndRotation(top,Quaternion.LookRotation(Vector3.down,field.Across));
                 lens.fieldOfView=68f;
+                return;
+            }
+            if (t >= 4.5f && t < 5.9f && warmup.ReservePair((int)human) is Transform reserve)
+            {
+                warmup.SetView("Reserve passing pair");
+                Vector3 look = reserve.position + reserve.forward * .82f;
+                look.y = entryPool.Waterline + .22f;
+                FrameWater(look + midfield * 3.5f + inside * .80f + Vector3.up * 1.85f, look, 49f);
+                return;
+            }
+            if (t >= 8.45f && t < 9.55f)
+            {
+                warmup.SetView("Opposition freestyle");
+                var athlete = warmup.OpponentSwimmer;
+                Vector3 look = athlete.position + athlete.forward * .25f;
+                look.y = entryPool.Waterline + .24f;
+                FrameWater(look + athlete.forward * 2.4f + athlete.right * 2.5f + Vector3.up * 1.1f, look, 47f);
                 return;
             }
             if(warmup.ShotInFlight || warmup.ShowingSave)
@@ -752,6 +772,14 @@ namespace ToduStudios.WaterPolo
                 var departureEye=look+departing.forward*2.25f+venue.Along*4.25f+Vector3.up*1.45f;
                 lens.transform.SetPositionAndRotation(departureEye,Quaternion.LookRotation(look-departureEye));
                 lens.fieldOfView=51f;
+                return;
+            }
+            if (reserveSwimmers != null && homeTime >= 4.72f && homeTime < 5.72f)
+            {
+                int team = (int)human;
+                Vector3 towardField = -venue.Along * venue.Half[team];
+                Vector3 look = venue.ReserveStation(team, 1, entryPool.Waterline) + Vector3.up * .54f;
+                FrameWater(look + towardField * 4.7f + venue.Across * 2.3f + Vector3.up * 2.2f, look, 56f);
                 return;
             }
             if(later>=4.40f && later<5.25f || later>=6.25f && later<8.9f)

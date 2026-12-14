@@ -20,6 +20,7 @@ namespace ToduStudios.WaterPolo
         private SwimmerIdentity lastPromptTaker;
         private int lastPromptSeconds = -1;
         private MatchPhase lastPromptPhase;
+        private SwimmerIdentity openingBlue, openingWhite;
         private static readonly Color Cyan=new Color(0.22f,0.85f,1f),Gold=new Color(1f,0.78f,0.3f);
         public string Title=>title.text;
         private void OnEnable()
@@ -45,8 +46,8 @@ namespace ToduStudios.WaterPolo
             }
             else if(next!=phase)
             {
-                if(next==MatchPhase.SprintSetup)Show($"QUARTER {match.Clock.Quarter}","Preparing sprint  •  Hold your goal line",Cyan,75,30f,true);
-                else if(next==MatchPhase.SprintRace)Show("SPRINT FOR THE BALL","Tap / hold SPRINT  •  Steer with movement",Gold,75,30f,true);
+                if(next==MatchPhase.SprintSetup)Show($"QUARTER {match.Clock.Quarter}","Wait for the starting whistle",Cyan,75,30f,true);
+                else if(next==MatchPhase.SprintRace)Show("SPRINT FOR THE BALL","Automatic swim  •  Hold SHIFT / SPRINT to accelerate",Gold,75,30f,true);
                 else if(match.IsCentreRestart)
                 {
                     centre=true;bool human=match.CentreTaker!=null && match.CentreTaker.Team==PrototypeTeam.Blue;
@@ -64,7 +65,7 @@ namespace ToduStudios.WaterPolo
                 else if(next==MatchPhase.FullTime)Show("FULL TIME",$"BLUE {match.BlueScore} : {match.WhiteScore} WHITE",Gold,100,4f,true);
                 else if(next==MatchPhase.Playing)
                 {
-                    if(phase==MatchPhase.SprintRace)Show("PLAY ON",match.AwaitingOpeningPossession?"Loose ball  •  Swim for possession":"Possession won  •  Pass, shoot or defend",Cyan,35,.9f,true);
+                    if(phase==MatchPhase.SprintRace)Show("PLAY ON","Swim, switch or play the ball",Cyan,35,.9f,true);
                     if(centre || boundary){until=match.PresentationTime+0.2f;centre=boundary=false;}
                     if(match.Clock.Quarter!=quarter || phase==MatchPhase.PreMatch)
                         Show($"QUARTER {match.Clock.Quarter}","Neutral ball  •  Swim for possession",Cyan,30,1.8f,true);
@@ -91,6 +92,7 @@ namespace ToduStudios.WaterPolo
                     break;
                 case RefereeDecision.Ordinary:
                 case RefereeDecision.FreeThrow:Show("FREE THROW",$"{e.AwardedTeam.ToString().ToUpperInvariant()}  •  Put the ball in play",Cyan,60,2.8f);break;
+                case RefereeDecision.NeutralThrow:Show("NEUTRAL THROW","Ball returns to halfway",Cyan,85,2.1f,true);break;
                 case RefereeDecision.Reentry:Show("RE-ENTRY",player+"  •  Back in play",Cyan,20,1.7f);break;
                 case RefereeDecision.PenaltyWarning:Show("PENALTY POSITION",player+"  •  Move clear",Gold,95,1.4f,true);break;
                 case RefereeDecision.PenaltyRetake:Show("PENALTY RETAKE",player+"  •  Early encroachment",Gold,95,2f,true);break;
@@ -101,6 +103,17 @@ namespace ToduStudios.WaterPolo
         {
             if(menus.Visible || match.GoalPresentationActive || match.IsPreMatchPresentation){group.alpha=0f;return;}
             var rules = match.Rules;
+            if (match.Phase == MatchPhase.SprintSetup)
+            {
+                var blueSprinter = match.SprintOff.Sprinter(PrototypeTeam.Blue);
+                var whiteSprinter = match.SprintOff.Sprinter(PrototypeTeam.White);
+                if (openingBlue != blueSprinter || openingWhite != whiteSprinter || !context.text.Contains("WHITE"))
+                {
+                    openingBlue = blueSprinter;
+                    openingWhite = whiteSprinter;
+                    context.text = $"BLUE  {rules.OpeningAthleteCaption(blueSprinter)}   •   WHITE  {rules.OpeningAthleteCaption(whiteSprinter)}";
+                }
+            }
             var taker = rules.Taker;
             bool activeRestart = rules.HumanRestart && match.Phase != MatchPhase.PenaltyFlight;
             if (activeRestart)

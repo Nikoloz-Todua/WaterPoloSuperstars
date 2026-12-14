@@ -45,9 +45,10 @@ namespace ToduStudios.WaterPolo
         }
         private void Cue(Transform cue,PrototypeTeam team)
         {
-            bool active=match.IsPeriodSprint&&match.SprintOff.Sprinter(team)!=null;
+            var athlete = match.SprintOff.Sprinter(team);
+            bool active = match.IsPeriodSprint && athlete != null && athlete != match.Selection.ActivePlayer;
             if(cue.gameObject.activeSelf!=active)cue.gameObject.SetActive(active);
-            if(active){Vector3 p=match.SprintOff.Sprinter(team).Motor.Position;p.y+=.025f;cue.position=p;}
+            if(active){Vector3 p=athlete.Motor.Position;p.y+=.025f;cue.position=p;}
         }
     }
 }

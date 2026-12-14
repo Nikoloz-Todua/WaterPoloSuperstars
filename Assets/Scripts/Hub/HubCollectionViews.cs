@@ -52,6 +52,27 @@ namespace ToduStudios.WaterPolo.Hub
                 var owned=eligible[i];var def=service.Catalog.Player(owned.playerId);HubWidgets.Button(list,"Assign_"+def.id,def.name+(p.lineup.Contains(def.id)?" • STARTER":" • BENCH"),0,1-(i+1f)/eligible.Length,1,.9f/eligible.Length,()=>{if(selectedSlot<0){Toast("Select a formation slot first.");return;}bool ok=service.Assign(selectedSlot,def.id,out var m);Feedback(ok,m);});
             }
         }
+        void Sprinter(LocalProfile p)
+        {
+            string preferred = service.OpeningSprinterId;
+            var definition = service.Catalog.Player(preferred);
+            string status = definition == null ? "Automatic selection" : definition.name +
+                (p.lineup.Contains(preferred) ? "  •  Assigned" : "  •  On bench");
+            HubWidgets.Text(content, "SprinterStatus", status, .04f, .72f, .92f, .12f, 29, HubWidgets.Cyan);
+            HubWidgets.Text(content, "SprinterHint", "Choose a starting field player for the opening sprint.", .04f, .63f, .92f, .08f, 22, HubWidgets.Muted);
+            for (int i = 1; i < p.lineup.Count; i++)
+            {
+                var athlete = service.Catalog.Player(p.lineup[i]);
+                int level = p.collection.First(entry => entry.playerId == athlete.id).level;
+                bool assigned = athlete.id == preferred;
+                HubWidgets.Button(content, "Sprinter_" + athlete.id,
+                    athlete.name + (assigned ? "  •  ASSIGNED" : "") + "\n" + athlete.role + "   OVR " + athlete.Overall(level),
+                    .04f + (i - 1) % 3 * .31f, .36f - (i - 1) / 3 * .25f, .29f, .20f,
+                    () => Feedback(service.AssignOpeningSprinter(athlete.id, out string message), message),
+                    assigned ? HubWidgets.Palette[0] : HubWidgets.Card, !assigned);
+            }
+        }
+
         void Profile(LocalProfile p)
         {
             var preview=HubWidgets.Panel(content,"AppearancePreview",.01f,.08f,.29f,.76f,HubWidgets.Card);FrontendControls.Picture(preview,"ProfileArtwork",home.art.profile,.14f,.2f,.72f,.66f);

@@ -1,0 +1,31 @@
+trial,repeat,target_owner,seconds,nearest_gap_m,ball_displacement_m
+front,1,True,0.016,0.470,0.000
+front,2,True,0.017,0.470,0.000
+front,3,True,0.015,0.470,0.000
+drifting,1,True,0.015,0.541,0.000
+drifting,2,True,0.022,0.541,0.000
+drifting,3,True,0.034,0.541,0.000
+normal approach,1,True,0.290,1.205,0.345
+normal approach,2,True,0.269,1.205,0.237
+normal approach,3,True,0.275,1.205,0.289
+sprint approach,1,True,0.286,1.225,0.000
+sprint approach,2,True,0.287,1.225,0.000
+sprint approach,3,True,0.284,1.225,0.000
+pace match,1,True,0.286,1.245,0.515
+pace match,2,True,0.298,1.245,0.515
+pace match,3,True,0.268,1.256,0.490
+left,1,True,0.021,0.567,0.000
+left,2,True,0.016,0.567,0.000
+left,3,True,0.018,0.567,0.000
+right,1,True,0.017,0.550,0.000
+right,2,True,0.018,0.550,0.000
+right,3,True,0.022,0.550,0.000
+torso,1,True,0.018,0.210,0.000
+torso,2,True,0.033,0.210,0.000
+torso,3,True,0.016,0.210,0.000
+backward,1,False,1.022,0.502,0.305
+backward,2,False,1.023,0.502,0.305
+backward,3,False,1.024,0.502,0.305
+opponent,1,True,0.032,0.470,0.000
+opponent,2,True,0.019,0.470,0.000
+opponent,3,True,0.036,0.470,0.000
