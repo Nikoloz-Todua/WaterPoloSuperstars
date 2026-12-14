@@ -1,0 +1,6 @@
+Advancing production match, camera SidelineBroadcast, ball (1.57, 0.07, -5.45), 1776x1035.
+Spectator geometry before culling: 640814 High, 265360 Low.
+Crowd attack, goal and replay cues fired. 63 advancing Game-view video samples in Temp/ArenaPoolsidePolish/Replay/Frames/After-Replay-074859611/.
+Physical goal 4; celebration, broadcast and goal-line replay; clock stable and centre restart restored.
+Officials' desk faces matched authoritative possession and period seconds through the sampled match states. Four poolside props stayed fixed at 30. Desk schematic followed the recorded ball.
+Real profile and backup hashes matched.

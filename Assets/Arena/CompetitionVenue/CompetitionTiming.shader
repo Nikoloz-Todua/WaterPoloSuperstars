@@ -3,6 +3,7 @@
     Properties
     {
         [PerRendererData] _Timing ("Possession, period, phase, replay", Vector) = (28,480,0,0)
+        _FixedShotThirty ("Fixed poolside shot display", Float) = 0
     }
     SubShader
     {
@@ -17,6 +18,7 @@
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 float4 _Timing;
+                float _FixedShotThirty;
             CBUFFER_END
             struct V { float4 p:POSITION; float2 uv:TEXCOORD0; };
             struct F { float4 p:SV_POSITION; float2 uv:TEXCOORD0; };
@@ -46,6 +48,13 @@
             {
                 float2 uv=i.uv;
                 half3 background=half3(.012,.018,.021)*(1.28-uv.y*.5);
+                if (_FixedShotThirty > .5)
+                {
+                    float2 digits = (uv - float2(.17,.14)) / float2(.33,.72);
+                    if (digits.x > 0 && digits.x < 2 && digits.y > 0 && digits.y < 1)
+                        background += Digit(float2(frac(digits.x),digits.y),digits.x < 1 ? 3 : 0) * half3(1,.32,.058);
+                    return half4(background,1);
+                }
                 if (uv.y>.39 && uv.y<.92 && uv.x>.19 && uv.x<.81)
                 {
                     float x=(uv.x-.19)/.31;

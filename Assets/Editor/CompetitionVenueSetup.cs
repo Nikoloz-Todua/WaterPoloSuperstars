@@ -18,6 +18,7 @@ namespace ToduStudios.WaterPolo.Editor
         const string Assets = "Assets/Arena/CompetitionVenue/Competition Venue.asset";
         const string RootName = "Aquatic Series Competition Venue";
         const string Rebuild = "Assets/Arena/ChampionshipRebuild/Materials/";
+        string assetPath = Assets;
         readonly Dictionary<string, Object> stored = new Dictionary<string, Object>();
         Transform root;
         Material graphite, rail, porcelain, rubber, timber, blue, lamp, glass, ribbon, artwork, timing;
@@ -151,7 +152,7 @@ namespace ToduStudios.WaterPolo.Editor
                 Object.DestroyImmediate(value);
                 return (T)existing;
             }
-            AssetDatabase.AddObjectToAsset(value,Assets);
+            AssetDatabase.AddObjectToAsset(value,assetPath);
             stored.Add(value.name,value);
             return value;
         }
@@ -166,10 +167,17 @@ namespace ToduStudios.WaterPolo.Editor
             return obj.transform;
         }
 
-        MeshRenderer Draw(Transform parent, string label, ChampionshipArenaMesh builder, Material material)
+        MeshRenderer Draw(Transform parent, string label, ChampionshipArenaMesh builder, Material material, bool updateExisting = false)
         {
+            var mesh = Save(builder.Mesh(label));
+            var existing = updateExisting ? parent.Find(label) : null;
+            if (existing != null)
+            {
+                existing.GetComponent<MeshFilter>().sharedMesh = mesh;
+                return existing.GetComponent<MeshRenderer>();
+            }
             var obj=Child(parent,label);
-            obj.gameObject.AddComponent<MeshFilter>().sharedMesh=Save(builder.Mesh(label));
+            obj.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
             var r=obj.gameObject.AddComponent<MeshRenderer>();
             r.sharedMaterial=material;
             r.shadowCastingMode=ShadowCastingMode.Off;
@@ -199,9 +207,10 @@ namespace ToduStudios.WaterPolo.Editor
                 Part(m).Face(a,a+Vector3.right*x,a+new Vector3(x,0,z),a+Vector3.forward*z,Vector3.up);
             }
 
-            public void Save()
+            public void Save(bool updateExisting = false)
             {
-                foreach(var pair in groups) owner.Draw(root,root.name+" - "+pair.Key.name,pair.Value,pair.Key);
+                foreach (var pair in groups)
+                    owner.Draw(root, root.name + " - " + pair.Key.name, pair.Value, pair.Key, updateExisting);
             }
         }
 

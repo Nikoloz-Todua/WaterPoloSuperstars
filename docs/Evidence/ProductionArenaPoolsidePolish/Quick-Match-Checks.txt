@@ -1,0 +1,6 @@
+Prematch stages advanced with entry contacts 14+16, warmup roster 30 and 10 practice balls, and 16 reserves at formation.
+Low quality selected its existing coarse upper seating and kept the poolside finish visible.
+Four poolside displays stayed fixed while officials' live clock moved from 26 to 25.
+Live opening possession with 14 athletes, 16 reserve visuals, 2 goals and authoritative ball. Game view 1776x1035.
+Escape delivered through Unity Input System opened the live pause UI.
+Pause, resume and exit callbacks passed. Real profile and backup hashes matched.

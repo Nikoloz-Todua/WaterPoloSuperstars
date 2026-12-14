@@ -1,5 +1,31 @@
 # Water Polo Superstars — Project Plan and Handoff
 
+## Current handoff — Compact clocks, rail-free sidelines and upper aisles
+
+The saved production `OlympicMatchArena` uses four matching 825 mm floor cases at mirrored positions on the long sides. All four face the water with a slight turn toward midfield and display **30**. The HUD, main scoreboards and officials’ desk keep their live timing feeds.
+
+Both sideline rail assemblies and the old walking-deck shells are hidden in full. The two deck lanes now use wider jade, amber and carmine rubber inlays with a fine grain and painted reference marks. A narrow joint separates the rubber from the existing continuous white grate. Recessed upper aisle stairs and rear landings close the wider gaps between angled blocks. The animated ribbons, access routes, scoreboard bay and crowd geometry retain their production setup.
+
+Strict compilation and all six Edit Mode tests passed. Windows Editor Quick Match covered the unskipped intro, both sides at swimmer and deck height, wide and live views, pause and resume, and a controlled goal and replay. A final Quick Match rerun checked the saved deck and coping cleanup. The existing grate geometry is unchanged. Upper aisle lighting and device readability and performance remain open.
+
+The repeat-safe Editor menu is **Tools > Water Polo > Arena > Apply Competition Sideline and Upper Aisle Finish**. Stop here for developer visual inspection with Boot as normal Play entry and the saved arena in Edit Mode. The opening sprint cinematic remains deferred. [Live handoff and evidence](docs/PRODUCTION_ARENA_SIDE_FINISH.md)
+
+## Current handoff — Deck-level clocks, flush overflow and bowl enclosure
+
+The saved production `OlympicMatchArena` builds on the prior upper-bowl and poolside pass. Four freestanding cases now sit directly on the deck, ahead of the advertising boards and beside both long-side access zones. The digit faces are approximately 30 cm above the deck and display **30**. The two officials’ timing monitors, scoreboards and HUD keep their live feeds.
+
+A 280 mm white transverse-slat grate begins 60 mm from the basin wall and joins the coping and blue deck at the same finished edge. The insert sits 8 mm below the surrounding rim. The artwork uses the same pool dimensions and keeps the existing water and collision geometry. Referee field colours remain as narrow deck inlays. The loose approach strips have been retired. Balcony skirts, recessed circulation returns, and a wall beneath and around the west scoreboard close more of the visible voids while preserving stair and portal access.
+
+The repeat-safe Editor menu is **Tools > Water Polo > Arena > Apply Deck-Level Competition Finish**. Stop for developer visual inspection with Boot as normal Play entry and the arena saved in Edit Mode. The separate opening sprint cinematic remains deferred. [Live handoff and evidence](docs/PRODUCTION_ARENA_DECK_LEVEL.md)
+
+## Current handoff — Production arena upper bowl and poolside finish
+
+**Boot > Play > Quick Match** loads the existing saved `OlympicMatchArena`. The spectator bowl now has continuous gallery backing, an enclosed scoreboard bay, acoustic cladding and fascia beneath the stairs. Narrow seams between aligned stair flights are stepped in. Existing circulation openings, seat groups and crowd quality switches carry forward. The blue competition floor now meets one light, recessed overflow grate around the basin with matching corners and clean approach surfaces.
+
+Four poolside clocks sit at the shoulders of the east team entries and west officials' access. Their large amber displays hold **30**. The two officials' monitors, the arena scoreboards and the match HUD retain the live timing feed. The new finish is saved as render-only geometry and has no gameplay colliders. Its repeat-safe menu is **Tools > Water Polo > Arena > Apply Upper Bowl and Poolside Finish**.
+
+Stop here for developer visual inspection. Normal Editor Play starts at Boot, and the production arena is saved in Edit Mode. The opening sprint cinematic remains the next separate authorization. Device rendering and performance remain open. [Live handoff and evidence](docs/PRODUCTION_ARENA_POOLSIDE_POLISH.md)
+
 ## Current handoff — Milestone 33A.7B.2.1 ball control, warm-up and competition finish
 
 **Boot > Play > Quick Match** uses the same saved OlympicMatchArena GUID. BallController retains physical possession, swept catches and rule gates. Surface recovery rechecks after athlete contact and uses a stable fitted cross-body reach plane. Short passes preserve an eligible aimed outlet across the animated release, and wet receivers use the normal pursuit behavior. The real profile remains outside the verification fixtures.

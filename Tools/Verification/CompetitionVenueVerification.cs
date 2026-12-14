@@ -124,7 +124,7 @@ public static class CompetitionVenueVerification
                     await Probe("Media", new Vector3(-14.1f, 3.2f, 6.2f), new Vector3(-19.0f, 2f, 8.7f), 49);
                     await Probe("Bench", new Vector3(14.8f, 2.5f, -15.1f), new Vector3(19.5f, 1.75f, -18.4f), 51);
                     await Probe("DeskReverse", new Vector3(-18.55f, 2.20f, .98f), new Vector3(-16.35f, 1.66f, 1.85f), 51);
-                    await Probe("Timing", new Vector3(11.45f, 1.83f, -20.65f), new Vector3(15.9f, 1.99f, -23.9f), 38);
+                    await Probe("Timing", new Vector3(8.7f, .51f, -16f), new Vector3(13.37f, .99f, -16.2f), 38);
                     await Probe("Stands", new Vector3(17, 5.2f, 9), new Vector3(32, 6, 2), 57);
                     var north = Object.FindObjectsByType<GoalMouth>().OrderBy(g => g.transform.position.z).Last();
                     await Probe("GoalDetail", north.transform.position + new Vector3(3.4f, 1.75f, 3.4f),
@@ -343,12 +343,24 @@ public static class CompetitionVenueVerification
         var venue = Find<CompetitionVenueOperations>();
         if (venue == null) return;
         int possession = Mathf.CeilToInt(match.ShotClock.Remaining), period = Mathf.CeilToInt(match.Clock.DisplayRemaining);
-        Check(venue.clockFaces.Length == 6 && venue.stations.Count(s => s.seated) == 4 &&
+        int fixedShot = Shader.PropertyToID("_FixedShotThirty");
+        var poolside = venue.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled && r.sharedMaterial != null &&
+            r.sharedMaterial.HasProperty(fixedShot) && r.sharedMaterial.GetFloat(fixedShot) > .5f).ToArray();
+        Check(poolside.Length == 4 && venue.clockFaces.Length == 2 && venue.stations.Count(s => s.seated) == 4 &&
             venue.stations.Count(s => s.tilt != null) == 2, "Clock and staffed stations");
+        Check(poolside.Select(r => new Vector2(Mathf.Sign(r.bounds.center.x), Mathf.Sign(r.bounds.center.z))).Distinct().Count() == 4 &&
+            poolside.All(r => Mathf.Abs(Mathf.Abs(r.bounds.center.x) - 13.36f) < .07f &&
+                Mathf.Abs(Mathf.Abs(r.bounds.center.z) - 16.24f) < .09f && Mathf.Abs(r.bounds.center.y - .98f) < .06f &&
+                r.bounds.size.z < .80f), "Compact floor clocks mirror one another on both long sides of the basin");
         Check(venue.DisplayedPossession == possession && venue.DisplayedPeriod == period,
             $"Timing mirrors match values: {venue.DisplayedPossession}/{possession}, {venue.DisplayedPeriod}/{period}");
         int timing = Shader.PropertyToID("_Timing");
         var block = new MaterialPropertyBlock();
+        foreach (var face in poolside)
+        {
+            face.GetPropertyBlock(block);
+            Check(block.isEmpty, face.name + " stays fixed at 30");
+        }
         foreach (var face in venue.clockFaces)
         {
             face.GetPropertyBlock(block);
@@ -505,7 +517,7 @@ public static class CompetitionVenueVerification
         if(operations!=null)
         {
             Check(capturedMonitor,"Desk marker moved with the advancing replay");
-            log.Add("Physical clock faces matched authoritative possession and displayed period seconds throughout sampled prematch, live, pause, goal, replay and centre restart. Desk schematic followed the recorded ball.");
+            log.Add("Officials' desk faces matched authoritative possession and period seconds through the sampled match states. Four poolside props stayed fixed at 30. Desk schematic followed the recorded ball.");
         }
     }
 

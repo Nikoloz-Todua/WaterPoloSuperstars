@@ -1,0 +1,3 @@
+Four poolside displays at Y=1.00m stayed fixed at 30 while officials' live clock moved from 26 to 25.
+Live opening possession with 14 athletes, 16 reserve visuals, 2 goals and authoritative ball. Game view 1776x1035.
+Pause, resume and exit callbacks passed. Real profile and backup hashes matched.
