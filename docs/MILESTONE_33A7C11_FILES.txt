@@ -1,0 +1,30 @@
+﻿Assets/Arena/CinematicPrematch/Championship Sequence.asset | Adds the moving collective applause camera shot.
+Assets/Scripts/Gameplay/CeremonyPalm.cs | Preserves the fitted palm target for applause contacts after wrist orientation.
+Assets/Scripts/Gameplay/DeckFootPlacement.cs | Gives low-speed turns pivot clearance and incorporates the authored knee direction.
+Assets/Scripts/Gameplay/MatchRules.Substitutions.cs | Exposes the existing occupied starter definition and effective level to the cards.
+Assets/Scripts/Gameplay/PreMatchPresentation.cs | Restores both world-space lineup stages and connects applause to the captain return.
+Assets/Scripts/Gameplay/PrematchCast.cs | Coordinates independent land behavior and applause, and drives pivot steps.
+Assets/Scripts/Gameplay/PrematchFormationCards.cs | Binds original world-space cards to the occupied match roster.
+Assets/Scripts/Gameplay/PrematchPairedInteractions.cs | Gives captains distinct turn, forward return and settling windows.
+Tools/Verification/CorrectedPrematchVerification.cs | Checks the saved Quick Match sequence, captain movement, clap contacts, formation data, cleanup and skips.
+docs/MILESTONE_33A7C11_FILES.txt | Lists this correction's changes and evidence.
+docs/MILESTONE_33A7C11_FINAL_REPORT.md | Records the corrections, test results and remaining limits.
+docs/MILESTONE_33A7C11_LIVE_HANDOFF.md | Preserves the kickoff state and continuation instructions.
+docs/MILESTONE_33A7C11_MANUAL_TEST_GUIDE.md | Gives direct production review instructions.
+plan.md | Records the latest correction and next authorized action.
+docs/Evidence/Milestone33A7C11/README.md | Indexes the condensed evidence.
+docs/Evidence/Milestone33A7C11/Blue-Formation.jpg | Shows Blue's seven restored cards in the pool.
+docs/Evidence/Milestone33A7C11/Canonical-telemetry.txt | Records the final roster fields, applause, captain return, swimming and opening transition.
+docs/Evidence/Milestone33A7C11/Clap-probe.txt | Records fitted palm gaps and orientations at applause contacts.
+docs/Evidence/Milestone33A7C11/Compile.txt | Records final strict compilation.
+docs/Evidence/Milestone33A7C11/Contact-lab.txt | Isolates the staged repeat restart timeout and blocked keeper location.
+docs/Evidence/Milestone33A7C11/Corrected-Prematch.mp4 | Shows the full corrected production sequence and opening sprint.
+docs/Evidence/Milestone33A7C11/EditMode.txt | Records the results of the six existing Edit Mode tests.
+docs/Evidence/Milestone33A7C11/Editor.txt | Records the final clean saved scene, Boot configuration and Console state.
+docs/Evidence/Milestone33A7C11/Fresh-slow-motion-exit.txt | Records time scale restoration after an actual fresh race close-up.
+docs/Evidence/Milestone33A7C11/Gameplay-smoke.txt | Records a goal, replay, centre restart and Practice Pool smoke.
+docs/Evidence/Milestone33A7C11/Skip-telemetry.txt | Records the six tested skip stages and profile verification.
+docs/Evidence/Milestone33A7C11/Standing-and-Applause.mp4 | Shows contextual lineup behavior and the shared applause.
+docs/Evidence/Milestone33A7C11/Walk-contact.txt | Records the full-cast flat-support trace and matched two-rig comparison.
+docs/Evidence/Milestone33A7C11/Walking-and-Captain-Return.mp4 | Compares advancing walkout and captain-return footage.
+docs/Evidence/Milestone33A7C11/White-Formation.jpg | Shows White's restored cards with the occupied lineup names and ratings.

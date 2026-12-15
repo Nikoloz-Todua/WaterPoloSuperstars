@@ -109,6 +109,30 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             }
         }
 
+        internal void GreetStarter(PrototypeTeam team, PrematchCast.Athlete athlete)
+        {
+            var coach=coaches[(int)team];
+            if (coach?.Pose.Chest==null || athlete.Chest==null || athlete.WalkWeight<.36f) return;
+            var offset=coach.Root.position-athlete.Root.position;
+            float longitudinal=Vector3.Dot(offset,athlete.Root.forward);
+            float lateral=Vector3.Dot(offset,athlete.Root.right);
+            if (Mathf.Abs(longitudinal)>.57f || Mathf.Abs(lateral)<.52f || Mathf.Abs(lateral)>1.04f) return;
+            var coachPalm=coach.Pose.GreetingPalm;
+            var playerPalm=lateral>0f?athlete.RightPalm:athlete.LeftPalm;
+            if (!coachPalm.Ready || !playerPalm.Ready) return;
+            Vector3 axis=Vector3.ProjectOnPlane(offset,Vector3.up).normalized;
+            Vector3 contact=(coach.Root.position+athlete.Root.position)*.5f;
+            contact.y=Mathf.Min(coach.Pose.Chest.position.y,athlete.Chest.position.y)+.095f;
+            float weight=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.57f,.13f,Mathf.Abs(longitudinal)));
+            athlete.LookAt(coach.Root.position,weight*.64f);
+            playerPalm.Align(contact-axis*.012f,axis,Vector3.up,
+                athlete.Root.position+axis*.32f+Vector3.up*1.12f,weight,.64f);
+            coachPalm.Align(contact+axis*.012f,-axis,Vector3.up,
+                coach.Root.position-axis*.34f+Vector3.up*1.12f,weight,.64f);
+            playerPalm.ShowDigits(4,weight);
+            coachPalm.ShowDigits(4,weight);
+        }
+
         internal void AddFootContacts(PrematchDeckShadows shadows)
         {
             foreach (var coach in coaches)

@@ -1,0 +1,5 @@
+Starting cast 14, live slots 14.
+Entry contacts starters 14, reserves 16. Warm-up athletes 30, balls 12.
+Warm-up total passes 24, catches 23; reserve pair passes 16, catches 15.
+Eight per team seated. Reserve keepers 2.
+Full intro completed. Reserve bench controller True; one competition ball and fourteen active slots.

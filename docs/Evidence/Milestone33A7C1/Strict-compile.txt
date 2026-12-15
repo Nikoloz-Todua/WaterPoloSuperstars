@@ -1,0 +1,1 @@
+Strict Assembly-CSharp compile (Unity bundled Roslyn, active Unity response file, warnings as errors). Exit 0.

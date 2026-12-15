@@ -4,12 +4,13 @@ using UnityEngine;
 namespace ToduStudios.WaterPolo
 {
     public enum PrematchSubject { Venue, HumanTunnel, HumanEntrance, OpponentEntrance, HumanCaptain, HumanCoach, Lineup,
-        BothEntrances, CaptainPair, PoolEntryAthlete, OpponentCaptain }
+        BothEntrances, CaptainPair, PoolEntryAthlete, OpponentCaptain, RearEntrance, MovingLine }
 
     [Serializable]
     public sealed class PrematchShot
     {
         public string name;
+        public string id;
         public PreMatchStage stage;
         [Range(0f, 1f)] public float start;
         public PrematchSubject subject;
@@ -38,6 +39,9 @@ namespace ToduStudios.WaterPolo
     [CreateAssetMenu(menuName = "Water Polo/Pre-Match Shot List")]
     public sealed class PrematchShotList : ScriptableObject
     {
+        [SerializeField] private string sequenceId;
+        public string SequenceId => sequenceId;
+        internal bool Compact => !string.IsNullOrEmpty(sequenceId);
         public PrematchShot[] shots = Array.Empty<PrematchShot>();
 
         public PrematchShot Select(PreMatchStage stage, float progress, out float localProgress)

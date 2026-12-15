@@ -1,0 +1,7 @@
+# 33A.7C.1.3 live handoff
+
+Retain the developer-approved rear tunnel shot and both 3D formations. Restore the historical FullSportsmanship crossover after the exchange. Move the existing applause ahead of the exchange. Match authority and original animation assets remain unchanged.
+
+Changed PreMatchPresentation.cs to order applause, exchange and crossover. Saved the existing FullSportsmanship setting in OlympicMatchArena. Reused the authored paired-interaction clips and lane/contact coordination. The captains enter the lead lanes without stepping backward to gather and continue with their teams. The existing pool-entry transition reads procession endpoints without changing match team sides. The previous rear tunnel and formation assets were not edited. The profile-isolated check is running from Temp/M33C13Verification.cs.
+
+Verified in a full production Quick Match. Applause began at 20.03 s, pennants at 23.19 s, the crossover at 29.05 s and pool entry directly at 42.13 s. The fixture recorded both pennants, one captain greeting and 22 moving high-fives. Both seven-card formations rendered and the match reached live possession after a 73.95-second introduction. The added time is the restored procession and competition-side approach. The profile and backup hashes matched. All six Edit Mode tests passed. Unity is in clean saved Edit Mode with Boot as Play entry, time scale 1 and a 0.020 s fixed step. Skip and slow-motion exit were not re-exercised. No Git writes. Review the advancing clip in docs/Evidence/Milestone33A7C13.

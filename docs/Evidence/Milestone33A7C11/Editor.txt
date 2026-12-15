@@ -1,0 +1,4 @@
+command	success	result	parameters
+script run	true	{"diagnostics":[],"compileMs":53,"executeMs":275,"assemblyName":"PipelineRunScript_FinalEditor_127a862f891d495fb7a339e8a2564394","success":true,"result":"Assets/Scenes/OlympicMatchArena.unity, dirty=False, play=False, entry=Assets/Scenes/Boot.unity, scale=1, fixed=0.01999999"}	{"file":"Temp/M33Baseline/FinalEditor.cs","entry":"PrematchFinalEditor.Finish"}
+command	success	result	parameters
+console status	true	{"entries":[],"cursor":77,"session":"ecb816fff6894f84a7981c36811ae7b2","returned":0,"dropped":false,"reset":false,"counts":{"error":0,"warn":7,"log":70},"groundTruth":{"sampledUtc":"2026-12-15T08:53:59.3397514Z","ageMs":170,"compilationFailed":false,"compiling":false,"consoleErrors":0,"consoleWarnings":0,"consoleLogs":11,"seeded":true}}	

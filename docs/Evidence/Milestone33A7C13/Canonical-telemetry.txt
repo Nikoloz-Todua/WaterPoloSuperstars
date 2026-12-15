@@ -1,0 +1,41 @@
+0.00s ArenaIntro; cast=14; seats=0; frame=0.
+0.59s shot Championship bowl
+2.28s shot Across the competition pool
+ArenaIntro sampled Windows frame interval median 90.10 ms.
+4.28s TeamWalkout; cast=14; seats=0; frame=34.
+4.28s shot Behind the starters
+7.20s shot Walkout toward the pool
+11.58s shot Opposing arrival
+TeamWalkout sampled Windows frame interval median 11.68 ms.
+15.16s FormalLineup; cast=14; seats=16; frame=138.
+15.16s shot Starting seven
+18.69s shot Opposition captain
+FormalLineup sampled Windows frame interval median 79.98 ms.
+20.03s TeamApplause; cast=14; seats=16; frame=185.
+20.03s shot Team applause
+TeamApplause sampled Windows frame interval median 11.41 ms.
+23.19s CaptainExchange; cast=14; seats=16; frame=215.
+23.19s shot Captains approach
+24.85s shot Pennants at the grip
+CaptainExchange sampled Windows frame interval median 11.06 ms.
+29.05s CaptainGreetings; cast=14; seats=16; frame=270.
+CaptainGreetings sampled Windows frame interval median 82.26 ms.
+42.13s PoolEntry; cast=14; seats=16; frame=396.
+PoolEntry sampled Windows frame interval median 87.63 ms.
+56.09s Warmup; cast=14; seats=16; frame=528.
+56.09s shot Both practice halves
+57.43s shot Water-level freestyle
+59.09s shot Collection and passing
+62.43s shot Shooter on the ball
+63.25s shot Keeper and incoming ball
+Warmup sampled Windows frame interval median 91.59 ms.
+65.91s HumanFormation; cast=14; seats=16; frame=620.
+Blue world-space formation: #02 Ari Current (LW, 63); #13 Mika Cove (GK, 64); #03 Ivo Storm (CB, 64); #04 Sami Drift (LF, 64); #05 Remy Tide (RF, 65); #07 Luca Wave (RW, 63); #01 Niko Reef (CF  C, 62)
+69.75s OpponentFormation; cast=14; seats=16; frame=655.
+White world-space formation: #02 Sami Drift (LF, 64); #13 Mika Cove (GK, 64); #01 Ivo Storm (CB, 64); #04 Ari Current (LW, 63); #05 Remy Tide (RF, 65); #07 Luca Wave (RW, 63); #03 Niko Reef (CF  C, 62)
+72.65s MatchStartTransition; cast=14; seats=16; frame=680.
+Natural presentation 73.95s. Passes 8, catches 6, shots 2. Frames 691.
+Captain transfers 2, greetings 1, moving high-fives 22. Applause actors with opposed palms within 20 mm: 12.
+Complete: presentation elapsed 73.95s through opening staging; seats=16; cameras=1; scale=1.000.
+Natural start reached live play. Minimum scale 1.000, restored scale 1.000.
+Profile and backup hashes matched.

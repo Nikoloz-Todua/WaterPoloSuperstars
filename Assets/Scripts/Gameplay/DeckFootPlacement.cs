@@ -116,23 +116,23 @@ namespace ToduStudios.WaterPolo
                 HumanBodyBones.RightFoot, HumanBodyBones.RightToes, model, skins, ankleDepth, toeDepth, 1f);
         }
 
-        public void Apply(Transform root, Vector3 deck, Vector3 travel, float phase, float strideLength, float movement)
+        public void Apply(Transform root, Vector3 deck, Vector3 travel, float phase, float strideLength, float movement, bool stabilize = false, float pivotWeight = 0f)
         {
             if (!left.Ready || !right.Ready) return;
             travel = Vector3.ProjectOnPlane(travel, Vector3.up).normalized;
             if (travel.sqrMagnitude < .5f) travel = root.forward;
             Vector3 forward = Vector3.ProjectOnPlane(root.forward, Vector3.up).normalized;
             Vector3 across = Vector3.Cross(Vector3.up, forward);
-            var leftTarget = Contact(ref left, deck, forward, across, travel, phase, strideLength, movement);
-            var rightTarget = Contact(ref right, deck, forward, across, travel, phase + .5f, strideLength, movement);
+            var leftTarget = Contact(ref left, deck, forward, across, travel, phase, strideLength, movement, stabilize, pivotWeight);
+            var rightTarget = Contact(ref right, deck, forward, across, travel, phase + .5f, strideLength, movement, stabilize, pivotWeight);
             float drop = Mathf.Max(ReachDrop(left, leftTarget.position), ReachDrop(right, rightTarget.position));
             float limit = .14f * Mathf.Clamp(strideLength / DeckMotion.Stride, .72f, 1.30f);
             drop = Mathf.Min(limit, drop);
             // Make enough room for a planted leg immediately, then yield upward as the load leaves it.
             hipDrop = Mathf.Max(drop, Mathf.MoveTowards(hipDrop, drop, .39f * Time.deltaTime));
             root.position -= Vector3.up * hipDrop;
-            Bend(left, leftTarget.position, leftTarget.rotation, leftTarget.heading, leftTarget.toeExtension);
-            Bend(right, rightTarget.position, rightTarget.rotation, rightTarget.heading, rightTarget.toeExtension);
+            Bend(left, leftTarget.position, leftTarget.rotation, leftTarget.heading, leftTarget.toeExtension, stabilize);
+            Bend(right, rightTarget.position, rightTarget.rotation, rightTarget.heading, rightTarget.toeExtension, stabilize);
         }
 
         internal Vector3 LowestSole
@@ -172,12 +172,17 @@ namespace ToduStudios.WaterPolo
 
         private static (Vector3 position, Quaternion rotation, Vector3 heading, float toeExtension) Contact(
             ref Foot foot, Vector3 deck, Vector3 forward,
-            Vector3 across, Vector3 travel, float phase, float stride, float movement)
+            Vector3 across, Vector3 travel, float phase, float stride, float movement, bool stabilize, float pivotWeight)
         {
             phase = Mathf.Repeat(phase, 1f);
             float scale = stride / DeckMotion.Stride;
             var contact = DeckMotion.Contact(phase);
-            Vector3 sample = contact.pose * movement;
+            // Contact samples assume one metre of root displacement per metre of gait distance.
+            // Keep that relationship through support even while the upper pose blends to standing.
+            float strideBlend = stabilize ? Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.04f,.30f,movement)) : movement;
+            Vector3 sample = contact.pose * strideBlend;
+            sample.x *= 1f-pivotWeight*.87f;
+            sample.z *= 1f-pivotWeight*.62f;
             Vector3 heading = Quaternion.AngleAxis(foot.Side * 3.5f, Vector3.up) * forward;
             Vector3 point = deck + across * (foot.Side * .108f * Mathf.Clamp(scale, .80f, 1.3f)) + travel * (sample.x * scale);
             // Retain a support foot through braking. It releases as it nears the next swing.
@@ -190,10 +195,10 @@ namespace ToduStudios.WaterPolo
                     foot.PlantHeading = heading;
                 }
                 Vector3 correction = Vector3.ProjectOnPlane(foot.Station - point, Vector3.up);
-                float settle = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.08f, .35f, movement));
+                float settle = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.08f, stabilize ? .21f : .35f, movement));
                 float release = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DeckMotion.Support - .065f, DeckMotion.Support, phase));
                 float lockWeight = settle * (1f - release);
-                point += Vector3.ClampMagnitude(correction, .095f * Mathf.Max(.70f, scale)) * lockWeight;
+                point += Vector3.ClampMagnitude(correction, (stabilize ? .16f : .095f) * Mathf.Max(.70f, scale)) * lockWeight;
                 float yaw = Vector3.SignedAngle(heading, foot.PlantHeading, Vector3.up);
                 heading = Quaternion.AngleAxis(Mathf.Clamp(yaw, -32f, 32f) * lockWeight, Vector3.up) * heading;
             }
@@ -217,7 +222,7 @@ namespace ToduStudios.WaterPolo
             return Mathf.Max(0f, delta.y - Mathf.Sqrt(Mathf.Max(.001f, range * range - horizontalSquared)));
         }
 
-        private static void Bend(Foot foot, Vector3 point, Quaternion rotation, Vector3 forward, float toeExtension)
+        private static void Bend(Foot foot, Vector3 point, Quaternion rotation, Vector3 forward, float toeExtension, bool followKnee)
         {
             Vector3 hip = foot.Hip.position;
             Vector3 upper = foot.Knee.position - hip;
@@ -227,6 +232,12 @@ namespace ToduStudios.WaterPolo
             float distance = Mathf.Clamp(Vector3.Distance(point, hip), Mathf.Abs(thigh - calf) + .005f, thigh + calf - .004f);
             float along = (thigh * thigh - calf * calf + distance * distance) / (2f * distance);
             Vector3 bend = Vector3.ProjectOnPlane(forward, axis).normalized;
+            if (followKnee)
+            {
+                Vector3 authored = Vector3.ProjectOnPlane(upper, axis).normalized;
+                if (Vector3.Dot(authored, bend) > .25f)
+                    bend = Vector3.Slerp(bend, authored, .38f);
+            }
             Vector3 knee = hip + axis * along + bend * Mathf.Sqrt(Mathf.Max(0f, thigh * thigh - along * along));
             foot.Hip.rotation = Quaternion.FromToRotation(upper, knee - hip) * foot.Hip.rotation;
             foot.Knee.rotation = Quaternion.FromToRotation(foot.Ankle.position - foot.Knee.position,

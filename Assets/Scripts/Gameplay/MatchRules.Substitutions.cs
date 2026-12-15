@@ -342,6 +342,14 @@ namespace ToduStudios.WaterPolo
             return occupants.TryGetValue(player, out var athlete) ? AthleteCaption(athlete) : $"#{player.CapNumber}";
         }
 
+        internal (AthleteDefinition Definition, int Level) StartingAthleteCard(SwimmerIdentity slot)
+        {
+            PrepareBench();
+            return occupants.TryGetValue(slot, out var athlete)
+                ? (athlete.Definition, athlete.Level)
+                : (null, 1);
+        }
+
         public string ActiveAthleteDetails(SwimmerIdentity slot)
         {
             PrepareBench();

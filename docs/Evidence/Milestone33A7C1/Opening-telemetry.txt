@@ -1,0 +1,12 @@
+Team page selected a stable collection identity and reloaded it from the isolated profile.
+Q1 baseline sample 2.84 m/s, held Sprint 6.00 m/s. Racer stamina 0.949, support 1.000.
+Keeper moved 2.29 m by acquisition.
+Q1 first touch White, possession White.
+Q2 reversal False, centerline 0.000, goal line end -12.740.
+Q2 first possession Blue.
+Q3 reversal True, centerline 0.000, goal line end 12.740.
+Q3 first possession White.
+Q4 reversal True, centerline 0.000, goal line end 12.740.
+Close contest time scale 0.570, paused 0, resumed 1.000; fixed step 0.020 s.
+Q4 successful backward releases 0; final scale 1.000.
+Q4 first possession White.

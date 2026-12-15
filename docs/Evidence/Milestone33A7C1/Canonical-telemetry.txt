@@ -1,0 +1,25 @@
+0.00s ArenaIntro; cast=14; seats=0.
+0.41s shot Championship bowl
+2.38s shot Across the competition pool
+4.34s TeamWalkout; cast=14; seats=0.
+4.34s shot Behind the starters
+7.31s shot Walkout toward the pool
+11.66s shot Opposing arrival
+15.26s FormalLineup; cast=14; seats=16.
+15.26s shot Starting seven
+18.88s shot Opposition captain
+20.07s CaptainExchange; cast=14; seats=16.
+20.07s shot Captains approach
+21.73s shot Pennants at the grip
+25.97s PoolEntry; cast=14; seats=16.
+35.88s Warmup; cast=14; seats=16.
+35.88s shot Both practice halves
+37.12s shot Water-level freestyle
+38.99s shot Collection and passing
+42.21s shot Shooter on the ball
+43.11s shot Keeper and incoming ball
+45.69s MatchStartTransition; cast=14; seats=16.
+Natural presentation 46.93s. Passes 4, catches 4, shots 2. Frames 336.
+Complete: presentation elapsed 46.93s through opening staging; seats=16; cameras=1; scale=1.000.
+Natural start reached live play. Minimum scale 1.000, restored scale 1.000.
+Profile and backup hashes matched.

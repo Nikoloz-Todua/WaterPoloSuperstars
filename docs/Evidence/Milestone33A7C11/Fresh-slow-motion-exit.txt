@@ -1,0 +1,1 @@
+Fresh production race reached scale 0.938, exit restored 1.000 and fixed step 0.020.

@@ -1,0 +1,48 @@
+Assets/Arena/ChampionshipRebuild/Materials/Competition Event Rubber.mat | Adds the arena-only version of the existing event rubber treatment.
+Assets/Arena/ChampionshipRebuild/Materials/Competition Event Rubber.mat.meta | Preserves a stable identity for the production color treatment.
+Assets/Arena/CinematicPrematch/Championship Sequence.asset | Stores the Grand Opening sequence and time-local camera cuts.
+Assets/Arena/VenuePolish/Materials/Competitioncobalt.mat | Lifts the existing competition cobalt color.
+Assets/Scenes/OlympicMatchArena.unity | Tunes the saved production greeting, lineup and starter practice.
+Assets/Scripts/Gameplay/DeckFootPlacement.cs | Adds prematch support stabilization while preserving the staff defaults.
+Assets/Scripts/Gameplay/PreMatchPresentation.cs | Coordinates starter-only choreography, bench staging, shots and cleanup.
+Assets/Scripts/Gameplay/PrematchAquatic.cs | Removes reserve entry simulation and staggers starter entry.
+Assets/Scripts/Gameplay/PrematchCast.cs | Adds individual standing, attention, hand behavior and prematch contact weighting.
+Assets/Scripts/Gameplay/PrematchPairedInteractions.cs | Releases captain and procession poses when the interaction ends.
+Assets/Scripts/Gameplay/PrematchShotList.cs | Provides sequence and shot IDs and tracked entrance and lineup subjects.
+Assets/Scripts/Gameplay/PrematchWarmup.cs | Removes reserve drills and refines fitted arm and practice-ball reception.
+Assets/Scripts/WaterVisuals/PoolsideCoachPose.cs | Exposes the coach's fitted greeting palm.
+Assets/Scripts/WaterVisuals/PoolsideCoaches.cs | Coordinates an optional proximity-gated greeting with a starter.
+Tools/Verification/CanonicalPrematchVerification.cs | Exercises the normal production route and isolates profile, skip and gait checks.
+plan.md | Records the delivered architecture and the authorized roadmap for future variants and Studio.
+docs/MILESTONE_33A7C1_LIVE_HANDOFF.md | Records the starting checkpoint, implementation and exact continuation.
+docs/MILESTONE_33A7C1_FINAL_REPORT.md | Records verified behavior and review limits.
+docs/MILESTONE_33A7C1_MANUAL_TEST_GUIDE.md | Documents the developer's production review and fixture commands.
+docs/MILESTONE_33A7C1_FILES.txt | Maps all milestone files to their purpose.
+docs/Evidence/Milestone33A7C1/README.md | Indexes visual evidence and numerical results.
+docs/Evidence/Milestone33A7C1/Acquisition.csv | Records successful pickups and backward rejection trials.
+docs/Evidence/Milestone33A7C1/Arena.jpg | Shows the clean high-corner opener.
+docs/Evidence/Milestone33A7C1/Baseline-telemetry.txt | Records the pre-change reserve and warm-up counts.
+docs/Evidence/Milestone33A7C1/Baseline-walkout.jpg | Shows advancing pre-change walkout samples.
+docs/Evidence/Milestone33A7C1/Canonical-telemetry.txt | Records production phase timings, actors and practice results.
+docs/Evidence/Milestone33A7C1/Captain-exchange.jpg | Shows the captain interaction in the saved arena.
+docs/Evidence/Milestone33A7C1/Contact-lab-first-run.txt | Records staged releases and restart results before the late trial timeout.
+docs/Evidence/Milestone33A7C1/Diagonal-walkout.jpg | Shows the forward walkout cut.
+docs/Evidence/Milestone33A7C1/Dry-and-wet-passes.csv | Records twelve live ball deliveries.
+docs/Evidence/Milestone33A7C1/EditMode-tests.txt | Records the six existing tests.
+docs/Evidence/Milestone33A7C1/Editor-performance.txt | Records Windows Editor warm-up, sprint and gameplay samples.
+docs/Evidence/Milestone33A7C1/Entry-and-warmup.mp4 | Shows the starter water entry and selected practice.
+docs/Evidence/Milestone33A7C1/Gameplay-smoke.txt | Records live goal, replay, centre restart and Practice Pool coverage.
+docs/Evidence/Milestone33A7C1/Grand-Opening.mp4 | Shows the canonical sequence through the opening race.
+docs/Evidence/Milestone33A7C1/Lineup-and-greeting.mp4 | Shows the tracking lineup and captain ceremony.
+docs/Evidence/Milestone33A7C1/Opening-staging.jpg | Shows the handoff into the accepted sprint formation.
+docs/Evidence/Milestone33A7C1/Opening-telemetry.txt | Records the four-period interactive sprint regression.
+docs/Evidence/Milestone33A7C1/Pool-entry.jpg | Shows starters at the existing competition-side coping.
+docs/Evidence/Milestone33A7C1/Poolside.jpg | Shows the moving lower arena shot.
+docs/Evidence/Milestone33A7C1/Rear-tunnel.jpg | Shows the rear tracking composition.
+docs/Evidence/Milestone33A7C1/Skip-telemetry.txt | Records the six prematch skip phases.
+docs/Evidence/Milestone33A7C1/Strict-compile.txt | Records the strict runtime assembly compiler result.
+docs/Evidence/Milestone33A7C1/Tracking-lineup.jpg | Shows the introduction of the starting seven.
+docs/Evidence/Milestone33A7C1/Walk-contact.txt | Records gait speed against flat support contact probes.
+docs/Evidence/Milestone33A7C1/Walkout.mp4 | Shows the rear and forward walkout cuts.
+docs/Evidence/Milestone33A7C1/Warmup.jpg | Shows the starter practice area.
+docs/Evidence/Milestone33A7C1/Editor-final.txt | Records the saved arena, Boot entry, simulation values and Console status.

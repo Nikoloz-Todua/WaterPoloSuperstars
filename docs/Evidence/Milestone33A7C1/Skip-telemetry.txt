@@ -1,0 +1,7 @@
+ArenaIntro: presentation elapsed 0.34s through opening staging; seats=16; cameras=1; scale=1.000.
+TeamWalkout: presentation elapsed 4.25s through opening staging; seats=16; cameras=1; scale=1.000.
+FormalLineup: presentation elapsed 15.01s through opening staging; seats=16; cameras=1; scale=1.000.
+CaptainExchange: presentation elapsed 19.81s through opening staging; seats=16; cameras=1; scale=1.000.
+PoolEntry: presentation elapsed 25.62s through opening staging; seats=16; cameras=1; scale=1.000.
+Warmup: presentation elapsed 35.37s through opening staging; seats=16; cameras=1; scale=1.000.
+Profile and backup hashes matched.

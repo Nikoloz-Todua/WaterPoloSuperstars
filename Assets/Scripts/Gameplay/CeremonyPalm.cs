@@ -57,7 +57,7 @@ namespace ToduStudios.WaterPolo
         public Vector3 Normal => wrist.TransformDirection(anatomicalFrame*Vector3.up);
         public float Reach => Ready ? Vector3.Distance(upper.position,elbow.position) + Vector3.Distance(elbow.position,wrist.position) : .5f;
 
-        public void Align(Vector3 point, Vector3 normal, Vector3 fingers, Vector3 elbowPole, float weight, float maxCorrection)
+        public void Align(Vector3 point, Vector3 normal, Vector3 fingers, Vector3 elbowPole, float weight, float maxCorrection, bool keepPalmTarget = false)
         {
             if (!Ready || weight<=0f) return;
             fingers=Vector3.ProjectOnPlane(fingers,normal).normalized;
@@ -69,6 +69,16 @@ namespace ToduStudios.WaterPolo
             WaterPoloThrowPose.Reach(upper,elbow,wrist,goal,elbowPole,1f);
             // Bound the final wrist flex relative to the forearm.
             Vector3 direction=Vector3.RotateTowards((wrist.position-elbow.position).normalized,fingers,72f*Mathf.Deg2Rad,0f);
+            if (keepPalmTarget)
+            {
+                // The bounded wrist changed the palm offset. Resolve the arm again against
+                // that final rotation so the palm remains on the contact surface.
+                Vector3 corrected = point-rotation*Vector3.Scale(centre,wrist.lossyScale);
+                WaterPoloThrowPose.Reach(upper,elbow,wrist,
+                    wrist.position+Vector3.ClampMagnitude(corrected-wrist.position,.15f)*weight,elbowPole,1f);
+                wrist.rotation=rotation;
+                return;
+            }
             if (Vector3.Cross(direction,normal).sqrMagnitude > .005f)
                 wrist.rotation=Quaternion.Slerp(wrist.rotation,Quaternion.LookRotation(direction,normal)*Quaternion.Inverse(anatomicalFrame),weight);
         }

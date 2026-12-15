@@ -102,8 +102,12 @@ namespace ToduStudios.WaterPolo
                 var actor=lineup[i];
                 var p=card.Identity=actor.Identity;
                 bool keeper=!p.IsFieldPlayer;
-                var def=progression?.Catalog?.Player(p.CollectionDefinitionId);
-                var owned=def!=null ? profile?.collection.Find(a=>a.playerId==p.CollectionDefinitionId) : null;
+                var (def, level)=match.Rules.StartingAthleteCard(p);
+                if(def==null)
+                {
+                    def=progression?.Catalog?.Player(p.CollectionDefinitionId);
+                    level=def!=null ? profile?.collection.Find(a=>a.playerId==p.CollectionDefinitionId)?.level??1 : 1;
+                }
                 card.Role.text=(keeper?"GK":ShortRole(p.FieldPosition))+(actor.Captain?"  C":"")+
                     (def?.portrait!=null?$"  {p.CapNumber:00}":string.Empty);
                 card.Number.text=p.CapNumber.ToString("00");
@@ -111,8 +115,8 @@ namespace ToduStudios.WaterPolo
                 card.Number.enabled=def?.portrait==null;
                 card.Portrait.enabled=def?.portrait!=null;
                 card.Portrait.sprite=def?.portrait;
-                card.Name.text=string.IsNullOrWhiteSpace(actor.DisplayName)?(keeper?"GOALKEEPER":RoleName(p.FieldPosition)):actor.DisplayName;
-                card.Rating.text=def!=null ? def.Overall(owned?.level??1).ToString() : string.Empty;
+                card.Name.text=def?.name ?? (keeper?"GOALKEEPER":RoleName(p.FieldPosition));
+                card.Rating.text=def!=null ? def.Overall(level).ToString() : string.Empty;
                 card.Rating.color=Gold;
                 card.Plate.Configure(team.accent,keeper || actor.Captain ? Gold : Color.Lerp(team.accent,Pale,.44f));
                 Vector2 tactical=keeper ? Vector2.zero : tactics.PresentationFormation(p.FieldPosition);

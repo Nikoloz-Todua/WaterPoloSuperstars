@@ -51,6 +51,10 @@ namespace ToduStudios.WaterPolo
             readonly (Transform Joint, Vector3 Position, Quaternion Rotation)[] deckRest;
             readonly DeckFootPlacement footPlacement;
             readonly float characterPhase;
+            Vector3 previousHeading;
+            float pivotWeight;
+            bool contextualLand;
+            internal float WalkWeight => walkWeight;
             PlayableGraph walkGraph;
             AnimationClipPlayable walkPlayable, standPlayable;
             AnimationMixerPlayable deckBlend;
@@ -181,7 +185,46 @@ namespace ToduStudios.WaterPolo
                 var dir=Vector3.ProjectOnPlane(point-Head.position,Vector3.up);
                 if(dir.sqrMagnitude<.001f) return;
                 var amount=Mathf.Clamp(Vector3.SignedAngle(Root.forward,dir,Vector3.up),-51f,51f)*weight;
-                Head.rotation=Quaternion.AngleAxis(amount,Vector3.up)*Head.rotation;
+                var neck=Joint(HumanBodyBones.Neck);
+                if(neck!=null) neck.rotation=Quaternion.AngleAxis(amount*.31f,Vector3.up)*neck.rotation;
+                Head.rotation=Quaternion.AngleAxis(amount*(neck!=null?.69f:1f),Vector3.up)*Head.rotation;
+            }
+
+            internal void Gesture(float time, int kind)
+            {
+                if (Chest == null || !RightPalm.Ready || time <= 0f || time >= 1f) return;
+                float weight = Mathf.SmoothStep(0f,1f,Mathf.Min(time/.25f,(1f-time)/.28f));
+                Vector3 up=Vector3.up, forward=Root.forward, right=Root.right;
+                Vector3 chest=Chest.position;
+                if (kind == 0 && LeftPalm.Ready)
+                {
+                    // Raise, make three discrete contacts, then let the arms drop.
+                    float strikes=Mathf.InverseLerp(.17f,.80f,time)*3f;
+                    float pulse=Mathf.Cos(2f*Mathf.PI*(strikes-.5f));
+                    float close=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(-.52f,.35f,pulse));
+                    float gap=Mathf.Lerp(.003f,.103f,1f-close);
+                    weight=Mathf.SmoothStep(0f,1f,Mathf.Min(time/.15f,(1f-time)/.19f));
+                    Vector3 centre=chest+forward*.30f+up*.06f+right*((characterPhase-.5f)*.09f);
+                    Vector3 fingers=up*.70f+forward*.69f;
+                    Vector3 normal=(right+forward*.12f).normalized;
+                    LeftPalm.Align(centre-normal*gap,normal,fingers,chest-right*.36f-up*.25f,weight,.75f,true);
+                    RightPalm.Align(centre+normal*gap,-normal,fingers,chest+right*.36f-up*.25f,weight,.75f,true);
+                    LeftPalm.ShowDigits(4,weight);
+                    RightPalm.ShowDigits(4,weight);
+                }
+                else if (kind == 1)
+                {
+                    Vector3 hand=chest+right*(.37f+.036f*Mathf.Sin(time*21f))+up*.40f+forward*.18f;
+                    RightPalm.Align(hand,forward,up+right*.15f,chest+right*.40f-up*.15f,weight,.65f);
+                    RightPalm.ShowDigits(4,weight);
+                }
+                else
+                {
+                    var shoulder=Joint(HumanBodyBones.RightShoulder);
+                    if (shoulder!=null)
+                        shoulder.rotation=Quaternion.AngleAxis(Mathf.Sin(time*Mathf.PI*2f)*5f*weight,forward)*shoulder.rotation;
+                    RightPalm.Close(.25f*weight);
+                }
             }
 
             Transform Joint(HumanBodyBones bone)=>joints[(int)bone];
@@ -194,16 +237,27 @@ namespace ToduStudios.WaterPolo
                 if (current.sqrMagnitude>.00001f) joint.rotation=Quaternion.FromToRotation(current,direction)*joint.rotation;
             }
 
-            public void Pose(Vector3 feet,Vector3 facing,float time,float gait,float offer,bool useWalk)
+            public void Pose(Vector3 feet,Vector3 facing,float time,float gait,float offer,bool useWalk,bool contextual=false)
             {
+                contextualLand=contextual;
+                facing=Vector3.ProjectOnPlane(facing,Vector3.up).normalized;
+                if(facing.sqrMagnitude<.5f) facing=previousHeading.sqrMagnitude>.5f?previousHeading:Vector3.forward;
                 Root.SetPositionAndRotation(feet,Quaternion.LookRotation(facing));
                 Vector3 travel = Vector3.ProjectOnPlane(feet - previousFeet, Vector3.up);
                 float elapsed = time - previousTime;
                 if (elapsed <= 0f || elapsed > .25f || travel.sqrMagnitude > .25f)
                     travel = Vector3.zero;
-                float movement = gait > .01f ? Mathf.SmoothStep(0f, 1f,
-                    Mathf.InverseLerp(.10f, .95f, travel.magnitude / Mathf.Max(.001f, elapsed))) : 0f;
-                if (gait > .01f) routeDistance += travel.magnitude;
+                // At low translation a turn still needs alternating foot placements.
+                float turn=contextual && gait>.01f && elapsed>0f && elapsed<.15f && previousHeading.sqrMagnitude>.5f
+                    ? Vector3.Angle(previousHeading,facing)*Mathf.Deg2Rad : 0f;
+                previousHeading=facing;
+                float angularStep=turn*.37f;
+                float distance=travel.magnitude;
+                float pivotStep=angularStep*Mathf.Clamp01(1f-distance/Mathf.Max(.003f,elapsed*.35f));
+                pivotWeight=Mathf.Clamp01(pivotStep/Mathf.Max(.001f,distance+pivotStep));
+                float movement=gait>.01f ? Mathf.SmoothStep(0f,1f,
+                    Mathf.InverseLerp(.10f,contextual?.86f:.95f,(distance+pivotStep)/Mathf.Max(.001f,elapsed))) : 0f;
+                if(gait>.01f) routeDistance+=distance+pivotStep;
                 else if (deckStand == null) routeDistance = 0f;
                 walkWeight = Mathf.MoveTowards(walkWeight, movement, Mathf.Clamp(elapsed, 0f, .05f) * (movement > walkWeight ? 5.8f : 5.2f));
                 previousFeet = feet;
@@ -301,7 +355,21 @@ namespace ToduStudios.WaterPolo
                 }
                 if (footPlacement != null)
                 {
-                    footPlacement.Apply(Root, feet, travel, phase, cycleDistance, movement);
+                    if (contextualLand && Hips != null)
+                    {
+                        float standing = 1f - movement;
+                        float breath = Mathf.Sin(time * (2.1f + characterPhase * .8f) + characterPhase * 21f);
+                        float hold = Mathf.Sin(time * .77f + characterPhase * 15f);
+                        float weight = Mathf.SmoothStep(-1f, 1f, Mathf.InverseLerp(-.7f,.7f,hold));
+                        Hips.position += (Root.right * (.025f * weight) - Vector3.up * (.012f + .009f * Mathf.Abs(weight))) * standing;
+                        Hips.rotation = Quaternion.AngleAxis(weight * 2.2f * standing, Root.forward) * Hips.rotation;
+                        if (Chest != null)
+                        {
+                            Chest.rotation = Quaternion.AngleAxis(-weight * standing * 2.1f, Root.forward) * Chest.rotation;
+                            Chest.rotation = Quaternion.AngleAxis(breath * .75f, Root.right) * Chest.rotation;
+                        }
+                    }
+                    footPlacement.Apply(Root, feet, travel, phase, cycleDistance, movement, contextualLand, pivotWeight);
                     if (offer <= .01f)
                     {
                         float gaze = Mathf.Sin(time * 1.02f + characterPhase * 11f) *
@@ -410,6 +478,7 @@ namespace ToduStudios.WaterPolo
 
         private readonly GameObject stage;
         private readonly bool refinedWalking;
+        private readonly int behaviorSeed;
         private readonly Mesh pennantMesh;
         private readonly Transform[] pennants;
         private readonly Transform[] officials;
@@ -503,6 +572,7 @@ namespace ToduStudios.WaterPolo
             {
                 centre=(anchors.blueLineup[6].position+anchors.whiteLineup[6].position)*.5f;
                 var catalog=HubApplication.Instance?.Progression?.Catalog;
+                behaviorSeed=seed;
                 teams=new Athlete[2][];
                 featured=new Athlete[2][];
                 for(int side=0;side<2;side++)
@@ -523,7 +593,7 @@ namespace ToduStudios.WaterPolo
                     teams[side]=new Athlete[7];
                     for(int i=0;i<7;i++)
                     {
-                        var entry=lane[1].position-direction*(i*.86f);
+                        var entry=lane[1].position-direction*(i*.88f+(i==0?0f:.11f*Mathf.Sin(i*2.4f+seed%17)));
                         teams[side][i]=new Athlete(players[i],stage.transform,marks[i],entry,i==6,catalog,refinedWalking);
                     }
                     featured[side] = new[] { teams[side].First(a => a.Identity == primary),
@@ -753,7 +823,42 @@ namespace ToduStudios.WaterPolo
                     facing=Vector3.Slerp(Vector3.Slerp(Vector3.forward,-offset,gather),Vector3.forward,depart);
                     gait=(progress<.62f||progress>.79f)?.68f:0;
                 }
-                athlete.Pose(feet,facing,timeline+i*.11f,gait,offer,phase==PreMatchStage.TeamWalkout);
+                bool incidental=phase is PreMatchStage.TeamWalkout or PreMatchStage.FormalLineup or PreMatchStage.TeamApplause;
+                athlete.Pose(feet,facing,timeline+i*.11f,gait,offer,phase==PreMatchStage.TeamWalkout,incidental);
+                if (!incidental) continue;
+                int selected=(behaviorSeed%7+side*3)%7;
+                int role=(i+7-selected)%7;
+                if(phase==PreMatchStage.TeamWalkout)
+                {
+                    if(role==0 || role==3)
+                    {
+                        float start=role==0?2.85f:5.25f;
+                        float wave=(elapsed-start-side*.32f)/1.52f;
+                        if(wave>0f && wave<1f)
+                        {
+                            athlete.LookAt(feet+facing+Vector3.right*1.3f,Mathf.Sin(wave*Mathf.PI)*.66f);
+                            athlete.Gesture(wave,1);
+                        }
+                    }
+                    else if(role==1 || role==4)
+                        athlete.LookAt(feet+facing+Vector3.right*(role==1?1f:-1f),Window(elapsed,2.9f+i*.33f,2.0f));
+                    continue;
+                }
+
+                float glance=Window(elapsed,.18f+role*.19f,2.05f);
+                int neighbor=i<6?i+1:i-1;
+                Vector3 target=role%3==0 ? feet+Vector3.forward*3f+Vector3.right*(side==0?-2f:2f) :
+                    teams[side][neighbor].Mark+Vector3.forward*.6f;
+                athlete.LookAt(target,glance*(role%3==0?.68f:.51f));
+                if(phase==PreMatchStage.TeamApplause)
+                {
+                    // A shared ceremony with individual starts, short bursts and a common clean finish.
+                    if(role!=5) athlete.Gesture((elapsed-(.22f+role*.115f+side*.11f))/(1.56f+role*.07f),0);
+                    else athlete.Gesture((elapsed-.65f-side*.22f)/1.55f,1);
+                }
+                else if(role==0 || role==4) athlete.Gesture((elapsed-(.64f+role*.19f+side*.14f))/1.52f,1);
+                else if(role==2 || role==5) athlete.Gesture((elapsed-1.32f-role*.15f)/1.25f,2);
+                else if(role==3) athlete.Gesture((elapsed-1.15f-side*.18f)/1.54f,0);
             }
 
             if(interactions!=null)
@@ -777,6 +882,12 @@ namespace ToduStudios.WaterPolo
                 handoff.y+=.075f+Mathf.Sin(exchange*Mathf.PI)*(team==0?.13f:0f);
                 prop.SetPositionAndRotation(handoff,Quaternion.Euler(0f,team==0?16f:-16f,team==0?-8f:8f));
             }
+        }
+
+        static float Window(float elapsed,float start,float duration)
+        {
+            float progress=Mathf.Clamp01((elapsed-start)/duration);
+            return Mathf.Sin(Mathf.PI*progress);
         }
 
         void SampleOfficials(PreMatchStage phase,float progress)

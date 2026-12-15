@@ -92,11 +92,12 @@ namespace ToduStudios.WaterPolo
 
         void SampleExchange(float p,float time)
         {
-            float approach=Ease(p/.25f);
-            float turn=Ease((p-.085f)/.155f);
-            float pass=Mathf.InverseLerp(.24f,.67f,p);
+            float ceremony=p;
+            float approach=Ease(ceremony/.25f);
+            float turn=Ease((ceremony-.16f)/.09f);
+            float pass=Mathf.InverseLerp(.24f,.67f,ceremony);
             float reach=Envelope(pass,.18f,.41f,.71f,.92f);
-            float greet=Mathf.InverseLerp(.65f,.96f,p);
+            float greet=Mathf.InverseLerp(.65f,.96f,ceremony);
             float greeting=style==CeremonyGreetingStyle.PennantsOnly ? 0f : Envelope(greet,.12f,.40f,.65f,.98f);
             for(int side=0;side<2;side++)
             {
@@ -105,18 +106,12 @@ namespace ToduStudios.WaterPolo
                 Vector3 partnerFacing=side==0?Vector3.right:Vector3.left;
                 Vector3 travel=(exchangeSpots[side]-captain.Mark).normalized;
                 Vector3 facing=Vector3.Slerp(travel,partnerFacing,turn);
-                if (!HasCrossover)
-                {
-                    float retreat=Ease((p-.87f)/.13f);
-                    feet=Vector3.Lerp(feet,captain.Mark,retreat);
-                    facing=Vector3.Slerp(facing,Vector3.forward,retreat);
-                }
                 bool ownLeft=!pennants[side].Transferred;
                 bool freeLeft=!ownLeft;
                 if (greeting>.001f) captain.Action(freeLeft?leftFive:rightFive,greet,.86f);
-                else captain.Action(exchange,pass,Ease(p/.13f)*.96f);
-                captain.Pose(feet,facing,time,p<.26f || (!HasCrossover && p>.87f) ? 1f : 0f,0f,true);
-                captain.LookAt(captains[1-side].Root.position,.57f*turn);
+                else captain.Action(exchange,pass,Ease(ceremony/.13f)*(1f-Ease((ceremony-.64f)/.18f))*.96f);
+                captain.Pose(feet,facing,time,1f,0f,true,true);
+                captain.LookAt(captains[1-side].Root.position,.57f*turn*(HasCrossover?1f:1f-Ease((p-.55f)/.08f)));
                 if (ownLeft) Hold(captain,true,.88f*(1f-reach));
                 if (pennants[1-side].Transferred) Hold(captain,false,.90f*(1f-reach));
             }
@@ -187,12 +182,20 @@ namespace ToduStudios.WaterPolo
                 {
                     var actor=row[row.Length-1-rank];
                     var from=actor.Captain?exchangeSpots[side]:actor.Mark;
-                    var feet=Vector3.Lerp(from,Mark(side,rank,distance),gather);
+                    var target=Mark(side,rank,distance);
+                    if(actor.Captain)
+                    {
+                        // Take up the lead lane sideways before walking on. Keep the
+                        // exchange spot as the furthest-back point of the captain's route.
+                        float lead=Vector3.Dot(from-Mark(side,rank,0f),heading);
+                        target+=heading*Mathf.Max(0f,lead-distance);
+                    }
+                    var feet=Vector3.Lerp(from,target,gather);
                     int partner=round-rank;
                     bool hasPeer=partner>=0 && partner<teams[1-side].Length;
                     actor.Action(leftFive,hasPeer ? Mathf.Lerp(.42f,.60f,Mathf.InverseLerp(-.44f,.44f,delta)):.42f,
-                        ready*(hasPeer?Mathf.Lerp(.59f,.89f,reach):.59f));
-                    actor.Pose(feet,Vector3.Slerp(forward,heading,gather),time,1f,0f,true);
+                        ready*(hasPeer?.89f*reach:0f));
+                    actor.Pose(feet,actor.Captain?heading:Vector3.Slerp(forward,heading,gather),time,1f,0f,true);
                     if(actor.Captain)
                     {
                         if(!pennants[side].Transferred) Hold(actor,true,.86f);

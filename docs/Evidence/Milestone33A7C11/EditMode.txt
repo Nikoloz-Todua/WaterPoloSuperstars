@@ -1,0 +1,2 @@
+command	success	result	parameters
+test run	true	6/6 passed (EditMode, 3.76s)	{"mode":"editor"}

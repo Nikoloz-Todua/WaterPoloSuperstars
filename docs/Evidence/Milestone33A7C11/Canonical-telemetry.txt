@@ -1,0 +1,32 @@
+0.00s ArenaIntro; cast=14; seats=0; frame=0.
+0.40s shot Championship bowl
+2.38s shot Across the competition pool
+4.36s TeamWalkout; cast=14; seats=0; frame=27.
+4.36s shot Behind the starters
+7.40s shot Walkout toward the pool
+11.66s shot Opposing arrival
+15.27s FormalLineup; cast=14; seats=16; frame=110.
+15.27s shot Starting seven
+18.89s shot Opposition captain
+20.20s CaptainExchange; cast=14; seats=16; frame=143.
+20.20s shot Captains approach
+22.89s shot Pennants at the grip
+29.53s TeamApplause; cast=14; seats=16; frame=209.
+29.53s shot Team applause
+33.21s PoolEntry; cast=14; seats=16; frame=234.
+43.09s Warmup; cast=14; seats=16; frame=302.
+43.09s shot Both practice halves
+44.32s shot Water-level freestyle
+46.20s shot Collection and passing
+49.43s shot Shooter on the ball
+50.31s shot Keeper and incoming ball
+53.03s HumanFormation; cast=14; seats=16; frame=370.
+Blue world-space formation: #03 Ivo Storm (CB, 64); #13 Mika Cove (GK, 64); #02 Ari Current (LW, 63); #04 Sami Drift (LF, 64); #05 Remy Tide (RF, 65); #07 Luca Wave (RW, 63); #01 Niko Reef (CF  C, 62)
+56.70s OpponentFormation; cast=14; seats=16; frame=391.
+White world-space formation: #01 Ivo Storm (CB, 64); #13 Mika Cove (GK, 64); #02 Sami Drift (LF, 64); #04 Ari Current (LW, 63); #05 Remy Tide (RF, 65); #07 Luca Wave (RW, 63); #03 Niko Reef (CF  C, 62)
+59.58s MatchStartTransition; cast=14; seats=16; frame=408.
+Natural presentation 60.87s. Passes 4, catches 4, shots 2. Frames 416.
+Captain transfers 2, greetings 1, return samples 20, backward samples 0. Applause actors with opposed palms within 20 mm: 12.
+Complete: presentation elapsed 60.87s through opening staging; seats=16; cameras=1; scale=1.000.
+Natural start reached live play. Minimum scale 1.000, restored scale 1.000.
+Profile and backup hashes matched.

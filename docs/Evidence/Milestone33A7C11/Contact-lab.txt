@@ -1,0 +1,13 @@
+Staged approach. Physical touch Blue; control contact Blue; backward releases 1; ball Released; last release Blue (HumanInput).
+Launch origin (0.57, 0.29, -0.54), velocity (5.90, 2.97, -2.21), receiver prototype-blue-3.
+Recovery by prototype-white-1, intended receiver False.
+Opponent pressure trial. First touch White; backward release White; command TacticalAI.
+Unavailable prototype-blue-1 resolved to prototype-blue-2.
+An experimentally offset release triggered the referee's neutral restart with no team awarded possession.
+Deliberate close-contact challenge produced Exclusion; current phase FreeThrowSetup.
+Restart resolved in FreeThrowReady with White awarded.
+Unmodified staging request after the exclusion: phase=SprintSetup, settled=False, preparation=20.01s, needs restage=False, can collect=False.
+Station prototype-blue-goalkeeper: at (1.403, 0.000, -12.100), assigned (2.540, 0.000, -12.740).
+Station prototype-blue-1: at (0.000, 0.000, -12.740), assigned (0.000, 0.000, -12.740).
+Station prototype-blue-2: at (-5.340, 0.000, -12.740), assigned (-5.340, 0.000, -12.740).
+Station prototype-blue-5: at (-3.940, 0.000, -12.740), assigned (-3.940, 0.000, -12.740).

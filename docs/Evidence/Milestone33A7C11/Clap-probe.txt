@@ -1,0 +1,3 @@
+0.006m -1.00 0.006m | 0.455m -0.95 0.455m | 0.006m -1.00 0.006m | 0.006m -1.00 0.006m | 0.006m -1.00 0.006m | 0.006m -1.00 0.006m | 0.006m -1.00 0.006m | 0.006m -1.00 0.006m | 0.006m -1.00 0.006m | 0.006m -1.00 0.006m | 0.006m -1.00 0.006m | 0.455m -0.95 0.455m | 0.006m -1.00 0.006m | 0.006m -1.00 0.006m
+TeamApplause: presentation elapsed 4.90s through opening staging; seats=16; cameras=1; scale=1.000.
+Profile and backup hashes matched.

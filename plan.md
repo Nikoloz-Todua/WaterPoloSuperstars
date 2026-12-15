@@ -1,5 +1,49 @@
 # Water Polo Superstars — Project Plan and Handoff
 
+## Milestone 33A.7C.1.3 — Full-team ceremony restored
+
+Grand Opening now plays the moving team presentation and collective applause before the captain exchange. The saved arena restores FullSportsmanship, so the exchange leads into the existing opposing high-five procession and then pool entry. The rear tunnel and both formation presentations remain in the production sequence. [Live handoff](docs/MILESTONE_33A7C13_LIVE_HANDOFF.md)
+
+## Milestone 33A.7C.1.2 — Captain cut and rear walkout
+
+Grand Opening cuts from the released captain greeting to collective applause on the team marks. The rear tunnel shot tracks farther behind and above the lead starter. Both original 3D formation presentations, the arena, roster, water sequence and opening sprint carry forward. Stop for developer visual review in Boot > Play > Quick Match. [Live handoff](docs/MILESTONE_33A7C12_LIVE_HANDOFF.md)
+
+## Milestone 33A.7C.1.1 — Restored formations and deck ceremony
+
+The production Grand Opening keeps the brighter arena, rear walkout, starter-only water entry and warm-up, and the existing opening sprint. The original world-space tactical cards again appear for both teams after warm-up and use the occupied match roster's definitions and effective ratings. The captain exchange separates approach, contact, turn, forward return and mark settlement. A dedicated staggered team applause follows before the entry cut. The stand and gait use the existing rig with added pivot steps, authored knee contribution and visible contextual activity. A staged repeat after exclusion can leave the Blue keeper short of the sprint station, while fresh slow-motion exit restores time successfully. Stop here for developer inspection. [Live handoff](docs/MILESTONE_33A7C11_LIVE_HANDOFF.md) · [Report](docs/MILESTONE_33A7C11_FINAL_REPORT.md) · [Manual review](docs/MILESTONE_33A7C11_MANUAL_TEST_GUIDE.md)
+
+The final 60.87-second production run exercised both restored teams, forward captain returns, measured palm contacts, fourteen starter entries and live opening possession. Final strict compilation and all six Edit Mode tests passed. Boot is normal Play entry and Unity is in saved Edit Mode.
+
+## Milestone 33A.7C.1 — Starter-only canonical prematch
+
+The saved Quick Match arena now uses the Grand Opening shot asset with stable sequence and authored shot IDs. The reserve aquatic cast and drill scheduler are removed. The original roster-driven bench controller stages eight reserves per team after the opening overview and handles skips and live substitutions. The fourteen starter visuals retain the production Humanoid and fitted aquatic rigs. Contextual land behavior, contact tuning, staggered entry and a short, isolated four-ball warm-up live in the presentation layer. The accepted period sprint, rules, progression, real ball and ordinary gameplay remain under their existing controllers. [Live handoff](docs/MILESTONE_33A7C1_LIVE_HANDOFF.md) · [Report](docs/MILESTONE_33A7C1_FINAL_REPORT.md) · [Manual guide](docs/MILESTONE_33A7C1_MANUAL_TEST_GUIDE.md) · [Evidence](docs/Evidence/Milestone33A7C1/README.md)
+
+The final Windows Editor take ran 46.93 seconds before opening setup and reached live possession. Six phase skips, all four period starts, halftime, the close contest, ordinary gameplay smoke, ball acquisition and twelve dry and wet passes were exercised. The final staged restart before a slow-motion exit timed out on both attempts. The camera and pose work remains subject to developer visual approval and mobile testing. Unity is in saved Edit Mode with Boot as Play entry.
+
+### 33A.7C.2 — Professional cinematic variants and gameplay-quality warm-up
+
+Implement four distinct complete sequences drawing from these proposed directions.
+
+- Grand Opening. Elevated arena, rear tunnel tracking, coach interaction, moving team presentation and a selected shot.
+- Competitive Focus. Opposite corner or end, alternative walkout framing, a featured opponent and a pass-and-receive montage.
+- Athletic Preparation. Alternative arena perspective, teammate interaction, swimming, faking and goalkeeper preparation.
+- Championship Atmosphere. Crowd composition, one-handed acknowledgment, dynamic team presentation and a selected power shot or keeper response.
+
+Actual Quick Match selects from the four and remembers recent variants to avoid immediate repetition. Vary establishing position, featured athletes, incidental gestures, coach interactions and warm-up actions. All variants share the saved production arena, the same validated animation systems, starter-only participation and authoritative gameplay transitions. Extend the warm-up coverage for gameplay-quality passing, catching, shooting, faking and swimming.
+
+### 33A.7C.3 — Developer-only Presentation Studio
+
+Use the actual production sequences through Team or an appropriate development entry. Provide direct selection and full playback for all four variants, show the current variant and scene IDs, and allow individual shot selection, restarting the shot or sequence, pause and resume, single-frame inspection, 0.25×, 0.5×, normal and safe faster playback. Provide overlay hiding, athlete pose inspection, alternate camera angles, phase jumps, individual warm-up actions, seed reproduction and replay of an earlier scene. For physics, use recorded state or deterministic reconstruction for practical rewind. Keep isolated state and exclude these controls from shipping play. The Studio may never modify the real profile, progression or results.
+
+### Long-term development
+
+- Bench and staff. Natural seated reserve poses and hands, individual posture and reactions, coach locomotion, referee walking, gestures and natural positioning.
+- Water. Stroke splashes, sprint wakes, local foam, ball-entry splash, moving-body water coverage, colour and depth.
+- Arena. Spectator faces and clothes, accessories, flags and banners, upper seating gaps, architecture, lighting and independently animated geometric branding.
+- Anatomy. Hip and thigh compression, swimwear deformation, shoulders and armpits, elbows and wrists, fingers and toes, and a reusable deformation pipeline.
+- Equipment and collection. Cap fabric, ear guards, straps and numbers. Individual faces, body types, hairstyles, skin and the remaining athletes.
+- Team and development. Individual attributes, ratings, positions, cards, individual Practice Pool selection, starting seven, reserves, squad management and progression.
+
 ## Milestone 33A.7B.3 — Interactive opening sprint
 
 The saved `OlympicMatchArena` uses `PrototypeMatch` for all period starts and `PeriodSprintOff` for roster selection, legal staging, automatic swimming and contextual PASS. Team preferences use the existing collection identity and atomic profile store. The in-match pause override is local to the current match. Eligibility is checked at each start. Both teams race from their current defended end, with a central field sprinter, outside-post keeper and organised support lanes. Left Shift and the mobile Sprint button build speed through the normal motor and consume only the active racer's sprint stamina. First touch and possession are distinct timing events.

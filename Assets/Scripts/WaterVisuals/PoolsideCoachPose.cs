@@ -7,6 +7,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
     // Both Actions use the same manually sampled deck motion as the ceremony athletes.
     internal sealed class PoolsideCoachPose
     {
+        internal CeremonyPalm GreetingPalm { get; }
+        internal Transform Chest => chest;
         readonly Transform root, head, chest, shoulder, elbow, hand, leftShoulder, leftElbow, leftHand;
         readonly DeckFootPlacement feet;
         readonly PlayableGraph graph;
@@ -29,6 +31,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             leftElbow = animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
             leftHand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
             animator.applyRootMotion = false;
+            GreetingPalm = new CeremonyPalm(shoulder, elbow, hand, false);
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             feet = new DeckFootPlacement(animator.GetBoneTransform, animator.transform, .095f, .033f);
             graph = PlayableGraph.Create("Coach deck motion");
