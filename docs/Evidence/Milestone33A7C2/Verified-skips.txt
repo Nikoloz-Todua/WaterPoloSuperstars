@@ -1,0 +1,12 @@
+v4 skip ArenaIntro: seats 16, sprint reached, scale 1.00.
+v4 skip ArenaIntro: seats 16, sprint reached, scale 1.00.
+v1 skip TeamWalkout: seats 16, sprint reached, scale 1.00.
+v2 skip FormalLineup: seats 16, sprint reached, scale 1.00.
+v3 skip TeamApplause: seats 16, sprint reached, scale 1.00.
+v4 skip CaptainExchange: seats 16, sprint reached, scale 1.00.
+v1 skip CaptainGreetings: seats 16, sprint reached, scale 1.00.
+v2 skip PoolEntry: seats 16, sprint reached, scale 1.00.
+v3 skip Warmup: seats 16, sprint reached, scale 1.00.
+v4 skip HumanFormation: seats 16, sprint reached, scale 1.00.
+v1 skip OpponentFormation: seats 16, sprint reached, scale 1.00.
+Profile and backup hashes matched.

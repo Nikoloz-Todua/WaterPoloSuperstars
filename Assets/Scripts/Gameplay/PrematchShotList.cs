@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ToduStudios.WaterPolo
 {
     public enum PrematchSubject { Venue, HumanTunnel, HumanEntrance, OpponentEntrance, HumanCaptain, HumanCoach, Lineup,
-        BothEntrances, CaptainPair, PoolEntryAthlete, OpponentCaptain, RearEntrance, MovingLine }
+        BothEntrances, CaptainPair, PoolEntryAthlete, OpponentCaptain, RearEntrance, MovingLine, Official, HumanKeeper }
 
     [Serializable]
     public sealed class PrematchShot

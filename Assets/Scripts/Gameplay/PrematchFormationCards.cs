@@ -17,6 +17,7 @@ namespace ToduStudios.WaterPolo
             public Image Portrait;
             public TMP_Text Number, Role, Name, Rating;
             public Vector3 FieldPoint;
+            public int GroupIndex;
             public SwimmerIdentity Identity;
         }
 
@@ -32,6 +33,7 @@ namespace ToduStudios.WaterPolo
         static readonly Color Pale=new(.91f,.97f,1f);
         static readonly Color Gold=new(.96f,.76f,.31f);
         public int Count => cards.Length;
+        public int VisibleCount {get;private set;}
 
         public PrematchFormationCards(RectTransform parent,TMP_FontAsset font,int count)
         {
@@ -102,6 +104,13 @@ namespace ToduStudios.WaterPolo
                 var actor=lineup[i];
                 var p=card.Identity=actor.Identity;
                 bool keeper=!p.IsFieldPlayer;
+                card.GroupIndex=keeper ? 0 : p.FieldPosition switch
+                {
+                    FieldPositionRole.CentreBack => 1,
+                    FieldPositionRole.LeftFlat or FieldPositionRole.RightFlat => 2,
+                    FieldPositionRole.LeftWing or FieldPositionRole.RightWing => 3,
+                    _ => 4
+                };
                 var (def, level)=match.Rules.StartingAthleteCard(p);
                 if(def==null)
                 {
@@ -132,10 +141,11 @@ namespace ToduStudios.WaterPolo
 
         public void Present(Camera lens,float time,float duration)
         {
-            float glide=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(0f,duration,time));
+            float glide=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.12f,duration*.71f,time));
             float compact=1f-Mathf.InverseLerp(1.32f,1.72f,lens.aspect);
-            Vector3 eye=center-direction*Mathf.Lerp(23.6f,22.7f,glide)+across*Mathf.Lerp(2.18f,1.75f,glide)+Vector3.up*13.3f;
-            Vector3 look=center+direction*.40f+Vector3.up*1.05f;
+            VisibleCount=0;
+            Vector3 eye=center-direction*Mathf.Lerp(20.1f,23.45f,glide)+across*Mathf.Lerp(4.2f,.32f,glide)+Vector3.up*Mathf.Lerp(6.55f,14.35f,glide);
+            Vector3 look=center+direction*Mathf.Lerp(-9.3f,.40f,glide)+Vector3.up*Mathf.Lerp(2.05f,1.05f,glide);
             lens.transform.SetPositionAndRotation(eye,Quaternion.LookRotation(look-eye));
             lens.fieldOfView=44f+5f*compact;
             float outro=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(duration-.43f,duration,time));
@@ -143,7 +153,9 @@ namespace ToduStudios.WaterPolo
             for(int i=0;i<cards.Length;i++)
             {
                 var card=cards[i];
-                float fade=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.055f*i,.055f*i+.37f,time));
+                float start=card.GroupIndex*duration*.143f;
+                float fade=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(start,start+.36f,time));
+                if(fade>.5f && outro<.5f) VisibleCount++;
                 Vector3 point=card.FieldPoint+Vector3.up*(Mathf.Lerp(.20f,.66f,fade)-.24f*outro);
                 Vector3 facing=Vector3.ProjectOnPlane(point-eye,Vector3.up);
                 card.Canvas.worldCamera=lens;

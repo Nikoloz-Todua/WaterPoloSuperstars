@@ -9,6 +9,24 @@ namespace ToduStudios.WaterPolo.Hub
     public sealed class HubApplication : MonoBehaviour
     {
         public const string Boot="Boot", Lobby="MainLobby", Practice="PracticePool";
+#if UNITY_EDITOR || DEBUG
+        internal PrematchPresentationPlan PreviewPlan {get;private set;}
+        internal int PreviewSeed=4871;
+        internal string PreviewReturn;
+        internal void Preview(PrematchVariantId id)
+        {
+            if((!Application.isEditor && !Debug.isDebugBuild) || Busy || Progression==null || PreviewPlan!=null) return;
+            PreviewPlan=new PrematchPresentationPlan(id,PreviewSeed,true,false);
+            StartCoroutine(Load(Match));
+        }
+        internal void LeavePreview(bool team)
+        {
+            if(Busy || PreviewPlan==null) return;
+            PreviewReturn=team?"Tactics":"Presentation Studio";
+            PreviewPlan=null;
+            StartCoroutine(Load(Lobby));
+        }
+#endif
         internal PracticeAppearance PracticeDraft { get; private set; }
         internal bool ReturningFromPractice { get; private set; }
 
@@ -68,16 +86,26 @@ namespace ToduStudios.WaterPolo.Hub
         public void Launch(string mode)
         {
             if(Busy||Progression==null)return;
-            if(Progression.BeginMatch(mode,out var message))StartCoroutine(Load(Match));else Error=message;
+            if(Progression.BeginMatch(mode,out var message))
+            {
+                PrematchVariantSelection.BeginNewMatch();
+                StartCoroutine(Load(Match));
+            }
+            else Error=message;
         }
         public void LaunchDivision(string id)
         {
             if(Busy||Progression==null)return;
-            if(Progression.BeginDivisionMatch(id,out var message))StartCoroutine(Load(Match));else Error=message;
+            if(Progression.BeginDivisionMatch(id,out var message))
+            {
+                PrematchVariantSelection.BeginNewMatch(Progression.Snapshot.activeMatch.round == Progression.Divisions.matchLimit);
+                StartCoroutine(Load(Match));
+            }
+            else Error=message;
         }
         public void ReturnToLobby(bool abandon)
         {
-            if(Busy)return;if(abandon&&!Progression.LeaveMatch(out var message)){Error=message;return;}StartCoroutine(Load(Lobby));
+            if(Busy)return;if(abandon&&!Progression.LeaveMatch(out var message)){Error=message;return;}PrematchVariantSelection.ClearPending();StartCoroutine(Load(Lobby));
         }
         public void OpenLobby(){if(!Busy)StartCoroutine(Load(Lobby));}
         IEnumerator Load(string name)

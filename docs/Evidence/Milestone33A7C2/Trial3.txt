@@ -1,0 +1,35 @@
+championship-atmosphere: forced variant 3, seed 4871, sequence championship-atmosphere.
+  shot v4.arena.crowd  Bowl and spectators
+  shot v4.arena.stands  Stands over the pool
+  shot v4.official  Match ball collection
+  ArenaIntro               7.67s  Bowl and spectators, Stands over the pool, Match ball collection
+  shot v4.walkout.rear  Rear tunnel with crowd light
+  shot v4.walkout.wide  Walkout into the bowl
+  shot v4.walkout.opposition  Opposition arrival
+  TeamWalkout             17.26s  Rear tunnel with crowd light, Walkout into the bowl, Opposition arrival
+  shot v4.lineup.wide  Starting seven and the bowl
+  shot v4.lineup.keeper  Starting goalkeeper
+  shot v4.lineup.coach  Coach acknowledgment
+  FormalLineup            21.09s  Starting seven and the bowl, Starting goalkeeper, Coach acknowledgment
+  shot v4.applause.wide  Applause under the bowl
+  TeamApplause            23.66s  Applause under the bowl
+  shot v4.exchange.wide  Ceremony wide
+  shot v4.exchange.grip  Pennant exchange
+  CaptainExchange         28.33s  Ceremony wide, Pennant exchange
+  CaptainGreetings        35.81s  
+  PoolEntry               47.20s  
+  shot -  Both practice halves
+  shot -  Water-level freestyle
+  shot -  Collection and passing
+  shot -  Shooter on the ball
+  shot -  Keeper and incoming ball
+  shot -  Opposing warm-up
+  Warmup                  54.26s  Both practice halves, Water-level freestyle, Collection and passing, Shooter on the ball, Keeper and incoming ball, Opposing warm-up
+  HumanFormation          60.17s  
+  OpponentFormation       66.08s  
+  MatchStartTransition    67.38s  
+  official collected True, pennants 2, captain greeting 1, moving contacts 49, entries 14, cards 0,1,2,4,6,7,0,1,2,4,6,7,0
+  warm-up: passes 4, catches 4, shots 2, saves 2, fakes 2.
+  duration 67.38s; frames 421.
+championship-atmosphere: sprint at 67.38s, live play at 73.34s, scale 1.00, seats 16.
+Profile and backup hashes matched.

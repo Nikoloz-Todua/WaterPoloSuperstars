@@ -1,0 +1,4 @@
+Warm-up, 1948x565, 14 swimmers, 1 active camera(s). 19.91 ms median, 26.41 ms p95, 983 draws, 2035699 triangles and 12030 B GC per frame. Editor only.
+Warm-up skip cleared practice balls and restored sixteen reserve seats.
+Race, 1948x565, 14 swimmers, 1 active camera(s). 19.01 ms median, 22.30 ms p95, 1493 draws, 2860488 triangles and 12817 B GC per frame. Editor only.
+Live, 1948x565, 14 swimmers, 1 active camera(s). 17.53 ms median, 20.82 ms p95, 1315 draws, 2741896 triangles and 11337 B GC per frame. Editor only.

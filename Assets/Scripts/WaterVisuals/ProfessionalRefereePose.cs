@@ -25,6 +25,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         Vector3 headLocalForward;
         RefereeSignal lastSignal;
         float signalAge;
+        internal float CeremonyStep {get;set;} = -1f;
+        float PoseStep => CeremonyStep<0f ? Time.deltaTime : CeremonyStep;
+        internal CeremonyPalm CeremonyHand => rightPalm;
+        internal void SetCeremonyPhase(float phase) => stride = phase;
         public Vector3 HeadLookDirection => head != null ? head.TransformDirection(headLocalForward) : transform.forward;
 
         void Awake()
@@ -92,23 +96,23 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 Vector3.ProjectOnPlane(observation - transform.position, Vector3.up);
             Quaternion previousHeading = bodyHeading;
             if (facing.sqrMagnitude > .01f)
-                bodyHeading = Quaternion.RotateTowards(bodyHeading, Quaternion.LookRotation(facing), Time.deltaTime * 210f);
+                bodyHeading = Quaternion.RotateTowards(bodyHeading, Quaternion.LookRotation(facing), PoseStep * 210f);
             transform.rotation = bodyHeading;
 
             var feet = new Vector3(transform.position.x, deck, transform.position.z);
             float strideLength = DeckMotion.Stride * transform.lossyScale.y;
             if (deckWalk != null && deckStand != null)
             {
-                float step = Mathf.Max(.001f, Time.deltaTime);
+                float step = Mathf.Max(.001f, PoseStep);
                 float speed = Mathf.Abs(travelled) / step;
                 float turn = Quaternion.Angle(previousHeading, bodyHeading);
                 float slow = 1f - Mathf.InverseLerp(.07f, .28f, speed);
                 float pivot = slow * Mathf.InverseLerp(12f, 105f, turn / step);
-                turnWeight = Mathf.MoveTowards(turnWeight, pivot, Time.deltaTime * (pivot > turnWeight ? 7f : 4.8f));
+                turnWeight = Mathf.MoveTowards(turnWeight, pivot, PoseStep * (pivot > turnWeight ? 7f : 4.8f));
                 float weight = Mathf.Max(Mathf.InverseLerp(.025f, .52f, speed), turnWeight * .52f);
                 float distance = Mathf.Abs(travelled) + turn * Mathf.Deg2Rad * .18f * slow;
                 strideLength *= Mathf.Lerp(1f, .55f, turnWeight);
-                walkWeight = Mathf.MoveTowards(walkWeight, weight, Time.deltaTime * (weight > walkWeight ? 6f : 5f));
+                walkWeight = Mathf.MoveTowards(walkWeight, weight, PoseStep * (weight > walkWeight ? 6f : 5f));
                 SampleWalk(distance, strideLength, false, walkWeight);
                 Vector3 travel = Vector3.Lerp(Vector3.forward * travelDirection, transform.forward, turnWeight);
                 footPlacement.Apply(transform, feet, travel, stride, strideLength, walkWeight);
@@ -133,8 +137,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (flat.sqrMagnitude < .01f) return;
             float yaw = Vector3.SignedAngle(transform.forward, flat, Vector3.up);
             float pitch = Mathf.Atan2(-look.y, flat.magnitude) * Mathf.Rad2Deg;
-            gazeYaw = Mathf.MoveTowards(gazeYaw, Mathf.Clamp(yaw, -96f, 96f), 240f * Time.deltaTime);
-            gazePitch = Mathf.MoveTowards(gazePitch, Mathf.Clamp(pitch, -17f, 18f), 150f * Time.deltaTime);
+            gazeYaw = Mathf.MoveTowards(gazeYaw, Mathf.Clamp(yaw, -96f, 96f), 240f * PoseStep);
+            gazePitch = Mathf.MoveTowards(gazePitch, Mathf.Clamp(pitch, -17f, 18f), 150f * PoseStep);
             if (chest != null) chest.rotation = Quaternion.AngleAxis(gazeYaw * .35f, Vector3.up) * chest.rotation;
             if (neck != null) neck.rotation = Quaternion.AngleAxis(gazeYaw * .18f, Vector3.up) * neck.rotation;
             float headYaw = gazeYaw * (1f - (chest != null ? .35f : 0f) - (neck != null ? .18f : 0f));
@@ -253,7 +257,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 signalAge = 0f;
                 lastSignal = signal;
             }
-            else signalAge += Time.deltaTime;
+            else signalAge += PoseStep;
 
             if (signal == RefereeSignal.None && Mathf.Abs(speed) > .16f)
             {
@@ -301,8 +305,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             RestoreRest();
             // Recovery path for the Milestone 29 presentation.
             Quaternion target = Quaternion.LookRotation(Vector3.forward * Mathf.Sign(speed));
-            transform.rotation = Quaternion.Slerp(previousFacing, target, 1f - Mathf.Exp(-14f * Time.deltaTime));
-            if (deckWalk != null) SampleWalk(Mathf.Abs(speed) * Time.deltaTime, DeckMotion.Stride);
+            transform.rotation = Quaternion.Slerp(previousFacing, target, 1f - Mathf.Exp(-14f * PoseStep));
+            if (deckWalk != null) SampleWalk(Mathf.Abs(speed) * PoseStep, DeckMotion.Stride);
             float deck = transform.parent.position.y;
             float sole = Mathf.Min(leftFoot.position.y, rightFoot.position.y) - .073f * transform.lossyScale.y;
             transform.position += Vector3.up * Mathf.Clamp(deck - sole, -.12f, .12f);
@@ -333,7 +337,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             gait.SetTime(stride * deckWalk.length);
             if (deckStand != null)
             {
-                idleTime = Mathf.Repeat(idleTime + Time.deltaTime, deckStand.length);
+                idleTime = Mathf.Repeat(idleTime + PoseStep, deckStand.length);
                 idle.SetTime(idleTime);
                 blend.SetInputWeight(0, 1f - movement);
                 blend.SetInputWeight(1, movement);

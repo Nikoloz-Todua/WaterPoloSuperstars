@@ -33,8 +33,9 @@ namespace ToduStudios.WaterPolo
         readonly float entryDeck, entryDepth;
         public float EntryReadyAt { get; private set; } = 7.05f;
         const float DeckPace=1.62f;
-        public const float TravelCut=1.12f;
+        public const float TravelCut=.85f;
         bool ComingFromProcession => procession?.ProcessionStarted==true;
+        public float PlannedTransit => TravelCut+Mathf.Max(approachSeconds[0],approachSeconds[1]);
         public float TransitSeconds => Mathf.Max(EntryStart(0),EntryStart(1));
         public float EntryStart(int side) => ComingFromProcession ? TravelCut+approachSeconds[side] : 0f;
         public float EntryElapsed(float elapsed,int side) => elapsed-EntryStart(side);

@@ -42,6 +42,16 @@ namespace ToduStudios.WaterPolo.Hub
             }
             back=new InputAction("HubBack",InputActionType.Button,"<Keyboard>/escape");back.AddBinding("<Gamepad>/buttonEast");back.Enable();
             service.Changed+=OnChanged;
+#if UNITY_EDITOR || DEBUG
+            if(HubApplication.Instance.PreviewReturn is string returnPage)
+            {
+                HubApplication.Instance.PreviewReturn=null;
+                history.Push("Lobby");
+                if(returnPage!="Tactics") history.Push("Tactics");
+                page=returnPage;
+            }
+            else
+#endif
             if (HubApplication.Instance.ReturningFromPractice)
             {
                 returnedFromPractice = HubApplication.Instance.TakePracticeReturn();
@@ -113,6 +123,9 @@ namespace ToduStudios.WaterPolo.Hub
                 case "Tactics":Tactics(p);break;case "Shop":Shop(p);break;case "Season Pass":Season(p);break;case "Profile":Profile(p);break;
                 case "Sprinter": Sprinter(p); break;
                 case "Trophies":Trophies(p);break;case "Missions":Achievements(p,.94f);break;case "Friends":ShowComingSoon("Friends");break;case "Clubs":ShowComingSoon("Clubs");break;case "Settings":Settings();break;case "Result":Result(p);break;
+#if UNITY_EDITOR || DEBUG
+                case "Presentation Studio":PresentationLibrary();break;
+#endif
                 case "Athlete Studio":ShowAthleteStudio();break;
             }
         }

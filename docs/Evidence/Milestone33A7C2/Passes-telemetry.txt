@@ -1,0 +1,13 @@
+type,distance,repeat,release_accepted,receiver_owner,dry_contact,splash,seconds
+Dry,3.5,1,True,True,True,False,0.484
+Dry,3.5,2,True,True,True,False,0.508
+Dry,6.0,1,True,True,True,False,0.764
+Dry,6.0,2,True,True,True,False,0.683
+Dry,8.5,1,True,True,True,False,0.923
+Dry,8.5,2,True,True,True,False,0.916
+Wet,3.5,1,True,True,False,True,1.159
+Wet,3.5,2,True,True,False,True,0.815
+Wet,6.0,1,True,True,False,True,1.359
+Wet,6.0,2,True,True,False,True,0.814
+Wet,8.5,1,True,True,False,True,1.309
+Wet,8.5,2,True,True,False,True,1.084

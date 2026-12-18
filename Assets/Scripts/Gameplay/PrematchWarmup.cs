@@ -19,13 +19,16 @@ namespace ToduStudios.WaterPolo
             public float LoadAt=-1f, LastRelease=-10f, ReceiveAt=-10f;
             public Vector3 ReceivePoint, ReceiveVelocity;
             public bool Arrived, ReadyForPass;
+            public float FakeUntil=-1f, FakeClock;
+            public bool Faked;
+            public ProgressiveFake Fake;
         }
 
         sealed class PracticeBall
         {
             public Transform Visual;
             public Motion State;
-            public Vector3 Point, Velocity;
+            public Vector3 Point, Velocity, CatchPoint;
             public Player Owner, Receiver, Reserved;
             public float RecoverAt;
             public bool Shot, Recoverable;
@@ -39,6 +42,7 @@ namespace ToduStudios.WaterPolo
             public GoalMouth Goal;
             public PracticeBall Shot;
             public float Offset, NextShot, LastSave=-10f;
+            public int PassTurn;
             public Player At(Role role) => Players[(int)role];
         }
 
@@ -48,6 +52,12 @@ namespace ToduStudios.WaterPolo
         readonly Transform rack;
         readonly float radius, water, surface;
         readonly int human;
+        readonly WarmupFocus focus;
+        internal const float PassCameraAt=2.3f;
+        readonly float firstShot;
+        readonly float passCadence, fakeSeconds, establishSeconds, endAt;
+        readonly bool comboPasses, swimSprint, opponentEmphasis;
+        readonly ProgressiveFakeTuning fakeTuning = new();
         public int Collections { get; private set; }
         public int Recoveries { get; private set; }
         public int Passes { get; private set; }
@@ -56,6 +66,7 @@ namespace ToduStudios.WaterPolo
         public int Shots { get; private set; }
         public int Saves { get; private set; }
         public int Goals { get; private set; }
+        public int Fakes { get; private set; }
         public int Frames { get; private set; }
         public int ActiveBalls { get; private set; }
         public GoalMouth RecentGoal => Elapsed<showGoalUntil ? recentGoal : null;
@@ -68,6 +79,11 @@ namespace ToduStudios.WaterPolo
         public Transform Receiver => drills[human].At(Role.Partner).Actor.Root;
         public Transform Keeper => drills[human].At(Role.Keeper).Actor.Root;
         public Transform OpponentSwimmer => drills[1-human].At(Role.Swimmer).Actor.Root;
+        public Transform OppositionShooter => drills[1-human].At(Role.Shooter).Actor.Root;
+        public Vector3 OppositionPoint => Observe(1-human);
+        public float EstablishSeconds => establishSeconds;
+        public bool OppositionEmphasis => opponentEmphasis;
+        public bool OppositionShotInFlight => drills[1-human].Shot?.State==Motion.Air;
         public Vector3 ShotPoint => drills[human].Shot?.Point ?? Keeper.position;
         public bool ShotInFlight => drills[human].Shot?.State==Motion.Air;
         public bool ShowingSave => Elapsed-drills[human].LastSave<.44f;
@@ -76,19 +92,29 @@ namespace ToduStudios.WaterPolo
         PracticeBall recentGoalBall;
         float showGoalUntil;
 
-        public static PrematchWarmup Create(PrematchCast cast,PrototypeMatch match,BallController source,int count,int seed)
+        public static PrematchWarmup Create(PrematchCast cast,PrototypeMatch match,BallController source,int count,int seed,
+            PrematchVariant variant)
         {
             if(cast.Aquatic==null || source==null) return null;
             var mesh=source.transform.Find("Visual")?.GetComponent<MeshFilter>();
             if(mesh==null || mesh.sharedMesh==null || !mesh.TryGetComponent<MeshRenderer>(out var renderer)) return null;
-            return new PrematchWarmup(cast,match,source,mesh,renderer,Mathf.Clamp(count,2,6),seed);
+            return new PrematchWarmup(cast,match,source,mesh,renderer,Mathf.Clamp(count,2,6),seed,variant);
         }
 
         PrematchWarmup(PrematchCast cast,PrototypeMatch match,BallController source,MeshFilter mesh,MeshRenderer renderer,
-            int count,int seed)
+            int count,int seed,PrematchVariant variant)
         {
             aquatic=cast.Aquatic;
             field=aquatic.Venue;
+            firstShot=variant?.FirstShotAt ?? 4.35f;
+            endAt=variant?.warmupSeconds ?? 10f;
+            focus=variant?.warmupFocus ?? WarmupFocus.None;
+            passCadence=variant?.passCadence ?? 2.1f;
+            fakeSeconds=variant?.fakeSeconds ?? 0f;
+            establishSeconds=variant?.warmupEstablishSeconds ?? 1.2f;
+            comboPasses=variant?.comboPasses == true;
+            swimSprint=variant?.swimSprint == true;
+            opponentEmphasis=variant?.HasOpposition == true;
             radius=source.Radius;
             water=aquatic.Waterline;
             surface=source.SurfaceHeight;
@@ -131,6 +157,10 @@ namespace ToduStudios.WaterPolo
                         actors.RemoveAt(nearest);
                     }
                     team.Players[i]=new Player{Actor=actor,Role=role,Station=point,Facing=actor.Root.forward};
+                    // Warm-up is cut in from the entry wide shot. Start the cast on its drill
+                    // stations so the full warm-up window shows purposeful work rather than a
+                    // long swim from the entry marks.
+                    actor.Root.position=point;
                 }
                 for(int i=0;i<count;i++)
                 {
@@ -208,10 +238,12 @@ namespace ToduStudios.WaterPolo
             }
             if(p.Role==Role.Swimmer)
             {
-                float repeat=Mathf.Repeat((Elapsed-1f)/8.1f,1f);
+                float cycle=swimSprint?6.35f:8.1f;
+                float reach=swimSprint?3.45f:2.6f;
+                float repeat=Mathf.Repeat((Elapsed-1f)/cycle,1f);
                 float course=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.08f,.45f,repeat))-
                     Mathf.SmoothStep(0,1,Mathf.InverseLerp(.62f,.94f,repeat));
-                desired-=field.Along*field.Half[team.Side]*(course*2.6f);
+                desired-=field.Along*field.Half[team.Side]*(course*reach);
                 facing=repeat<.58f ? -field.Along*field.Half[team.Side] : field.Along*field.Half[team.Side];
             }
             var shot=team.Shot;
@@ -253,9 +285,9 @@ namespace ToduStudios.WaterPolo
             }
             if(flight?.State==Motion.Air)
             {
-                var catchPoint=BallTrajectory.Position(flight.Point,flight.Velocity,.042f,true);
-                float reach=Mathf.InverseLerp(1.45f,.58f,Flat(flight.Point-point).magnitude);
-                arm.Receive(radius,p.Facing,flight.Velocity,catchPoint,flight.Point,.95f,reach);
+                var catchPoint=flight.CatchPoint;
+                float reach=Mathf.InverseLerp(2.05f,.9f,Flat(flight.Point-point).magnitude);
+                arm.Receive(radius,p.Facing,flight.Velocity,catchPoint,flight.Point,1f,reach);
                 return;
             }
             if(offered!=null && p.Arrived && (Flat(offered.Point-point)).sqrMagnitude<.98f)
@@ -276,25 +308,73 @@ namespace ToduStudios.WaterPolo
             var release=shooter?ThrowMotion.QuickShot:ThrowMotion.CompactPass;
             if(held!=null && p.Role==Role.Keeper)
                 facing=Flat(team.At(Role.Passer).Actor.Root.position-actor.Root.position).normalized;
-            var receiver=team.At(p.Role==Role.Passer ? Role.Partner : Role.Passer);
-            bool passReady=(p.Role is Role.Passer or Role.Partner or Role.Retriever or Role.Keeper) && receiver.ReadyForPass &&
-                Elapsed>3.75f+team.Offset && Elapsed-p.LastRelease>2.1f;
-            bool shotReady=shooter && Elapsed>(p.Role==Role.Shooter?6.35f:13.0f)+team.Offset &&
+            var receiver=PassTarget(team,p);
+            bool passReady=(p.Role is Role.Passer or Role.Partner or Role.Retriever or Role.Keeper) &&
+                receiver.ReadyForPass && Elapsed-p.ReceiveAt>.32f && Elapsed<endAt-(p.Role==Role.Keeper?2.9f:1.85f) &&
+                Elapsed>2.45f+team.Offset && Elapsed-p.LastRelease>passCadence;
+            bool shotReady=shooter && Elapsed>(p.Role==Role.Shooter?firstShot:firstShot+3.8f)+team.Offset &&
                 Elapsed>team.NextShot && team.Shot==null;
-            if(held!=null && p.LoadAt<0f && (passReady || shotReady)) p.LoadAt=Elapsed;
-            if(p.LoadAt>=0f && team.Side==human && shooter) Shooter=actor.Root;
+
+            // Progressive pump fake. The validated gameplay pose drives the ball; the match
+            // simulation is never involved and the ball is still a practice ball.
+            bool fakeActor=held!=null && fakeSeconds>0f &&
+                (p.Role==Role.Shooter || (p.Role==Role.Passer && (focus&WarmupFocus.Faking)!=WarmupFocus.None));
+            if(fakeActor && !p.Faked && p.FakeUntil<0f && p.LoadAt<0f &&
+                Elapsed>(p.Role==Role.Shooter?2.85f:6.2f)+team.Offset &&
+                (shotReady || passReady))
+            {
+                p.FakeUntil=Elapsed+(p.Role==Role.Shooter?fakeSeconds:fakeSeconds*.82f);
+                p.FakeClock=Elapsed;
+                Fakes++;
+            }
+            bool pumping=p.FakeUntil>0f && Elapsed<p.FakeUntil;
+            if(pumping)
+            {
+                p.Fake.Advance(fakeTuning,dt,1f,true,true);
+            }
+            else if(p.FakeUntil>0f)
+            {
+                // The fake resolves into the shot or the pass it was disguising.
+                p.FakeUntil=-1f;
+                p.Faked=true;
+                p.LoadAt=Elapsed-.30f;
+            }
+            if(held!=null && p.LoadAt<0f && !pumping && (passReady || shotReady)) p.LoadAt=Elapsed;
+            if((pumping || p.LoadAt>=0f) && team.Side==human && shooter) Shooter=actor.Root;
             float drive=p.LoadAt<0f?0f:Mathf.InverseLerp(.28f,.75f,load);
+            PumpPose pump=default;
+            if(pumping)
+            {
+                float pumpClock=Elapsed-p.FakeClock;
+                float lateral=.55f+.35f*Mathf.Sin(pumpClock*3.4f);
+                pump=new PumpPose(.60f+.26f*Mathf.Sin(pumpClock*5.1f),lateral,
+                    Mathf.Max(.20f,p.Fake.Intensity),fakeTuning.Span(Mathf.Max(.20f,p.Fake.Intensity)));
+            }
             arm.Apply(radius,surface,p.Facing,facing,Mathf.Clamp01(load/.25f),1f,default,
-                drive>0f||follow>0f?release:ThrowMotion.None,drive,follow,readyCarry:1f);
+                drive>0f||follow>0f?release:ThrowMotion.None,drive,follow,readyCarry:1f,
+                lateralLean:pumping?pump.Lateral-.5f:0f,pump:pump);
             if(held!=null)
             {
                 held.Point=arm.Grip(radius);
-                if(load>=.75f)
+                if(!pumping && load>=.75f)
                 {
                     if(shooter || receiver.ReadyForPass) Release(team,p,held,shooter);
                     else p.LoadAt=-1f;
                 }
             }
+        }
+
+        Player PassTarget(TeamDrill team,Player p)
+        {
+            if(!comboPasses) return team.At(p.Role==Role.Passer?Role.Partner:Role.Passer);
+            int turn=team.PassTurn;
+            return p.Role switch
+            {
+                Role.Passer=>team.At(turn%2==0?Role.Partner:Role.Retriever),
+                Role.Partner=>team.At(turn%2==0?Role.Passer:Role.Retriever),
+                Role.Retriever=>team.At(turn%3==2?Role.Partner:Role.Passer),
+                _=>team.At(Role.Passer)
+            };
         }
 
         void Release(TeamDrill team,Player p,PracticeBall ball,bool shooting)
@@ -317,11 +397,13 @@ namespace ToduStudios.WaterPolo
             }
             else
             {
-                var receiver=team.At(p.Role==Role.Passer?Role.Partner:Role.Passer);
+                var receiver=PassTarget(team,p);
                 target=receiver.Actor.Root.position+receiver.Facing*.43f+receiver.Actor.Root.right*.17f;
-                target.y=surface+.40f;
+                target.y=surface+.44f;
+                ball.CatchPoint=target;
                 ball.Receiver=receiver.Held==null?receiver:null;
                 if(ball.Receiver!=null) ball.Receiver.Incoming=ball;
+                team.PassTurn++;
                 Passes++;
             }
             float pace=shooting?(p.Role==Role.Shooter?(team.Side==human?9f:7.1f):13.8f):6.15f;
@@ -349,7 +431,8 @@ namespace ToduStudios.WaterPolo
                     Vector3.Dot(ball.Velocity,field.Along*field.Half[team.Side])>0f)
                 {
                     var keeper=team.At(Role.Keeper);
-                    if(ball.Velocity.magnitude<8.15f && keeper.Held==null)
+                    float stopSpeed=(focus&WarmupFocus.Keeper)!=WarmupFocus.None?9.4f:8.15f;
+                    if(ball.Velocity.magnitude<stopSpeed && keeper.Held==null)
                     {
                         Acquire(ball,keeper);
                         KeeperCatches++;

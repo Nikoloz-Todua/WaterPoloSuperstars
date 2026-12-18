@@ -361,6 +361,11 @@ namespace ToduStudios.WaterPolo
                         float breath = Mathf.Sin(time * (2.1f + characterPhase * .8f) + characterPhase * 21f);
                         float hold = Mathf.Sin(time * .77f + characterPhase * 15f);
                         float weight = Mathf.SmoothStep(-1f, 1f, Mathf.InverseLerp(-.7f,.7f,hold));
+                        float transfer=Mathf.Sin(phase*2f*Mathf.PI)*movement;
+                        Hips.position += Root.right*(transfer*.012f);
+                        Hips.rotation = Quaternion.AngleAxis(transfer*1.6f,Root.forward)*Hips.rotation;
+                        if(Chest!=null)
+                            Chest.rotation=Quaternion.AngleAxis(-transfer*(1.5f+characterPhase),Root.up)*Chest.rotation;
                         Hips.position += (Root.right * (.025f * weight) - Vector3.up * (.012f + .009f * Mathf.Abs(weight))) * standing;
                         Hips.rotation = Quaternion.AngleAxis(weight * 2.2f * standing, Root.forward) * Hips.rotation;
                         if (Chest != null)
@@ -370,6 +375,12 @@ namespace ToduStudios.WaterPolo
                         }
                     }
                     footPlacement.Apply(Root, feet, travel, phase, cycleDistance, movement, contextualLand, pivotWeight);
+                    if(contextualLand && movement>.12f)
+                    {
+                        float curl=.20f+.08f*characterPhase;
+                        LeftPalm.Close(curl);
+                        RightPalm.Close(curl);
+                    }
                     if (offer <= .01f)
                     {
                         float gaze = Mathf.Sin(time * 1.02f + characterPhase * 11f) *
@@ -593,7 +604,8 @@ namespace ToduStudios.WaterPolo
                     teams[side]=new Athlete[7];
                     for(int i=0;i<7;i++)
                     {
-                        var entry=lane[1].position-direction*(i*.88f+(i==0?0f:.11f*Mathf.Sin(i*2.4f+seed%17)));
+                        var entry=lane[1].position-direction*(i*.94f+(i==0?0f:.08f*Mathf.Sin(i*2.4f+seed%17)));
+                        entry.x+=.077f*Mathf.Sin(i*3.17f+side*1.27f+seed%29);
                         teams[side][i]=new Athlete(players[i],stage.transform,marks[i],entry,i==6,catalog,refinedWalking);
                     }
                     featured[side] = new[] { teams[side].First(a => a.Identity == primary),
@@ -620,6 +632,7 @@ namespace ToduStudios.WaterPolo
                         animator.avatar=actor.GetComponent<Animator>().avatar;
                         animator.applyRootMotion=false;
                         officialMotion[i]=rig.gameObject.AddComponent<ProfessionalRefereePose>();
+                        officialMotion[i].SetCeremonyPhase(i*.41f);
                     }
                     if (referees[i].UsesProfessional) SetCastExposure(officials[i]);
                 }
@@ -728,13 +741,14 @@ namespace ToduStudios.WaterPolo
             return mesh;
         }
 
-        internal void Show(PreMatchStage phase,float progress,float timeline,bool cinematicRoute,float elapsed,float delta)
+        internal void Show(PreMatchStage phase,float progress,float timeline,bool cinematicRoute,float elapsed,float delta,
+            int behaviorBias=0)
         {
             if(stage==null)return;
             stage.SetActive(phase!=PreMatchStage.MatchStartTransition &&
                 phase!=PreMatchStage.HumanFormation && phase!=PreMatchStage.OpponentFormation);
             if (!stage.activeSelf) return;
-            SampleOfficials(phase,progress);
+            SampleOfficials(phase,progress,elapsed,delta);
             if(phase==PreMatchStage.Warmup || phase==PreMatchStage.WaterHuddle)
             {
                 interactions?.PlaceProps(false,timeline);
@@ -755,7 +769,7 @@ namespace ToduStudios.WaterPolo
             for(int i=0;i<7;i++)
             {
                 var athlete=teams[side][i];
-                if(pairedPhase && (athlete.Captain || phase==PreMatchStage.CaptainGreetings)) continue;
+                if(pairedPhase) continue;
                 Vector3 feet=athlete.Mark, facing=Vector3.forward;
                 float gait=0, offer=0;
                 if (phase is PreMatchStage.ArenaIntro or PreMatchStage.TeamWalkout)
@@ -768,7 +782,7 @@ namespace ToduStudios.WaterPolo
                     var movement=p<bend?doorway-athlete.Entry:athlete.Mark-doorway;
                     if (cinematicRoute)
                     {
-                        p = Mathf.Clamp01(walkProgress * Mathf.Lerp(1.41f, 1.06f, i / 6f) - .010f * i);
+                        p = Mathf.Clamp01(walkProgress * Mathf.Lerp(1.60f, 1.288f, i / 6f) - .048f * i);
                         const float accelerate = .10f, brake = .86f;
                         float start = Mathf.InverseLerp(0f, accelerate, p);
                         float end = Mathf.InverseLerp(brake, 1f, p);
@@ -826,7 +840,7 @@ namespace ToduStudios.WaterPolo
                 bool incidental=phase is PreMatchStage.TeamWalkout or PreMatchStage.FormalLineup or PreMatchStage.TeamApplause;
                 athlete.Pose(feet,facing,timeline+i*.11f,gait,offer,phase==PreMatchStage.TeamWalkout,incidental);
                 if (!incidental) continue;
-                int selected=(behaviorSeed%7+side*3)%7;
+                int selected=((behaviorSeed%7+behaviorBias*11)%7+side*3)%7;
                 int role=(i+7-selected)%7;
                 if(phase==PreMatchStage.TeamWalkout)
                 {
@@ -853,8 +867,7 @@ namespace ToduStudios.WaterPolo
                 if(phase==PreMatchStage.TeamApplause)
                 {
                     // A shared ceremony with individual starts, short bursts and a common clean finish.
-                    if(role!=5) athlete.Gesture((elapsed-(.22f+role*.115f+side*.11f))/(1.56f+role*.07f),0);
-                    else athlete.Gesture((elapsed-.65f-side*.22f)/1.55f,1);
+                    athlete.Gesture((elapsed-(.09f+role*.065f+side*.09f))/(1.58f+role*.048f),0);
                 }
                 else if(role==0 || role==4) athlete.Gesture((elapsed-(.64f+role*.19f+side*.14f))/1.52f,1);
                 else if(role==2 || role==5) athlete.Gesture((elapsed-1.32f-role*.15f)/1.25f,2);
@@ -890,7 +903,10 @@ namespace ToduStudios.WaterPolo
             return Mathf.Sin(Mathf.PI*progress);
         }
 
-        void SampleOfficials(PreMatchStage phase,float progress)
+        internal PrematchGallery Gallery;
+        internal bool OfficialLeads;
+        internal Vector3 OfficialFeet => officials.Length>1 ? officials[1].position : centre;
+        void SampleOfficials(PreMatchStage phase,float progress,float elapsed,float delta)
         {
             for(int i=0;i<officials.Length;i++)
             {
@@ -904,10 +920,23 @@ namespace ToduStudios.WaterPolo
                     float walk=phase==PreMatchStage.ArenaIntro ? 0 : progress;
                     point-=Vector3.forward*(2.03f*(1f-Mathf.SmoothStep(0f,1f,Mathf.Clamp01((walk-i*.047f)/.50f))));
                 }
+                float collection=phase==PreMatchStage.ArenaIntro ? elapsed-3.8f : 4f;
+                if(OfficialLeads && phase is (PreMatchStage.ArenaIntro or PreMatchStage.TeamWalkout))
+                {
+                    // Officials lead out of the shared centre aisle, clear of both team routes.
+                    float advance=1.88f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.06f,3.56f,collection));
+                    if(i==1) advance=.74f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,1.15f,collection))
+                        +1.14f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.98f,3.66f,collection));
+                    point=officialMarks[i]-Vector3.forward*(1.88f-advance);
+                }
                 float travel=Vector3.Distance(previousOfficialFeet[i],point);
                 previousOfficialFeet[i]=point;
                 official.position=point;
-                motion.AnimateMatchOfficial(travel<.35f?travel:0f,1f,point.y,point+Vector3.forward,default);
+                var gaze=point+Vector3.forward*3f+Vector3.up*1.58f+Vector3.right*(.48f*Mathf.Sin(elapsed*.93f+i*3));
+                if(OfficialLeads && i==1 && collection>.18f && collection<2.3f) gaze=Gallery.Pickup;
+                motion.CeremonyStep=delta;
+                motion.AnimateMatchOfficial(travel<.35f?travel:0f,1f,point.y,gaze,default);
+                if(OfficialLeads && i==1) Gallery.Sample(phase,collection,motion.CeremonyHand,point);
             }
         }
 
@@ -929,6 +958,7 @@ namespace ToduStudios.WaterPolo
                     if (team != null)
                         foreach (var athlete in team) athlete?.Dispose();
             if(stage!=null) {stage.SetActive(false);Object.Destroy(stage);}
+            Gallery?.Dispose();
             if(pennantMesh!=null) Object.Destroy(pennantMesh);
             foreach (var material in castMaterials.Values) Object.Destroy(material);
             castMaterials.Clear();

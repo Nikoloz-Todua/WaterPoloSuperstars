@@ -1,0 +1,30 @@
+Production files are relative to Assets/Scripts unless a full project-relative path is shown.
+
+Hub/HubApplication.cs  Own the isolated preview plan, seed and return destination for the arena load.
+Hub/HubMatchBridge.cs  Bind the snapshot lineup without a competitive match transaction or result subscription.
+Hub/HubModeViews.cs  Add the development Team button and preserve the release layout.
+Hub/HubView.cs  Route to the film library and rebuild Team navigation on return.
+Hub/HubView.PresentationLibrary.cs and .meta  Film buttons, preview seed, descriptions, measured estimates and Editor stills.
+Assets/Editor/PresentationStills.meta  Editor-only folder identity.
+Assets/Editor/PresentationStills/grand-opening.jpg and .meta  Rear tracking view from production.
+Assets/Editor/PresentationStills/competitive-focus.jpg and .meta  Rival captain view from production.
+Assets/Editor/PresentationStills/athletic-preparation.jpg and .meta  Practice shot from production.
+Assets/Editor/PresentationStills/championship-atmosphere.jpg and .meta  Official shot from production.
+Gameplay/PreMatchPresentation.cs  Share local stage sampling and presentation lifetimes. Guard the normal phase handoff.
+Gameplay/PreMatchPresentation.Studio.cs and .meta  Local clock, replay reconstruction, shot menu, transport, camera and UI.
+Gameplay/StudioScrub.cs and .meta  Commit a normalized rail position on pointer release.
+Gameplay/PrematchFormationCards.cs  Toggle the card host independently from the transport.
+Gameplay/PrematchMatchup.cs  Reinitialize the identity graphic when seeking.
+Gameplay/PrematchVariant.cs and Gameplay/PrematchWarmup.cs  Share warm-up landmarks with the cue list.
+Gameplay/PrematchCast.cs and Gameplay/PrematchPairedInteractions.cs  Supply local sample time for officials and pennants.
+Gameplay/PrematchGallery.cs  Correct the official's approach for reconstructed pickup.
+WaterVisuals/ProfessionalRefereePose.cs  Respect the presentation step on the ceremony copy.
+Tools/Verification/PresentationStudioVerification.cs  Isolated real button, keyboard, reconstruction and lifecycle tests and Game view capture.
+docs/Evidence/Milestone33A7C3/  Each recording, still and log is described in its README.md.
+docs/MILESTONE_33A7C3_FILES.txt  This inventory.
+docs/MILESTONE_33A7C3_LIVE_HANDOFF.md  Development checkpoints and recovery instructions.
+docs/MILESTONE_33A7C3_FINAL_REPORT.md  Final implementation, evidence and remaining risks.
+docs/MILESTONE_33A7C3_MANUAL_TEST_GUIDE.md  Studio routes and controls.
+docs/PREMATCH_CINEMATIC_VARIANTS.md  Shared technical contract.
+plan.md  Current project handoff.
+See the companion C2 inventory for the production director, roster, cards, trials and selection controls.

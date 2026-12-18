@@ -1,0 +1,9 @@
+Staged approach. Physical touch Blue; control contact Blue; backward releases 1; ball Released; last release Blue (HumanInput).
+Launch origin (0.57, 0.24, -0.56), velocity (5.64, 3.03, -2.81), receiver prototype-blue-3.
+Recovery by prototype-white-1, intended receiver False.
+Opponent pressure trial. First touch White; backward release White; command TacticalAI.
+Unavailable prototype-blue-1 resolved to prototype-blue-2.
+An experimentally offset release triggered the referee's neutral restart with no team awarded possession.
+Deliberate close-contact challenge produced Exclusion; current phase FreeThrowSetup.
+Restart resolved in FreeThrowReady with White awarded.
+Exiting during the close-camera slow-motion window restored normal time and the original physics step.

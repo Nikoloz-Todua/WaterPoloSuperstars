@@ -1,0 +1,31 @@
+grand-opening: forced variant 0, seed 4871, sequence grand-opening.
+  shot v1.arena.bowl  Championship bowl
+  shot v1.arena.poolside  Across the competition pool
+  ArenaIntro               3.92s  Championship bowl, Across the competition pool
+  shot v1.walkout.rear  Behind the starters
+  shot v1.walkout.diagonal  Walkout toward the pool
+  shot v1.walkout.opposition  Opposing arrival
+  TeamWalkout             14.72s  Behind the starters, Walkout toward the pool, Opposing arrival
+  shot v1.lineup.tracking  Starting seven
+  shot v1.lineup.coach  Coach acknowledgment
+  FormalLineup            19.52s  Starting seven, Coach acknowledgment
+  shot v1.applause.line  Team applause
+  TeamApplause            22.73s  Team applause
+  shot v1.exchange.approach  Captains approach
+  shot v1.exchange.grip  Pennants at the grip
+  CaptainExchange         28.53s  Captains approach, Pennants at the grip
+  CaptainGreetings        41.54s  
+  PoolEntry               55.58s  
+  shot -  Both practice halves
+  shot -  Water-level freestyle
+  shot -  Collection and passing
+  shot -  Shooter on the ball
+  shot -  Keeper and incoming ball
+  Warmup                  64.48s  Both practice halves, Water-level freestyle, Collection and passing, Shooter on the ball, Keeper and incoming ball
+  HumanFormation          68.13s  
+  OpponentFormation       70.93s  
+  MatchStartTransition    72.15s  
+  warm-up: passes 8, catches 3, shots 2, saves 2, fakes 2.
+  duration 72.15s; frames 161.
+grand-opening: sprint at 72.15s, live play at 78.11s, scale 1.00, seats 16.
+Profile and backup hashes matched.

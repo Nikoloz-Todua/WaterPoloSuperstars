@@ -1,0 +1,64 @@
+MainLobby loaded
+All four Play targets visible
+Championship Atmosphere · 14 actors, one camera, listener and official ball
+Playback paused at 1.033333
+Reconstructed v4.official
+Official palm collected ball
+Right drag orbits
+Mouse wheel zooms
+Middle drag pans
+Restored original directed pose
+Step forward
+Step back reconstructed ball
+Next shot
+Previous shot resets ownership
+Selected 2x
+Measured 1.98x on presentation clock
+Selected 0.25x
+Measured 0.28x on presentation clock
+Selected 0.5x
+Measured 0.50x on presentation clock
+Selected 1x
+Measured 0.98x on presentation clock
+Restart resets cast
+Stopped match and unchanged global time
+Arena unloaded
+Competitive Focus · 14 actors, one camera, listener and official ball
+Playback paused at 1
+No invisible practice chapter
+Reconstructed v2.cross
+Both pennants transferred before high-fives
+Moving palm contacts
+Reconstructed v2.entry.water
+Stopped match and unchanged global time
+Arena unloaded
+Athletic Preparation · 14 actors, one camera, listener and official ball
+Playback paused at 1.133333
+Reconstructed v3.practice.pass
+Four practice balls
+Physical reception after direct seek
+Reconstructed v3.human.seven
+Clean frame hides transport
+Transport restored
+Seven human cards, no practice host
+Reconstructed v3.opponent.seven
+Seven opponent cards
+Reconstructed v3.sprint
+Final frame stays outside race
+Stopped match and unchanged global time
+Arena unloaded
+Grand Opening · 14 actors, one camera, listener and official ball
+Playback paused at 1.033333
+Rail seek
+Reconstructed v1.walkout.rear
+Stopped match and unchanged global time
+Arena unloaded
+Championship Atmosphere · 14 actors, one camera, listener and official ball
+Playback paused at 1
+Same seed after repeated entry
+Stopped match and unchanged global time
+Arena unloaded
+Generated fresh preview seed
+Re-entered the previous seed
+Team returns to Lobby
+Unchanged profile, backup, memory and rotation

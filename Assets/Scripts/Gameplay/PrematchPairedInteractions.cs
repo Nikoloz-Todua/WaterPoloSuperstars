@@ -15,7 +15,7 @@ namespace ToduStudios.WaterPolo
             public Athlete Holder => Transferred ? Receiver : Giver;
             public CeremonyPalm Grip => Transferred ? Receiver.RightPalm : Giver.LeftPalm;
             public bool Transferred;
-            public float ContactTime;
+            public float ContactTime, PreviousTime;
             public Vector3 JoinOffset;
 
             public Pennant(Transform prop, Athlete giver, Athlete receiver)
@@ -44,7 +44,8 @@ namespace ToduStudios.WaterPolo
                 Quaternion next=Quaternion.LookRotation(Vector3.Lerp(Vector3.forward,facing,.52f));
                 if (!Prop.gameObject.activeSelf) Prop.rotation=next;
                 Prop.gameObject.SetActive(true);
-                Prop.SetPositionAndRotation(point, Quaternion.RotateTowards(Prop.rotation,next,180f*Time.unscaledDeltaTime));
+                Prop.SetPositionAndRotation(point, Quaternion.RotateTowards(Prop.rotation,next,180f*Mathf.Clamp(time-PreviousTime,0,.075f)));
+                PreviousTime=time;
             }
         }
 
@@ -92,6 +93,18 @@ namespace ToduStudios.WaterPolo
 
         void SampleExchange(float p,float time)
         {
+            // Bring the lines into parallel passing lanes while the captains are exchanging.
+            for (int side=0; side<2; side++)
+            for (int rank=1; rank<teams[side].Length; rank++)
+            {
+                var actor=teams[side][teams[side].Length-1-rank];
+                float gather=Ease((p-.23f-rank*.025f)/.58f);
+                Vector3 destination=Mark(side,rank,0f);
+                Vector3 step=(destination-actor.Mark).normalized;
+                Vector3 face=Vector3.Slerp(forward,step,Ease(gather*4f));
+                face=Vector3.Slerp(face,ProcessionDirection(side),Ease((gather-.55f)/.45f));
+                actor.Pose(Vector3.Lerp(actor.Mark,destination,gather),face,time,1,0,true,true);
+            }
             float ceremony=p;
             float approach=Ease(ceremony/.25f);
             float turn=Ease((ceremony-.16f)/.09f);
@@ -103,6 +116,8 @@ namespace ToduStudios.WaterPolo
             {
                 var captain=captains[side];
                 Vector3 feet=Vector3.Lerp(captain.Mark,exchangeSpots[side],approach);
+                if (HasCrossover)
+                    feet+=forward*(side==0?-.35f:.35f)*Ease((p-.85f)/.15f);
                 Vector3 partnerFacing=side==0?Vector3.right:Vector3.left;
                 Vector3 travel=(exchangeSpots[side]-captain.Mark).normalized;
                 Vector3 facing=Vector3.Slerp(travel,partnerFacing,turn);
@@ -157,19 +172,18 @@ namespace ToduStudios.WaterPolo
         Vector3 Mark(int side,int rank,float distance)
         {
             var heading=ProcessionDirection(side);
-            return centre+heading*(distance-.95f-rank*spacing) + forward*(side==0?-.93f:-.23f);
+            return centre+heading*(distance-.95f-rank*spacing) + forward*(side==0?-.35f:.35f);
         }
 
         void SampleCrossover(float p,float time)
         {
             ProcessionStarted=true;
-            const float formation=.18f;
-            float travel=Mathf.InverseLerp(formation,1f,p);
+            float travel=p;
             // Ease only at the ends. A constant relative cadence separates successive contacts.
             float walk=travel<.045f ? travel*travel/.09f :
                 travel>.955f ? .955f-(1f-travel)*(1f-travel)/.09f : travel-.0225f;
             float distance=Distance*walk/.955f;
-            float gather=Ease(p/formation);
+            
             int round=Mathf.RoundToInt((2f*distance-1.9f)/spacing);
             float delta=2f*distance-1.9f-round*spacing;
             float reach=1f-Ease(Mathf.InverseLerp(.20f,.46f,Mathf.Abs(delta)));
@@ -181,21 +195,18 @@ namespace ToduStudios.WaterPolo
                 for(int rank=0;rank<row.Length;rank++)
                 {
                     var actor=row[row.Length-1-rank];
-                    var from=actor.Captain?exchangeSpots[side]:actor.Mark;
-                    var target=Mark(side,rank,distance);
+                    var feet=Mark(side,rank,distance);
+                    // Separate the two leads laterally during the first step, never retreat.
                     if(actor.Captain)
                     {
-                        // Take up the lead lane sideways before walking on. Keep the
-                        // exchange spot as the furthest-back point of the captain's route.
-                        float lead=Vector3.Dot(from-Mark(side,rank,0f),heading);
-                        target+=heading*Mathf.Max(0f,lead-distance);
+                        float lead=Vector3.Dot(exchangeSpots[side]-Mark(side,0,0),heading);
+                        feet+=heading*lead*(1f-Ease(distance/1.25f));
                     }
-                    var feet=Vector3.Lerp(from,target,gather);
                     int partner=round-rank;
                     bool hasPeer=partner>=0 && partner<teams[1-side].Length;
                     actor.Action(leftFive,hasPeer ? Mathf.Lerp(.42f,.60f,Mathf.InverseLerp(-.44f,.44f,delta)):.42f,
                         ready*(hasPeer?.89f*reach:0f));
-                    actor.Pose(feet,actor.Captain?heading:Vector3.Slerp(forward,heading,gather),time,1f,0f,true);
+                    actor.Pose(feet,heading,time,1f,0f,true,true);
                     if(actor.Captain)
                     {
                         if(!pennants[side].Transferred) Hold(actor,true,.86f);
@@ -241,7 +252,7 @@ namespace ToduStudios.WaterPolo
         {
             Vector3 pole=actor.Root.position+Vector3.up*(high?1.05f:.85f)+(palm==actor.LeftPalm?-actor.Root.right:actor.Root.right)*.46f;
             Vector3 fingers=high?Vector3.up+actor.Root.forward*.38f:actor.Root.forward+Vector3.up*.42f;
-            palm.Align(target,normal,fingers,pole,weight,high?.37f:.33f);
+            palm.Align(target,normal,fingers,pole,weight,high?.48f:.33f,high);
         }
 
         static void Hold(Athlete actor,bool left,float weight)

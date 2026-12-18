@@ -1,0 +1,3 @@
+Clap contacts under 25 mm 14/14, captain contacts True and True.
+Both teams swapped sides True, 391 moving samples, 49 greetings, max backward captain step 0.00 mm.
+Minimum horizontal root separation during walk 0.302 m, exchange and crossover 0.700 m.

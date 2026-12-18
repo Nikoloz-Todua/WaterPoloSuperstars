@@ -1,0 +1,16 @@
+# Milestone 33A.7C.3 · Presentation Studio
+
+Started after all four full Boot Quick Match takes passed on the shared foundation. See docs/Evidence/Milestone33A7C2/Verified-variants.txt and Verified-skips.txt. Same HEAD 455a502, inherited changes listed in the C2 handoff. No Git writes. Unity is already open on 6000.6.7f1. Use the existing Pipeline. Do not launch a second Editor.
+
+Plan a development-only Team destination and isolated preview of OlympicMatchArena. No progression session, no history, no call to FinishPreMatch. Use the same cast, director sampling, gestures, paired contacts, pool, drill and formations. Rebuild dependencies on a seek. Keep a separate transport clock and leave global time alone. First add the HubApplication preview lifetime and read-only lineup projection, then attach playback and inspection under the existing safe-area parent. Next verify selected variant, controls, cleanup and re-entry using actual UI and Game view evidence.
+
+## First working transport
+
+Development gate uses UNITY_EDITOR or DEBUG plus runtime editor/debug-build guard in HubApplication. The installed Unity analyzer reported UAC0009 on DEVELOPMENT_BUILD. HubView, HubModeViews and HubView.PresentationLibrary add Team entry, back stack and four small original Editor thumbnails. HubMatchBridge projects a snapshot lineup without subscribing to match results. PreMatchPresentation.Studio drives SamplePresentation at 30 Hz, bounded 40-step reconstruction chunks, real stages and isolated actors. StudioScrub commits once on release. The library, actual render and shot list have been inspected under Temp/C3Review. Test via Tools/Verification/PresentationStudioVerification.cs entry PresentationStudioVerification.Run from Boot Play.
+
+First six Edit Mode tests returned passed but entering Play immediately hit Unity Test Framework teardown errors. Rerun them with a clean wait before delivery. First Studio pointer trial opened Championship and sought to collection. Contact failed at 5.97 seconds with a measured grip offset of 78 mm. Updated approach normal to reach from the near side of the ball. The referee now uses the supplied sample step on copies, and pennant rotation follows local time. Rerun Run, inspect evidence and check cleanup. C2 Crossover passed after timing adjustment with 0.656 m minimum walk spacing instead of 0.302 m and 0.700 m in the crossover. All 14 clap contacts and 49 greetings measured, no backward captain samples. Controlled walk p95 5.14 mm. Retain initial and revised evidence.
+
+
+## First complete pass
+
+PresentationStudioVerification.Run returned successfully. It exercised five preview loads, genuine mouse and keyboard events, all four films, forward and backward pickup, ownership reset, high-five and entry reconstruction, practice catch, both card sets, end hold, scrub, seed reuse and return. Each preview held the match clock, scale and fixed timestep. The profile, backup, in-memory state and rotation were unchanged. See Studio.txt and sampled Studio.mp4. Inspection showed the overlay encroaching on the title during the seven. Add a clear-screen key, strengthen camera and rate assertions and recheck. Continue in the existing Editor only after the gameplay regression finishes.

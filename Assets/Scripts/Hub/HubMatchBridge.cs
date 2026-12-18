@@ -12,19 +12,31 @@ namespace ToduStudios.WaterPolo.Hub
         {
             if(!Active){enabled=false;return;}
             match=GetComponent<PrototypeMatch>();if(match.IsPractice){enabled=false;return;}var p=HubApplication.Instance.Progression.Snapshot;
+#if UNITY_EDITOR || DEBUG
+            if(HubApplication.Instance.PreviewPlan!=null)
+            {
+                BindLineup(p.lineup);
+                enabled=false;
+                return;
+            }
+#endif
             if(p.activeMatch==null){enabled=false;return;}sessionId=p.activeMatch.id;mode=p.activeMatch.mode;divisionId=p.activeMatch.divisionId;
+            BindLineup(p.activeMatch.lineup);
+            match.Changed+=Observe;match.NewMatch+=Restarted;Observe();
+        }
+        void BindLineup(System.Collections.Generic.IReadOnlyList<string> lineup)
+        {
             var roster=FindAnyObjectByType<PrototypeRoster>();var blue=roster.Members.Where(x=>x.Team==PrototypeTeam.Blue).OrderBy(x=>x.IsFieldPlayer?1:0).ThenBy(x=>(int)x.FieldPosition).ToArray();
-            for(int i=0;i<blue.Length&&i<p.activeMatch.lineup.Count;i++)blue[i].SetCollectionDefinition(p.activeMatch.lineup[i]);
+            for(int i=0;i<blue.Length&&i<lineup.Count;i++)blue[i].SetCollectionDefinition(lineup[i]);
             match.SprintOff?.SetTeamPreference(HubApplication.Instance.Progression.OpeningSprinterId);
             match.RefreshOpeningLineup();
-            foreach(var tactics in FindObjectsByType<PrototypeTeamTactics>())if(tactics.Team==PrototypeTeam.Blue)tactics.SetDefense(p.tactics=="Press"?DefenseStrategy.Press:DefenseStrategy.Zone);
-            match.Changed+=Observe;match.NewMatch+=Restarted;Observe();
+            foreach(var tactics in FindObjectsByType<PrototypeTeamTactics>())if(tactics.Team==PrototypeTeam.Blue)tactics.SetDefense(HubApplication.Instance.Progression.Snapshot.tactics=="Press"?DefenseStrategy.Press:DefenseStrategy.Zone);
         }
         void Restarted()
         {
             var service=HubApplication.Instance.Progression;
             string message;bool ok=mode=="division"?service.BeginDivisionMatch(divisionId,out message):service.BeginMatch(mode,out message);
-            if(ok){sessionId=service.Snapshot.activeMatch.id;completed=false;}else Debug.LogError(message);
+            if(ok){sessionId=service.Snapshot.activeMatch.id;completed=false;PrematchVariantSelection.BeginNewMatch(mode=="division" && service.Snapshot.activeMatch.round==service.Divisions.matchLimit);}else Debug.LogError(message);
         }
         void Observe()
         {

@@ -1,0 +1,28 @@
+Production files are relative to Assets/Scripts/Gameplay unless a full project-relative path is shown.
+
+PrematchVariant.cs and .meta  Recovered four directions, shot IDs, durations, official, subject and drill choices.
+PrematchVariantSelection.cs and .meta  Independent bag, boundary validation, match-lifetime plan, development override and deciding fixture promotion.
+Assets/Editor/PrematchVariantMenu.cs and .meta  Recovered emergency forced variant and seed control.
+Assets/Scripts/Hub/HubApplication.cs  Select at successful launch, clear on lobby return.
+Assets/Scripts/Hub/HubMatchBridge.cs  Select on actual restart with division context.
+PreMatchPresentation.cs  Shared timing, branching, cast initialization, subjects, entry, warm-up cameras, formation and instrumentation.
+PrematchShotList.cs  Append official and keeper subjects without renumbering earlier serialized subjects.
+PrematchCast.cs  Distance-driven walk, stagger and stance variation, seeded gestures, collective applause, changing official leads and cleanup.
+PrematchPairedInteractions.cs  Early preparation, forward lane joining, opposing palm alignment and continued full procession.
+PrematchAquatic.cs  Expose the planned aisle and pool timing and tighten the cut to the facility.
+PrematchGallery.cs and .meta  Batch the ceremony-only strips, wall graphics, lettering and physical ball cradle. Own only the presentation copy.
+Assets/Resources/WPSGallery.shader and .meta  Single unlit vertex-color pass for the gallery ink and cradle.
+Assets/Scripts/WaterVisuals/ProfessionalRefereePose.cs  Allow ceremony copies to use the existing right palm and initialize stride phase.
+PrematchFormationCards.cs  Positional grouping, visible-card counter, camera rise and pullback.
+PrematchMatchup.cs  Animated team shields and event text using the existing plate.
+PrematchWarmup.cs  Recovered drills, real pump pose, receiver preparation, absorption and throw timing.
+Tools/Verification/PrematchVariantVerification.cs  Profile-isolated complete takes, contact and card telemetry, skip trials and cosmetic storage checks.
+docs/PREMATCH_CINEMATIC_VARIANTS.md  Authoring and selection contract.
+docs/MILESTONE_33A7C2_LIVE_HANDOFF.md  Recovery and checkpoints.
+docs/MILESTONE_33A7C2_FINAL_REPORT.md  Results and limitations.
+docs/MILESTONE_33A7C2_MANUAL_TEST_GUIDE.md  Visual and match checks.
+docs/MILESTONE_33A7C2_FILES.txt  This inventory.
+docs/Evidence/Milestone33A7C2/  See README.md in the evidence directory for each file's purpose.
+plan.md  Current canonical handoff.
+
+The inherited TMP fallback edit, user reference folder, saved scene GUIDs and historical media are outside the proposed changes. No alteration to old-plan.md, athlete sources, progression or competitive logic.

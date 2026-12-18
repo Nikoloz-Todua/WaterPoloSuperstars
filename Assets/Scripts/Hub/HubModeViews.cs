@@ -57,12 +57,21 @@ namespace ToduStudios.WaterPolo.Hub
         }
         void TeamTabs()
         {
+#if UNITY_EDITOR || DEBUG
+            HubWidgets.Button(content,"TeamLineup","TACTICS",.014f,.91f,.164f,.085f,()=>ShowSibling("Tactics"),page=="Tactics"?HubWidgets.Palette[0]:HubWidgets.Card);
+            HubWidgets.Button(content,"TeamCollection","COLLECTION",.185f,.91f,.166f,.085f,()=>ShowSibling("Collection"),page=="Collection"?HubWidgets.Palette[0]:HubWidgets.Card);
+            HubWidgets.Button(content,"TeamSprinter","SPRINTER",.358f,.91f,.147f,.085f,()=>ShowSibling("Sprinter"),page=="Sprinter"?HubWidgets.Palette[0]:HubWidgets.Card);
+            if(athleteStudio!=null)
+                HubWidgets.Button(content,"OpenAthleteStudio","ATHLETE STUDIO",.512f,.91f,.204f,.085f,()=>Show("Athlete Studio"),HubWidgets.Card);
+            if(Application.isEditor || Debug.isDebugBuild) HubWidgets.Button(content,"OpenPresentationStudio","PRESENTATION STUDIO",.723f,.91f,.265f,.085f,()=>Show("Presentation Studio"),HubWidgets.Palette[1]);
+#else
             HubWidgets.Button(content,"TeamLineup","LINEUP & TACTICS",.02f,.91f,.23f,.085f,()=>ShowSibling("Tactics"),page=="Tactics"?HubWidgets.Palette[0]:HubWidgets.Card);
             HubWidgets.Button(content,"TeamCollection","COLLECTION",.26f,.91f,.23f,.085f,()=>ShowSibling("Collection"),page=="Collection"?HubWidgets.Palette[0]:HubWidgets.Card);
             HubWidgets.Button(content,"TeamSprinter","SPRINTER",.50f,.91f,.23f,.085f,()=>ShowSibling("Sprinter"),page=="Sprinter"?HubWidgets.Palette[0]:HubWidgets.Card);
             if (athleteStudio != null)
                 HubWidgets.Button(content, "OpenAthleteStudio", "ATHLETE STUDIO", .74f, .91f, .24f, .085f,
                     () => Show("Athlete Studio"), HubWidgets.Card);
+#endif
         }
     }
 }

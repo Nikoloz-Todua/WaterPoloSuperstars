@@ -1,0 +1,4 @@
+Walk trace: 14 rigs. Mean active planar root speed 1.25 m/s. 2225 flat-support samples from start of each sampled support window, median 0.00 mm, p95 0.00 mm, maximum 17.4 mm. Maximum proxy heel/ball penetration 0.0 mm and clearance 0.0 mm.
+Controlled comparison on the same two lead starter routes and rigs.
+Previous contact mode: Walk trace: 2 rigs. Mean active planar root speed 1.13 m/s. 278 flat-support samples from start of each sampled support window, median 0.00 mm, p95 31.48 mm, maximum 51.2 mm. Maximum proxy heel/ball penetration 0.0 mm and clearance 0.0 mm.
+Revised contact mode: Walk trace: 2 rigs. Mean active planar root speed 1.13 m/s. 278 flat-support samples from start of each sampled support window, median 0.00 mm, p95 5.14 mm, maximum 17.4 mm. Maximum proxy heel/ball penetration 0.0 mm and clearance 0.0 mm.

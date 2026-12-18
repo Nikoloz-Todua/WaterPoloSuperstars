@@ -1,0 +1,125 @@
+grand-opening: forced variant 0, seed 4871, sequence grand-opening.
+  shot v1.arena.bowl  Championship bowl
+  shot v1.arena.poolside  Across the competition pool
+  ArenaIntro               4.18s  Championship bowl, Across the competition pool
+  shot v1.walkout.rear  Behind the starters
+  shot v1.walkout.diagonal  Walkout toward the pool
+  shot v1.walkout.opposition  Opposing arrival
+  TeamWalkout             15.03s  Behind the starters, Walkout toward the pool, Opposing arrival
+  shot v1.lineup.tracking  Starting seven
+  shot v1.lineup.coach  Coach acknowledgment
+  FormalLineup            19.91s  Starting seven, Coach acknowledgment
+  shot v1.applause.line  Team applause
+  TeamApplause            23.22s  Team applause
+  shot v1.exchange.approach  Captains approach
+  shot v1.exchange.grip  Pennants at the grip
+  CaptainExchange         29.20s  Captains approach, Pennants at the grip
+  CaptainGreetings        42.18s  
+  PoolEntry               56.38s  
+  shot -  Both practice halves
+  shot -  Water-level freestyle
+  shot -  Collection and passing
+  shot -  Shooter on the ball
+  shot -  Keeper and incoming ball
+  Warmup                  65.47s  Both practice halves, Water-level freestyle, Collection and passing, Shooter on the ball, Keeper and incoming ball
+  HumanFormation          69.22s  
+  OpponentFormation       72.05s  
+  MatchStartTransition    73.40s  
+  warm-up: passes 5, catches 4, shots 2, saves 2, fakes 2.
+  duration 73.40s; frames 396.
+grand-opening: sprint at 73.40s, live play at 79.37s, scale 1.00, seats 16.
+competitive-focus: forced variant 1, seed 4871, sequence grand-opening.
+  shot v2.arena.opposite  Opposite bowl
+  shot v2.arena.low  Low along the water
+  ArenaIntro               3.96s  Opposite bowl, Low along the water
+  shot v2.walkout.rear  Rear tunnel, higher frame
+  shot v2.walkout.lateral  Lateral front walkout
+  shot v2.walkout.opposition  Focused opposition
+  TeamWalkout             14.82s  Rear tunnel, higher frame, Lateral front walkout, Focused opposition
+  shot v2.lineup.captain  Human captain
+  shot v2.lineup.rival  Opposing captain
+  shot v2.lineup.pair  Both captains
+  FormalLineup            19.69s  Human captain, Opposing captain, Both captains
+  shot v2.applause.diagonal  Applause across the mark
+  TeamApplause            22.94s  Applause across the mark
+  shot v2.exchange.offset  Captains and their teams
+  shot v2.exchange.grip  Pennant grip from the side
+  CaptainExchange         28.75s  Captains and their teams, Pennant grip from the side
+  CaptainGreetings        41.64s  
+  PoolEntry               55.71s  
+  shot -  Both practice halves
+  shot -  Water-level freestyle
+  shot -  Collection and passing
+  shot -  Shooter on the ball
+  shot -  Keeper and incoming ball
+  shot -  Opposing warm-up
+  Warmup                  64.61s  Both practice halves, Water-level freestyle, Collection and passing, Shooter on the ball, Keeper and incoming ball, Opposing warm-up
+  HumanFormation          68.32s  
+  OpponentFormation       71.20s  
+  MatchStartTransition    72.40s  
+  warm-up: passes 7, catches 6, shots 2, saves 2, fakes 2.
+  duration 72.40s; frames 426.
+competitive-focus: sprint at 72.40s, live play at 78.37s, scale 1.00, seats 16.
+athletic-preparation: forced variant 2, seed 4871, sequence grand-opening.
+  shot v3.arena.end  Far-end bowl
+  shot v3.arena.water  Across the racing surface
+  ArenaIntro               3.72s  Far-end bowl, Across the racing surface
+  shot v3.walkout.rear  Rear tunnel, lower frame
+  shot v3.walkout.low  Low front walkout
+  shot v3.walkout.opposition  Opposing preparation
+  TeamWalkout             14.90s  Rear tunnel, lower frame, Low front walkout, Opposing preparation
+  shot v3.lineup.tracking  Technique along the line
+  shot v3.lineup.captain  Captain preparation
+  FormalLineup            19.82s  Technique along the line, Captain preparation
+  shot v3.applause.low  Applause from deck height
+  TeamApplause            23.07s  Applause from deck height
+  shot v3.exchange.tight  Captains in profile
+  shot v3.exchange.grip  Pennants close
+  CaptainExchange         28.96s  Captains in profile, Pennants close
+  CaptainGreetings        42.03s  
+  PoolEntry               56.25s  
+  shot -  Both practice halves
+  shot -  Water-level freestyle
+  shot -  Collection and passing
+  shot -  Shooter on the ball
+  shot -  Keeper and incoming ball
+  Warmup                  65.24s  Both practice halves, Water-level freestyle, Collection and passing, Shooter on the ball, Keeper and incoming ball
+  HumanFormation          69.07s  
+  OpponentFormation       72.01s  
+  MatchStartTransition    73.33s  
+  warm-up: passes 4, catches 4, shots 2, saves 2, fakes 4.
+  duration 73.33s; frames 399.
+athletic-preparation: sprint at 73.33s, live play at 79.30s, scale 1.00, seats 16.
+championship-atmosphere: forced variant 3, seed 4871, sequence grand-opening.
+  shot v4.arena.crowd  Bowl and spectators
+  shot v4.arena.stands  Stands over the pool
+  ArenaIntro               4.27s  Bowl and spectators, Stands over the pool
+  shot v4.walkout.rear  Rear tunnel with crowd light
+  shot v4.walkout.wide  Walkout into the bowl
+  shot v4.walkout.opposition  Opposition arrival
+  TeamWalkout             15.23s  Rear tunnel with crowd light, Walkout into the bowl, Opposition arrival
+  shot v4.lineup.wide  Starting seven and the bowl
+  shot v4.lineup.rival  Opposition captain
+  shot v4.lineup.coach  Coach acknowledgment
+  FormalLineup            20.16s  Starting seven and the bowl, Opposition captain, Coach acknowledgment
+  shot v4.applause.wide  Applause under the bowl
+  TeamApplause            23.47s  Applause under the bowl
+  shot v4.exchange.wide  Ceremony wide
+  shot v4.exchange.grip  Pennant exchange
+  CaptainExchange         29.26s  Ceremony wide, Pennant exchange
+  CaptainGreetings        42.44s  
+  PoolEntry               56.58s  
+  shot -  Both practice halves
+  shot -  Water-level freestyle
+  shot -  Collection and passing
+  shot -  Shooter on the ball
+  shot -  Keeper and incoming ball
+  shot -  Opposing warm-up
+  Warmup                  65.51s  Both practice halves, Water-level freestyle, Collection and passing, Shooter on the ball, Keeper and incoming ball, Opposing warm-up
+  HumanFormation          69.38s  
+  OpponentFormation       72.16s  
+  MatchStartTransition    73.45s  
+  warm-up: passes 6, catches 4, shots 2, saves 2, fakes 2.
+  duration 73.45s; frames 394.
+championship-atmosphere: sprint at 73.45s, live play at 79.40s, scale 1.00, seats 16.
+Profile and backup hashes matched.

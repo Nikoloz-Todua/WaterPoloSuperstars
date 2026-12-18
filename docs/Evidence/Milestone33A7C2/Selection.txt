@@ -1,0 +1,6 @@
+﻿Rotation: 0,3,1,2,3,2,1,0,3,2,0,1
+Scene reuse and persisted choice after clearing the pending plan passed.
+128 bag boundaries and unused premium promotion passed.
+Invalid history recovered to Grand Opening.
+First match selects Competitive Focus.
+Forced previews honor variant and seed without consuming history.
