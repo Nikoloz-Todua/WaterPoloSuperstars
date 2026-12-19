@@ -1,0 +1,4 @@
+Baseline 146 of 146 content digests verified
+Canonical 71 of 71 content digests verified
+Profile 2 of 2 content digests verified
+All 71 incoming files retained with identical bytes and basenames

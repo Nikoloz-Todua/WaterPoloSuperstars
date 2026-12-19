@@ -1,0 +1,113 @@
+10933 PASS Team / Athlete Studio
+11111 index 1 zoom 0.6976764 -> 0.6976764, orbit 337.2 -> 337.2, time 0.09967116 -> 0.09967116 speed 0.5
+11111 PASS next retains orbit, zoom, pose time, pause and speed
+11124 PASS previous restores baseline with stripe
+11188 PASS Escape dismisses picker
+11214 PASS WPS_Athlete_005 single valid preview
+11214 mesh native 6336792 texture native 20320080 avatar BodyAvatar humanScale 1.100 shapes 15
+11261 PASS kit and stripe on fitted mask
+11337 PASS motion 1
+11355 PASS motion 2
+11430 PASS motion 3
+11448 PASS motion 4
+11516 PASS motion 5
+11533 PASS motion 6
+11609 PASS motion 7
+11628 PASS motion 8
+11653 PASS motion 9
+11737 PASS motion 10
+11760 PASS motion 11
+11782 PASS motion 12
+11805 PASS motion 13
+11869 PASS motion 14
+11892 PASS motion 15
+11905 PASS practice entry
+11957 PASS WPS_Athlete_005 controlled field player, cap off
+12133 PASS crawl to sprint
+12246 PASS physical pickup
+12269 PASS evaluated carry
+12341 posed skin nearest sphere gap 0.51 mm
+12341 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+12341 PASS 22 cm sphere on fitted grip
+12563 PASS progressive fake
+12673 PASS physical pickup
+12696 PASS evaluated carry
+12770 posed skin nearest sphere gap 0.51 mm
+12770 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+12770 PASS 22 cm sphere on fitted grip
+12913 PASS shot
+13010 PASS physical pickup
+13032 PASS evaluated carry
+13104 posed skin nearest sphere gap 0.51 mm
+13104 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+13104 PASS 22 cm sphere on fitted grip
+13104 pass separation 5.20
+13129 PASS outgoing pass
+13129 aim Swimmer2 velocity (-0.70, 1.96, 10.47) position (0.43, 0.51, -0.51)
+13252 PASS partner caught
+13291 PASS return pass
+13355 PASS physical return catch
+13412 PASS block
+13492 PASS steal attempt
+13505 PASS same appearance as goalkeeper
+13554 PASS live keeper feed
+13672 PASS loose ball collected by keeper
+13746 keeper skin gap 0.37 to 0.37 mm, max centre error 0.00 mm, normal y -0.982
+13746 PASS palm-down keeper hold
+13759 PASS return to studio
+13822 PASS WPS_Athlete_005 return selection and kit
+13848 PASS WPS_Athlete_007 single valid preview
+13848 mesh native 6197384 texture native 20320080 avatar BodyAvatar humanScale 0.955 shapes 15
+13904 PASS kit and stripe on fitted mask
+13976 PASS motion 1
+14000 PASS motion 2
+14059 PASS motion 3
+14086 PASS motion 4
+14151 PASS motion 5
+14171 PASS motion 6
+14236 PASS motion 7
+14260 PASS motion 8
+14278 PASS motion 9
+14369 PASS motion 10
+14394 PASS motion 11
+14412 PASS motion 12
+14431 PASS motion 13
+14491 PASS motion 14
+14514 PASS motion 15
+14527 PASS practice entry
+14586 PASS WPS_Athlete_007 controlled field player, cap off
+14759 PASS crawl to sprint
+14882 PASS physical pickup
+14902 PASS evaluated carry
+14970 posed skin nearest sphere gap 0.40 mm
+14970 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+14970 PASS 22 cm sphere on fitted grip
+15191 PASS progressive fake
+15319 PASS physical pickup
+15341 PASS evaluated carry
+15411 posed skin nearest sphere gap 0.40 mm
+15411 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+15411 PASS 22 cm sphere on fitted grip
+15539 PASS shot
+15655 PASS physical pickup
+15674 PASS evaluated carry
+15744 posed skin nearest sphere gap 0.40 mm
+15744 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+15744 PASS 22 cm sphere on fitted grip
+15744 pass separation 4.62
+15766 PASS outgoing pass
+15766 aim Swimmer2 velocity (-0.77, 1.97, 10.47) position (0.43, 0.46, -0.15)
+15901 PASS partner caught
+15938 PASS return pass
+16000 PASS physical return catch
+16061 PASS block
+16144 PASS steal attempt
+16157 PASS same appearance as goalkeeper
+16206 PASS live keeper feed
+16322 PASS loose ball collected by keeper
+16394 keeper skin gap -0.01 to -0.01 mm, max centre error 0.00 mm, normal y -0.986
+16394 PASS palm-down keeper hold
+16407 PASS return to studio
+16453 PASS WPS_Athlete_007 return selection and kit
+16479 PASS return to MainLobby
+16479 PASS profile unchanged

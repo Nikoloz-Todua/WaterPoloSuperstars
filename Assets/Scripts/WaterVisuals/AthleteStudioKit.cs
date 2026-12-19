@@ -124,6 +124,16 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (cappedHair >= 0) body.SetBlendShapeWeight(cappedHair, worn ? 100f : 0f);
         }
 
+        internal void RefreshFit()
+        {
+            cappedHair = -1;
+            if (body != null)
+                for (int i = 0; i < body.sharedMesh.blendShapeCount; i++)
+                    if (body.sharedMesh.GetBlendShapeName(i).EndsWith("CappedHair", StringComparison.Ordinal))
+                        cappedHair = i;
+            Apply();
+        }
+
         void OnEnable()
         {
             if (team != null)
@@ -131,11 +141,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 team.Changed -= Apply;
                 team.Changed += Apply;
             }
-            if (body != null)
-                for (int i = 0; i < body.sharedMesh.blendShapeCount; i++)
-                    if (body.sharedMesh.GetBlendShapeName(i).EndsWith("CappedHair", StringComparison.Ordinal))
-                        cappedHair = i;
-            Apply();
+            RefreshFit();
         }
 
         void OnDisable()

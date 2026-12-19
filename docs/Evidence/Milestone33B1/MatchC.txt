@@ -1,0 +1,60 @@
+27821 PASS MainLobby
+27830 PASS production Quick Match
+27830 PASS 14 evaluated grips and valid Avatars
+27830 prototype-blue-1 cap 1 catalog wp_002 WPS_Athlete_007 7817 vertices
+27830 PASS cast mesh WPS_Athlete_007
+27830 prototype-blue-2 cap 2 catalog wp_003 WPS_Athlete_002 9660 vertices
+27830 PASS cast mesh WPS_Athlete_002
+27830 prototype-blue-3 cap 7 catalog wp_004 WPS_Athlete_003 8215 vertices
+27830 PASS cast mesh WPS_Athlete_003
+27830 prototype-blue-4 cap 3 catalog wp_005 WPS_Athlete_004 7719 vertices
+27830 PASS cast mesh WPS_Athlete_004
+27830 prototype-blue-5 cap 4 catalog wp_006 WPS_Athlete_006 7981 vertices
+27830 PASS cast mesh WPS_Athlete_006
+27830 prototype-blue-6 cap 5 catalog wp_007 WPS_Athlete_008 8417 vertices
+27830 PASS cast mesh WPS_Athlete_008
+27830 prototype-white-1 cap 3 catalog  WPS_Unique_Athlete_002 11244 vertices
+27830 PASS cast mesh WPS_Unique_Athlete_002
+27830 prototype-white-2 cap 4 catalog  WPS_Unique_Athlete_003 6912 vertices
+27830 PASS cast mesh WPS_Unique_Athlete_003
+27830 prototype-white-3 cap 7 catalog  WPS_Unique_Athlete_004 6805 vertices
+27830 PASS cast mesh WPS_Unique_Athlete_004
+27830 prototype-white-4 cap 1 catalog  WPS_Athlete_005 7996 vertices
+27830 PASS cast mesh WPS_Athlete_005
+27830 prototype-white-5 cap 2 catalog  WPS_Athlete_007 7817 vertices
+27830 PASS cast mesh WPS_Athlete_007
+27830 prototype-white-6 cap 5 catalog  WPS_Athlete_003 8215 vertices
+27830 PASS cast mesh WPS_Athlete_003
+27830 prototype-blue-goalkeeper cap 13 catalog wp_001 WPS_Athlete_005 7996 vertices
+27830 PASS cast mesh WPS_Athlete_005
+27830 prototype-white-goalkeeper cap 13 catalog  WPS_Unique_Athlete_001 9891 vertices
+27830 PASS cast mesh WPS_Unique_Athlete_001
+27830 PASS live slot WPS_Athlete_002
+27830 PASS live slot WPS_Athlete_003
+27830 PASS live slot WPS_Athlete_004
+27830 PASS live slot WPS_Athlete_005
+27830 PASS live slot WPS_Athlete_006
+27830 PASS live slot WPS_Athlete_007
+27830 PASS live slot WPS_Athlete_008
+27830 PASS live slot WPS_Unique_Athlete_001
+27830 PASS live slot WPS_Unique_Athlete_002
+27830 PASS live slot WPS_Unique_Athlete_003
+27830 PASS live slot WPS_Unique_Athlete_004
+27966 PASS sixteen reserves
+27966 PASS bench mesh count 11
+28275 PASS opening sprint to possession
+28279 PASS live quarter 1
+28279 PASS advanced to QuarterBreak
+28532 quarter 2 at 5s SprintRace opening True ball (0.00, 0.07, 0.00) owner  timeScale 1
+28602 PASS live quarter 2
+28602 PASS advanced to HalfTime
+28839 quarter 3 at 5s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+29081 quarter 3 at 10s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+29237 PASS live quarter 3
+29237 PASS advanced to QuarterBreak
+29490 quarter 4 at 5s SprintRace opening True ball (0.00, 0.07, 0.00) owner  timeScale 1
+29558 PASS live quarter 4
+29558 PASS advanced to FullTime
+29558 PASS one end switch and result receipt
+29560 PASS result
+29564 PASS lobby

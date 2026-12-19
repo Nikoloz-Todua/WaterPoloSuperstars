@@ -20,6 +20,12 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         internal AthleteBallGripCalibration.Hand RightBallGrip => ballGrip?.right;
         internal AthleteBallGripCalibration.Hand LeftBallGrip => ballGrip?.left;
 
+        internal void UseFit(AthleteHandPresentation template)
+        {
+            ballGrip = template.ballGrip;
+            if (isActiveAndEnabled) BindHands();
+        }
+
         void Awake()
         {
             if (body == null) return;
@@ -38,6 +44,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         void BindHands()
         {
+            joints.Clear();
             var animator = GetComponent<Animator>();
             stroke = new AthleteSwimHands(animator,
                 TryGetComponent<AthleteStrokePresentation>(out var fitted) && fitted.AnatomicalWrist);

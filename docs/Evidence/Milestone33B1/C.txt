@@ -1,0 +1,219 @@
+1100 PASS Team / Athlete Studio
+1276 index 1 zoom 0.6976764 -> 0.6976764, orbit 337.2 -> 337.2, time 0.109608 -> 0.109608 speed 0.5
+1276 PASS next retains orbit, zoom, pose time, pause and speed
+1289 PASS previous restores baseline with stripe
+1353 PASS Escape dismisses picker
+1379 PASS WPS_Unique_Athlete_001 single valid preview
+1379 mesh native 7861272 texture native 38968720 avatar BodyAvatar humanScale 1.034 shapes 15
+1419 PASS kit and stripe on fitted mask
+1484 PASS motion 1
+1504 PASS motion 2
+1569 PASS motion 3
+1589 PASS motion 4
+1663 PASS motion 5
+1678 PASS motion 6
+1744 PASS motion 7
+1763 PASS motion 8
+1780 PASS motion 9
+1859 PASS motion 10
+1877 PASS motion 11
+1896 PASS motion 12
+1916 PASS motion 13
+1979 PASS motion 14
+1998 PASS motion 15
+2011 PASS practice entry
+2066 PASS WPS_Unique_Athlete_001 controlled field player, cap off
+2232 PASS crawl to sprint
+2345 PASS physical pickup
+2362 PASS evaluated carry
+2432 posed skin nearest sphere gap 0.47 mm
+2432 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+2432 PASS 22 cm sphere on fitted grip
+2622 PASS progressive fake
+2740 PASS physical pickup
+2759 PASS evaluated carry
+2836 posed skin nearest sphere gap 0.47 mm
+2836 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+2836 PASS 22 cm sphere on fitted grip
+2971 PASS shot
+3084 PASS physical pickup
+3106 PASS evaluated carry
+3170 posed skin nearest sphere gap 0.47 mm
+3170 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+3170 PASS 22 cm sphere on fitted grip
+3170 pass separation 4.73
+3194 PASS outgoing pass
+3194 aim Swimmer2 velocity (-0.78, 1.82, 10.46) position (0.43, 0.49, -0.05)
+3319 PASS partner caught
+3359 PASS return pass
+3417 PASS physical return catch
+3477 PASS block
+3571 PASS steal attempt
+3584 PASS same appearance as goalkeeper
+3634 PASS live keeper feed
+3756 PASS loose ball collected by keeper
+3830 keeper skin gap 0.38 to 0.38 mm, max centre error 0.00 mm, normal y -0.982
+3830 PASS palm-down keeper hold
+3843 PASS return to studio
+3896 PASS WPS_Unique_Athlete_001 return selection and kit
+3922 PASS WPS_Unique_Athlete_002 single valid preview
+3922 mesh native 8919974 texture native 38968720 avatar BodyAvatar humanScale 1.042 shapes 15
+3976 PASS kit and stripe on fitted mask
+4041 PASS motion 1
+4068 PASS motion 2
+4146 PASS motion 3
+4170 PASS motion 4
+4244 PASS motion 5
+4268 PASS motion 6
+4339 PASS motion 7
+4357 PASS motion 8
+4376 PASS motion 9
+4475 PASS motion 10
+4503 PASS motion 11
+4524 PASS motion 12
+4548 PASS motion 13
+4628 PASS motion 14
+4654 PASS motion 15
+4667 PASS practice entry
+4723 PASS WPS_Unique_Athlete_002 controlled field player, cap off
+4897 PASS crawl to sprint
+5019 PASS physical pickup
+5039 PASS evaluated carry
+5107 posed skin nearest sphere gap 0.63 mm
+5107 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+5107 PASS 22 cm sphere on fitted grip
+5324 PASS progressive fake
+5457 PASS physical pickup
+5481 PASS evaluated carry
+5551 posed skin nearest sphere gap 0.63 mm
+5551 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+5551 PASS 22 cm sphere on fitted grip
+5680 PASS shot
+5793 PASS physical pickup
+5816 PASS evaluated carry
+5879 posed skin nearest sphere gap 0.63 mm
+5879 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+5879 PASS 22 cm sphere on fitted grip
+5879 pass separation 4.73
+5907 PASS outgoing pass
+5907 aim Swimmer2 velocity (-0.76, 1.77, 10.47) position (0.42, 0.51, -0.05)
+6031 PASS partner caught
+6072 PASS return pass
+6131 PASS physical return catch
+6189 PASS block
+6280 PASS steal attempt
+6293 PASS same appearance as goalkeeper
+6341 PASS live keeper feed
+6471 PASS loose ball collected by keeper
+6550 keeper skin gap 0.37 to 0.37 mm, max centre error 0.00 mm, normal y -0.986
+6550 PASS palm-down keeper hold
+6563 PASS return to studio
+6626 PASS WPS_Unique_Athlete_002 return selection and kit
+6652 PASS WPS_Unique_Athlete_003 single valid preview
+6652 mesh native 5489952 texture native 20320080 avatar BodyAvatar humanScale 1.007 shapes 15
+6709 PASS kit and stripe on fitted mask
+6783 PASS motion 1
+6801 PASS motion 2
+6859 PASS motion 3
+6877 PASS motion 4
+6950 PASS motion 5
+6968 PASS motion 6
+7046 PASS motion 7
+7066 PASS motion 8
+7087 PASS motion 9
+7179 PASS motion 10
+7208 PASS motion 11
+7233 PASS motion 12
+7259 PASS motion 13
+7335 PASS motion 14
+7361 PASS motion 15
+7374 PASS practice entry
+7438 PASS WPS_Unique_Athlete_003 controlled field player, cap off
+7617 PASS crawl to sprint
+7760 PASS physical pickup
+7781 PASS evaluated carry
+7855 posed skin nearest sphere gap 0.52 mm
+7855 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+7855 PASS 22 cm sphere on fitted grip
+8071 PASS progressive fake
+8196 PASS physical pickup
+8220 PASS evaluated carry
+8284 posed skin nearest sphere gap 0.52 mm
+8284 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+8284 PASS 22 cm sphere on fitted grip
+8417 PASS shot
+8590 PASS physical pickup
+8607 PASS evaluated carry
+8682 posed skin nearest sphere gap 0.52 mm
+8682 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+8682 PASS 22 cm sphere on fitted grip
+8682 pass separation 3.21
+8706 PASS outgoing pass
+8706 aim Swimmer2 velocity (-0.91, 1.58, 7.62) position (0.41, 0.49, 1.39)
+8833 PASS partner caught
+8882 PASS return pass
+8929 PASS physical return catch
+8990 PASS block
+9075 PASS steal attempt
+9088 PASS same appearance as goalkeeper
+9139 PASS live keeper feed
+9270 PASS loose ball collected by keeper
+9341 keeper skin gap 0.39 to 0.39 mm, max centre error 0.00 mm, normal y -0.986
+9341 PASS palm-down keeper hold
+9354 PASS return to studio
+9405 PASS WPS_Unique_Athlete_003 return selection and kit
+9431 PASS WPS_Unique_Athlete_004 single valid preview
+9431 mesh native 5407096 texture native 20320080 avatar BodyAvatar humanScale 1.040 shapes 15
+9493 PASS kit and stripe on fitted mask
+9563 PASS motion 1
+9587 PASS motion 2
+9657 PASS motion 3
+9676 PASS motion 4
+9739 PASS motion 5
+9756 PASS motion 6
+9817 PASS motion 7
+9844 PASS motion 8
+9863 PASS motion 9
+9948 PASS motion 10
+9968 PASS motion 11
+9992 PASS motion 12
+10012 PASS motion 13
+10072 PASS motion 14
+10098 PASS motion 15
+10111 PASS practice entry
+10168 PASS WPS_Unique_Athlete_004 controlled field player, cap off
+10353 PASS crawl to sprint
+10479 PASS physical pickup
+10503 PASS evaluated carry
+10579 posed skin nearest sphere gap 0.52 mm
+10579 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+10579 PASS 22 cm sphere on fitted grip
+10794 PASS progressive fake
+10915 PASS physical pickup
+10937 PASS evaluated carry
+11007 posed skin nearest sphere gap 0.52 mm
+11007 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+11007 PASS 22 cm sphere on fitted grip
+11140 PASS shot
+11264 PASS physical pickup
+11284 PASS evaluated carry
+11349 posed skin nearest sphere gap 0.52 mm
+11349 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+11349 PASS 22 cm sphere on fitted grip
+11349 pass separation 4.73
+11372 PASS outgoing pass
+11372 aim Swimmer2 velocity (-0.78, 1.82, 10.46) position (0.42, 0.49, -0.05)
+11504 PASS partner caught
+11540 PASS return pass
+11598 PASS physical return catch
+11661 PASS block
+11744 PASS steal attempt
+11757 PASS same appearance as goalkeeper
+11809 PASS live keeper feed
+11931 PASS loose ball collected by keeper
+12014 keeper skin gap 0.13 to 0.13 mm, max centre error 0.00 mm, normal y -0.985
+12014 PASS palm-down keeper hold
+12027 PASS return to studio
+12078 PASS WPS_Unique_Athlete_004 return selection and kit
+12104 PASS return to MainLobby
+12104 PASS profile unchanged

@@ -1,0 +1,189 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5239f31fb5b77444a3813986146d5c3, type: 3}
+  m_Name: AthleteLibraryIndex
+  m_EditorClassIdentifier: Assembly-CSharp::ToduStudios.WaterPolo.WaterVisuals.AthleteLibrary
+  fallback: {fileID: 5060325756287921481, guid: a5a7f291dadfc4d4fb8f141992795d96, type: 3}
+  entries:
+  - id: WPS_Athlete_002
+    resource: 
+    height: 1.9
+    ready: 1
+  - id: WPS_Athlete_003
+    resource: AthleteLibrary/WPS_Athlete_003
+    height: 1.8000001
+    ready: 1
+  - id: WPS_Athlete_004
+    resource: AthleteLibrary/WPS_Athlete_004
+    height: 1.8499999
+    ready: 1
+  - id: WPS_Athlete_005
+    resource: AthleteLibrary/WPS_Athlete_005
+    height: 2
+    ready: 1
+  - id: WPS_Athlete_006
+    resource: AthleteLibrary/WPS_Athlete_006
+    height: 1.95
+    ready: 1
+  - id: WPS_Athlete_007
+    resource: AthleteLibrary/WPS_Athlete_007
+    height: 1.7500001
+    ready: 1
+  - id: WPS_Athlete_008
+    resource: AthleteLibrary/WPS_Athlete_008
+    height: 1.7500001
+    ready: 1
+  - id: WPS_Unique_Athlete_001
+    resource: AthleteLibrary/WPS_Unique_Athlete_001
+    height: 1.9
+    ready: 1
+  - id: WPS_Unique_Athlete_002
+    resource: AthleteLibrary/WPS_Unique_Athlete_002
+    height: 1.9
+    ready: 1
+  - id: WPS_Unique_Athlete_003
+    resource: AthleteLibrary/WPS_Unique_Athlete_003
+    height: 1.85
+    ready: 1
+  - id: WPS_Unique_Athlete_004
+    resource: AthleteLibrary/WPS_Unique_Athlete_004
+    height: 1.9
+    ready: 1
+  showcase:
+  - key: wp_001
+    appearance: WPS_Athlete_005
+  - key: White/catalog/wp_001
+    appearance: WPS_Athlete_006
+  - key: wp_002
+    appearance: WPS_Athlete_007
+  - key: White/catalog/wp_002
+    appearance: WPS_Athlete_008
+  - key: wp_003
+    appearance: WPS_Athlete_002
+  - key: White/catalog/wp_003
+    appearance: WPS_Unique_Athlete_002
+  - key: wp_004
+    appearance: WPS_Athlete_003
+  - key: White/catalog/wp_004
+    appearance: WPS_Unique_Athlete_003
+  - key: wp_005
+    appearance: WPS_Athlete_004
+  - key: White/catalog/wp_005
+    appearance: WPS_Unique_Athlete_004
+  - key: wp_006
+    appearance: WPS_Athlete_006
+  - key: White/catalog/wp_006
+    appearance: WPS_Unique_Athlete_001
+  - key: wp_007
+    appearance: WPS_Athlete_008
+  - key: White/catalog/wp_007
+    appearance: WPS_Athlete_005
+  - key: wp_008
+    appearance: WPS_Unique_Athlete_002
+  - key: White/catalog/wp_008
+    appearance: WPS_Athlete_005
+  - key: wp_009
+    appearance: WPS_Unique_Athlete_003
+  - key: White/catalog/wp_009
+    appearance: WPS_Athlete_007
+  - key: wp_010
+    appearance: WPS_Unique_Athlete_004
+  - key: White/catalog/wp_010
+    appearance: WPS_Athlete_002
+  - key: wp_011
+    appearance: WPS_Unique_Athlete_001
+  - key: White/catalog/wp_011
+    appearance: WPS_Athlete_003
+  - key: wp_012
+    appearance: WPS_Athlete_005
+  - key: White/catalog/wp_012
+    appearance: WPS_Athlete_004
+  - key: prototype-white-goalkeeper
+    appearance: WPS_Unique_Athlete_001
+  - key: prototype-white-1
+    appearance: WPS_Unique_Athlete_002
+  - key: prototype-white-2
+    appearance: WPS_Unique_Athlete_003
+  - key: prototype-white-3
+    appearance: WPS_Unique_Athlete_004
+  - key: prototype-white-4
+    appearance: WPS_Athlete_005
+  - key: prototype-white-5
+    appearance: WPS_Athlete_007
+  - key: prototype-white-6
+    appearance: WPS_Athlete_003
+  - key: Blue/guest/field/1
+    appearance: WPS_Athlete_008
+  - key: Blue/guest/gk/1
+    appearance: WPS_Athlete_008
+  - key: Blue/guest/field/2
+    appearance: WPS_Unique_Athlete_002
+  - key: Blue/guest/gk/2
+    appearance: WPS_Unique_Athlete_002
+  - key: Blue/guest/field/3
+    appearance: WPS_Unique_Athlete_003
+  - key: Blue/guest/gk/3
+    appearance: WPS_Unique_Athlete_003
+  - key: Blue/guest/field/4
+    appearance: WPS_Unique_Athlete_004
+  - key: Blue/guest/gk/4
+    appearance: WPS_Unique_Athlete_004
+  - key: Blue/guest/field/5
+    appearance: WPS_Unique_Athlete_001
+  - key: Blue/guest/gk/5
+    appearance: WPS_Unique_Athlete_001
+  - key: Blue/guest/field/6
+    appearance: WPS_Athlete_005
+  - key: Blue/guest/gk/6
+    appearance: WPS_Athlete_005
+  - key: Blue/guest/field/7
+    appearance: WPS_Athlete_005
+  - key: Blue/guest/gk/7
+    appearance: WPS_Athlete_005
+  - key: Blue/guest/field/8
+    appearance: WPS_Athlete_007
+  - key: Blue/guest/gk/8
+    appearance: WPS_Athlete_007
+  - key: White/guest/field/1
+    appearance: WPS_Athlete_003
+  - key: White/guest/gk/1
+    appearance: WPS_Athlete_003
+  - key: White/guest/field/2
+    appearance: WPS_Athlete_004
+  - key: White/guest/gk/2
+    appearance: WPS_Athlete_004
+  - key: White/guest/field/3
+    appearance: WPS_Athlete_006
+  - key: White/guest/gk/3
+    appearance: WPS_Athlete_006
+  - key: White/guest/field/4
+    appearance: WPS_Athlete_008
+  - key: White/guest/gk/4
+    appearance: WPS_Athlete_008
+  - key: White/guest/field/5
+    appearance: WPS_Unique_Athlete_002
+  - key: White/guest/gk/5
+    appearance: WPS_Unique_Athlete_002
+  - key: White/guest/field/6
+    appearance: WPS_Unique_Athlete_003
+  - key: White/guest/gk/6
+    appearance: WPS_Unique_Athlete_003
+  - key: White/guest/field/7
+    appearance: WPS_Unique_Athlete_004
+  - key: White/guest/gk/7
+    appearance: WPS_Unique_Athlete_004
+  - key: White/guest/field/8
+    appearance: WPS_Unique_Athlete_001
+  - key: White/guest/gk/8
+    appearance: WPS_Unique_Athlete_001
+  developmentRoster: 1
+  maxBodyShapes: 68

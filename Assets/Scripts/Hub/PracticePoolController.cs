@@ -30,16 +30,20 @@ namespace ToduStudios.WaterPolo.Hub
         private PracticeOrbit orbit;
         private InputAction back;
         private bool exiting;
+        AthleteTeamKit practiceKit;
 
         private void Start()
         {
             match.GameplayView.SetView(MatchCameraView.Lengthwise);
             var draft = HubApplication.Instance != null ? HubApplication.Instance.PracticeDraft : default;
-            if (draft.Prefab != null && draft.Prefab == productionAppearance)
+            if (draft.Prefab != null)
             {
-                var kit = athlete.GetComponentInChildren<AthleteStudioKit>(true);
-                kit.Bind(new AthleteTeamKit(draft.Colors), numberValue: athlete.CapNumber);
-                kit.WearCap(draft.CapOn);
+                practiceKit = new AthleteTeamKit(draft.Colors);
+                foreach (var player in new[] { athlete, keeper })
+                {
+                    var visual = player.GetComponentInChildren<RiggedSwimmerVisual>(true);
+                    if (draft.Prefab != productionAppearance) visual.Wear(draft.AppearanceId);
+                }
             }
             BuildControls();
             SetDrill(Drill.FreeSwim);
@@ -92,6 +96,13 @@ namespace ToduStudios.WaterPolo.Hub
             controlled = isKeeper ? keeper : athlete;
             SetParticipant(athlete, !isKeeper);
             SetParticipant(keeper, isKeeper);
+            if (practiceKit != null)
+            {
+                var draft = HubApplication.Instance.PracticeDraft;
+                var kit = controlled.GetComponentInChildren<AthleteStudioKit>();
+                kit.Bind(practiceKit, numberValue: draft.Number);
+                kit.WearCap(draft.CapOn);
+            }
             SetParticipant(opponent, drill is Drill.Defense or Drill.Goalkeeper);
             SetParticipant(shootingKeeper, drill == Drill.Shooting && useKeeper);
             SetParticipant(partner, drill == Drill.Passing && usePartner || isKeeper);
@@ -180,7 +191,15 @@ namespace ToduStudios.WaterPolo.Hub
             Vector3 start = drill == Drill.Shooting ? blue.AttackingGoal.transform.position - attack * 5.2f : centre - attack * 1.8f;
             if (drill == Drill.Goalkeeper) start = white.AttackingGoal.transform.position + attack * .58f;
             Position(controlled, start, attack);
-            if (partner.gameObject.activeSelf) Position(partner, start + attack * 4.1f + across * .35f, -attack);
+            if (partner.gameObject.activeSelf)
+            {
+                // Pickup travel varies with the pose and arm reach. Leave room for a targeted pass
+                // after the gather while preserving the original pilot and goalkeeper drills.
+                bool libraryDrill = drill == Drill.Passing && practiceKit != null &&
+                    controlled.Interaction.Visual && controlled.Interaction.Visual.AppearanceId != AthleteLibrary.Baseline;
+                float distance = libraryDrill ? 5.6f : 4.1f;
+                Position(partner, start + attack * distance + across * .35f, -attack);
+            }
             if (opponent.gameObject.activeSelf)
                 Position(opponent, drill == Drill.Goalkeeper ? start + attack * 5.8f : start + attack * 1.18f, -attack);
             if (shootingKeeper.gameObject.activeSelf)

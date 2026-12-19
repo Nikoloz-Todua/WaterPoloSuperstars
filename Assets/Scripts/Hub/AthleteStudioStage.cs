@@ -62,6 +62,12 @@ namespace ToduStudios.WaterPolo.Hub
         public RenderTexture PreviewTarget => target;
         public AthleteTeamKit Kit => kit;
         public AthleteStudioKit Equipment => equipment;
+        public int AppearanceIndex { get; private set; }
+        public string AppearanceId => AppearanceIndex == 0 ? AthleteLibrary.Baseline : AthleteLibrary.Current.entries[AppearanceIndex].id;
+        public GameObject SelectedPrefab { get; private set; }
+        int moveIndex;
+        int swaps;
+        AsyncOperation release;
 
         public void Open(AthleteStudioCatalog source, int selected)
         {
@@ -96,12 +102,23 @@ namespace ToduStudios.WaterPolo.Hub
 
         public void SelectAthlete(int index)
         {
+            var library = AthleteLibrary.Current;
+            var entry = catalog.athletes[0];
+            var prefab = library != null ? library.Resolve(index) : entry.prefab;
+            if (prefab == entry.prefab) index = 0;
+            if (actor && index == AppearanceIndex) return;
+            bool comparing = actor;
+            bool running = Playing;
+            float time = MotionTime;
+            bool worn = !equipment || equipment.CapWorn;
             if (graph.IsValid()) graph.Destroy();
             if (actor != null) { actor.SetActive(false); Destroy(actor); }
-            var entry = catalog.athletes[index];
-            height = entry.height;
-            actor = Instantiate(entry.prefab, stage.transform);
+            AppearanceIndex = index;
+            SelectedPrefab = prefab;
+            height = index == 0 ? entry.height : library.entries[index].height;
+            actor = Instantiate(prefab, stage.transform);
             actorRest = actor.transform.localPosition;
+            previewRise = 0;
             foreach (var node in actor.GetComponentsInChildren<Transform>(true)) node.gameObject.layer = PreviewLayer;
             animator = actor.GetComponent<Animator>();
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
@@ -109,6 +126,7 @@ namespace ToduStudios.WaterPolo.Hub
             animator.applyRootMotion = false;
             equipment = actor.GetComponent<AthleteStudioKit>();
             equipment.Bind(kit);
+            equipment.WearCap(worn);
             hands = actor.GetComponent<AthleteHandPresentation>();
             legs = actor.GetComponent<AthleteLegPresentation>();
             stroke = actor.GetComponent<AthleteStrokePresentation>();
@@ -125,11 +143,22 @@ namespace ToduStudios.WaterPolo.Hub
             graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
             output = AnimationPlayableOutput.Create(graph, "Athlete", animator);
             graph.Play();
-            SelectMove(0);
+            SelectMove(moveIndex);
+            if (comparing)
+            {
+                MotionTime = time;
+                Playing = running;
+                if (++swaps >= 4 && (release == null || release.isDone))
+                {
+                    swaps = 0;
+                    release = Resources.UnloadUnusedAssets();
+                }
+            }
         }
 
         public void SelectMove(int index)
         {
+            moveIndex = index;
             throwing?.ResetFingers();
             move = catalog.moves[index];
             if (clip.IsValid()) graph.DestroyPlayable(clip);

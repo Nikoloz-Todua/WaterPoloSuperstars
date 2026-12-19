@@ -82,7 +82,8 @@ namespace ToduStudios.WaterPolo
             float previousTime, routeDistance, walkWeight;
 
             public Athlete(SwimmerIdentity player, Transform parent, Transform mark, Vector3 entry, bool captain,
-                HubCatalog catalog, bool refinedWalking, int capOverride = 0, ReserveRosterMember reserve = null)
+                HubCatalog catalog, bool refinedWalking, int capOverride = 0, ReserveRosterMember reserve = null,
+                string appearanceKey = null)
             {
                 Identity=player;
                 Cap=capOverride>0 ? capOverride : player.CapNumber;
@@ -92,13 +93,15 @@ namespace ToduStudios.WaterPolo
                 characterPhase = Mathf.Repeat(Cap * .618034f + (int)player.Team * .327f, 1f);
                 DisplayName=catalog?.Player(player.CollectionDefinitionId)?.name;
                 var visual=player.GetComponentInChildren<RiggedSwimmerVisual>();
+                using var selected = new AthleteLibrary.CopySource(visual, appearanceKey, Cap);
+                visual.TryGetComponent(out fittedStroke);
+                visual = selected.Visual;
                 var bones=new Dictionary<Transform,Transform>();
                 Root=PresentationVisualCopy.Create(visual.alignmentRoot,parent,bones);
                 var number = PresentationVisualCopy.CapNumber(visual);
                 if (capOverride > 0 && number != null && bones.TryGetValue(number.transform, out var label) &&
                     label.TryGetComponent<Renderer>(out var renderer))
                     AthleteEquipment.SetNumber(renderer, capOverride, new MaterialPropertyBlock());
-                visual.TryGetComponent(out fittedStroke);
                 for(int i=0;i<joints.Length;i++)
                 {
                     var key=visual.Animator.GetBoneTransform((HumanBodyBones)i);

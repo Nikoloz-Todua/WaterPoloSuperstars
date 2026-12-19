@@ -35,6 +35,10 @@ namespace ToduStudios.WaterPolo
             public SkinnedMeshRenderer LiveSkin, CopySkin;
             public int ShapeOffset, ShapeCount;
             public int LastDisplayedCap = -1;
+            public RiggedSwimmerVisual Visual;
+            public int DisplayedSurface, RecordedSurface;
+            public string RecordedId;
+            public int ShapeCapacity;
         }
 
         readonly List<Transform> sources = new();
@@ -47,6 +51,7 @@ namespace ToduStudios.WaterPolo
         readonly Pose[] poses;
         readonly Frame[] frames;
         readonly ushort[] appearances;
+        readonly ushort[] surfaces;
         readonly byte[] shapes;
         int shapesPerFrame;
         MaterialPropertyBlock numberProperties;
@@ -54,7 +59,7 @@ namespace ToduStudios.WaterPolo
         bool showing;
         public int Count => count;
         public int PoseCount => sources.Count;
-        public int BufferBytes => poses.Length * 28 + frames.Length * 24 + appearances.Length * 2 + shapes.Length;
+        public int BufferBytes => poses.Length * 28 + frames.Length * 24 + appearances.Length * 2 + surfaces.Length * 2 + shapes.Length;
         int Index(int index) => (next - count + index + frames.Length) % frames.Length;
         public float Start => count == 0 ? 0f : frames[Index(0)].Time;
         public float End => count == 0 ? 0f : frames[Index(count-1)].Time;
@@ -91,6 +96,7 @@ namespace ToduStudios.WaterPolo
             poses = new Pose[sources.Count * capacity];
             frames = new Frame[capacity];
             appearances = new ushort[capacity * actors.Count];
+            surfaces = new ushort[appearances.Length];
             shapes = new byte[capacity * shapesPerFrame];
         }
 
@@ -118,7 +124,15 @@ namespace ToduStudios.WaterPolo
             if (actor.CopySkin == null) return;
             actor.ShapeCount = fit.Body.sharedMesh.blendShapeCount;
             actor.ShapeOffset = shapesPerFrame;
-            shapesPerFrame += actor.ShapeCount;
+            actor.ShapeCapacity = actor.ShapeCount;
+            if (visual.LibraryRoster)
+            {
+                actor.Visual = visual;
+                actor.RecordedId = visual.AppearanceId;
+                actor.DisplayedSurface = actor.RecordedSurface = AthleteLibrary.Current.IndexOf(visual.AppearanceId);
+                actor.ShapeCapacity = Mathf.Max(actor.ShapeCapacity, AthleteLibrary.Current.maxBodyShapes);
+            }
+            shapesPerFrame += actor.ShapeCapacity;
         }
 
         public int Slot(SwimmerBallInteraction player) => player != null && slots.TryGetValue(player,out var index) ? index : -1;
@@ -146,6 +160,16 @@ namespace ToduStudios.WaterPolo
                 poses[offset+index]=new Pose{Position=position,Rotation=actor.Root.rotation};
                 appearances[next*actors.Count+i]=(ushort)(actor.Root.gameObject.activeInHierarchy ? actor.Player != null ? actor.Player.CapNumber : 1 : 0);
                 int shapeOffset = next * shapesPerFrame + actor.ShapeOffset;
+                if (actor.Visual)
+                {
+                    if (actor.RecordedId != actor.Visual.AppearanceId)
+                    {
+                        actor.RecordedId = actor.Visual.AppearanceId;
+                        actor.RecordedSurface = AthleteLibrary.Current.IndexOf(actor.RecordedId);
+                        actor.ShapeCount = actor.LiveSkin.sharedMesh.blendShapeCount;
+                    }
+                    surfaces[next*actors.Count+i]=(ushort)actor.RecordedSurface;
+                }
                 for (int shape = 0; shape < actor.ShapeCount; shape++)
                     shapes[shapeOffset + shape] = (byte)Mathf.RoundToInt(Mathf.Clamp01(actor.LiveSkin.GetBlendShapeWeight(shape) * .01f) * 255f);
             }
@@ -192,10 +216,19 @@ namespace ToduStudios.WaterPolo
                 actor.Copy.gameObject.SetActive(cap>0);
                 if (cap > 0)
                 {
+                    int surface = surfaces[(weight >= .999f ? second : first)*actors.Count+i];
+                    if (actor.Visual && surface != actor.DisplayedSurface)
+                    {
+                        AthleteLibrary.CopySurface(AthleteLibrary.Current.Resolve(surface).transform,
+                            actor.CopySkin.transform.parent, false);
+                        actor.DisplayedSurface = surface;
+                        actor.LastDisplayedCap = -1;
+                    }
                     int firstShape = first * shapesPerFrame + actor.ShapeOffset;
                     int secondShape = second * shapesPerFrame + actor.ShapeOffset;
                     float shapeBlend = oldCap == newCap ? weight : weight >= .999f ? 1f : 0f;
-                    for (int shape = 0; shape < actor.ShapeCount; shape++)
+                    int count = actor.CopySkin ? actor.CopySkin.sharedMesh.blendShapeCount : 0;
+                    for (int shape = 0; shape < count; shape++)
                         actor.CopySkin.SetBlendShapeWeight(shape, Mathf.Lerp(shapes[firstShape + shape], shapes[secondShape + shape], shapeBlend) * (100f / 255f));
                 }
                 if (cap>0 && actor.Number!=null && actor.LastDisplayedCap!=cap)

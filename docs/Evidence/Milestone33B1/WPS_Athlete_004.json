@@ -1,0 +1,359 @@
+{
+  "height": 1.85,
+  "cap": {
+    "shellCenter": [
+      0,
+      0.026000000000000002,
+      1.741
+    ],
+    "clothClearance": 0.006,
+    "browAngle": 56,
+    "rearDrop": 54,
+    "sideDrop": 9,
+    "earCenter": [
+      0.095,
+      0.033,
+      1.7510000000000001
+    ],
+    "printBounds": [
+      -0.027999999999999997,
+      0.035,
+      1.7910000000000001,
+      1.834
+    ],
+    "strapFromLeftGuard": [
+      [
+        0.106,
+        0.031000000000000003,
+        1.7320000000000002
+      ],
+      [
+        0.08360744267702103,
+        0.0070132846012711525,
+        1.7008520364761353
+      ],
+      [
+        0.06674670428037643,
+        -0.03429052606225014,
+        1.6687418222427368
+      ],
+      [
+        0.03993745893239975,
+        -0.06724163144826889,
+        1.6502056121826172
+      ],
+      [
+        0.0,
+        -0.07649174332618713,
+        1.6390036344528198
+      ]
+    ],
+    "guardAdjustments": [
+      -0.00969393128156662,
+      -0.006036344408988953
+    ]
+  },
+  "bones": 66,
+  "vertices": 5229,
+  "shapes": 15,
+  "palmWidthMm": 112.0,
+  "right": {
+    "seedCarry": {
+      "thumb": {
+        "min_surface_mm": -1.12,
+        "closest_tip_mm": -0.1,
+        "pad_vertices_within_3mm": 2,
+        "edge_length_p95_ratio": 1.369,
+        "angles_deg": [
+          0.0,
+          3.0,
+          17.0,
+          17.0
+        ]
+      },
+      "index": {
+        "min_surface_mm": -0.08,
+        "closest_tip_mm": -0.08,
+        "pad_vertices_within_3mm": 2,
+        "edge_length_p95_ratio": 1.099,
+        "angles_deg": [
+          14.0,
+          7.0,
+          12.0,
+          -1.0
+        ]
+      },
+      "middle": {
+        "min_surface_mm": -0.24,
+        "closest_tip_mm": -0.06,
+        "pad_vertices_within_3mm": 4,
+        "edge_length_p95_ratio": 1.104,
+        "angles_deg": [
+          13.0,
+          18.0,
+          23.5,
+          3.5
+        ]
+      },
+      "ring": {
+        "min_surface_mm": -0.17,
+        "closest_tip_mm": -0.17,
+        "pad_vertices_within_3mm": 2,
+        "edge_length_p95_ratio": 1.068,
+        "angles_deg": [
+          14.0,
+          13.0,
+          9.5,
+          6.5
+        ]
+      },
+      "pinky": {
+        "min_surface_mm": -0.26,
+        "closest_tip_mm": -0.22,
+        "pad_vertices_within_3mm": 3,
+        "edge_length_p95_ratio": 1.149,
+        "angles_deg": [
+          23.0,
+          13.5,
+          3.0,
+          -0.5
+        ]
+      }
+    },
+    "seedSurface": {
+      "thumb": {
+        "min_surface_mm": -5.9,
+        "closest_tip_mm": -1.01,
+        "pad_vertices_within_3mm": 2,
+        "edge_length_p95_ratio": 1.054,
+        "angles_deg": [
+          0.0,
+          0.0,
+          9.0,
+          -5.5
+        ]
+      },
+      "index": {
+        "min_surface_mm": 0.04,
+        "closest_tip_mm": 0.04,
+        "pad_vertices_within_3mm": 3,
+        "edge_length_p95_ratio": 1.157,
+        "angles_deg": [
+          25.0,
+          13.0,
+          13.0,
+          7.5
+        ]
+      },
+      "middle": {
+        "min_surface_mm": -0.25,
+        "closest_tip_mm": -0.13,
+        "pad_vertices_within_3mm": 4,
+        "edge_length_p95_ratio": 1.11,
+        "angles_deg": [
+          25.0,
+          21.0,
+          14.0,
+          3.5
+        ]
+      },
+      "ring": {
+        "min_surface_mm": -0.27,
+        "closest_tip_mm": -0.27,
+        "pad_vertices_within_3mm": 3,
+        "edge_length_p95_ratio": 1.084,
+        "angles_deg": [
+          25.0,
+          13.0,
+          13.0,
+          -6.5
+        ]
+      },
+      "pinky": {
+        "min_surface_mm": -0.31,
+        "closest_tip_mm": -0.31,
+        "pad_vertices_within_3mm": 1,
+        "edge_length_p95_ratio": 1.229,
+        "angles_deg": [
+          25.0,
+          23.5,
+          8.5,
+          -6.5
+        ]
+      }
+    },
+    "carry": {
+      "clearanceMm": 0.55,
+      "palmAdjustmentMm": 0.0,
+      "nearestTipMm": {
+        "thumb": 1.53,
+        "index": 0.56,
+        "middle": 0.68,
+        "ring": 0.58,
+        "pinky": 0.72
+      }
+    },
+    "surface": {
+      "clearanceMm": 0.95,
+      "palmAdjustmentMm": 0.22,
+      "nearestTipMm": {
+        "thumb": 1.47,
+        "index": 1.24,
+        "middle": 1.14,
+        "ring": 1.23,
+        "pinky": 1.24
+      }
+    },
+    "reachMm": 202.5
+  },
+  "left": {
+    "seedCarry": {
+      "thumb": {
+        "min_surface_mm": -1.42,
+        "closest_tip_mm": 1.01,
+        "pad_vertices_within_3mm": 1,
+        "edge_length_p95_ratio": 1.296,
+        "angles_deg": [
+          0.0,
+          4.0,
+          25.0,
+          -18.0
+        ]
+      },
+      "index": {
+        "min_surface_mm": 0.26,
+        "closest_tip_mm": 0.26,
+        "pad_vertices_within_3mm": 3,
+        "edge_length_p95_ratio": 1.119,
+        "angles_deg": [
+          14.0,
+          13.0,
+          14.0,
+          -7.5
+        ]
+      },
+      "middle": {
+        "min_surface_mm": -0.11,
+        "closest_tip_mm": -0.11,
+        "pad_vertices_within_3mm": 5,
+        "edge_length_p95_ratio": 1.101,
+        "angles_deg": [
+          14.0,
+          17.0,
+          17.0,
+          -3.0
+        ]
+      },
+      "ring": {
+        "min_surface_mm": -0.14,
+        "closest_tip_mm": -0.14,
+        "pad_vertices_within_3mm": 1,
+        "edge_length_p95_ratio": 1.057,
+        "angles_deg": [
+          14.0,
+          13.0,
+          8.0,
+          -4.5
+        ]
+      },
+      "pinky": {
+        "min_surface_mm": -0.04,
+        "closest_tip_mm": -0.04,
+        "pad_vertices_within_3mm": 2,
+        "edge_length_p95_ratio": 1.123,
+        "angles_deg": [
+          23.0,
+          13.0,
+          7.0,
+          1.5
+        ]
+      }
+    },
+    "seedSurface": {
+      "thumb": {
+        "min_surface_mm": -5.64,
+        "closest_tip_mm": -0.57,
+        "pad_vertices_within_3mm": 5,
+        "edge_length_p95_ratio": 1.103,
+        "angles_deg": [
+          0.0,
+          0.0,
+          17.5,
+          5.5
+        ]
+      },
+      "index": {
+        "min_surface_mm": 0.45,
+        "closest_tip_mm": 0.45,
+        "pad_vertices_within_3mm": 3,
+        "edge_length_p95_ratio": 1.173,
+        "angles_deg": [
+          25.0,
+          13.0,
+          11.0,
+          -4.5
+        ]
+      },
+      "middle": {
+        "min_surface_mm": 0.08,
+        "closest_tip_mm": 0.08,
+        "pad_vertices_within_3mm": 6,
+        "edge_length_p95_ratio": 1.117,
+        "angles_deg": [
+          25.0,
+          21.0,
+          13.0,
+          -3.5
+        ]
+      },
+      "ring": {
+        "min_surface_mm": -0.23,
+        "closest_tip_mm": -0.23,
+        "pad_vertices_within_3mm": 2,
+        "edge_length_p95_ratio": 1.077,
+        "angles_deg": [
+          25.0,
+          13.0,
+          12.0,
+          6.5
+        ]
+      },
+      "pinky": {
+        "min_surface_mm": 0.07,
+        "closest_tip_mm": 0.07,
+        "pad_vertices_within_3mm": 2,
+        "edge_length_p95_ratio": 1.193,
+        "angles_deg": [
+          27.0,
+          22.0,
+          11.5,
+          6.5
+        ]
+      }
+    },
+    "carry": {
+      "clearanceMm": 0.516,
+      "palmAdjustmentMm": 0.0,
+      "nearestTipMm": {
+        "thumb": 1.88,
+        "index": 0.52,
+        "middle": 0.82,
+        "ring": 0.88,
+        "pinky": 0.59
+      }
+    },
+    "surface": {
+      "clearanceMm": 0.95,
+      "palmAdjustmentMm": 0.064,
+      "nearestTipMm": {
+        "thumb": 3.92,
+        "index": 1.17,
+        "middle": 1.04,
+        "ring": 1.04,
+        "pinky": 1.15
+      }
+    },
+    "reachMm": 202.9
+  },
+  "maskTexels": 23078
+}

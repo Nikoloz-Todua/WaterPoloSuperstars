@@ -1,0 +1,60 @@
+4898 PASS Team / Athlete Studio
+5087 index 1 zoom 0.6976764 -> 0.6976764, orbit 337.2 -> 337.2, time 0.07627954 -> 0.07627954 speed 0.5
+5087 PASS next retains orbit, zoom, pose time, pause and speed
+5100 PASS previous restores baseline with stripe
+5164 PASS Escape dismisses picker
+5190 PASS WPS_Unique_Athlete_002 single valid preview
+5190 mesh native 8919974 texture native 38968720 avatar BodyAvatar humanScale 1.042 shapes 15
+5236 PASS kit and stripe on fitted mask
+5301 PASS motion 1
+5322 PASS motion 2
+5396 PASS motion 3
+5425 PASS motion 4
+5500 PASS motion 5
+5518 PASS motion 6
+5593 PASS motion 7
+5621 PASS motion 8
+5643 PASS motion 9
+5741 PASS motion 10
+5759 PASS motion 11
+5778 PASS motion 12
+5796 PASS motion 13
+5859 PASS motion 14
+5876 PASS motion 15
+5889 PASS practice entry
+5940 PASS WPS_Unique_Athlete_002 controlled field player, cap off
+6118 PASS crawl to sprint
+6246 PASS physical pickup
+6264 PASS evaluated carry
+6339 posed skin nearest sphere gap 0.63 mm
+6339 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+6339 PASS 22 cm sphere on fitted grip
+6561 PASS progressive fake
+6678 PASS physical pickup
+6698 PASS evaluated carry
+6769 posed skin nearest sphere gap 0.63 mm
+6769 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+6769 PASS 22 cm sphere on fitted grip
+6904 PASS shot
+7017 PASS physical pickup
+7037 PASS evaluated carry
+7104 posed skin nearest sphere gap 0.63 mm
+7104 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+7104 PASS 22 cm sphere on fitted grip
+7104 pass separation 4.84
+7128 PASS outgoing pass
+7128 aim Swimmer2 velocity (-0.74, 2.05, 10.47) position (0.43, 0.46, -0.37)
+7272 PASS partner caught
+7318 PASS return pass
+7382 PASS physical return catch
+7444 PASS block
+7540 PASS steal attempt
+7553 PASS same appearance as goalkeeper
+7600 PASS live keeper feed
+7716 PASS loose ball collected by keeper
+7788 keeper skin gap 0.37 to 0.37 mm, max centre error 0.00 mm, normal y -0.986
+7788 PASS palm-down keeper hold
+7801 PASS return to studio
+7847 PASS WPS_Unique_Athlete_002 return selection and kit
+7873 PASS return to MainLobby
+7873 PASS profile unchanged

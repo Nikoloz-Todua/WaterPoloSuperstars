@@ -124,9 +124,50 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         public float Locomotion { get; private set; }
         public bool Preview=>identity==null;
         public float PreviewPlaybackSpeed { get; set; } = 1f;
+        public string AppearanceId { get; private set; } = AthleteLibrary.Baseline;
+        internal bool LibraryRoster { get; private set; }
+        string openingAppearance;
+
+        internal void SetOccupant(string key)
+        {
+            if (LibraryRoster) Wear(key == null ? openingAppearance : AthleteLibrary.Current.ForKey(key));
+        }
+
+        internal void Wear(string id)
+        {
+            var library = AthleteLibrary.Current;
+            if (!library || AppearanceId == id) return;
+            var template = library.Resolve(library.IndexOf(id));
+            if (template == library.fallback) id = AthleteLibrary.Baseline;
+            if (id == AppearanceId) return;
+            var actor = GetComponent<Animator>();
+            AthleteLibrary.CopySurface(template.transform, transform, true);
+            actor.avatar = template.GetComponent<Animator>().avatar;
+            if (actor.isActiveAndEnabled) actor.Rebind();
+            GetComponent<AthleteHandPresentation>().UseFit(template.GetComponent<AthleteHandPresentation>());
+            template.GetComponent<AthletePoseCorrectives>().CopyFitTo(GetComponent<AthletePoseCorrectives>());
+            var legs = GetComponent<AthleteLegPresentation>();
+            legs.Configure(legs.Body);
+            GetComponent<AthleteStudioKit>().RefreshFit();
+            AppearanceId = id;
+            if (animator && isActiveAndEnabled) BindRig();
+        }
+
         void Awake()
         {
             if(alignmentRoot!=null)restAlignment=alignmentRoot.localRotation;
+            if (identity && match && !match.IsPractice && TryGetComponent<AthleteStudioKit>(out _) &&
+                gameObject.scene.name == Hub.HubApplication.Match && Hub.HubApplication.Instance && AthleteLibrary.Current)
+            {
+                LibraryRoster = AthleteLibrary.Current.developmentRoster && (Application.isEditor || Debug.isDebugBuild);
+                openingAppearance = AthleteLibrary.Current.Starter(identity);
+                Wear(openingAppearance);
+            }
+            BindRig();
+        }
+
+        void BindRig()
+        {
             animator=GetComponent<Animator>();animator.applyRootMotion=false;
             // Animator must tick while offscreen too: alignment and hand-entry sampling share its bones.
             animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;

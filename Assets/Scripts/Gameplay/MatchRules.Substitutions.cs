@@ -278,6 +278,7 @@ namespace ToduStudios.WaterPolo
             slot.SetCollectionDefinition(replacement.Definition.id);
             slot.MatchAthleteId = replacement.Key;
             slot.MatchCapNumber = replacement.Cap;
+            slot.Interaction.Visual?.SetOccupant(replacement.Key);
             slot.PersonalFouls = replacement.Fouls;
             slot.PermanentlyRemoved = false;
             slot.AwaitingExit = false;
@@ -321,6 +322,7 @@ namespace ToduStudios.WaterPolo
                 pair.Key.SetCollectionDefinition(pair.Value);
                 pair.Key.MatchAthleteId = null;
                 pair.Key.MatchCapNumber = 0;
+                pair.Key.Interaction.Visual?.SetOccupant(null);
                 pair.Key.LastDisqualifiedCap = 0;
             }
             StopAllCoroutines();

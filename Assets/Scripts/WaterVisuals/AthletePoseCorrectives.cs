@@ -43,6 +43,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         internal void CopyFitTo(AthletePoseCorrectives copy)
         {
+            copy.ready = false;
+            copy.fit = null;
             if (fit != null) copy.SetDynamicFit(JsonUtility.ToJson(fit));
         }
 

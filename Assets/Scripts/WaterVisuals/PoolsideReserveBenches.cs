@@ -239,6 +239,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         bool AddActor(ReserveRosterMember member, RiggedSwimmerVisual source, Transform chair, int index)
         {
                 if (source == null || source.Animator == null || source.alignmentRoot == null) return false;
+                using var selected = new AthleteLibrary.CopySource(source, member.MatchAthleteId, member.CapNumber);
+                source = selected.Visual;
                 var root = new GameObject(member.MatchAthleteId).transform;
                 root.SetParent(transform, false);
                 root.SetPositionAndRotation(chair.position, chair.rotation);

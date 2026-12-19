@@ -298,7 +298,8 @@ namespace ToduStudios.WaterPolo
 
         PrematchCast.Athlete CopyExchangeActor(SwimmerIdentity slot, Transform mark, MatchAthlete athlete)
         {
-            var actor = new PrematchCast.Athlete(slot, transform, mark, mark.position, false, null, true, athlete.Cap);
+            var actor = new PrematchCast.Athlete(slot, transform, mark, mark.position, false, null, true, athlete.Cap,
+                appearanceKey: athlete.Key);
             actor.Root.name = "Exchange " + athlete.Key;
             return actor;
         }

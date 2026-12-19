@@ -1,0 +1,60 @@
+7947 PASS Team / Athlete Studio
+8122 index 1 zoom 0.6976764 -> 0.6976764, orbit 337.2 -> 337.2, time 0.1064824 -> 0.1064824 speed 0.5
+8122 PASS next retains orbit, zoom, pose time, pause and speed
+8135 PASS previous restores baseline with stripe
+8199 PASS Escape dismisses picker
+8225 PASS WPS_Athlete_002 single valid preview
+8225 mesh native 28138408 texture native 24776528 avatar StudioAthleteArticulationAvatar humanScale 1.047 shapes 68
+8274 PASS kit and stripe on fitted mask
+8343 PASS motion 1
+8364 PASS motion 2
+8422 PASS motion 3
+8450 PASS motion 4
+8512 PASS motion 5
+8537 PASS motion 6
+8615 PASS motion 7
+8632 PASS motion 8
+8653 PASS motion 9
+8744 PASS motion 10
+8761 PASS motion 11
+8790 PASS motion 12
+8808 PASS motion 13
+8865 PASS motion 14
+8883 PASS motion 15
+8896 PASS practice entry
+8954 PASS WPS_Athlete_002 controlled field player, cap off
+9132 PASS crawl to sprint
+9249 PASS physical pickup
+9269 PASS evaluated carry
+9345 posed skin nearest sphere gap -0.95 mm
+9345 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+9345 PASS 22 cm sphere on fitted grip
+9574 PASS progressive fake
+9698 PASS physical pickup
+9718 PASS evaluated carry
+9781 posed skin nearest sphere gap -0.95 mm
+9781 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+9781 PASS 22 cm sphere on fitted grip
+9908 PASS shot
+10031 PASS physical pickup
+10050 PASS evaluated carry
+10121 posed skin nearest sphere gap -0.95 mm
+10121 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+10121 PASS 22 cm sphere on fitted grip
+10121 pass separation 3.24
+10145 PASS outgoing pass
+10145 aim Swimmer2 velocity (-0.95, 1.69, 7.84) position (0.44, 0.48, -0.32)
+10272 PASS partner caught
+10322 PASS return pass
+10368 PASS physical return catch
+10426 PASS block
+10514 PASS steal attempt
+10527 PASS same appearance as goalkeeper
+10577 PASS live keeper feed
+10703 PASS loose ball collected by keeper
+10778 keeper skin gap -0.93 to -0.93 mm, max centre error 0.00 mm, normal y -0.977
+10778 PASS palm-down keeper hold
+10791 PASS return to studio
+10835 PASS WPS_Athlete_002 return selection and kit
+10861 PASS return to MainLobby
+10861 PASS profile unchanged
