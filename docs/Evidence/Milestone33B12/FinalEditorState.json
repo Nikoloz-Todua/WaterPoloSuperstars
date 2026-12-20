@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Temp/B12/FinalPoolEditorState.cs",
+      "entry": "FinalPoolEditorState.Apply"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 2015,
+      "executeMs": 1271,
+      "assemblyName": "PipelineRunScript_FinalPoolEditorState_bd060b8629ee4961a105b883d5f83703",
+      "success": true,
+      "result": "Active OlympicMatchArena, dirty=False, Play entry=Boot"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

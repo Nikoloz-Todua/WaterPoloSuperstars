@@ -114,6 +114,8 @@ Material:
     - _Normal_Pan: 0.055
     - _Normal_Scale: 1.8
     - _Normal_Strength: 0.48
+    - _PoolCull: 2
+    - _PoolTransmission: 0
     - _QueueControl: -1
     - _QueueOffset: 0
     - _Reflection_Distortion: 0.6

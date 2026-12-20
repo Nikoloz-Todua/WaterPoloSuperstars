@@ -1,0 +1,102 @@
+# Milestone 33B.1.2 changes and evidence only. Existing incoming 33B.1.1 edits and reference photos are outside this manifest.
+Assets/Arena/CompetitionVenue/North Team Facility Clear pool access.asset
+Assets/Arena/CompetitionVenue/North Team Facility Clear pool access.asset.meta
+Assets/Arena/CompetitionVenue/Professional blue net cord.mat
+Assets/Arena/CompetitionVenue/Professional blue net cord.mat.meta
+Assets/Arena/CompetitionVenue/Professional competition net.asset
+Assets/Arena/CompetitionVenue/Professional competition net.asset.meta
+Assets/Arena/CompetitionVenue/Professional inlaid navy markings.mat
+Assets/Arena/CompetitionVenue/Professional inlaid navy markings.mat.meta
+Assets/Arena/CompetitionVenue/Professional light blue deck.mat
+Assets/Arena/CompetitionVenue/Professional light blue deck.mat.meta
+Assets/Arena/CompetitionVenue/Professional pool ceramic.mat
+Assets/Arena/CompetitionVenue/Professional pool ceramic.mat.meta
+Assets/Arena/CompetitionVenue/South Team Facility Clear pool access.asset
+Assets/Arena/CompetitionVenue/South Team Facility Clear pool access.asset.meta
+Assets/Editor/CompetitionPoolEnvironmentSetup.cs
+Assets/Editor/CompetitionPoolEnvironmentSetup.cs.meta
+Assets/Scenes/OlympicMatchArena.unity
+Assets/Scripts/Gameplay/GoalNetReaction.cs
+Assets/Scripts/Gameplay/MatchRules.PhysicalSubstitutions.cs
+Assets/Scripts/Gameplay/WaterContactMesh.cs
+Assets/Scripts/Gameplay/WaterContactPresentation.cs
+Assets/Scripts/Gameplay/WaterSurfaceDisplacement.cs
+Assets/Scripts/WaterVisuals/PoolWaterVisuals.cs
+Assets/Scripts/WaterVisuals/VenueTeamFacility.cs
+Assets/Shaders/PoolContactWater.shader
+Assets/Shaders/Uber Stylized Water/Shader/UberStylizedWater.shader
+Assets/WaterVisuals/Materials/CompetitionPool_High.mat
+Tools/Verification/PoolSurfaceVerification.cs
+docs/Evidence/Milestone33B12/After-Broadcast.jpg
+docs/Evidence/Milestone33B12/After-Crossing0.jpg
+docs/Evidence/Milestone33B12/After-Crossing2.jpg
+docs/Evidence/Milestone33B12/After-Empty.jpg
+docs/Evidence/Milestone33B12/After-Exclusion.jpg
+docs/Evidence/Milestone33B12/After-Goal-live.jpg
+docs/Evidence/Milestone33B12/After-Goal-replay.jpg
+docs/Evidence/Milestone33B12/After-Goal-rest.jpg
+docs/Evidence/Milestone33B12/After-Normal-72.jpg
+docs/Evidence/Milestone33B12/After-Performance.csv
+docs/Evidence/Milestone33B12/After-Sprint-72.jpg
+docs/Evidence/Milestone33B12/After-Turn.jpg
+docs/Evidence/Milestone33B12/After-Underwater-72.jpg
+docs/Evidence/Milestone33B12/Before-Calm.jpg
+docs/Evidence/Milestone33B12/Before-Crossing2.jpg
+docs/Evidence/Milestone33B12/Before-Normal-72.jpg
+docs/Evidence/Milestone33B12/Before-Performance.csv
+docs/Evidence/Milestone33B12/Before-Sprint-72.jpg
+docs/Evidence/Milestone33B12/Before-Underwater-72.jpg
+docs/Evidence/Milestone33B12/ContactChecks.json
+docs/Evidence/Milestone33B12/EditModeTests.json
+docs/Evidence/Milestone33B12/Eggbeater.jpg
+docs/Evidence/Milestone33B12/Entry.json
+docs/Evidence/Milestone33B12/Exclusion-returned.jpg
+docs/Evidence/Milestone33B12/Exclusion-waiting.jpg
+docs/Evidence/Milestone33B12/ExclusionReturn-retry.json
+docs/Evidence/Milestone33B12/ExclusionReturn.json
+docs/Evidence/Milestone33B12/Final-ContactChecks.json
+docs/Evidence/Milestone33B12/Final-Performance.csv
+docs/Evidence/Milestone33B12/FinalConsole.json
+docs/Evidence/Milestone33B12/FinalEditorState.json
+docs/Evidence/Milestone33B12/FullQuality-Performance.csv
+docs/Evidence/Milestone33B12/FullQuality-Run.json
+docs/Evidence/Milestone33B12/Goal-close-impact.jpg
+docs/Evidence/Milestone33B12/Goal-net-replay-slow.mp4
+docs/Evidence/Milestone33B12/GoalImpact-Net-impact.txt
+docs/Evidence/Milestone33B12/GoalImpact-Run.json
+docs/Evidence/Milestone33B12/Halftime.jpg
+docs/Evidence/Milestone33B12/Halftime.json
+docs/Evidence/Milestone33B12/Keeper.json
+docs/Evidence/Milestone33B12/Low-quality.jpg
+docs/Evidence/Milestone33B12/Net-impact.txt
+docs/Evidence/Milestone33B12/Optimized-Net-impact.txt
+docs/Evidence/Milestone33B12/Optimized-Performance.csv
+docs/Evidence/Milestone33B12/Optimized-Run.json
+docs/Evidence/Milestone33B12/Ordinary-and-sprint.mp4
+docs/Evidence/Milestone33B12/Physical-substitution.jpg
+docs/Evidence/Milestone33B12/Pool-entry.jpg
+docs/Evidence/Milestone33B12/Power-ball-impact.jpg
+docs/Evidence/Milestone33B12/Practice-and-goal.json
+docs/Evidence/Milestone33B12/Practice-sprint.jpg
+docs/Evidence/Milestone33B12/Profile-during.sha256
+docs/Evidence/Milestone33B12/Profile-final.sha256
+docs/Evidence/Milestone33B12/README.md
+docs/Evidence/Milestone33B12/Refined-Performance.csv
+docs/Evidence/Milestone33B12/Review-Net-impact.txt
+docs/Evidence/Milestone33B12/Review-Performance.csv
+docs/Evidence/Milestone33B12/Review-Run.json
+docs/Evidence/Milestone33B12/Soft-ball-impact.jpg
+docs/Evidence/Milestone33B12/StrictCompile.txt
+docs/Evidence/Milestone33B12/Substitution.json
+docs/Evidence/Milestone33B12/Surface-peaks.txt
+docs/Evidence/Milestone33B12/Transient-console.json
+docs/Evidence/Milestone33B12/Transitions.json
+docs/Evidence/Milestone33B12/Underwater.mp4
+docs/Evidence/Milestone33B12/Warmup.jpg
+docs/MILESTONE_33B12_FILES.txt
+docs/MILESTONE_33B12_FINAL_REPORT.md
+docs/MILESTONE_33B12_LIVE_HANDOFF.md
+docs/MILESTONE_33B12_MANUAL_TEST_GUIDE.md
+docs/REALISTIC_AQUATIC_INTERACTION.md
+docs/WATER_RENDERING_PERFORMANCE.md
+plan.md

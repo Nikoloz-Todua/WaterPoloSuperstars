@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Tools/Verification/PoolSurfaceVerification.cs",
+      "entry": "PoolSurfaceVerification.FullQuality"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 294,
+      "executeMs": 14181,
+      "assemblyName": "PipelineRunScript_PoolSurfaceVerification_61d50a8273ae40849d89ba1dd4862099",
+      "success": true,
+      "result": "case,screen,frames,median_ms,p95_ms,cpu_ms,gpu_ms,render_ms,anim_ms,sample_ms,mesh_ms,draws,triangles,allocated_MB,managed_MB,gc_bytes,patch_peak,sprite_peak,left,right,wakes\ncrossing-0,1948x1053,78,11.80,15.64,13.6591,0.361,,1.3554,0.1668,0.6167,397.0,834196,1326.4,111.7,12760,0,38,24,21,150\ncrossing-1,1948x1053,78,13.00,16.61,15.1410,0.805,,1.4178,0.1548,1.2301,516.0,1453643,1327.3,113.7,12602,0,84,24,19,150\ncrossing-2,1948x1053,78,23.31,27.10,23.1936,1.050,,1.5347,0.1581,3.5331,1379.0,3303317,1328.0,116.8,11408,0,144,21,27,240"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

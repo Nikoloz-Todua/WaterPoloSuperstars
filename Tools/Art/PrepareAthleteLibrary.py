@@ -226,12 +226,12 @@ def headgear(body,rig,profile):
     rounded = len(profile)>13
     center = Vector(head['shellCenter'])
     if rounded:
-        radii = [n*.001 for n in profile[13]]
-        head['compressedCrownRadii'] = radii
+        crown_radii = [n*.001 for n in profile[13]]
+        head['compressedCrownRadii'] = crown_radii
         for v in cap.data.vertices:
             if v.index>=1281:break
             d = (v.co-center).normalized()
-            r = sum((x/a)**2 for x,a in zip(d,radii))**-.5
+            r = sum((x/a)**2 for x,a in zip(d,crown_radii))**-.5
             v.co = center+d*r
         cloth = BVHTree.FromPolygons([v.co for v in cap.data.vertices],
                                      [tuple(t.vertices) for t in cap.data.polygons if t.material_index==0])
@@ -271,7 +271,7 @@ def headgear(body,rig,profile):
         if rounded:
             # Include the vertices just below the hem so a coarse hair triangle
             # cannot bridge over the fabric. Fade at the temples and forehead.
-            r = sum((x/a)**2 for x,a in zip(radial,radii))**-.5
+            r = sum((x/a)**2 for x,a in zip(radial,crown_radii))**-.5
             front = max(0.,-radial.y)**3
             hem = z+.012+.039*front
             weight = smooth(hem-.008,hem+.013,v.co.z)

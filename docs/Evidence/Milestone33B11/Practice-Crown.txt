@@ -1,0 +1,66 @@
+2503 PASS Team / Athlete Studio
+2688 index 1 zoom 0.6976764 -> 0.6976764, orbit 337.2 -> 337.2, time 0.09373394 -> 0.09373394 speed 0.5
+2688 PASS next retains orbit, zoom, pose time, pause and speed
+2701 PASS previous restores baseline with stripe
+2765 PASS Escape dismisses picker
+2791 PASS WPS_Unique_Athlete_002 single valid preview
+2791 mesh native 8919974 texture native 38968720 avatar BodyAvatar humanScale 1.042 shapes 15
+2831 PASS kit and stripe on fitted mask
+2895 PASS motion 1
+2917 PASS motion 2
+2991 PASS motion 3
+3015 PASS motion 4
+3074 PASS motion 5
+3095 PASS motion 6
+3161 PASS motion 7
+3181 PASS motion 8
+3199 PASS motion 9
+3276 PASS motion 10
+3296 PASS motion 11
+3316 PASS motion 12
+3335 PASS motion 13
+3411 PASS motion 14
+3435 PASS motion 15
+3448 PASS practice entry
+3501 PASS WPS_Unique_Athlete_002 controlled field player, cap off
+3574 PASS Entry Digit7
+4290 PASS Entry Digit7 impact count 1 and return to active swimmer
+4349 PASS Entry Digit8
+5061 PASS Entry Digit8 impact count 1 and return to active swimmer
+5126 PASS Entry Digit9
+5818 PASS Entry Digit9 impact count 1 and return to active swimmer
+5997 PASS crawl to sprint
+6119 PASS physical pickup
+6139 PASS evaluated carry
+6218 posed skin nearest sphere gap 0.63 mm
+6218 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+6218 PASS 22 cm sphere on fitted grip
+6443 PASS progressive fake
+6562 PASS physical pickup
+6586 PASS evaluated carry
+6659 posed skin nearest sphere gap 0.63 mm
+6659 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+6659 PASS 22 cm sphere on fitted grip
+6796 PASS shot
+6905 PASS physical pickup
+6924 PASS evaluated carry
+6994 posed skin nearest sphere gap 0.63 mm
+6994 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+6994 PASS 22 cm sphere on fitted grip
+6994 pass separation 4.84
+7016 PASS outgoing pass
+7016 aim Swimmer2 velocity (-0.73, 2.00, 10.47) position (0.43, 0.48, -0.36)
+7136 PASS partner caught
+7180 PASS return pass
+7245 PASS physical return catch
+7303 PASS block
+7393 PASS steal attempt
+7406 PASS same appearance as goalkeeper
+7458 PASS live keeper feed
+7577 PASS loose ball collected by keeper
+7660 keeper skin gap 0.37 to 0.37 mm, max centre error 0.00 mm, normal y -0.986
+7660 PASS palm-down keeper hold
+7673 PASS return to studio
+7715 PASS WPS_Unique_Athlete_002 return selection and kit
+7741 PASS return to MainLobby
+7741 PASS profile unchanged

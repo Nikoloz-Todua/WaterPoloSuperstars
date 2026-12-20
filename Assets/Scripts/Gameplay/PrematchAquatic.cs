@@ -8,8 +8,11 @@ namespace ToduStudios.WaterPolo
 {
     internal sealed class PrematchAquatic
     {
+        enum EntryStyle { Controlled, Compact, SplitStep }
+
         sealed class Lane
         {
+            public EntryStyle Style;
             public Athlete Athlete;
             public AquaticEntryTrajectory Route;
             public float Delay;
@@ -19,7 +22,7 @@ namespace ToduStudios.WaterPolo
             public float SwimSeconds, Bend, StrokePeriod;
             public float TakeoffSupport;
             public bool TurnsBack;
-            public bool HadSole, Splashed, Bubbles, Surfaced;
+            public bool HadSole, Splashed, Bubbles, Surfaced, Glide;
         }
 
         readonly Lane[][] lanes=new Lane[2][];
@@ -76,6 +79,39 @@ namespace ToduStudios.WaterPolo
         public Vector3 LastContact {get;private set;}
         public bool FocusEntryContact {get;private set;}
 
+#if UNITY_EDITOR
+        // Practice Pool has the same 25 m tiled basin and 70 cm apron, but no
+        // teams on the deck. Use one lane of the production entry sequence.
+        internal PrematchAquatic(Athlete actor, PoolBounds bounds, WaterInteractionEffects water,
+            Vector3 lip, AnimationClip crawl, AnimationClip tread, int style)
+        {
+            pool=bounds;
+            effects=water;
+            feature=actor;
+            freestyle=crawl;
+            eggbeater=tread;
+            var lane=new Lane
+            {
+                Athlete=actor, Lip=lip, Style=(EntryStyle)style,
+                Route=new AquaticEntryTrajectory(lip+Vector3.right*1.45f,lip+Vector3.right*.315f,
+                    Vector3.left,bounds.Waterline,2.05f,true),
+                SwimSeconds=5f, StrokePeriod=1.39f
+            };
+            lane.Route.Sample(lane.Route.SwimStart,out lane.SwimStart,out _,out _);
+            lane.SwimTarget=lane.SwimStart+Vector3.left*6f;
+            lanes[0]=new[]{lane};
+            lanes[1]=Array.Empty<Lane>();
+        }
+
+        internal bool Inspect(float time, float delta)
+        {
+            SampleEntry(time,time,delta);
+            feature.EvaluateDeformation();
+            effects?.SamplePracticeEntry(feature,delta);
+            return time < lanes[0][0].Route.SwimStart+1.8f;
+        }
+#endif
+
         public PrematchAquatic(Athlete[][] teams,PrototypeTeam human,PoolBounds pool,WaterInteractionEffects effects,
             AnimationClip freestyle,AnimationClip eggbeater,float deck,float depth,
             PrematchFacilityRoute venue,PrematchPairedInteractions procession)
@@ -101,10 +137,17 @@ namespace ToduStudios.WaterPolo
                     var inward=Venue.Inward[side];
                     var start=Venue.DeckMark(lip,side);
                     var approach=procession!=null ? Venue.ApproachStart(start,side,procession.ProcessionDirection(side)) : start;
+                    // Feet first on the narrow apron. No head-first flight over the
+                    // side rope. Retain the original launch for short or crowded lanes.
+                    float space = Mathf.Abs(Venue.FieldLocal(lip,side).x) - Venue.FieldHalfWidth;
+                    float separation = Vector3.Distance(lip,Venue.Lip(side,i==0 ? 1 : i-1,count,deck));
+                    bool room = space > 1.35f && separation > 1.08f && depth >= 1.92f &&
+                        athlete.Identity.IsFieldPlayer && athlete.LeftPalm.Ready && athlete.RightPalm.Ready;
                     approachSeconds[side]=Vector3.Distance(approach,start)/DeckPace;
                     var lane=new Lane
                     {
                         Athlete=athlete, Route=new AquaticEntryTrajectory(start,lip-inward*.315f,inward,pool.Waterline,depth,true),
+                        Style=room ? (EntryStyle)((i+side+1)%3) : EntryStyle.Controlled,
                         Departure=procession?.ProcessionEnd(side,departureRank) ?? athlete.Mark,
                         ApproachStart=approach, ApproachEnd=start, Lip=lip,
                         Delay=launchDelay
@@ -144,7 +187,7 @@ namespace ToduStudios.WaterPolo
             float coast=Mathf.InverseLerp(.74f,1f,fraction);
             float advance=Mathf.Lerp(fraction,1f,coast*coast);
             Vector3 course=lane.SwimTarget-lane.SwimStart;
-            Vector3 longitudinal=Venue.Along*Venue.Half[side];
+            Vector3 longitudinal=Venue!=null ? Venue.Along*Venue.Half[side] : Vector3.forward;
             Vector3 point=Vector3.Lerp(lane.SwimStart,lane.SwimTarget,advance);
             float bow=Mathf.Sin(fraction*Mathf.PI);
             point+=longitudinal*(lane.Bend*bow*bow);
@@ -207,20 +250,30 @@ namespace ToduStudios.WaterPolo
                 if(phase==AquaticTransitionPhase.Swimming)
                 {
                     Swim(lane,side,t,timeline);
+                    Surface(lane);
                     continue;
                 }
                 bool grounded=phase==AquaticTransitionPhase.Approach || phase==AquaticTransitionPhase.Preparation;
                 if(phase!=AquaticTransitionPhase.Approach)
                 {
+                    // Shift the tuck and underwater reach, never the descent path
+                    // or the end of the original blend to the first full stroke.
+                    if (lane.Style!=EntryStyle.Controlled && pose>.46f && pose<.86f)
+                    {
+                        float glide=Mathf.Sin((pose-.46f)*Mathf.PI/.40f);
+                        pose+=glide*glide*(lane.Style==EntryStyle.Compact?.027f:.014f);
+                    }
                     actor.Action(entry,pose,Mathf.SmoothStep(0f,1f,(t-AquaticEntryTrajectory.Approach)/.14f),
                         true,freestyle,stroke,swim);
                     actor.Pose(point,heading,timeline,0f,0f,true);
+                    if (lane.Style!=EntryStyle.Controlled)
+                        EntryGesture(actor,pose,lane.Style==EntryStyle.Compact);
                     if (phase==AquaticTransitionPhase.Preparation)
                     {
                         float planted=Ease((t-AquaticEntryTrajectory.Approach)/.14f);
                         lane.TakeoffSupport=(lane.Lip.y-actor.EntrySole.y)*planted;
                         actor.Root.position+=Vector3.up*lane.TakeoffSupport;
-                        actor.ClearTakeoff(lane.Lip,heading,planted);
+                        actor.ClearTakeoff(lane.Lip,heading,1f);
                     }
                     else if (phase==AquaticTransitionPhase.Airborne)
                     {
@@ -233,12 +286,14 @@ namespace ToduStudios.WaterPolo
                 else
                 {
                     actor.Pose(point,heading,timeline,t>0f?1f:0f,0f,true,true);
+                    actor.ClearTakeoff(lane.Lip,heading,Ease((t-AquaticEntryTrajectory.Approach+.18f)/.18f));
                     if (actor.Cap%3==1) actor.Gesture((t-.12f)/1.35f,2);
                 }
 
                 Vector3 sole=actor.EntrySole;
                 if (!grounded && !lane.Splashed && lane.HadSole &&
-                    lane.PreviousSole.y>pool.Waterline && sole.y<=pool.Waterline && Vector3.Dot(sole-lane.Lip,lane.Route.Forward)>.025f && Venue.ContainsWater(sole))
+                    lane.PreviousSole.y>pool.Waterline && sole.y<=pool.Waterline &&
+                    Vector3.Dot(sole-lane.Lip,lane.Route.Forward)>.025f && (Venue==null || Venue.ContainsWater(sole)))
                 {
                     float crossing=Mathf.InverseLerp(lane.PreviousSole.y,sole.y,pool.Waterline);
                     Vector3 contact=Vector3.Lerp(lane.PreviousSole,sole,crossing);
@@ -256,15 +311,51 @@ namespace ToduStudios.WaterPolo
                     lane.Bubbles=true;
                     effects?.EmitCeremonyBubbles(actor.Hips.position,lane.Route.Forward);
                 }
-                if(lane.Splashed && !lane.Surfaced && phase==AquaticTransitionPhase.Resurfacing && actor.Head.position.y>pool.Waterline)
+                if(lane.Bubbles && !lane.Glide && actor.Head.position.y<pool.Waterline-.14f)
                 {
-                    lane.Surfaced=true;
-                    lane.SurfacePoint=actor.Head.position;
-                    effects?.EmitAthleteSurface(actor.Head.position,.30f,false);
+                    lane.Glide=true;
+                    effects?.EmitCeremonyBubbles(actor.Head.position,-lane.Route.Forward);
                 }
+                if(phase==AquaticTransitionPhase.Resurfacing) Surface(lane);
                 lane.PreviousSole=sole;
                 lane.HadSole=true;
             }
+        }
+
+        void Surface(Lane lane)
+        {
+            // Slow frames can span the last blend into the swimming clip.
+            if (!lane.Splashed || lane.Surfaced) return;
+            var actor = lane.Athlete;
+            if (actor.Head.position.y < pool.Waterline - .08f) return;
+            lane.Surfaced=true;
+            lane.SurfacePoint=actor.Head.position;
+            effects?.EmitAthleteSurface(lane.SurfacePoint,.49f,false);
+            effects?.EmitCeremonyBubbles(actor.Chest.position,-lane.Route.Forward);
+        }
+
+        static void EntryGesture(Athlete actor, float pose, bool compact)
+        {
+            float load=Ease((pose-.06f)/.14f)*(1f-Ease((pose-.20f)/.12f));
+            float flight=Ease((pose-.24f)/.11f)*(1f-Ease((pose-.44f)/.15f));
+            float tuck=Ease((pose-.31f)/.08f)*(1f-Ease((pose-.39f)/.085f));
+            if (load+flight+tuck<=0f) return;
+            Vector3 axis=actor.Root.right;
+            void Bend(HumanBodyBones bone,float angle)
+            {
+                var joint=actor.Joint(bone);
+                if (joint) joint.rotation=Quaternion.AngleAxis(angle,axis)*joint.rotation;
+            }
+            Bend(HumanBodyBones.Chest,load*6f+flight*(compact?12f:6f));
+            Bend(HumanBodyBones.Neck,-flight*4f);
+            Bend(HumanBodyBones.LeftUpperArm,load*16f-flight*(compact?54f:72f));
+            Bend(HumanBodyBones.RightUpperArm,load*16f-flight*(compact?54f:26f));
+            Bend(HumanBodyBones.LeftLowerArm,-flight*(compact?39f:14f));
+            Bend(HumanBodyBones.RightLowerArm,-flight*(compact?39f:22f));
+            Bend(HumanBodyBones.LeftUpperLeg,-tuck*(compact?28f:19f));
+            Bend(HumanBodyBones.RightUpperLeg,tuck*(compact?-28f:7f));
+            Bend(HumanBodyBones.LeftLowerLeg,tuck*(compact?49f:14f));
+            Bend(HumanBodyBones.RightLowerLeg,tuck*(compact?49f:21f));
         }
 
         public void SampleThrust(float time,float timeline)

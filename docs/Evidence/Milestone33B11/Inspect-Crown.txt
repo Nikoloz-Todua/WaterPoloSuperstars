@@ -1,0 +1,71 @@
+2731 PASS Team / Athlete Studio
+2917 index 1 zoom 0.6976764 -> 0.6976764, orbit 337.2 -> 337.2, time 0.1151294 -> 0.1151294 speed 0.5
+2917 PASS next retains orbit, zoom, pose time, pause and speed
+2930 PASS previous restores baseline with stripe
+2994 PASS Escape dismisses picker
+3020 PASS WPS_Unique_Athlete_002 single valid preview
+3020 mesh native 9087898 texture native 38968720 avatar BodyAvatar humanScale 1.042 shapes 15
+3060 PASS kit and stripe on fitted mask
+3129 PASS motion 1
+3154 PASS motion 2
+3223 PASS motion 3
+3250 PASS motion 4
+3310 PASS motion 5
+3328 PASS motion 6
+3389 PASS motion 7
+3416 PASS motion 8
+3434 PASS motion 9
+3527 PASS motion 10
+3545 PASS motion 11
+3565 PASS motion 12
+3585 PASS motion 13
+3663 PASS motion 14
+3684 PASS motion 15
+3697 PASS practice entry
+3740 PASS WPS_Unique_Athlete_002 controlled field player, cap off
+3740 Surface Center: (0.00, 0.00, 0.00), Extents: (12.50, 0.00, 25.00)
+3740 Ropes Competition White Center: (0.00, 0.00, 0.00), Extents: (10.46, 0.06, 12.86)
+3740 C Competition Deck Circulation and Coping Navy Event Rubber Center: (0.00, 0.70, 0.00), Extents: (56.00, 0.00, 70.00)
+3740 C Competition Deck Circulation and Coping Competition Polymer Center: (0.00, 0.72, 0.00), Extents: (13.20, 0.01, 12.75)
+3740 C Competition Deck Circulation and Coping Brushed Marine Alloy Center: (0.00, 0.71, 0.00), Extents: (13.21, 0.01, 25.71)
+3740 C Competition Deck Circulation and Coping Ice Blue Inlay Center: (0.00, 0.71, 0.00), Extents: (13.52, 0.01, 12.75)
+3740 C Competition Deck Circulation and Coping Midnight Marine Enamel Center: (0.00, 0.37, 0.00), Extents: (13.19, 0.37, 25.69)
+3740 Ropes Competition Green Center: (0.00, 0.00, 0.00), Extents: (10.06, 0.06, 6.56)
+3740 Ropes Competition Red Center: (0.00, 0.00, 0.00), Extents: (10.46, 0.06, 13.66)
+3740 Ropes Competition Yellow Center: (0.00, 0.00, 0.00), Extents: (10.46, 0.06, 10.51)
+3740 Alignment Athlete Alignment WaterPoloEggbeater,StudioHeadUpFreestyle,StudioSprintFreestyle,WaterPoloBallTread,Block,Pass,Shoot,Save
+3868 PASS crawl to sprint
+3994 PASS physical pickup
+4015 PASS evaluated carry
+4085 posed skin nearest sphere gap 0.63 mm
+4085 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+4085 PASS 22 cm sphere on fitted grip
+4311 PASS progressive fake
+4442 PASS physical pickup
+4463 PASS evaluated carry
+4539 posed skin nearest sphere gap 0.63 mm
+4539 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+4539 PASS 22 cm sphere on fitted grip
+4682 PASS shot
+4793 PASS physical pickup
+4815 PASS evaluated carry
+4877 posed skin nearest sphere gap 0.63 mm
+4877 palm radial error 0.00 mm, displayed ball error 0.00 mm, normal 1.000
+4877 PASS 22 cm sphere on fitted grip
+4877 pass separation 4.84
+4903 PASS outgoing pass
+4903 aim Swimmer2 velocity (-0.74, 1.83, 10.47) position (0.42, 0.51, -0.16)
+5033 PASS partner caught
+5068 PASS return pass
+5133 PASS physical return catch
+5194 PASS block
+5286 PASS steal attempt
+5299 PASS same appearance as goalkeeper
+5349 PASS live keeper feed
+5467 PASS loose ball collected by keeper
+5544 keeper skin gap 0.37 to 0.37 mm, max centre error 0.00 mm, normal y -0.987
+5544 PASS palm-down keeper hold
+5557 PASS return to studio
+5604 PASS WPS_Unique_Athlete_002 return selection and kit
+5630 PASS return to MainLobby
+5630 PASS profile unchanged

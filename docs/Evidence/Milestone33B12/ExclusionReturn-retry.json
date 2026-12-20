@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Temp/B12/DefensiveAthleteVerification.cs",
+      "entry": "DefensiveAthleteVerification.ExclusionReturn"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 531,
+      "executeMs": 28290,
+      "assemblyName": "PipelineRunScript_DefensiveAthleteVerification_eee8e41f1a4d47e9b192c62cb5229fcf",
+      "success": true,
+      "result": "OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.\nGate (9.63, 0.00, 13.18), stage Waiting, swimmer Y 0.000; remaining 2.06s.\nReturn TimeServed, stage Complete, personal fouls 0.\nReal profile and backup hashes unchanged."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

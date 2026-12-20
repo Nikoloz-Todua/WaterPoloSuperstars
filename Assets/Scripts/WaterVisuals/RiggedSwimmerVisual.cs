@@ -33,6 +33,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         }
 
         AthleteSwimHands swimHands;
+        AthleteHandPresentation digits;
         float sprintVisualBlend;
         Animator animator;
         SwimmerStamina stamina;
@@ -172,6 +173,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             // Animator must tick while offscreen too: alignment and hand-entry sampling share its bones.
             animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
             if (TryGetComponent(out fittedStroke)) fittedStroke.Bind(animator);
+            TryGetComponent(out digits);
             if (pilotSwimHands) swimHands = new AthleteSwimHands(animator, fittedStroke && fittedStroke.AnatomicalWrist);
             head=animator.GetBoneTransform(HumanBodyBones.Head);
             leftHand=animator.GetBoneTransform(HumanBodyBones.LeftHand);rightHand=animator.GetBoneTransform(HumanBodyBones.RightHand);
@@ -400,7 +402,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (swimHands != null && !reacting && (Preview || FreeSwimHands()))
             {
                 float stroke = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.38f, .91f, animator.GetFloat(Move)));
-                fittedStroke?.ApplySwimGirdle(Preview ? alignmentRoot.forward : motor.RenderedFacing, stroke, !Preview && water != null && water.UsesContactSampling);
+                Vector3 forward = Preview ? alignmentRoot.forward : motor.RenderedFacing;
+                fittedStroke?.ApplyTread(forward, 1f - stroke);
+                fittedStroke?.ApplySwimGirdle(forward, stroke, Mathf.Clamp01(animator.GetFloat(Move) - 1f));
+                if (stroke > .001f) digits?.ApplyDigits(AthleteHandPresentation.Pose.Stroke, stroke);
                 swimHands.Apply(stroke);
             }
             if(water!=null && !water.UsesContactSampling && (identity==null||identity.EligibleForPlay))

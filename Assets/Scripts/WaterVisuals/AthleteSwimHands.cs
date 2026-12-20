@@ -51,7 +51,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 var axis = (wrist.position - elbow.position).normalized;
                 var current = wrist.rotation * frame;
                 // Retain modest cupping, while rejecting the large Humanoid swing away from the forearm.
-                float bendLimit = trackForearm ? 15f : maxBendDegrees;
+                float bendLimit = trackForearm ? Mathf.SmoothStep(11.5f, 15f,
+                    Mathf.InverseLerp(-.08f, .12f, elbow.position.y - upper.position.y)) : maxBendDegrees;
                 var direction = Vector3.RotateTowards(axis, current * Vector3.forward, bendLimit * Mathf.Deg2Rad, 0f);
                 var sampledPalm = (Quaternion.FromToRotation(current * Vector3.forward, direction) * current) * Vector3.up;
                 if (trackForearm)

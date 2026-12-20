@@ -210,6 +210,9 @@ namespace ToduStudios.WaterPolo.Hub
 
         private void ResetBall()
         {
+#if UNITY_EDITOR
+            EndEntry();
+#endif
             feedShot = returnPass = false;
             match.ResetPracticeActions();
             controlled.GetComponent<ShotCharge>()?.CancelCharge();
@@ -243,7 +246,13 @@ namespace ToduStudios.WaterPolo.Hub
         private void LateUpdate()
         {
             if (back != null && back.WasPressedThisFrame()) { Exit(); return; }
+#if UNITY_EDITOR
+            if (!orbit.Inspecting && inspection != null) EndEntry();
+#endif
             if (match.IsPaused) return;
+#if UNITY_EDITOR
+            if (orbit.Inspecting && drill == Drill.FreeSwim) InspectEntry();
+#endif
             if (match.PresentationTime >= feedUntil) feedShot = returnPass = false;
             if (returnPass && ball.Owner == partner.Interaction && Aim(partner, athlete.Motor.Position))
                 returnPass = !partner.GetComponent<SwimmerPassing>().TryPassTo(athlete, BallActionSource.PracticePartner);
@@ -269,6 +278,75 @@ namespace ToduStudios.WaterPolo.Hub
             HubApplication.Ensure().ExitPractice();
         }
 
-        private void OnDestroy() => back?.Dispose();
+#if UNITY_EDITOR
+        PrematchAquatic inspection;
+        PrematchCast.Athlete copy;
+        GameObject liveAlignment;
+        float lastEntryTime, entryTime;
+
+        private void InspectEntry()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard != null)
+            {
+                if (keyboard.digit7Key.wasPressedThisFrame) BeginEntry(0);
+                else if (keyboard.digit8Key.wasPressedThisFrame) BeginEntry(1);
+                else if (keyboard.digit9Key.wasPressedThisFrame) BeginEntry(2);
+            }
+            if (inspection == null) return;
+            float time = match.PresentationTime - entryTime;
+            if (!inspection.Inspect(time,time-lastEntryTime)) EndEntry();
+            lastEntryTime = time;
+        }
+
+        private void BeginEntry(int style)
+        {
+            EndEntry();
+            var visual = athlete.Interaction.Visual;
+            var poolVisual = FindAnyObjectByType<PoolWaterVisuals>();
+            if (!PrematchAquatic.Ready || !poolVisual || !poolVisual.waterSurface || !visual) return;
+            var bounds = poolVisual.waterSurface.bounds;
+            if (bounds.extents.x - pool.Width * .5f < 2.4f) return;
+            AnimationClip crawl = null, tread = null;
+            foreach (var clip in visual.Animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "StudioHeadUpFreestyle") crawl = clip;
+                if (clip.name == "WaterPoloEggbeater") tread = clip;
+            }
+            if (!crawl || !tread) return;
+            var lip = new Vector3(bounds.max.x, pool.Waterline + .72f, bounds.center.z - 4f);
+            copy = new PrematchCast.Athlete(athlete, null, athlete.transform, lip, false, null, true);
+            inspection = new PrematchAquatic(copy,pool,water,lip,crawl,tread,style);
+            orbit.EntrySubject = copy.Chest;
+            liveAlignment = visual.alignmentRoot.gameObject;
+            liveAlignment.SetActive(false);
+            water.ResetPracticeEffects();
+            entryTime = match.PresentationTime;
+            lastEntryTime = 0f;
+        }
+
+        private void EndEntry()
+        {
+            if (inspection == null) return;
+            if (orbit) orbit.EntrySubject = null;
+            if (liveAlignment) liveAlignment.SetActive(true);
+            copy.Dispose();
+            if (copy.Root)
+            {
+                copy.Root.gameObject.SetActive(false);
+                Destroy(copy.Root.gameObject);
+            }
+            inspection = null;
+            copy = null;
+        }
+#endif
+
+        private void OnDestroy()
+        {
+#if UNITY_EDITOR
+            EndEntry();
+#endif
+            back?.Dispose();
+        }
     }
 }

@@ -19,6 +19,9 @@ namespace ToduStudios.WaterPolo.Hub
         private int frame, dragPointer = int.MinValue;
         private float pinchDistance;
         public bool Inspecting { get; private set; }
+#if UNITY_EDITOR
+        internal Transform EntrySubject { get; set; }
+#endif
 
         internal void Configure(GameplayCamera view, PoolBounds bounds)
         {
@@ -66,6 +69,16 @@ namespace ToduStudios.WaterPolo.Hub
         private void LateUpdate()
         {
             if (!Inspecting || athlete == null) return;
+#if UNITY_EDITOR
+            if (EntrySubject)
+            {
+                Vector3 look = EntrySubject.position;
+                look.y = Mathf.Max(pool.Waterline - .28f, look.y);
+                var offset = new Vector3(-2.55f,1.18f,-3.1f);
+                lens.transform.SetPositionAndRotation(look + offset, Quaternion.LookRotation(-offset));
+                return;
+            }
+#endif
             var visual = athlete.Interaction.Visual;
             Vector3 root = athlete.transform.position;
             Vector3 target = frame switch

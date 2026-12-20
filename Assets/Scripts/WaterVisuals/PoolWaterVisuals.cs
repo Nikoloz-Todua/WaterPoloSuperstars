@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.InputSystem;
@@ -26,6 +26,11 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         private CameraOverrideOption originalDepth, originalColor;
         private int appliedIndex = -1;
         public Material RuntimeMaterial => runtimeMaterial;
+        private bool underwaterFog;
+        private bool savedFog;
+        private FogMode savedFogMode;
+        private Color savedFogColor;
+        private float savedFogDensity;
 
         private void OnEnable()
         {
@@ -36,6 +41,11 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             originalDepth = data.requiresDepthOption;
             originalColor = data.requiresColorOption;
             ApplyQuality(qualityIndex);
+            if (interactiveWaterFinish)
+            {
+                RenderPipelineManager.beginCameraRendering += BeginPoolCamera;
+                RenderPipelineManager.endCameraRendering += EndPoolCamera;
+            }
         }
 
         private void Update()
@@ -89,8 +99,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         {
             // Let the first few centimetres transmit the ball and skin clearly,
             // then build a cooler, denser tint toward the tiled floor.
-            material.SetColor("_Color_Shallow", new Color(.028f, .29f, .50f, .20f));
-            material.SetColor("_Color_Deep", new Color(.008f, .094f, .25f, .88f));
+            if (material.HasProperty("_PoolTransmission")) material.SetFloat("_PoolTransmission", 1f);
+            if (material.HasProperty("_PoolCull")) material.SetFloat("_PoolCull", 0f);
+            material.SetColor("_Color_Shallow", new Color(.025f, .46f, .74f, .35f));
+            material.SetColor("_Color_Deep", new Color(.012f, .31f, .62f, .82f));
             material.SetFloat("_Water_Depth", 1.28f);
 
             // Separate broad overhead reflections from the small moving highlights.
@@ -98,25 +110,61 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             material.SetFloat("_Specular_Size", .63f);
             material.SetFloat("_Specular_Spread", .105f);
             material.SetFloat("_Reflection_Fresnel", 4.15f);
-            material.SetFloat("_Reflection_Strength", index == 2 ? .47f : .35f);
-            material.SetFloat("_Reflection_Distortion", .32f);
+            material.SetFloat("_Reflection_Strength", index == 2 ? .48f : .36f);
+            material.SetFloat("_Reflection_Distortion", .39f);
 
             // Keep the existing samples and quality keywords. Soften the
             // broadcast-distance shimmer while keeping near-surface ripples.
-            material.SetFloat("_Normal_Scale", index == 2 ? 2.02f : 1.84f);
-            material.SetFloat("_Normal_Pan", .053f);
-            material.SetFloat("_Normal_Strength", index == 0 ? .40f : .56f);
-            material.SetFloat("_Normal_DistanceStrength", .14f);
-            material.SetFloat("_Caustics_Strength", index == 2 ? 2.80f : 2.35f);
+            material.SetFloat("_Normal_Scale", index == 2 ? 2.38f : 2.10f);
+            material.SetFloat("_Normal_Pan", .065f);
+            material.SetFloat("_Normal_Strength", index == 0 ? .40f : .49f);
+            material.SetFloat("_Normal_DistanceStrength", .23f);
+            material.SetFloat("_Caustics_Strength", index == 2 ? 1.89f : 1.58f);
             material.SetFloat("_Caustics_Pan", .047f);
             material.SetFloat("_Caustics_Scale", 1.55f);
-            material.SetFloat("_Refraction_Strength", index == 2 ? .036f : .024f);
-            material.SetFloat("_Refraction_Distance_Strength", .0045f);
-            material.SetFloat("_Refraction_Distance_Fade", 18f);
+            material.SetFloat("_Refraction_Strength", index == 2 ? .125f : .095f);
+            material.SetFloat("_Refraction_Distance_Strength", .060f);
+            material.SetFloat("_Refraction_Distance_Fade", 28f);
+        }
+
+        private void BeginPoolCamera(ScriptableRenderContext context, Camera camera)
+        {
+            if (camera != viewCamera || waterSurface == null) return;
+            Vector3 eye = camera.transform.position;
+            Bounds bounds = waterSurface.bounds;
+            if (eye.y >= bounds.center.y - .06f || eye.x < bounds.min.x || eye.x > bounds.max.x ||
+                eye.z < bounds.min.z || eye.z > bounds.max.z) return;
+            savedFog = RenderSettings.fog;
+            savedFogMode = RenderSettings.fogMode;
+            savedFogColor = RenderSettings.fogColor;
+            savedFogDensity = RenderSettings.fogDensity;
+            underwaterFog = true;
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Exponential;
+            RenderSettings.fogColor = new Color(.11f,.47f,.58f);
+            RenderSettings.fogDensity = .19f;
+        }
+
+        private void EndPoolCamera(ScriptableRenderContext context, Camera camera)
+        {
+            if (camera == viewCamera) RestoreFog();
+        }
+
+        private void RestoreFog()
+        {
+            if (!underwaterFog) return;
+            RenderSettings.fog = savedFog;
+            RenderSettings.fogMode = savedFogMode;
+            RenderSettings.fogColor = savedFogColor;
+            RenderSettings.fogDensity = savedFogDensity;
+            underwaterFog = false;
         }
 
         private void OnDisable()
         {
+            RenderPipelineManager.beginCameraRendering -= BeginPoolCamera;
+            RenderPipelineManager.endCameraRendering -= EndPoolCamera;
+            RestoreFog();
             if (reflectionVolume != null) reflectionVolume.enabled = false;
             if (reflectionManager != null) reflectionManager.enabled = false;
             if (waterSurface != null && waterSurface.sharedMaterial == runtimeMaterial) waterSurface.sharedMaterial = originalMaterial;
@@ -133,3 +181,6 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         }
     }
 }
+
+
+

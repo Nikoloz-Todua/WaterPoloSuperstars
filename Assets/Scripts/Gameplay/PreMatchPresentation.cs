@@ -546,6 +546,7 @@ namespace ToduStudios.WaterPolo
             progress.localScale=new Vector3((stageIndex+t)/stages,1f,1f);
             float time=DirectorTime;
             float delta=Mathf.Clamp(time-lastPresented,0f,.075f);
+            entryEffects?.SetCeremonyTime(time);
             cast.Show(Stage,t,time-started,shotList!=null,StageElapsed,delta,variant!=null?variant.behaviorBias:0);
             if(Stage==PreMatchStage.Warmup)
             {
@@ -563,6 +564,8 @@ namespace ToduStudios.WaterPolo
             else if(Stage==PreMatchStage.HumanFormation || Stage==PreMatchStage.OpponentFormation)
                 coaches?.PresentWarmup(0f,entryPool.transform.position,entryPool.transform.position);
             else coaches?.Present(Stage,t,StageElapsed);
+            if (delta > 0f && entryEffects != null && Stage is PreMatchStage.PoolEntry or PreMatchStage.Warmup or PreMatchStage.WaterHuddle)
+                entryEffects.SampleCeremony(cast, delta);
             if (Stage==PreMatchStage.TeamWalkout && shotList?.Compact==true && castingSeed%3!=0)
             {
                 var line=cast.StartingLine(human);

@@ -1,4 +1,4 @@
-using Unity.Profiling;
+﻿using Unity.Profiling;
 using UnityEngine;
 using ToduStudios.WaterPolo.WaterVisuals;
 
@@ -47,9 +47,10 @@ namespace ToduStudios.WaterPolo
             public Transform Left, Right, LeftFoot, RightFoot, Chest, LeftShoulder, RightShoulder, LeftElbow, RightElbow;
             public Hand LeftState, RightState;
             public Vector3 PreviousRoot, PreviousMotion;
-            public float PreviousChest, NextWake, NextKick, NextKeeper, NextTurn;
+            public float PreviousChest, NextWake, NextKick, NextKeeper, NextTurn, PreviousLeftFoot, PreviousRightFoot;
+            public float Distance, NextBodyWash;
+            public bool Rising;
             public bool Valid;
-            public int Foot;
         }
 
         private readonly WaterContactStamp[] history = new WaterContactStamp[HistoryCapacity];
@@ -59,8 +60,14 @@ namespace ToduStudios.WaterPolo
         private readonly PoolBounds pool;
         private readonly PrototypeRoster roster;
         private readonly WaterContactMesh mesh;
-        private readonly WaterSurfaceDisplacement displacement;
+        private readonly MeshFilter surface;
+        private WaterSurfaceDisplacement displacement;
+        private WaterEffectsQuality fieldQuality;
         private Athlete[] athletes;
+        private readonly Athlete[] ceremony = new Athlete[14];
+        private float ceremonyTime, fieldTime = float.NegativeInfinity, lastUpload;
+        private int fieldEvent;
+        private float Now => match.IsPreMatchPresentation ? ceremonyTime : match.PresentationTime;
         private int written, count;
         private float lastSample, visibleSince, playbackTime, nextBow, nextFloat;
         private bool wasDribbling, playback;
@@ -91,8 +98,7 @@ namespace ToduStudios.WaterPolo
             this.pool = pool;
             phase = match.Phase;
             mesh = new WaterContactMesh(parent, material);
-            if (surface != null && surface.sharedMesh != null && surface.sharedMesh.isReadable)
-                displacement = new WaterSurfaceDisplacement(surface);
+            this.surface = surface;
         }
 
         internal void CacheAthletes()
@@ -124,10 +130,20 @@ namespace ToduStudios.WaterPolo
         internal void Tick(WaterEffectsQuality quality, int surfaceBudget, int particleBudget, float range)
         {
             if (quality == WaterEffectsQuality.Off) { mesh.Clear(); return; }
+            if (surface != null && surface.sharedMesh != null && surface.sharedMesh.isReadable &&
+                (displacement == null || fieldQuality != quality))
+            {
+                displacement?.Dispose();
+                fieldQuality = quality;
+                float spacing = quality == WaterEffectsQuality.Low ? .36f :
+                    quality == WaterEffectsQuality.Standard ? .27f : .20f;
+                displacement = new WaterSurfaceDisplacement(surface, spacing);
+                fieldTime = float.NegativeInfinity;
+            }
             if (match.IsPaused) return;
             if (camera == null) camera = match.GameplayView != null ? match.GameplayView.GetComponent<Camera>() : Camera.main;
             if (camera == null) return;
-            float now = match.PresentationTime;
+            float now = Now;
             float dt = now - lastSample;
             lastSample = now;
             if (!playback && dt > 0f && (match.CanSwim || match.GoalRecoveryActive ||
@@ -145,6 +161,55 @@ namespace ToduStudios.WaterPolo
             using (RenderMarker.Auto()) Draw(playback ? playbackTime : now, quality, surfaceBudget, particleBudget, range);
         }
 
+        internal void SetCeremonyTime(float time)
+        {
+            if (time < ceremonyTime) Clear();
+            ceremonyTime = time;
+            if (count == 0) visibleSince = time;
+        }
+
+        internal void SampleCeremony(PrematchCast cast, float dt)
+        {
+            using var profile = SampleMarker.Auto();
+            int index = 0;
+            for (int side = 0; side < 2; side++)
+            {
+                var line = cast.StartingLine((PrototypeTeam)side);
+                for (int i = 0; i < line.Count && index < ceremony.Length; i++, index++)
+                    SampleCastPose(line[i], index, dt);
+            }
+        }
+
+        internal void SampleCastPose(PrematchCast.Athlete actor, int index, float dt)
+        {
+            if (dt <= 0f || playback || match.IsPaused) return;
+            var a = ceremony[index];
+            if (a == null || a.Chest != actor.Chest)
+            {
+                a = ceremony[index] = new Athlete
+                {
+                    Chest = actor.Chest, LeftFoot = actor.LeftFoot, RightFoot = actor.RightFoot,
+                    Left = actor.Joint(HumanBodyBones.LeftHand), Right = actor.Hand,
+                    LeftShoulder = actor.Joint(HumanBodyBones.LeftUpperArm),
+                    RightShoulder = actor.Joint(HumanBodyBones.RightUpperArm),
+                    LeftElbow = actor.Joint(HumanBodyBones.LeftLowerArm),
+                    RightElbow = actor.Joint(HumanBodyBones.RightLowerArm)
+                };
+            }
+            // The route owns the dive and the impact. Start tracking the posed
+            // limbs as the athlete comes up, also after cuts to drill marks.
+            if (!a.Chest || Mathf.Abs(a.Chest.position.y - pool.Waterline) > .43f)
+            {
+                a.Valid = false;
+                return;
+            }
+            Vector3 root = actor.Root.position;
+            Vector3 motion = Vector3.ProjectOnPlane(root - a.PreviousRoot, Vector3.up) / dt;
+            if (!a.Valid || motion.sqrMagnitude > 49f) { a.Valid = false; motion = Vector3.zero; }
+            bool prone = Vector3.Dot(actor.Chest.position - actor.Hips.position, actor.Root.forward) > .19f;
+            SamplePose(a, Now, dt, root, motion, actor.Root.forward, false, prone);
+        }
+
         private void SampleAthlete(Athlete athlete, float now, float dt)
         {
             if (!athlete.Identity.EligibleForPlay || !athlete.Identity.gameObject.activeInHierarchy || !athlete.Visual.isActiveAndEnabled)
@@ -152,21 +217,44 @@ namespace ToduStudios.WaterPolo
                 athlete.Valid = false;
                 return;
             }
-            Vector3 root = athlete.Identity.Motor.Position;
-            bool reset = !athlete.Valid || dt > .20f || (root - athlete.PreviousRoot).sqrMagnitude > 2.25f;
-            float waterline = pool.Waterline;
             Vector3 motion = athlete.Identity.Motor.Velocity;
             motion.y = 0f;
+            SamplePose(athlete, now, dt, athlete.Identity.Motor.Position, motion, athlete.Identity.transform.forward,
+                athlete.Stamina != null && athlete.Stamina.IsSprinting, athlete.Visual.Locomotion > .55f);
+        }
+
+        private void SamplePose(Athlete athlete, float now, float dt, Vector3 root, Vector3 motion, Vector3 facing,
+            bool sprint, bool stroke)
+        {
+            bool reset = !athlete.Valid || dt > .20f || (root - athlete.PreviousRoot).sqrMagnitude > 2.25f;
+            float waterline = pool.Waterline;
             float speed = motion.magnitude;
-            bool sprint = athlete.Stamina != null && athlete.Stamina.IsSprinting;
-            bool stroke = athlete.Visual.Locomotion > .55f;
+            float effort = Mathf.InverseLerp(.48f, 6f, speed);
+            if (reset)
+            {
+                athlete.Distance = 0f;
+                athlete.NextWake = athlete.NextTurn = athlete.NextKeeper = athlete.NextKick = athlete.NextBodyWash = now;
+            }
             bool sculling = speed < .48f && !stroke;
             SampleHand(athlete.Left, ref athlete.LeftState, true, now, dt, VisualHeight(athlete.Left), sprint, stroke, sculling, reset);
             SampleHand(athlete.Right, ref athlete.RightState, false, now, dt, VisualHeight(athlete.Right), sprint, stroke, sculling, reset);
             if (stroke && athlete.Chest != null)
             {
-                SampleWash(athlete.LeftShoulder, athlete.LeftElbow, athlete.Chest, ref athlete.LeftState, now, sprint);
-                SampleWash(athlete.RightShoulder, athlete.RightElbow, athlete.Chest, ref athlete.RightState, now, sprint);
+                SampleWash(athlete.LeftShoulder, athlete.LeftElbow, athlete.Chest, ref athlete.LeftState, now, sprint, motion);
+                SampleWash(athlete.RightShoulder, athlete.RightElbow, athlete.Chest, ref athlete.RightState, now, sprint, motion);
+                // Feed the lower shoulder of the rolling torso, also between entries.
+                if (speed > .75f && now >= athlete.NextBodyWash && athlete.LeftShoulder && athlete.RightShoulder)
+                {
+                    Vector3 left = athlete.LeftShoulder.position, right = athlete.RightShoulder.position;
+                    Vector3 low = left.y < right.y ? left : right;
+                    float roll = Mathf.InverseLerp(.012f, .10f, Mathf.Abs(left.y - right.y));
+                    if (roll > .1f && low.y - waterline < .105f && low.y > waterline - .19f)
+                    {
+                        Add(now, WaterContactKind.ShoulderWash, low + motion * .044f, -motion,
+                            (.42f + .57f * roll) * (.69f + .31f * effort), .49f);
+                        athlete.NextBodyWash = now + (sprint ? .068f : .083f);
+                    }
+                }
             }
 
             Vector3 change = motion - athlete.PreviousMotion;
@@ -179,39 +267,51 @@ namespace ToduStudios.WaterPolo
                 athlete.NextTurn = now + .24f;
             }
 
-            if (speed > .48f && now >= athlete.NextWake)
+            if (speed <= .48f) athlete.Distance = 0f;
+            else if (!reset) athlete.Distance += Vector3.ProjectOnPlane(root - athlete.PreviousRoot, Vector3.up).magnitude;
+            float spacing = Mathf.Lerp(.46f, .38f, effort);
+            if (athlete.Distance >= spacing && now >= athlete.NextWake)
             {
                 Vector3 forward = motion / speed;
                 Vector3 path = Vector3.Lerp(athlete.PreviousMotion, motion, .64f);
-                Add(now, WaterContactKind.Wake, root - forward * (sprint ? .86f : .66f), reset ? motion : path,
-                    sprint ? .98f : Mathf.Lerp(.39f, .66f, speed / 5f), sprint ? .91f : .71f);
-                athlete.NextWake = now + (sprint ? .105f : .18f);
+                Vector3 bow = stroke && athlete.Chest != null ? athlete.Chest.position : root;
+                Add(now, WaterContactKind.Wake, bow + forward * .12f, path,
+                    .24f + .59f * effort + (sprint ? .15f : 0f), .53f + .43f * effort);
+                athlete.Distance = Mathf.Min(spacing, athlete.Distance - spacing);
+                athlete.NextWake = now + (sprint ? .078f : .109f);
             }
-            if (stroke && speed > .65f && now >= athlete.NextKick)
+            if (athlete.LeftFoot && athlete.RightFoot)
             {
-                var foot = (athlete.Foot++ & 1) == 0 ? athlete.LeftFoot : athlete.RightFoot;
-                if (foot != null && foot.position.y > waterline - .56f && foot.position.y < waterline + .11f)
+                Vector3 l = athlete.LeftFoot.position, r = athlete.RightFoot.position;
+                float lv = (l.y - athlete.PreviousLeftFoot) / dt, rv = (r.y - athlete.PreviousRightFoot) / dt;
+                athlete.PreviousLeftFoot = l.y;
+                athlete.PreviousRightFoot = r.y;
+                Vector3 foot = lv < rv ? l : r;
+                float beat = Mathf.InverseLerp(.16f, 1.9f, -Mathf.Min(lv, rv));
+                if (!reset && stroke && speed > .65f && now >= athlete.NextKick && beat > 0f &&
+                    foot.y > waterline - .49f && foot.y < waterline + .035f)
                 {
-                    float depthFactor = Mathf.InverseLerp(-.56f, -.08f, foot.position.y - waterline);
-                    Add(now, WaterContactKind.Kick, foot.position, motion,
-                        (.17f + .37f * depthFactor) * (sprint ? 1.18f : .75f), .35f);
+                    float depthFactor = Mathf.InverseLerp(-.49f, -.06f, foot.y - waterline);
+                    Add(now, WaterContactKind.Kick, foot, motion, (.15f + .54f * beat) * depthFactor, .39f);
+                    athlete.NextKick = now + (sprint ? .11f : .16f);
                 }
-                athlete.NextKick = now + (sprint ? .14f : .24f);
             }
 
             if (athlete.Chest != null)
             {
                 Vector3 chest = athlete.Chest.position;
                 float vertical = (chest.y - athlete.PreviousChest) / dt;
-                if (!reset && !stroke && Mathf.Abs(vertical) > .58f && now >= athlete.NextKeeper &&
+                bool rise = vertical > 0f;
+                if (!reset && !stroke && Mathf.Abs(vertical) > .53f && (now >= athlete.NextKeeper || rise != athlete.Rising) &&
                     chest.y > waterline - .20f && chest.y < waterline + .46f)
                 {
-                    float effort = Mathf.InverseLerp(.58f, 2.5f, Mathf.Abs(vertical));
-                    Add(now, WaterContactKind.BodySurge, chest, motion + athlete.Identity.transform.forward * .25f,
-                        .38f + .54f * effort, .56f + .25f * effort);
-                    if (effort > .24f)
-                        Add(now, WaterContactKind.Keeper, chest, motion + Vector3.up * vertical, .20f + .46f * effort, .57f);
-                    athlete.NextKeeper = now + .38f;
+                    float thrust = Mathf.InverseLerp(.58f, 2.5f, Mathf.Abs(vertical));
+                    Add(now, WaterContactKind.BodySurge, chest, motion + facing * .25f,
+                        .38f + .54f * thrust, .56f + .25f * thrust);
+                    if (thrust > .24f)
+                        Add(now, WaterContactKind.Keeper, chest, motion + Vector3.up * vertical, .20f + .46f * thrust, .57f);
+                    athlete.NextKeeper = now + .36f;
+                    athlete.Rising = rise;
                 }
                 athlete.PreviousChest = chest.y;
             }
@@ -221,9 +321,9 @@ namespace ToduStudios.WaterPolo
         }
 
         internal float SurfaceHeight(Vector3 point) => pool.Waterline + (displacement?.Height(point) ?? 0f);
-        private float VisualHeight(Transform point) => point != null ? SurfaceHeight(point.position) : pool.Waterline;
+        private float VisualHeight(Transform point) => pool.Waterline;
 
-        private void SampleWash(Transform shoulder, Transform elbow, Transform chest, ref Hand state, float now, bool sprint)
+        private void SampleWash(Transform shoulder, Transform elbow, Transform chest, ref Hand state, float now, bool sprint, Vector3 motion)
         {
             if (shoulder == null || elbow == null || now >= state.WashUntil || now < state.NextWash) return;
             Vector3 seam = shoulder.position;
@@ -236,7 +336,7 @@ namespace ToduStudios.WaterPolo
             float remaining = Mathf.InverseLerp(0f, .21f, state.WashUntil - now);
             float strength = Mathf.Lerp(.36f, sprint ? .98f : .80f, remaining) *
                 Mathf.Lerp(.72f, 1f, Mathf.InverseLerp(-.095f, .08f, depth));
-            Add(now, WaterContactKind.ShoulderWash, seam - flow * .08f, flow, strength, .41f);
+            Add(now, WaterContactKind.ShoulderWash, seam - flow * .055f + motion * .025f, flow - motion * .14f, strength, .47f);
             state.NextWash = now + .105f;
         }
 
@@ -258,13 +358,13 @@ namespace ToduStudios.WaterPolo
             }
             if (height >= RearmHeight) state.Armed = true;
             Vector3 velocity = (point - previous) / dt;
-            if (state.Armed && previousHeight >= 0f && height < 0f && velocity.y < -.19f)
+            if (state.Armed && previousHeight >= 0f && height < 0f && velocity.y < -.19f && velocity.sqrMagnitude < 400f)
             {
                 state.Armed = false;
                 state.Wet = true;
                 if (now >= state.NextEntry)
                 {
-                    float strength = Mathf.Clamp(.20f + -velocity.y * .18f + (sprint ? .18f : 0f),
+                    float strength = Mathf.Clamp(.18f + -velocity.y * .14f + (sprint ? .16f : 0f),
                         stroke ? .45f : .25f, stroke ? 1f : .68f);
                     LatestEntry = Add(now, WaterContactKind.Entry, Vector3.Lerp(previous, point, Mathf.InverseLerp(previousHeight, height, 0f)),
                         velocity, strength, stroke ? .49f + strength * .15f : .34f);
@@ -279,12 +379,12 @@ namespace ToduStudios.WaterPolo
                 state.NextExit = now + .28f;
                 Add(now, WaterContactKind.Exit, Vector3.Lerp(previous, point, Mathf.InverseLerp(previousHeight, height, 0f)), velocity, sprint ? .46f : .28f, .33f);
             }
-            else if (sculling && height > -.25f && height < .10f && now >= state.NextScull)
+            else if (sculling && height > -.28f && height < .025f && now >= state.NextScull)
             {
                 Vector3 sweep = Vector3.ProjectOnPlane(velocity, Vector3.up);
                 float speed = sweep.magnitude;
                 if (speed < .20f) return;
-                float strength = Mathf.Lerp(.11f, .28f, Mathf.InverseLerp(.20f, 1.4f, speed));
+                float strength = Mathf.Lerp(.10f, .35f, Mathf.InverseLerp(.20f, 1.6f, speed));
                 Add(now, WaterContactKind.Tread, point, sweep, strength, .24f + .26f * strength);
                 state.NextScull = now + (left ? .58f : .64f);
             }
@@ -303,7 +403,8 @@ namespace ToduStudios.WaterPolo
             Vector3 point = ball.transform.position;
             var owner = ball.Owner;
             if (owner != lastOwner) leadingMotor = owner != null ? owner.GetComponent<SwimmerMotor>() : null;
-            if (wasDribbling && !ball.IsDribbling && owner != null && owner == lastOwner)
+            if (owner != null && (wasDribbling && !ball.IsDribbling && owner == lastOwner ||
+                lastOwner == null && Mathf.Abs(lastBall.y - ball.SurfaceHeight) < .10f && (point - lastBall).sqrMagnitude < .36f))
                 Add(now, WaterContactKind.Gather, lastBall, lastBall - point, .40f, .42f);
             if (ball.IsDribbling && now >= nextBow && leadingMotor != null)
             {
@@ -350,7 +451,7 @@ namespace ToduStudios.WaterPolo
 
         private WaterContactStamp Add(float now, WaterContactKind kind, Vector3 point, Vector3 velocity, float strength, float radius)
         {
-            if (kind != WaterContactKind.Release && kind != WaterContactKind.Entry && kind != WaterContactKind.Exit)
+            if (kind is not (WaterContactKind.Release or WaterContactKind.Entry or WaterContactKind.Exit or WaterContactKind.Kick or WaterContactKind.Pull))
                 point.y = pool.Waterline;
             var stamp = new WaterContactStamp(now, kind, point, velocity, strength, radius);
             history[written++ % HistoryCapacity] = stamp;
@@ -362,14 +463,14 @@ namespace ToduStudios.WaterPolo
         internal void ExternalSurface(Vector3 point, float strength, bool splash)
         {
             if (!match.IsPaused && !playback)
-                Add(match.PresentationTime, splash ? WaterContactKind.Celebration : WaterContactKind.Tread,
+                Add(Now, splash ? WaterContactKind.Celebration : WaterContactKind.Tread,
                     point, Vector3.zero, strength, .6f);
         }
 
         internal void CeremonySurface(Vector3 point,Vector3 motion,float strength,bool bubble)
         {
-            if(match.IsPaused || !match.IsPreMatchPresentation || playback) return;
-            Add(match.PresentationTime,bubble?WaterContactKind.Kick:WaterContactKind.CeremonyImpact,point,motion,strength,
+            if(match.IsPaused || !(match.IsPreMatchPresentation || match.IsPractice) || playback) return;
+            Add(Now,bubble?WaterContactKind.Kick:WaterContactKind.CeremonyImpact,point,motion,strength,
                 bubble?.36f:Mathf.Lerp(.47f,.84f,strength));
         }
 
@@ -405,7 +506,11 @@ namespace ToduStudios.WaterPolo
 
         private void ResetSampling()
         {
+            fieldTime = float.NegativeInfinity;
+            System.Array.Clear(ceremony, 0, ceremony.Length);
             wasDribbling = false;
+            lastOwner = null;
+            lastBall = Vector3.down * 100f;
             nextBow = 0f;
             nextFloat = 0f;
             if (athletes != null)
@@ -427,21 +532,33 @@ namespace ToduStudios.WaterPolo
                 if (history[mid % HistoryCapacity].Time <= now) min = mid + 1; else max = mid;
             }
             int end = min;
+            float interval = quality == WaterEffectsQuality.Low ? 1f / 20f :
+                quality == WaterEffectsQuality.Standard ? 1f / 30f : 1f / 50f;
             if (displacement != null)
             {
-                displacement.Begin();
-                int budget = quality == WaterEffectsQuality.Low ? 12 : quality == WaterEffectsQuality.Standard ? 20 : 24;
-                for (int i = end - 1; i >= written - count; i--)
+                // The same fixed-step solver runs for live and replay. Seeking
+                // reconstructs a bounded warm-up from the recorded contacts.
+                if (float.IsNegativeInfinity(fieldTime) || now < fieldTime || now - fieldTime > .5f)
                 {
-                    var stamp = history[i % HistoryCapacity];
-                    if (stamp.Time < start || now - stamp.Time > .44f) break;
-                    if (stamp.Kind is not (WaterContactKind.ShoulderWash or WaterContactKind.BodySurge)) continue;
-                    if ((stamp.Point - camera.transform.position).sqrMagnitude > range * range) continue;
-                    Vector3 view = camera.WorldToViewportPoint(stamp.Point);
-                    if (view.z < 0 || view.x < -.18f || view.x > 1.18f || view.y < -.18f || view.y > 1.18f) continue;
-                    displacement.Add(stamp, now - stamp.Time, budget);
+                    displacement.Clear();
+                    fieldTime = playback ? now - 2.5f : Mathf.Max(visibleSince, now - 2.5f);
+                    fieldEvent = written - count;
+                    while (fieldEvent < end && history[fieldEvent % HistoryCapacity].Time < fieldTime) fieldEvent++;
+                    lastUpload = float.NegativeInfinity;
                 }
-                displacement.Flush();
+                fieldEvent = Mathf.Max(fieldEvent, written - count);
+                while (fieldTime + WaterSurfaceDisplacement.Step <= now + .00001f)
+                {
+                    fieldTime += WaterSurfaceDisplacement.Step;
+                    while (fieldEvent < end && history[fieldEvent % HistoryCapacity].Time <= fieldTime)
+                        displacement.Impulse(history[fieldEvent++ % HistoryCapacity]);
+                    displacement.Advance();
+                }
+                if (now - lastUpload >= interval || playback)
+                {
+                    displacement.Flush();
+                    lastUpload = now;
+                }
             }
             mesh.Begin(camera, surfaceBudget, particleBudget, range, pool.Waterline, quality, displacement);
             for (int pass = 0; pass < 2; pass++)
@@ -459,3 +576,7 @@ namespace ToduStudios.WaterPolo
         internal void Dispose() { mesh.Dispose(); displacement?.Dispose(); }
     }
 }
+
+
+
+

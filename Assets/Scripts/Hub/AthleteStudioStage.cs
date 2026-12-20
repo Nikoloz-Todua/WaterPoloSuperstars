@@ -217,8 +217,6 @@ namespace ToduStudios.WaterPolo.Hub
                 clipTime = Mathf.Repeat(MotionTime, DefensePreviewInterval);
             clip.SetTime(Mathf.Min(clipTime, Mathf.Max(0, move.clip.length - .0001f)));
             using (AnimationCost.Auto()) graph.Evaluate(0);
-            if (move.legs is AthleteLegPresentation.Motion.Crawl or AthleteLegPresentation.Motion.Sprint)
-                stroke?.ApplySwimGirdle(actor.transform.forward, 1f);
             if (legs != null)
             {
                 float rise = move.legs == AthleteLegPresentation.Motion.Jump ? AthleteLegPresentation.PreviewJumpHeight(MotionTime) : 0f;
@@ -241,6 +239,10 @@ namespace ToduStudios.WaterPolo.Hub
                 if (previewRise != rise) actor.transform.localPosition = actorRest + Vector3.up * rise;
                 previewRise = rise;
             }
+            if (move.legs is AthleteLegPresentation.Motion.Crawl or AthleteLegPresentation.Motion.Sprint)
+                stroke?.ApplySwimGirdle(actor.transform.forward, 1f, move.legs == AthleteLegPresentation.Motion.Sprint ? 1f : 0f);
+            else if (move.legs == AthleteLegPresentation.Motion.Tread && move.motion == AthleteStudioCatalog.Motion.Clip)
+                stroke?.ApplyTread(actor.transform.forward, 1f);
         }
 
         float Duration => move.motion == AthleteStudioCatalog.Motion.Clip

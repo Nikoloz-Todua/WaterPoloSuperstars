@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using ToduStudios.WaterPolo.WaterVisuals;
 using UnityEngine;
 
@@ -261,8 +261,16 @@ namespace ToduStudios.WaterPolo
             change.Exclusion ??= slot.ActiveExclusion;
             if (change.Exclusion != null) change.Route = SubstitutionRoute.Corner;
             SetExchangeGate(slot, change);
-            change.Facing = change.Facility.defendedEnd * pool.transform.forward;
-            change.Lip = change.Facility.accessRoute[^4].position - change.Facing * FacilityPlatformHalfDepth;
+            if (change.Facility.poolExitLip != null)
+            {
+                change.Lip = change.Facility.poolExitLip.position;
+                change.Facing = change.Facility.poolExitLip.forward;
+            }
+            else
+            {
+                change.Facing = change.Facility.defendedEnd * pool.transform.forward;
+                change.Lip = change.Facility.accessRoute[^4].position - change.Facing * FacilityPlatformHalfDepth;
+            }
             change.Root = change.Chair.position;
             change.Actor = CopyExchangeActor(slot, change.Chair, change.Reserve);
             benchPresentation.VacateSeat(slot.Team, change.Reserve.Cap);
@@ -578,3 +586,4 @@ namespace ToduStudios.WaterPolo
         public event System.Action<SwimmerIdentity, string, string> SubstitutionCompleted;
     }
 }
+

@@ -107,6 +107,8 @@ namespace ToduStudios.WaterPolo
             }
         }
 
+        internal float Stride { get; }
+
         public DeckFootPlacement(Func<HumanBodyBones, Transform> bone, Transform model, float ankleDepth, float toeDepth)
         {
             var skins = model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
@@ -114,6 +116,11 @@ namespace ToduStudios.WaterPolo
                 HumanBodyBones.LeftFoot, HumanBodyBones.LeftToes, model, skins, ankleDepth, toeDepth, -1f);
             right = new Foot(bone, HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg,
                 HumanBodyBones.RightFoot, HumanBodyBones.RightToes, model, skins, ankleDepth, toeDepth, 1f);
+            // Calibrate against bone lengths, which are invariant under the pose at binding.
+            float Length(Foot foot) => Vector3.Distance(foot.Hip.position, foot.Knee.position) +
+                Vector3.Distance(foot.Knee.position, foot.Ankle.position);
+            Stride = DeckMotion.Stride * (left.Ready && right.Ready
+                ? Mathf.Clamp((Length(left) + Length(right)) / (2f * .88f), .84f, 1.13f) : 1f);
         }
 
         public void Apply(Transform root, Vector3 deck, Vector3 travel, float phase, float strideLength, float movement, bool stabilize = false, float pivotWeight = 0f)
@@ -189,14 +196,14 @@ namespace ToduStudios.WaterPolo
             bool support = phase < DeckMotion.Support && movement > (foot.Planted ? .08f : .23f);
             if (support)
             {
-                if (!foot.Planted || phase < foot.PreviousPhase)
+                if (!foot.Planted || phase < foot.PreviousPhase || (foot.Station - point).sqrMagnitude > .36f)
                 {
                     foot.Station = point;
                     foot.PlantHeading = heading;
                 }
                 Vector3 correction = Vector3.ProjectOnPlane(foot.Station - point, Vector3.up);
                 float settle = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.08f, stabilize ? .21f : .35f, movement));
-                float release = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DeckMotion.Support - .065f, DeckMotion.Support, phase));
+                float release = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DeckMotion.Support - .085f, DeckMotion.Support, phase));
                 float lockWeight = settle * (1f - release);
                 point += Vector3.ClampMagnitude(correction, (stabilize ? .16f : .095f) * Mathf.Max(.70f, scale)) * lockWeight;
                 float yaw = Vector3.SignedAngle(heading, foot.PlantHeading, Vector3.up);

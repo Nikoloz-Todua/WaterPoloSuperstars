@@ -1,0 +1,4 @@
+Runtime Roslyn strict warnings-as-errors, redirected output
+Exit code: 0
+Editor Roslyn strict warnings-as-errors, redirected output
+Exit code: 0

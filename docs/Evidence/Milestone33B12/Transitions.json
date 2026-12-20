@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Tools/Verification/PoolSurfaceVerification.cs",
+      "entry": "PoolSurfaceVerification.Transitions"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 335,
+      "executeMs": 29856,
+      "assemblyName": "PipelineRunScript_PoolSurfaceVerification_2032ccdea3364104b5014d101fbb18cf",
+      "success": true,
+      "result": "Q1 live possession\nQ2 possession, ends switched=False, starts=2\nQ3 possession, ends switched=True, starts=3\nQ4 possession, ends switched=True, starts=4"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

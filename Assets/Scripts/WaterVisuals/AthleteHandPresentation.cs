@@ -13,6 +13,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         [SerializeField] AthleteBallGripCalibration ballGrip;
         readonly List<Joint> joints = new(30);
         AthleteSwimHands stroke;
+        Transform leftArm, rightArm, leftElbow, rightElbow;
         public Pose Mode { get; set; }
 
         public void Configure(SkinnedMeshRenderer renderer) => body = renderer;
@@ -46,6 +47,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         {
             joints.Clear();
             var animator = GetComponent<Animator>();
+            leftArm = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
+            rightArm = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
+            leftElbow = animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
+            rightElbow = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
             stroke = new AthleteSwimHands(animator,
                 TryGetComponent<AthleteStrokePresentation>(out var fitted) && fitted.AnatomicalWrist);
             var bones = body.bones;
@@ -75,7 +80,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                             float curve = digit switch { "thumb" => .20f, "index" => .64f, "ring" => 1.12f, "pinky" => 1.25f, _ => .92f };
                             float segment = part == 1 ? .70f : part == 2 ? 1f : .55f;
                             joints.Add(new Joint(bone, (bind[p] * bind[b].inverse).rotation,
-                                parent.InverseTransformDirection(curl), segment * curve, fit));
+                                parent.InverseTransformDirection(curl), segment * curve, fit, side == "r"));
                         }
                         parent = bone;
                     }
@@ -95,17 +100,23 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
         internal void ApplyDigits(Pose mode, float weight = 1f)
         {
-            float flex = mode switch { Pose.Stroke => 2.5f, Pose.Open => 1f, Pose.Cupped => 10f, _ => 6f };
+            float flex = mode switch { Pose.Open => 1f, Pose.Cupped => 10f, _ => 6f };
+            float left = mode == Pose.Stroke ? StrokeFlex(leftArm, leftElbow) : flex;
+            float right = mode == Pose.Stroke ? StrokeFlex(rightArm, rightElbow) : flex;
             float spread = mode switch { Pose.Open => .72f, Pose.Cupped => .40f, Pose.Stroke => .16f, _ => .25f };
             foreach (var joint in joints)
             {
-                var rotation = Quaternion.AngleAxis(flex * joint.Flex, joint.Axis) * joint.Bind;
+                var rotation = Quaternion.AngleAxis((joint.Right ? right : left) * joint.Flex, joint.Axis) * joint.Bind;
                 if (joint.Fit != null && joint.Fit.openSpread != 0f)
                     rotation = Quaternion.AngleAxis(spread * joint.Fit.openSpread, joint.Fit.spreadAxis) * rotation;
                 joint.Bone.localRotation = weight >= 1f ? rotation :
                     Quaternion.Slerp(joint.Bone.localRotation, rotation, weight);
             }
         }
+
+        // Relax each hand as that elbow clears the shoulder, lengthen it into the catch.
+        static float StrokeFlex(Transform arm, Transform elbow) => arm && elbow ?
+            Mathf.SmoothStep(2.2f, 8f, Mathf.InverseLerp(-.08f, .14f, elbow.position.y - arm.position.y)) : 2.5f;
 
         readonly struct Joint
         {
@@ -115,8 +126,9 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             public readonly float Flex;
             public readonly AthleteBallGripCalibration.Finger Fit;
 
-            public Joint(Transform bone, Quaternion bind, Vector3 axis, float flex, AthleteBallGripCalibration.Finger fit) =>
-                (Bone, Bind, Axis, Flex, Fit) = (bone, fit?.rest ?? bind, fit?.curlAxis ?? axis, flex, fit);
+            public readonly bool Right;
+            public Joint(Transform bone, Quaternion bind, Vector3 axis, float flex, AthleteBallGripCalibration.Finger fit, bool right) =>
+                (Bone, Bind, Axis, Flex, Fit, Right) = (bone, fit?.rest ?? bind, fit?.curlAxis ?? axis, flex, fit, right);
         }
     }
 

@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Tools/Verification/PoolSurfaceVerification.cs",
+      "entry": "PoolSurfaceVerification.Entry"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 342,
+      "executeMs": 16885,
+      "assemblyName": "PipelineRunScript_PoolSurfaceVerification_81c09811c0d64972bb7df427b95a7dc8",
+      "success": true,
+      "result": "Entry contacts 14; frames 371; warmup stage Warmup; history 597; left 24; right 17"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

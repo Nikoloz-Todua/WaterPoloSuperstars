@@ -1,7 +1,9 @@
-Shader "UberStylizedWater"
+﻿Shader "UberStylizedWater"
 {
     Properties
     {
+        [HideInInspector]_PoolTransmission("Competition pool", Float) = 0
+        [HideInInspector]_PoolCull("Pool surface culling", Float) = 2
         [HDR]_Color_Shallow("Color_Shallow", Color) = (0.2269659, 0.822786, 0.4507858, 0)
         [HDR]_Color_Deep("Color_Deep", Color) = (0, 0.2541522, 0.4507858, 1)
         _Water_Depth("Water_Depth", Float) = 0.3
@@ -130,7 +132,7 @@ Shader "UberStylizedWater"
             }
         
         // Render State
-        Cull Back
+        Cull [_PoolCull]
         Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
         ZTest LEqual
         ZWrite Off
@@ -620,6 +622,7 @@ Shader "UberStylizedWater"
         float _Caustics_Depth;
         float2 _SurfFoam_Tile;
         float4 _Caustics_Distortion_Map_TexelSize;
+        float _PoolTransmission;
         float4 _Color_Deep;
         float _InterSec_Width;
         float _SurfFoam_EdgeSmooth;
@@ -2241,6 +2244,18 @@ Shader "UberStylizedWater"
             float3 _var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545_UnscaledNormal_1_Vector3;
             float3 _var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545_Normal_2_Vector3;
             SG_var2WayNormalBlend_0731d7b977697114da66cb4d58f833a0_float(_DistanceFromCamera_2b78bff9c80a459793caf2fab56184c1_Out_1_Float, _Property_f1e47ffb919e496090a24a400908e8ed_Out_0_Float, _Property_1c5994785a4540c490ce6fb4bf93a498_Out_0_Float, _Property_3ff3711176ac42e08727be99c3f53641_Out_0_Texture2D, _Property_a97fda4842544ba3aeef190330e769ef_Out_0_Float, _Property_bf26a2612a9b4affbee150981003b60b_Out_0_Float, _var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545, _var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545_UnscaledNormal_1_Vector3, _var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545_Normal_2_Vector3);
+            // Competition pools only. Bend the existing two normal samples with
+            // broad crossing ripples and the actual displaced surface slope.
+            float2 poolXZ = IN.WorldSpacePosition.xz;
+            float2 swell = sin(float2(dot(poolXZ,float2(2.3,1.1)),dot(poolXZ,float2(-1.4,3.1))) +
+                _Time.y * float2(1.62,-1.93));
+            float2 waveSlope = swell * 0.025 + clamp(IN.WorldSpaceNormal.xz, -0.65, 0.65) * 0.85;
+            _var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545_Normal_2_Vector3.xy += waveSlope * _PoolTransmission;
+            // Refraction uses the graph's separate unscaled normal. Transform
+            // the physical slope into screen space for camera-independent wakes.
+            float2 screenSlope = mul((float3x3)UNITY_MATRIX_V, IN.WorldSpaceNormal).xy -
+                mul((float3x3)UNITY_MATRIX_V, float3(0,1,0)).xy;
+            _var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545_UnscaledNormal_1_Vector3.xy += screenSlope * (2.4 * _PoolTransmission);
             float _Property_ae23e8ff013e4e4285c5a9626b331714_Out_0_Float = _Refraction_Distance_Strength;
             float _Property_f468d67a62d44f848cbf457e127ba6c8_Out_0_Float = _Refraction_Distance_Fade;
             float _Property_c76c32f37811464f9501059a54c6f622_Out_0_Boolean = _ShoreFade;
@@ -2796,6 +2811,53 @@ Shader "UberStylizedWater"
             #endif
             surface.BaseColor = _MixFog_ac3e2911ed9a4c8d8e9d47152e85d8bf_Out_1_Vector3;
             surface.Alpha = _EnableRefraction_b031462d93e24937987f6adeea2830e8_Out_0_Float;
+            // Reuse the graph's world-depth transmission. A short, soft
+            // transition at the waterline keeps caps and the floating ball clear.
+            half path = saturate(1.0h - _DepthFadeWorldPosition_5fcf0178624145ffa0dc20417c9a1c1a_WordSpace_1_Float);
+            half film = smoothstep(0.0h, 0.16h, path);
+            half slope = saturate(length(IN.WorldSpaceNormal.xz) * 2.8h);
+            half density = (0.34h * film + 0.10h * path + .25h * slope * film) * _PoolTransmission;
+            half3 tint = lerp(half3(.012h,.49h,.76h),half3(.010h,.34h,.66h),path);
+            // The displaced normal refracts the pool image and redirects a
+            // broad overhead light lobe. Fine normal waves break up the lobe.
+            half3 view = normalize(IN.WorldSpaceViewDirection);
+            half3 n = normalize(IN.WorldSpaceNormal + half3(waveSlope.x * .24h,0,waveSlope.y * .24h));
+            half3 reflected = reflect(-view,n);
+            half incidence = saturate(dot(n,view));
+            half fresnel = .02h + .98h * pow(1.0h-incidence,5.0h);
+            half light = pow(saturate(dot(reflected,normalize(half3(.30h,.89h,.35h)))),18.0h);
+            half glint = pow(saturate(dot(reflected,normalize(half3(-.62h,.75h,.22h)))),34.0h);
+            half3 transmission = lerp(surface.BaseColor, tint, density);
+            half facingLight = dot(n.xz,half2(-.58h,.81h));
+            transmission *= 1.0h + (.48h * facingLight - .14h * slope) * _PoolTransmission;
+            surface.BaseColor = lerp(transmission, half3(.36h,.66h,.79h), fresnel * .45h * _PoolTransmission);
+            surface.BaseColor += (light * .12h + glint * .25h) * half3(.75h,.92h,1.0h) * _PoolTransmission;
+            // Fine moving reflection facets are strongest along disturbed slopes.
+                        half2 fine = _var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545_Normal_2_Vector3.xy;
+            half waveEnergy = smoothstep(.025h,.27h,length(IN.WorldSpaceNormal.xz));
+            // Disturbed facets turn toward and away from overhead strips. This
+            // uses the propagated gradient, so the contrast travels with the
+            // actual wave and is continuous between intersecting wakes.
+            half3 facetNormal = normalize(n + half3(fine.x*.32h,0,fine.y*.32h));
+            half3 reflectedFacet = reflect(-view,facetNormal);
+            half panels = pow(saturate(dot(reflectedFacet,normalize(half3(.54h,.80h,.27h)))),9.0h);
+            panels += pow(saturate(dot(reflectedFacet,normalize(half3(-.49h,.84h,-.22h)))),12.0h);
+            half3 facetColor = lerp(half3(.025h,.20h,.32h),half3(.54h,.82h,.94h),saturate(panels));
+            surface.BaseColor = lerp(surface.BaseColor,facetColor, waveEnergy*.38h*_PoolTransmission);
+            half shimmer = smoothstep(.16h,.55h,abs(fine.x-fine.y));
+            surface.BaseColor += half3(.10h,.19h,.22h) * shimmer * waveEnergy * _PoolTransmission;
+            surface.BaseColor *= lerp(half3(1,1,1),half3(.92h,1.02h,1.04h),_PoolTransmission);
+            surface.Alpha = lerp(surface.Alpha, 1.0h, density);
+            if (_PoolTransmission > .5h && _WorldSpaceCameraPos.y < IN.WorldSpacePosition.y - .04h)
+            {
+                // Looking up from water: total internal reflection beyond the Snell window.
+                half snell = smoothstep(.63h,.70h,abs(dot(n,view)));
+                half facets = saturate(abs(_var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545_Normal_2_Vector3.x) * 1.8h + slope);
+                half3 internalReflection = lerp(half3(.018h,.17h,.26h),half3(.16h,.55h,.68h),facets*.62h);
+                surface.BaseColor = lerp(internalReflection,
+                    surface.BaseColor * half3(.65h,.91h,1.0h),snell);
+                surface.Alpha = lerp(.96h,.48h,snell);
+            }
             return surface;
         }
         
@@ -2910,7 +2972,7 @@ Shader "UberStylizedWater"
             }
         
         // Render State
-        Cull Back
+        Cull [_PoolCull]
         ZTest LEqual
         ZWrite On
         ColorMask RG
@@ -3344,6 +3406,7 @@ Shader "UberStylizedWater"
         float _Caustics_Depth;
         float2 _SurfFoam_Tile;
         float4 _Caustics_Distortion_Map_TexelSize;
+        float _PoolTransmission;
         float4 _Color_Deep;
         float _InterSec_Width;
         float _SurfFoam_EdgeSmooth;
@@ -4791,7 +4854,7 @@ Shader "UberStylizedWater"
             }
         
         // Render State
-        Cull Back
+        Cull [_PoolCull]
         ZTest LEqual
         ZWrite On
         
@@ -5237,6 +5300,7 @@ Shader "UberStylizedWater"
         float _Caustics_Depth;
         float2 _SurfFoam_Tile;
         float4 _Caustics_Distortion_Map_TexelSize;
+        float _PoolTransmission;
         float4 _Color_Deep;
         float _InterSec_Width;
         float _SurfFoam_EdgeSmooth;
@@ -6697,7 +6761,7 @@ Shader "UberStylizedWater"
             }
         
         // Render State
-        Cull Back
+        Cull [_PoolCull]
         Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
         ZTest LEqual
         ZWrite Off
@@ -7200,6 +7264,7 @@ Shader "UberStylizedWater"
         float _Caustics_Depth;
         float2 _SurfFoam_Tile;
         float4 _Caustics_Distortion_Map_TexelSize;
+        float _PoolTransmission;
         float4 _Color_Deep;
         float _InterSec_Width;
         float _SurfFoam_EdgeSmooth;
@@ -9928,6 +9993,7 @@ Shader "UberStylizedWater"
         float _Caustics_Depth;
         float2 _SurfFoam_Tile;
         float4 _Caustics_Distortion_Map_TexelSize;
+        float _PoolTransmission;
         float4 _Color_Deep;
         float _InterSec_Width;
         float _SurfFoam_EdgeSmooth;
@@ -11388,7 +11454,7 @@ Shader "UberStylizedWater"
             }
         
         // Render State
-        Cull Back
+        Cull [_PoolCull]
         
         // Debug
         // <None>
@@ -11856,6 +11922,7 @@ Shader "UberStylizedWater"
         float _Caustics_Depth;
         float2 _SurfFoam_Tile;
         float4 _Caustics_Distortion_Map_TexelSize;
+        float _PoolTransmission;
         float4 _Color_Deep;
         float _InterSec_Width;
         float _SurfFoam_EdgeSmooth;
@@ -14141,3 +14208,8 @@ Shader "UberStylizedWater"
     CustomEditor "UberStylizedWater.Editor.UberStylizedWaterGUI"
     FallBack "Hidden/Shader Graph/FallbackError"
 }
+
+
+
+
+

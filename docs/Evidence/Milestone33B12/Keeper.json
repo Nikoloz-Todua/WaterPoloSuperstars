@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Temp/B12/DefensiveAthleteVerification.cs",
+      "entry": "DefensiveAthleteVerification.Keeper"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 873,
+      "executeMs": 42227,
+      "assemblyName": "PipelineRunScript_DefensiveAthleteVerification_88761f95691b4b5fa67e8ab5cd918bec",
+      "success": true,
+      "result": "OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.\nBlue tracked 0.443 m along the goal. Pool facing (0.00, 0.00, 1.00).\nBlue-Central: 1 attempts, 1 catches, 0 deflections, 8 advancing images.\nBlue-High-Central: 1 attempts, 0 catches, 1 deflections, 8 advancing images.\nBlue-High-Left: 1 attempts, 0 catches, 1 deflections, 8 advancing images.\nBlue-High-Right: 1 attempts, 0 catches, 1 deflections, 8 advancing images.\nBlue-Low-Left: 1 attempts, 0 catches, 1 deflections, 8 advancing images.\nBlue-Low-Right: 1 attempts, 1 catches, 0 deflections, 8 advancing images.\nBlue-Lob: 1 attempts, 0 catches, 1 deflections, 8 advancing images.\nBlue-Late-Miss: 1 attempts, 0 catches, 0 deflections, 7 advancing images.\nFrame p50/p95 22.11/29.22 ms including staged camera renders. p95 arm IK 0.2038 ms, digits 0.0135 ms, keeper sweep 0.0566 ms, physics 0.3703 ms, whole frame GC 13083 bytes.\nReal profile and backup hashes unchanged.\nOlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.\nWhite tracked 0.398 m along the goal. Pool facing (0.00, 0.00, -1.00).\nWhite-Central: 1 attempts, 1 catches, 0 deflections, 8 advancing images.\nWhite-High-Central: 1 attempts, 0 catches, 1 deflections, 8 advancing images.\nWhite-High-Left: 1 attempts, 0 catches, 1 deflections, 8 advancing images.\nWhite-High-Right: 1 attempts, 0 catches, 1 deflections, 8 advancing images.\nWhite-Low-Left: 1 attempts, 0 catches, 1 deflections, 8 advancing images.\nWhite-Low-Right: 1 attempts, 0 catches, 1 deflections, 8 advancing images.\nWhite-Lob: 1 attempts, 1 catches, 0 deflections, 8 advancing images.\nWhite-Late-Miss: 1 attempts, 0 catches, 0 deflections, 7 advancing images.\nFrame p50/p95 22.25/29.55 ms including staged camera renders. p95 arm IK 0.2184 ms, digits 0.0126 ms, keeper sweep 0.0546 ms, physics 0.3856 ms, whole frame GC 13188 bytes.\nReal profile and backup hashes unchanged."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

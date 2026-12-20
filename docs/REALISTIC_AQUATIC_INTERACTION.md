@@ -1,4 +1,17 @@
-﻿# Realistic aquatic interaction
+﻿# Current production water architecture — Milestone 33B.1.2
+
+The production arena and Practice Pool use the existing WaterInteractionEffects and WaterContactPresentation observer chain and share WaterSurfaceDisplacement. The authoritative physical surface remains PoolBounds.Waterline. WaterSurfaceDisplacement owns one dynamically generated visual grid and carries height and vertical velocity forward rather than resetting the mesh each frame.
+
+At each fixed step of 1/40 s the vertical velocity receives c² times the discrete spatial Laplacian of height, minus damping and a small restoring term. Height integrates velocity. The wave speed is limited by the CFL stability bound derived from the actual world cell spacing, with a nominal cap of 2.8 m/s. Source pulses have a compact crest/trough shape, an orientation from the actual evaluated velocity and a depth-dependent strength. Body wash is centered on the evaluated shoulder and directional bow displacement on the chest. All sources accumulate on one shared field and the last three interior cells damp outgoing waves. The visual field never moves a gameplay object. Normals are central differences of height. Positions and normals are updated in reusable arrays. Grid caps and ±.155 m height limits bound storage and displacement.
+
+The same solver runs at Low/Medium/High with nominal 0.36/0.27/0.20 m cell spacing and 20/30/50 Hz upload ceilings. The production water material copies retain existing quality controls, normal textures and baked or planar reflections where configured. Disturbance slopes feed the existing graph's unscaled refraction normal and reflected light response. Underwater camera fog is scoped to the pool view and restored after it renders; the visible underside approximates internal reflection. The small supplementary contact mesh renders gravity-driven drops, depth-gated bubbles and irregular short-lived impact foam. Removed the previous explicit ring ridges, periodic dotted scull patches and white wake quads.
+
+The sampler uses physical-waterline hysteresis for final pose hand entry, physical ball contacts for water and skip events, and evaluated feet, shoulder and chest poses. Replay consumes the timestamped bounded event history; on seek it clears and reconstructs up to 2.5 s of field history. Pause freezes sampling and propagation. Phase edges, replay exit and quality changes clear presentation state. No global per-athlete water meshes or changes to physics.
+
+Related environmental setup, measured evidence and remaining limitations are in [the final report](MILESTONE_33B12_FINAL_REPORT.md) and [the live handoff](MILESTONE_33B12_LIVE_HANDOFF.md). Previous architecture notes below are historical. The water is awaiting developer visual approval.
+
+
+# Realistic aquatic interaction
 
 OlympicMatchArena and PracticePool use the same `PoolWaterVisuals`, `WaterInteractionEffects`, `WaterContactPresentation` and `WaterContactMesh`. The existing water material still supplies animated normals, depth color, caustics, baked reflections and the quality-dependent screen-space refraction. The nominal physical waterline remains `PoolBounds.Waterline`. `WaterInteractionEffects.VisualSurfaceHeight` samples the rendered height for presentation. It must never be used for ball flotation, scoring, reaching or swimmer collision.
 

@@ -23,16 +23,19 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         readonly AnimationMixerPlayable mixer;
         readonly AnimationClip idle;
         readonly AnimationClipPlayable idleInput;
-        readonly Transform head, root;
+        readonly Transform head, neck, root;
+        readonly AthleteHandPresentation hands;
         readonly float seed;
         AnimationClip active;
         AnimationClipPlayable actionInput;
         Reaction reaction;
         float at, lookYaw;
 
-        internal ReserveBenchPose(Animator animator, Transform root, int index, PrototypeTeam team)
+        internal ReserveBenchPose(Animator animator, Transform root, int index, PrototypeTeam team, AthleteHandPresentation hands)
         {
             this.root = root;
+            this.hands = hands;
+            neck = animator.GetBoneTransform(HumanBodyBones.Neck);
             head = animator.GetBoneTransform(HumanBodyBones.Head);
             seed = Mathf.Repeat((index + 1) * .618034f + (int)team * .37f, 1f);
             idle = Idles[(index + (int)team) % Idles.Length];
@@ -103,12 +106,14 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             if (clip) actionInput.SetTime(clipTime);
             graph.Evaluate(0f);
 
-            // Only one bounded head correction per sampled pose. The authored clip still owns the body.
+            hands?.ApplyDigits(AthleteHandPresentation.Pose.Relaxed, 1f - weight);
             if (head == null) return;
             Vector3 direction = Vector3.ProjectOnPlane(focus - head.position, Vector3.up);
             float yaw = Mathf.Clamp(Vector3.SignedAngle(root.forward, direction, Vector3.up), -24f, 24f);
             lookYaw = Mathf.MoveTowards(lookYaw, yaw * (1f - weight * .84f), 72f * step);
-            head.rotation = Quaternion.AngleAxis(lookYaw, Vector3.up) * head.rotation;
+            float lead = neck != null ? lookYaw * .32f : 0f;
+            if (neck != null) neck.rotation = Quaternion.AngleAxis(lead, Vector3.up) * neck.rotation;
+            head.rotation = Quaternion.AngleAxis(lookYaw - lead, Vector3.up) * head.rotation;
         }
 
         public void Dispose()

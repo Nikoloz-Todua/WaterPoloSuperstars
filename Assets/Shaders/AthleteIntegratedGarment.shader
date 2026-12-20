@@ -48,7 +48,8 @@ Shader "Water Polo/Athlete Integrated Garment"
                 surface.metallic = 0;
                 surface.smoothness = lerp(surface.smoothness, .22h, mask);
                 // A restrained skin highlight on live pool instances, using the existing kit property block.
-                surface.smoothness += (1.h - surface.smoothness) * .09h * _GarmentOptions.w * (1.h - regions.r);
+                half wet = _GarmentOptions.w * (1.h - regions.r);
+                surface.smoothness += (1.h - surface.smoothness) * (.11h + .065h * saturate(surface.normalTS.y + .35h)) * wet;
             }
 
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"

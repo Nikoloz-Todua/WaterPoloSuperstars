@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using TMPro;
 
 namespace ToduStudios.WaterPolo.WaterVisuals
@@ -10,6 +10,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         public PrototypeMatch match;
         public PrototypeTeamTactics blue,white;
         public Transform bench,waterEntry;
+        public Transform poolExitLip;
         public Transform[] seats=new Transform[0];
         public Transform[] accessRoute=new Transform[0];
         public TMP_Text teamLabel;
@@ -25,3 +26,4 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         }
     }
 }
+

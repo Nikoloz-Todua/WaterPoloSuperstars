@@ -5,23 +5,23 @@ using Unity.Profiling;
 
 namespace ToduStudios.WaterPolo
 {
-    /// <summary>Rebuilds the visual water height from a bounded set of recent contact stamps.</summary>
+    /// <summary>Propagates a shared, damped height field on the visual pool surface.</summary>
     internal sealed class WaterSurfaceDisplacement
     {
-        private const int StampBudget = 24;
+        internal const float Step = 1f / 40f;
         private const float MaximumRise = .155f;
         private static readonly ProfilerMarker UpdateMarker = new("WPS.Water.DisplaceSurface");
         private readonly Transform surface;
         private readonly MeshFilter filter;
         private readonly Mesh original, grid;
         private readonly Vector3[] rest, positions, normals;
-        private readonly float[] heights;
+        private readonly float[] heights, velocities;
         private readonly int stride, rows, worldUpSign;
         private readonly float minX, minZ, stepX, stepZ, metresX, metresY, metresZ;
-        private int applied;
+        private readonly float inverseX, inverseZ, waveSpeedSquared;
         private bool raised;
 
-        internal WaterSurfaceDisplacement(MeshFilter filter)
+        internal WaterSurfaceDisplacement(MeshFilter filter, float spacing)
         {
             this.filter = filter;
             surface = filter.transform;
@@ -31,8 +31,8 @@ namespace ToduStudios.WaterPolo
             metresY = surface.TransformVector(Vector3.up).magnitude;
             metresZ = surface.TransformVector(Vector3.forward).magnitude;
             worldUpSign = surface.TransformVector(Vector3.up).y < 0f ? -1 : 1;
-            int columns = Mathf.Clamp(Mathf.CeilToInt(bounds.size.x * metresX / .145f), 1, 192);
-            rows = Mathf.Clamp(Mathf.CeilToInt(bounds.size.z * metresZ / .145f), 1, 224);
+            int columns = Mathf.Clamp(Mathf.CeilToInt(bounds.size.x * metresX / spacing), 2, 144);
+            rows = Mathf.Clamp(Mathf.CeilToInt(bounds.size.z * metresZ / spacing), 2, 224);
             stride = columns + 1;
             minX = bounds.min.x;
             minZ = bounds.min.z;
@@ -43,6 +43,12 @@ namespace ToduStudios.WaterPolo
             positions = new Vector3[count];
             normals = new Vector3[count];
             heights = new float[count];
+            velocities = new float[count];
+            inverseX = 1f / (stepX * metresX);
+            inverseZ = 1f / (stepZ * metresZ);
+            // CFL bound for the smallest supported mesh spacing.
+            float speed = Mathf.Min(2.8f, .85f / (Step * Mathf.Sqrt(inverseX * inverseX + inverseZ * inverseZ)));
+            waveSpeedSquared = speed * speed;
             var uv = new Vector2[count];
             var tangent = new Vector4[count];
             var indices = new int[columns * rows * 6];
@@ -78,78 +84,103 @@ namespace ToduStudios.WaterPolo
             grid.bounds = bounds;
         }
 
-        internal void Begin()
+        // A compact, zero-mean pressure pulse gives a crest and a trough.
+        // Motion stretches the pulse along the path and offsets the trough.
+        internal void Impulse(in WaterContactStamp stamp)
         {
-            if (raised)
-            {
-                Array.Clear(heights, 0, heights.Length);
-                Array.Copy(rest, positions, rest.Length);
-                Array.Fill(normals, Vector3.up);
-            }
-            applied = 0;
-        }
-
-        internal void Add(in WaterContactStamp stamp, float age, int budget)
-        {
-            if (applied >= Mathf.Min(budget, StampBudget)) return;
+            if (stamp.Kind is WaterContactKind.Release or WaterContactKind.Exit) return;
+            bool wake = stamp.Kind is WaterContactKind.Wake or WaterContactKind.Bow or WaterContactKind.Turn;
             bool wash = stamp.Kind == WaterContactKind.ShoulderWash;
-            if (!wash && stamp.Kind != WaterContactKind.BodySurge) return;
-            float life = wash ? .37f : .44f;
-            if (age >= life) return;
-            applied++;
-            float progress = age / life;
-            float envelope = Mathf.SmoothStep(.43f, 1f, Mathf.Clamp01(progress * 5f)) *
-                             (1f - Mathf.SmoothStep(0f, 1f, progress));
-            Vector3 direction = stamp.Velocity;
+            bool impact = stamp.Kind is WaterContactKind.Impact or WaterContactKind.SkipImpact or WaterContactKind.CeremonyImpact;
+            float depth = Mathf.Max(0f, surface.position.y - stamp.Point.y);
+            float strength = stamp.Strength * Mathf.Exp(-depth * 4f);
+            float amplitude = strength * (impact ? 2.4f : wash ? 1.85f : wake ? 1.85f :
+                stamp.Kind == WaterContactKind.BodySurge ? 1.2f : stamp.Kind == WaterContactKind.Entry ? 1.9f : .48f);
+            Vector3 direction = surface.InverseTransformDirection(stamp.Velocity);
             direction.y = 0f;
-            direction.Normalize();
-            Vector3 centre = surface.InverseTransformPoint(stamp.Point + direction * (progress * (wash ? .27f : .13f)));
-            Vector3 axis = surface.InverseTransformDirection(direction);
-            Vector3 right = Vector3.Cross(Vector3.up, axis);
-            float length = stamp.Radius * (.9f + progress * .4f);
-            float width = length * (wash ? .69f : .94f);
-            float amplitude = stamp.Strength * envelope * (wash ? .115f : .065f);
-            int x0 = Mathf.Max(1, Mathf.FloorToInt((centre.x - length / metresX - minX) / stepX));
-            int x1 = Mathf.Min(stride - 2, Mathf.CeilToInt((centre.x + length / metresX - minX) / stepX));
-            int z0 = Mathf.Max(1, Mathf.FloorToInt((centre.z - length / metresZ - minZ) / stepZ));
-            int z1 = Mathf.Min(rows - 1, Mathf.CeilToInt((centre.z + length / metresZ - minZ) / stepZ));
+            direction = direction.sqrMagnitude > .001f ? direction.normalized : Vector3.forward;
+            Vector3 centre = surface.InverseTransformPoint(stamp.Point);
+            float radius = Mathf.Max(1.2f / Mathf.Min(inverseX, inverseZ), stamp.Radius * (wash ? .90f : .72f));
+            float length = radius * (wake ? 1.4f : 1f);
+            int x0 = Mathf.Max(1, Mathf.FloorToInt((centre.x - length * 2f / metresX - minX) / stepX));
+            int x1 = Mathf.Min(stride - 2, Mathf.CeilToInt((centre.x + length * 2f / metresX - minX) / stepX));
+            int z0 = Mathf.Max(1, Mathf.FloorToInt((centre.z - length * 2f / metresZ - minZ) / stepZ));
+            int z1 = Mathf.Min(rows - 1, Mathf.CeilToInt((centre.z + length * 2f / metresZ - minZ) / stepZ));
             for (int z = z0; z <= z1; z++)
             for (int x = x0; x <= x1; x++)
             {
                 int i = z * stride + x;
-                Vector3 offset = rest[i] - centre;
-                offset.y = 0f;
-                offset.x *= metresX;
-                offset.z *= metresZ;
-                float along = Vector3.Dot(offset, axis) / length;
-                float across = Vector3.Dot(offset, right) / width;
-                float falloff = 1f - along * along - across * across;
-                if (falloff <= 0f) continue;
-                float height = heights[i] + amplitude * falloff * falloff;
-                heights[i] = Mathf.Min(MaximumRise, height);
-                positions[i].y = rest[i].y + heights[i] * worldUpSign / metresY;
-                if (height >= MaximumRise) { normals[i] = Vector3.up; continue; }
-                Vector3 gradient = 4f * amplitude * falloff * (axis * (along / length) + right * (across / width));
-                normals[i] += new Vector3(gradient.x * metresX, 0f, gradient.z * metresZ) * worldUpSign / metresY;
+                float dx = (rest[i].x - centre.x) * metresX;
+                float dz = (rest[i].z - centre.z) * metresZ;
+                float along = (dx * direction.x + dz * direction.z) / length;
+                float across = (dx * direction.z - dz * direction.x) / radius;
+                float r2 = along * along + across * across;
+                if (r2 >= 4f) continue;
+                float falloff = Mathf.Exp(-r2 * 2f);
+                float pulse = (1f - 2f * r2) * falloff;
+                if (wake) pulse += .85f * along * falloff;
+                velocities[i] = Mathf.Clamp(velocities[i] + amplitude * pulse, -2f, 2f);
+                // A displaced bow/shoulder starts covering the body immediately.
+                if (wash || wake)
+                    heights[i] = Mathf.Clamp(heights[i] + .055f * strength * pulse, -MaximumRise, MaximumRise);
             }
+            raised = true;
+        }
+
+        internal void Advance()
+        {
+            if (!raised) return;
+            using var marker = UpdateMarker.Auto();
+            float cx = waveSpeedSquared * inverseX * inverseX * Step;
+            float cz = waveSpeedSquared * inverseZ * inverseZ * Step;
+            const float damping = .978f;
+            float peak = 0f;
+            for (int z = 1; z < rows; z++)
+            for (int x = 1; x < stride - 1; x++)
+            {
+                int i = z * stride + x;
+                float h = heights[i];
+                float v = (velocities[i] + cx * (heights[i-1] + heights[i+1] - 2f*h) +
+                    cz * (heights[i-stride] + heights[i+stride] - 2f*h) - .7f * Step * h) * damping;
+                // Absorb energy in the last few cells at the coping.
+                if (x < 4 || x > stride - 5 || z < 4 || z > rows - 4)
+                {
+                    int edge = Mathf.Min(Mathf.Min(x,stride-1-x),Mathf.Min(z,rows-z));
+                    v *= .75f + edge * .055f;
+                }
+                velocities[i] = v;
+            }
+            for (int i = 0; i < heights.Length; i++)
+            {
+                heights[i] = Mathf.Clamp(heights[i] + velocities[i] * Step, -MaximumRise, MaximumRise);
+                peak = Mathf.Max(peak, Mathf.Max(Mathf.Abs(heights[i]), Mathf.Abs(velocities[i]) * Step));
+            }
+            if (peak < .00015f) Clear();
         }
 
         internal void Flush()
         {
-            if (filter == null || grid == null) { raised = false; return; }
-            using var marker = UpdateMarker.Auto();
-            raised = applied > 0;
+            if (filter == null || grid == null) return;
             if (!raised)
             {
                 if (filter.sharedMesh == grid) filter.sharedMesh = original;
                 return;
+            }
+            for (int z = 1; z < rows; z++)
+            for (int x = 1; x < stride - 1; x++)
+            {
+                int i = z * stride + x;
+                positions[i].y = rest[i].y + heights[i] * worldUpSign / metresY;
+                normals[i] = new Vector3(
+                    (heights[i-1] - heights[i+1]) * .5f * worldUpSign / (stepX * metresY),
+                    1f,
+                    (heights[i-stride] - heights[i+stride]) * .5f * worldUpSign / (stepZ * metresY)).normalized;
             }
             const MeshUpdateFlags flags = MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices;
             grid.SetVertices(positions, 0, positions.Length, flags);
             grid.SetNormals(normals, 0, normals.Length, flags);
             if (filter.sharedMesh != grid) filter.sharedMesh = grid;
         }
-
         internal float Height(Vector3 point)
         {
             if (!raised) return 0f;
@@ -166,7 +197,9 @@ namespace ToduStudios.WaterPolo
 
         internal void Clear()
         {
-            Begin();
+            Array.Clear(heights, 0, heights.Length);
+            Array.Clear(velocities, 0, velocities.Length);
+            raised = false;
             Flush();
         }
 
@@ -177,3 +210,7 @@ namespace ToduStudios.WaterPolo
         }
     }
 }
+
+
+
+

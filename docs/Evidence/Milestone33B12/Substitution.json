@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Temp/B12/DefensiveAthleteVerification.cs",
+      "entry": "DefensiveAthleteVerification.Substitution"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 870,
+      "executeMs": 21960,
+      "assemblyName": "PipelineRunScript_DefensiveAthleteVerification_ac5d8389ea774f8693078a9458034770",
+      "success": true,
+      "result": "OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.\nKeeper #13 was replaced by #8 in the original goalkeeper slot and rig.\nReal profile and backup hashes unchanged."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

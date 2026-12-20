@@ -1,0 +1,231 @@
+4804 PASS MainLobby
+4810 PASS production Quick Match
+4810 PASS 14 evaluated grips and valid Avatars
+4810 prototype-blue-1 cap 1 catalog wp_002 WPS_Athlete_007 7817 vertices
+4810 PASS cast mesh WPS_Athlete_007
+4810 prototype-blue-2 cap 2 catalog wp_003 WPS_Athlete_002 9660 vertices
+4810 PASS cast mesh WPS_Athlete_002
+4810 prototype-blue-3 cap 7 catalog wp_004 WPS_Athlete_003 8215 vertices
+4810 PASS cast mesh WPS_Athlete_003
+4810 prototype-blue-4 cap 3 catalog wp_005 WPS_Athlete_004 7719 vertices
+4810 PASS cast mesh WPS_Athlete_004
+4810 prototype-blue-5 cap 4 catalog wp_006 WPS_Athlete_006 7981 vertices
+4810 PASS cast mesh WPS_Athlete_006
+4810 prototype-blue-6 cap 5 catalog wp_007 WPS_Athlete_008 8417 vertices
+4810 PASS cast mesh WPS_Athlete_008
+4810 prototype-white-1 cap 3 catalog  WPS_Unique_Athlete_002 11244 vertices
+4810 PASS cast mesh WPS_Unique_Athlete_002
+4810 prototype-white-2 cap 4 catalog  WPS_Unique_Athlete_003 6912 vertices
+4810 PASS cast mesh WPS_Unique_Athlete_003
+4810 prototype-white-3 cap 7 catalog  WPS_Unique_Athlete_004 6805 vertices
+4810 PASS cast mesh WPS_Unique_Athlete_004
+4810 prototype-white-4 cap 1 catalog  WPS_Athlete_005 7996 vertices
+4810 PASS cast mesh WPS_Athlete_005
+4810 prototype-white-5 cap 2 catalog  WPS_Athlete_007 7817 vertices
+4810 PASS cast mesh WPS_Athlete_007
+4810 prototype-white-6 cap 5 catalog  WPS_Athlete_003 8215 vertices
+4810 PASS cast mesh WPS_Athlete_003
+4810 prototype-blue-goalkeeper cap 13 catalog wp_001 WPS_Athlete_005 7996 vertices
+4810 PASS cast mesh WPS_Athlete_005
+4810 prototype-white-goalkeeper cap 13 catalog  WPS_Unique_Athlete_001 9891 vertices
+4810 PASS cast mesh WPS_Unique_Athlete_001
+4810 PASS live slot WPS_Athlete_002
+4810 PASS live slot WPS_Athlete_003
+4810 PASS live slot WPS_Athlete_004
+4810 PASS live slot WPS_Athlete_005
+4810 PASS live slot WPS_Athlete_006
+4810 PASS live slot WPS_Athlete_007
+4810 PASS live slot WPS_Athlete_008
+4810 PASS live slot WPS_Unique_Athlete_001
+4810 PASS live slot WPS_Unique_Athlete_002
+4810 PASS live slot WPS_Unique_Athlete_003
+4810 PASS live slot WPS_Unique_Athlete_004
+4944 PASS sixteen reserves
+4944 PASS bench mesh count 11
+5276 PASS opening sprint to possession
+5280 PASS live quarter 1
+5280 PASS advanced to QuarterBreak
+5339 quarter 2 at 1.027588s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+5339 elapsed 1.03s maxZ 12.07932 minZ -12.08358
+5339 prototype-blue-1 (0.14, 0.00, -7.22) to (0.00, 0.00, -12.74) gap 5.522 face (-0.03, 0.00, -1.00) v (-0.10, 0.00, -4.00)
+5339 prototype-blue-goalkeeper (1.85, 0.00, -12.08) to (2.54, 0.00, -12.74) gap 0.956 face (0.97, 0.00, -0.24) v (2.42, 0.00, -0.61)
+5339 prototype-blue-2 (-5.24, 0.00, -8.58) to (-5.34, 0.00, -12.74) gap 4.160 face (-0.02, 0.00, -1.00) v (-0.09, 0.00, -4.00)
+5339 prototype-blue-5 (-3.71, 0.00, -8.01) to (-3.94, 0.00, -12.74) gap 4.734 face (-0.05, 0.00, -1.00) v (-0.20, 0.00, -4.00)
+5339 prototype-blue-4 (-1.73, 0.00, -7.70) to (-2.54, 0.00, -12.74) gap 5.108 face (-0.16, 0.00, -0.99) v (-0.64, 0.00, -3.95)
+5339 prototype-blue-6 (3.48, 0.00, -8.00) to (3.94, 0.00, -12.74) gap 4.765 face (0.10, 0.00, -1.00) v (0.38, 0.00, -3.98)
+5339 prototype-blue-3 (5.24, 0.00, -8.59) to (5.34, 0.00, -12.74) gap 4.154 face (0.02, 0.00, -1.00) v (0.09, 0.00, -4.00)
+5339 prototype-white-1 (0.10, 0.00, 4.03) to (0.00, 0.00, 12.74) gap 8.712 face (-0.01, 0.00, 1.00) v (-0.05, 0.00, 4.00)
+5339 prototype-white-goalkeeper (-1.82, 0.00, 12.08) to (-2.54, 0.00, 12.74) gap 0.977 face (-0.97, 0.00, 0.25) v (-2.42, 0.00, 0.62)
+5339 prototype-white-2 (5.11, 0.00, 8.09) to (5.34, 0.00, 12.74) gap 4.660 face (0.05, 0.00, 1.00) v (0.20, 0.00, 4.00)
+5339 prototype-white-5 (3.65, 0.00, 7.95) to (3.94, 0.00, 12.74) gap 4.797 face (0.06, 0.00, 1.00) v (0.24, 0.00, 3.99)
+5339 prototype-white-4 (2.02, 0.00, 8.40) to (2.54, 0.00, 12.74) gap 4.368 face (0.12, 0.00, 0.99) v (0.48, 0.00, 3.97)
+5339 prototype-white-6 (-3.46, 0.00, 7.98) to (-3.94, 0.00, 12.74) gap 4.781 face (-0.10, 0.00, 0.99) v (-0.40, 0.00, 3.98)
+5339 prototype-white-3 (-5.95, 0.00, 7.46) to (-5.34, 0.00, 12.74) gap 5.311 face (0.11, 0.00, 0.99) v (0.46, 0.00, 3.97)
+5443 quarter 2 at 3.074783s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+5443 elapsed 3.08s maxZ 12.74 minZ -12.74
+5443 prototype-white-1 (0.01, 0.00, 12.26) to (0.00, 0.00, 12.74) gap 0.476 face (-0.26, 0.00, 0.97) v (-0.04, 0.00, 3.80)
+5493 quarter 2 at 3.987999s SprintRace opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+5493 elapsed 3.99s maxZ 12.74 minZ -12.74
+5607 quarter 2 at 6.022659s SprintRace opening True ball (0.00, 0.07, 0.00) owner  timeScale 1
+5607 elapsed 6.02s maxZ 11.34774 minZ -11.36414
+5607 prototype-blue-1 (0.00, 0.00, -5.34) to (0.00, 0.00, -12.74) gap 7.400 face (0.00, 0.00, 1.00) v (0.00, 0.00, 4.00)
+5607 prototype-blue-goalkeeper (0.60, 0.00, -11.36) to (2.54, 0.00, -12.74) gap 2.374 face (0.00, 0.00, 1.00) v (-1.88, 0.00, 0.82)
+5607 prototype-blue-2 (-4.66, 0.00, -5.83) to (-5.34, 0.00, -12.74) gap 6.940 face (0.10, 0.00, 1.00) v (0.36, 0.00, 3.66)
+5607 prototype-blue-5 (-3.45, 0.00, -5.82) to (-3.94, 0.00, -12.74) gap 6.940 face (0.07, 0.00, 1.00) v (0.26, 0.00, 3.67)
+5607 prototype-blue-4 (-2.24, 0.00, -5.81) to (-2.54, 0.00, -12.74) gap 6.940 face (0.04, 0.00, 1.00) v (0.16, 0.00, 3.68)
+5607 prototype-blue-6 (3.45, 0.00, -5.82) to (3.94, 0.00, -12.74) gap 6.940 face (-0.07, 0.00, 1.00) v (-0.26, 0.00, 3.67)
+5607 prototype-blue-3 (4.66, 0.00, -5.83) to (5.34, 0.00, -12.74) gap 6.940 face (-0.10, 0.00, 1.00) v (-0.36, 0.00, 3.66)
+5607 prototype-white-1 (0.00, 0.00, 3.12) to (0.00, 0.00, 12.74) gap 9.620 face (0.00, 0.00, -1.00) v (0.00, 0.00, -6.00)
+5607 prototype-white-goalkeeper (-0.57, 0.00, 11.35) to (-2.54, 0.00, 12.74) gap 2.414 face (0.00, 0.00, -1.00) v (1.88, 0.00, -0.82)
+5607 prototype-white-2 (4.66, 0.00, 5.83) to (5.34, 0.00, 12.74) gap 6.940 face (-0.10, 0.00, -1.00) v (-0.36, 0.00, -3.66)
+5607 prototype-white-5 (3.45, 0.00, 5.82) to (3.94, 0.00, 12.74) gap 6.940 face (-0.07, 0.00, -1.00) v (-0.26, 0.00, -3.67)
+5607 prototype-white-4 (2.24, 0.00, 5.81) to (2.54, 0.00, 12.74) gap 6.940 face (-0.04, 0.00, -1.00) v (-0.16, 0.00, -3.68)
+5607 prototype-white-6 (-3.45, 0.00, 5.82) to (-3.94, 0.00, 12.74) gap 6.940 face (0.07, 0.00, -1.00) v (0.26, 0.00, -3.67)
+5607 prototype-white-3 (-4.66, 0.00, 5.83) to (-5.34, 0.00, 12.74) gap 6.940 face (0.10, 0.00, -1.00) v (0.36, 0.00, -3.66)
+5625 PASS live quarter 2
+5625 PASS advanced to HalfTime
+5678 quarter 3 at 1.034943s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+5678 elapsed 1.04s maxZ 9.136938 minZ -9.14292
+5678 prototype-blue-1 (0.43, 0.00, -0.99) to (0.00, 0.00, 12.74) gap 13.734 face (-0.03, 0.00, 1.00) v (-0.13, 0.00, 4.00)
+5678 prototype-blue-goalkeeper (-0.08, 0.00, -9.14) to (-2.54, 0.00, 12.74) gap 22.021 face (-0.11, 0.00, 0.99) v (-0.28, 0.00, 2.48)
+5678 prototype-blue-3 (4.68, 0.00, -1.59) to (5.34, 0.00, 12.74) gap 14.340 face (0.05, 0.00, 1.00) v (0.18, 0.00, 4.00)
+5678 prototype-blue-6 (3.47, 0.00, -1.56) to (3.94, 0.00, 12.74) gap 14.312 face (0.03, 0.00, 1.00) v (0.13, 0.00, 4.00)
+5678 prototype-blue-4 (-1.38, 0.00, -1.66) to (2.54, 0.00, 12.74) gap 14.921 face (0.26, 0.00, 0.96) v (1.05, 0.00, 3.86)
+5678 prototype-blue-5 (-3.47, 0.00, -1.56) to (-3.94, 0.00, 12.74) gap 14.312 face (-0.03, 0.00, 1.00) v (-0.13, 0.00, 4.00)
+5678 prototype-blue-2 (-4.68, 0.00, -1.59) to (-5.34, 0.00, 12.74) gap 14.340 face (-0.05, 0.00, 1.00) v (-0.18, 0.00, 4.00)
+5678 prototype-white-1 (-0.43, 0.00, -1.79) to (0.00, 0.00, -12.74) gap 10.957 face (0.04, 0.00, -1.00) v (0.16, 0.00, -4.00)
+5678 prototype-white-goalkeeper (0.09, 0.00, 9.14) to (2.54, 0.00, -12.74) gap 22.013 face (0.11, 0.00, -0.99) v (0.28, 0.00, -2.48)
+5678 prototype-white-3 (-4.68, 0.00, 1.59) to (-5.34, 0.00, -12.74) gap 14.340 face (-0.05, 0.00, -1.00) v (-0.18, 0.00, -4.00)
+5678 prototype-white-6 (-3.47, 0.00, 1.56) to (-3.94, 0.00, -12.74) gap 14.312 face (-0.03, 0.00, -1.00) v (-0.13, 0.00, -4.00)
+5678 prototype-white-4 (1.38, 0.00, 1.66) to (-2.54, 0.00, -12.74) gap 14.921 face (-0.26, 0.00, -0.96) v (-1.05, 0.00, -3.86)
+5678 prototype-white-5 (3.47, 0.00, 1.56) to (3.94, 0.00, -12.74) gap 14.312 face (0.03, 0.00, -1.00) v (0.13, 0.00, -4.00)
+5678 prototype-white-2 (4.68, 0.00, 1.59) to (5.34, 0.00, -12.74) gap 14.340 face (0.05, 0.00, -1.00) v (0.18, 0.00, -4.00)
+5778 quarter 3 at 3.061653s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+5778 elapsed 3.06s maxZ 7.041306 minZ -9.491983
+5778 prototype-blue-1 (-0.08, 0.00, 7.04) to (0.00, 0.00, 12.74) gap 5.699 face (0.01, 0.00, 1.00) v (0.06, 0.00, 4.01)
+5778 prototype-blue-goalkeeper (-0.61, 0.00, -5.01) to (-2.54, 0.00, 12.74) gap 17.856 face (-0.11, 0.00, 0.99) v (0.06, 0.00, 1.93)
+5778 prototype-blue-3 (5.30, 0.00, 6.39) to (5.34, 0.00, 12.74) gap 6.347 face (0.01, 0.00, 1.00) v (0.02, 0.00, 4.00)
+5778 prototype-blue-6 (3.60, 0.00, 6.17) to (3.94, 0.00, 12.74) gap 6.574 face (0.05, 0.00, 1.00) v (0.21, 0.00, 3.99)
+5778 prototype-blue-4 (-0.42, 0.00, 5.62) to (2.54, 0.00, 12.74) gap 7.706 face (0.38, 0.00, 0.92) v (1.33, 0.00, 3.36)
+5778 prototype-blue-5 (-3.37, 0.00, 6.40) to (-3.94, 0.00, 12.74) gap 6.364 face (-0.09, 0.00, 1.00) v (-0.36, 0.00, 3.98)
+5778 prototype-blue-2 (-4.94, 0.00, 6.18) to (-5.34, 0.00, 12.74) gap 6.570 face (-0.06, 0.00, 1.00) v (-0.24, 0.00, 3.99)
+5778 prototype-white-1 (-0.75, 0.00, -9.49) to (0.00, 0.00, -12.74) gap 3.333 face (0.22, 0.00, -0.97) v (0.90, 0.00, -3.90)
+5778 prototype-white-goalkeeper (0.82, 0.00, 4.15) to (2.54, 0.00, -12.74) gap 16.979 face (0.10, 0.00, -0.99) v (0.25, 0.00, -2.49)
+5778 prototype-white-3 (-5.30, 0.00, -6.39) to (-5.34, 0.00, -12.74) gap 6.347 face (-0.01, 0.00, -1.00) v (-0.02, 0.00, -4.00)
+5778 prototype-white-6 (-3.60, 0.00, -6.17) to (-3.94, 0.00, -12.74) gap 6.574 face (-0.05, 0.00, -1.00) v (-0.21, 0.00, -3.99)
+5778 prototype-white-4 (-1.59, 0.00, -5.48) to (-2.54, 0.00, -12.74) gap 7.326 face (-0.13, 0.00, -0.99) v (-1.23, 0.00, -3.63)
+5778 prototype-white-5 (3.37, 0.00, -6.40) to (3.94, 0.00, -12.74) gap 6.364 face (0.09, 0.00, -1.00) v (0.36, 0.00, -3.98)
+5778 prototype-white-2 (4.94, 0.00, -6.18) to (5.34, 0.00, -12.74) gap 6.570 face (0.06, 0.00, -1.00) v (0.24, 0.00, -3.99)
+5880 quarter 3 at 5.082909s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+5880 elapsed 5.08s maxZ 12.7911 minZ -13.00502
+5880 prototype-blue-goalkeeper (-1.15, 0.00, -0.01) to (-2.54, 0.00, 12.74) gap 12.824 face (-0.11, 0.00, 0.99) v (-0.27, 0.00, 2.49)
+5880 prototype-white-goalkeeper (1.34, 0.00, -0.87) to (2.54, 0.00, -12.74) gap 11.929 face (0.10, 0.00, -0.99) v (0.25, 0.00, -2.49)
+5880 prototype-white-4 (-2.57, 0.00, -13.01) to (-2.54, 0.00, -12.74) gap 0.267 face (-0.77, 0.00, 0.64) v (-0.13, 0.00, -0.99)
+5984 quarter 3 at 7.090767s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+5984 elapsed 7.09s maxZ 12.74 minZ -12.74
+5984 prototype-blue-1 (0.00, 0.00, 12.74) to (0.00, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+5984 prototype-blue-goalkeeper (-1.70, 0.00, 5.01) to (-2.54, 0.00, 12.74) gap 7.774 face (-0.11, 0.00, 0.99) v (-0.27, 0.00, 2.49)
+5984 prototype-blue-3 (5.34, 0.00, 12.74) to (5.34, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+5984 prototype-blue-6 (3.94, 0.00, 12.74) to (3.94, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+5984 prototype-blue-4 (2.54, 0.00, 12.74) to (2.54, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+5984 prototype-blue-5 (-3.94, 0.00, 12.74) to (-3.94, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+5984 prototype-blue-2 (-5.34, 0.00, 12.74) to (-5.34, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+5984 prototype-white-1 (0.00, 0.00, -12.74) to (0.00, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+5984 prototype-white-goalkeeper (1.85, 0.00, -5.90) to (2.54, 0.00, -12.74) gap 6.879 face (0.10, 0.00, -0.99) v (0.25, 0.00, -2.49)
+5984 prototype-white-3 (-5.34, 0.00, -12.74) to (-5.34, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+5984 prototype-white-6 (-3.94, 0.00, -12.74) to (-3.94, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+5984 prototype-white-4 (-2.54, 0.00, -12.74) to (-2.54, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+5984 prototype-white-5 (3.94, 0.00, -12.74) to (3.94, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+5984 prototype-white-2 (5.34, 0.00, -12.74) to (5.34, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6088 quarter 3 at 9.105453s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+6088 elapsed 9.11s maxZ 12.74 minZ -12.74
+6088 prototype-blue-1 (0.00, 0.00, 12.74) to (0.00, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6088 prototype-blue-goalkeeper (-2.24, 0.00, 9.98) to (-2.54, 0.00, 12.74) gap 2.774 face (-0.11, 0.00, 0.99) v (-0.27, 0.00, 2.49)
+6088 prototype-blue-3 (5.34, 0.00, 12.74) to (5.34, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6088 prototype-blue-6 (3.94, 0.00, 12.74) to (3.94, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6088 prototype-blue-4 (2.54, 0.00, 12.74) to (2.54, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6088 prototype-blue-5 (-3.94, 0.00, 12.74) to (-3.94, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6088 prototype-blue-2 (-5.34, 0.00, 12.74) to (-5.34, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6088 prototype-white-1 (0.00, 0.00, -12.74) to (0.00, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6088 prototype-white-goalkeeper (2.35, 0.00, -10.87) to (2.54, 0.00, -12.74) gap 1.879 face (0.10, 0.00, -0.99) v (0.25, 0.00, -2.49)
+6088 prototype-white-3 (-5.34, 0.00, -12.74) to (-5.34, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6088 prototype-white-6 (-3.94, 0.00, -12.74) to (-3.94, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6088 prototype-white-4 (-2.54, 0.00, -12.74) to (-2.54, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6088 prototype-white-5 (3.94, 0.00, -12.74) to (3.94, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6088 prototype-white-2 (5.34, 0.00, -12.74) to (5.34, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6180 quarter 3 at 10.82848s SprintRace opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+6180 elapsed 10.83s maxZ 12.74 minZ -12.74
+6180 prototype-blue-1 (0.00, 0.00, 12.74) to (0.00, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6180 prototype-blue-goalkeeper (-2.54, 0.00, 12.74) to (-2.54, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6180 prototype-blue-3 (5.34, 0.00, 12.74) to (5.34, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6180 prototype-blue-6 (3.94, 0.00, 12.74) to (3.94, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6180 prototype-blue-4 (2.54, 0.00, 12.74) to (2.54, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6180 prototype-blue-5 (-3.94, 0.00, 12.74) to (-3.94, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6180 prototype-blue-2 (-5.34, 0.00, 12.74) to (-5.34, 0.00, 12.74) gap 0.000 face (0.00, 0.00, -1.00) v (0.00, 0.00, 0.00)
+6180 prototype-white-1 (0.00, 0.00, -12.74) to (0.00, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6180 prototype-white-goalkeeper (2.54, 0.00, -12.74) to (2.54, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6180 prototype-white-3 (-5.34, 0.00, -12.74) to (-5.34, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6180 prototype-white-6 (-3.94, 0.00, -12.74) to (-3.94, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6180 prototype-white-4 (-2.54, 0.00, -12.74) to (-2.54, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6180 prototype-white-5 (3.94, 0.00, -12.74) to (3.94, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6180 prototype-white-2 (5.34, 0.00, -12.74) to (5.34, 0.00, -12.74) gap 0.000 face (0.00, 0.00, 1.00) v (0.00, 0.00, 0.00)
+6296 quarter 3 at 12.87052s SprintRace opening True ball (0.00, 0.07, 0.00) owner  timeScale 1
+6296 elapsed 12.87s maxZ 11.34774 minZ -11.33133
+6296 prototype-blue-1 (0.00, 0.00, 5.26) to (0.00, 0.00, 12.74) gap 7.480 face (0.00, 0.00, -1.00) v (0.00, 0.00, -4.00)
+6296 prototype-blue-goalkeeper (-0.57, 0.00, 11.35) to (-2.54, 0.00, 12.74) gap 2.414 face (0.00, 0.00, -1.00) v (1.88, 0.00, -0.82)
+6296 prototype-blue-3 (4.66, 0.00, 5.83) to (5.34, 0.00, 12.74) gap 6.940 face (-0.10, 0.00, -1.00) v (-0.36, 0.00, -3.66)
+6296 prototype-blue-6 (3.45, 0.00, 5.82) to (3.94, 0.00, 12.74) gap 6.940 face (-0.07, 0.00, -1.00) v (-0.26, 0.00, -3.67)
+6296 prototype-blue-4 (2.24, 0.00, 5.81) to (2.54, 0.00, 12.74) gap 6.940 face (-0.04, 0.00, -1.00) v (-0.16, 0.00, -3.68)
+6296 prototype-blue-5 (-3.45, 0.00, 5.82) to (-3.94, 0.00, 12.74) gap 6.940 face (0.07, 0.00, -1.00) v (0.26, 0.00, -3.67)
+6296 prototype-blue-2 (-4.66, 0.00, 5.83) to (-5.34, 0.00, 12.74) gap 6.940 face (0.10, 0.00, -1.00) v (0.36, 0.00, -3.66)
+6296 prototype-white-1 (0.00, 0.00, -2.06) to (0.00, 0.00, -12.74) gap 10.677 face (0.00, 0.00, 1.00) v (0.00, 0.00, 6.00)
+6296 prototype-white-goalkeeper (0.53, 0.00, -11.33) to (2.54, 0.00, -12.74) gap 2.455 face (0.00, 0.00, 1.00) v (-1.88, 0.00, 0.82)
+6296 prototype-white-3 (-4.66, 0.00, -5.83) to (-5.34, 0.00, -12.74) gap 6.940 face (0.10, 0.00, 1.00) v (0.36, 0.00, 3.66)
+6296 prototype-white-6 (-3.45, 0.00, -5.82) to (-3.94, 0.00, -12.74) gap 6.940 face (0.07, 0.00, 1.00) v (0.26, 0.00, 3.67)
+6296 prototype-white-4 (-2.24, 0.00, -5.81) to (-2.54, 0.00, -12.74) gap 6.940 face (0.04, 0.00, 1.00) v (0.16, 0.00, 3.68)
+6296 prototype-white-5 (3.45, 0.00, -5.82) to (3.94, 0.00, -12.74) gap 6.940 face (-0.07, 0.00, 1.00) v (-0.26, 0.00, 3.67)
+6296 prototype-white-2 (4.66, 0.00, -5.83) to (5.34, 0.00, -12.74) gap 6.940 face (-0.10, 0.00, 1.00) v (-0.36, 0.00, 3.66)
+6306 PASS live quarter 3
+6306 PASS advanced to QuarterBreak
+6365 quarter 4 at 1.025978s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+6365 elapsed 1.03s maxZ 12.14085 minZ -12.13892
+6365 prototype-blue-1 (0.00, 0.00, 7.79) to (0.00, 0.00, 12.74) gap 4.954 face (0.00, 0.00, 1.00) v (0.00, 0.00, 4.00)
+6365 prototype-blue-goalkeeper (-2.17, 0.00, 12.14) to (-2.54, 0.00, 12.74) gap 0.702 face (-0.92, 0.00, -0.39) v (-1.77, 0.00, 0.29)
+6365 prototype-blue-3 (7.58, 0.00, 5.24) to (5.34, 0.00, 12.74) gap 7.826 face (-0.28, 0.00, 0.96) v (0.61, 0.00, 2.43)
+6365 prototype-blue-6 (3.94, 0.00, 7.83) to (3.94, 0.00, 12.74) gap 4.910 face (0.00, 0.00, 1.00) v (0.00, 0.00, 4.00)
+6365 prototype-blue-4 (2.26, 0.00, 8.64) to (2.54, 0.00, 12.74) gap 4.107 face (0.07, 0.00, 1.00) v (0.27, 0.00, 3.99)
+6365 prototype-blue-5 (-3.58, 0.00, 8.65) to (-3.94, 0.00, 12.74) gap 4.109 face (-0.09, 0.00, 1.00) v (-0.35, 0.00, 3.98)
+6365 prototype-blue-2 (-5.40, 0.00, 7.61) to (-5.34, 0.00, 12.74) gap 5.129 face (0.01, 0.00, 1.00) v (0.04, 0.00, 4.00)
+6365 prototype-white-1 (0.00, 0.00, -4.46) to (0.00, 0.00, -12.74) gap 8.277 face (0.00, 0.00, -1.00) v (0.00, 0.00, -4.00)
+6365 prototype-white-goalkeeper (2.15, 0.00, -12.14) to (2.54, 0.00, -12.74) gap 0.716 face (0.93, 0.00, 0.38) v (1.85, 0.00, -0.30)
+6365 prototype-white-3 (-7.52, 0.00, -5.31) to (-5.34, 0.00, -12.74) gap 7.744 face (0.28, 0.00, -0.96) v (-0.54, 0.00, -2.51)
+6365 prototype-white-6 (-3.90, 0.00, -7.90) to (-3.94, 0.00, -12.74) gap 4.842 face (-0.01, 0.00, -1.00) v (-0.03, 0.00, -4.00)
+6365 prototype-white-4 (-2.24, 0.00, -8.65) to (-2.54, 0.00, -12.74) gap 4.099 face (-0.07, 0.00, -1.00) v (-0.29, 0.00, -3.99)
+6365 prototype-white-5 (3.58, 0.00, -8.65) to (3.94, 0.00, -12.74) gap 4.107 face (0.09, 0.00, -1.00) v (0.35, 0.00, -3.98)
+6365 prototype-white-2 (5.38, 0.00, -7.63) to (5.34, 0.00, -12.74) gap 5.106 face (-0.01, 0.00, -1.00) v (-0.03, 0.00, -4.00)
+6467 quarter 4 at 3.066772s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+6467 elapsed 3.07s maxZ 12.74 minZ -12.75201
+6467 prototype-white-1 (0.00, 0.00, -12.56) to (0.00, 0.00, -12.74) gap 0.184 face (0.68, 0.00, -0.73) v (0.00, 0.00, -2.94)
+6515 quarter 4 at 3.898918s SprintRace opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+6515 elapsed 3.90s maxZ 12.74 minZ -12.74
+6629 quarter 4 at 5.906677s SprintRace opening True ball (0.00, 0.07, 0.00) owner  timeScale 1
+6629 elapsed 5.91s maxZ 11.39685 minZ -11.38046
+6629 prototype-blue-1 (0.00, 0.00, 5.50) to (0.00, 0.00, 12.74) gap 7.240 face (0.00, 0.00, -1.00) v (0.00, 0.00, -4.00)
+6629 prototype-blue-goalkeeper (-0.68, 0.00, 11.40) to (-2.54, 0.00, 12.74) gap 2.294 face (0.00, 0.00, -1.00) v (1.88, 0.00, -0.82)
+6629 prototype-blue-3 (4.67, 0.00, 5.98) to (5.34, 0.00, 12.74) gap 6.793 face (-0.10, 0.00, -1.00) v (-0.36, 0.00, -3.66)
+6629 prototype-blue-6 (3.46, 0.00, 5.96) to (3.94, 0.00, 12.74) gap 6.793 face (-0.07, 0.00, -1.00) v (-0.26, 0.00, -3.67)
+6629 prototype-blue-4 (2.24, 0.00, 5.95) to (2.54, 0.00, 12.74) gap 6.793 face (-0.04, 0.00, -1.00) v (-0.16, 0.00, -3.68)
+6629 prototype-blue-5 (-3.46, 0.00, 5.96) to (-3.94, 0.00, 12.74) gap 6.793 face (0.07, 0.00, -1.00) v (0.26, 0.00, -3.67)
+6629 prototype-blue-2 (-4.67, 0.00, 5.98) to (-5.34, 0.00, 12.74) gap 6.793 face (0.10, 0.00, -1.00) v (0.36, 0.00, -3.66)
+6629 prototype-white-1 (0.00, 0.00, -3.36) to (0.00, 0.00, -12.74) gap 9.380 face (0.00, 0.00, 1.00) v (0.00, 0.00, 6.00)
+6629 prototype-white-goalkeeper (0.64, 0.00, -11.38) to (2.54, 0.00, -12.74) gap 2.334 face (0.00, 0.00, 1.00) v (-1.88, 0.00, 0.82)
+6629 prototype-white-3 (-4.67, 0.00, -5.98) to (-5.34, 0.00, -12.74) gap 6.793 face (0.10, 0.00, 1.00) v (0.36, 0.00, 3.66)
+6629 prototype-white-6 (-3.46, 0.00, -5.96) to (-3.94, 0.00, -12.74) gap 6.793 face (0.07, 0.00, 1.00) v (0.26, 0.00, 3.67)
+6629 prototype-white-4 (-2.24, 0.00, -5.95) to (-2.54, 0.00, -12.74) gap 6.793 face (0.04, 0.00, 1.00) v (0.16, 0.00, 3.68)
+6629 prototype-white-5 (3.46, 0.00, -5.96) to (3.94, 0.00, -12.74) gap 6.793 face (-0.07, 0.00, 1.00) v (-0.26, 0.00, 3.67)
+6629 prototype-white-2 (4.67, 0.00, -5.98) to (5.34, 0.00, -12.74) gap 6.793 face (-0.10, 0.00, 1.00) v (-0.36, 0.00, 3.66)
+6651 PASS live quarter 4
+6651 PASS advanced to FullTime
+6651 PASS one end switch and result receipt
+6653 PASS result
+6657 PASS lobby

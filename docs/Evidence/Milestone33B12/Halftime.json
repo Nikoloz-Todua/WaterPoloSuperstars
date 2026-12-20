@@ -1,0 +1,32 @@
+{
+  "success": false,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Temp/B12/OpeningSprintVerification.cs",
+      "entry": "OpeningSprintVerification.QuickMatch"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 476,
+      "executeMs": 15332,
+      "assemblyName": "PipelineRunScript_OpeningSprintVerification_b7de92bc82c143d58a6fbcc65de94e5d",
+      "success": false,
+      "error": "Runtime Error",
+      "errorDetails": "InvalidOperationException: Release continues swimming during the race\n  at OpeningSprintVerification.QuickMatch () [0x01015] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Temp\\B12\\OpeningSprintVerification.cs:101 \r\n  at OpeningSprintVerification.QuickMatch () [0x025d0] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Temp\\B12\\OpeningSprintVerification.cs:205 \r\n  at Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand.RunEphemeral (System.String file, System.String entry, Newtonsoft.Json.Linq.JArray args, System.String[] references, System.String[] defines, System.Boolean pdb, System.Boolean dryRun, System.TimeSpan timeout, System.Diagnostics.Stopwatch total) [0x004c9] in .\\Library\\PackageCache\\com.unity.pipeline@363b8bb9e91d\\Editor\\Commands\\Scripts\\RunScriptCommand.cs:253 "
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "Runtime Error"
+    }
+  ],
+  "warnings": []
+}

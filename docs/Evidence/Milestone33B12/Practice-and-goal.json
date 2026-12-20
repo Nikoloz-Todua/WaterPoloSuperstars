@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Temp/B12/OpeningSprintVerification.cs",
+      "entry": "OpeningSprintVerification.GameplaySmoke"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 408,
+      "executeMs": 18222,
+      "assemblyName": "PipelineRunScript_OpeningSprintVerification_e0c65060808946d695e030bbbbc5aadf",
+      "success": true,
+      "result": "Ordinary shot, goal celebration, advancing replay and centre restart passed. Scale and physics step restored.\r\nPractice normal speed 4.00 m/s, local peak 0.118 m.\r\nPractice sprint speed 6.00 m/s, local peak 0.155 m.\r\nTeam to Athlete Studio to Practice Pool passed through Free Swim and Ball Handling."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

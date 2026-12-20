@@ -1,0 +1,15 @@
+slot,style,samples,deck_gap_m,rope_gap_m,impact,submerged,resurfaced
+0,Compact,30,-0.0090,0.1931,True,True,False
+1,SplitStep,30,-0.0211,0.1056,True,True,True
+2,Controlled,30,-0.0185,0.2401,True,True,False
+3,Compact,30,-0.0236,0.0733,True,True,True
+4,SplitStep,30,-0.0219,0.0355,True,True,True
+5,Controlled,30,-0.0231,0.1478,True,True,True
+6,Controlled,30,-0.0245,0.0521,True,True,True
+7,SplitStep,30,-0.0219,0.0159,True,True,True
+8,Controlled,30,-0.0228,0.0286,True,True,True
+9,Compact,30,-0.0211,0.2164,True,True,False
+10,SplitStep,30,-0.0217,0.1299,True,True,True
+11,Controlled,30,-0.0211,0.1382,True,True,True
+12,Compact,30,-0.0245,-0.0120,True,True,True
+13,Controlled,30,-0.0231,0.0275,True,True,True

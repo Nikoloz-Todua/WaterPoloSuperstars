@@ -254,7 +254,12 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 if (label != null && map.TryGetValue(label.transform, out var surface) &&
                     surface.TryGetComponent<Renderer>(out var number))
                     AthleteEquipment.SetNumber(number, member.CapNumber, new MaterialPropertyBlock());
-                var pose = new ReserveBenchPose(animator, root, index, member.Team);
+                AthleteHandPresentation hands = null;
+                if (source.TryGetComponent<AthleteHandPresentation>(out var fit) &&
+                    source.TryGetComponent<AthletePoseCorrectives>(out var shape) && shape.Body != null &&
+                    map.TryGetValue(shape.Body.transform, out var body))
+                    hands = fit.BindPresentationCopy(animator, body.GetComponent<SkinnedMeshRenderer>());
+                var pose = new ReserveBenchPose(animator, root, index, member.Team, hands);
                 pose.Sample(match.PresentationTime, Vector3.zero, 0f);
                 deformation.Evaluate();
                 actors.Add(new Actor { Member = member, Root = root, Chair = chair, Pose = pose, Deformation = deformation });

@@ -111,7 +111,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
 
             // Refine the horizontal heading of each femur. Preserve its vertical
             // kick angle and apply only under the existing prone blend.
-            Vector3 inward = flat - outward * (.19f * weight * spread);
+            Vector3 inward = flat - outward * (.33f * weight * spread);
             float turn = Vector3.SignedAngle(flat, inward, Vector3.up);
             thigh.rotation = Quaternion.AngleAxis(turn, Vector3.up) * thigh.rotation;
         }

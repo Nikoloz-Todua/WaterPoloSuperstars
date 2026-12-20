@@ -1,0 +1,96 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Temp/B12/InteractiveWaterVerification.cs",
+      "entry": "InteractiveWaterVerification.Production"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 201,
+      "executeMs": 21486,
+      "assemblyName": "PipelineRunScript_InteractiveWaterVerification_2b7a3a48c5224a0aa056136c8abff938",
+      "success": true,
+      "result": {
+        "width": 1948,
+        "height": 1053,
+        "api": "Direct3D12",
+        "results": [
+          {
+            "quality": 0,
+            "sampleCount": 36,
+            "moving": 14,
+            "draws": 1546,
+            "triangles": 3422128.5,
+            "maxEffects": 0,
+            "maxParticles": 0,
+            "mainMs": 21.15740277777778,
+            "samplingMs": 0,
+            "contactMeshMs": 0,
+            "gpuMs": 1.0624426666666666,
+            "allocationsPerFrameWithFixture": 13555.6113
+          },
+          {
+            "quality": 1,
+            "sampleCount": 36,
+            "moving": 14,
+            "draws": 1548.38892,
+            "triangles": 3441460,
+            "maxEffects": 0,
+            "maxParticles": 38,
+            "mainMs": 21.066044444444444,
+            "samplingMs": 0.15486944444444445,
+            "contactMeshMs": 0.9105277777777777,
+            "gpuMs": 1.1186892799999997,
+            "allocationsPerFrameWithFixture": 12550.0273
+          },
+          {
+            "quality": 2,
+            "sampleCount": 36,
+            "moving": 14,
+            "draws": 1548.27783,
+            "triangles": 3456845.5,
+            "maxEffects": 0,
+            "maxParticles": 84,
+            "mainMs": 22.247316666666663,
+            "samplingMs": 0.157375,
+            "contactMeshMs": 1.7406166666666667,
+            "gpuMs": 1.042496,
+            "allocationsPerFrameWithFixture": 13370.4443
+          },
+          {
+            "quality": 3,
+            "sampleCount": 36,
+            "moving": 14,
+            "draws": 1548.33337,
+            "triangles": 3478564.5,
+            "maxEffects": 0,
+            "maxParticles": 144,
+            "mainMs": 24.253911111111112,
+            "samplingMs": 0.15612222222222222,
+            "contactMeshMs": 3.639575,
+            "gpuMs": 1.0281739130434782,
+            "allocationsPerFrameWithFixture": 15325.8887
+          }
+        ],
+        "leftEntries": 57,
+        "rightEntries": 60,
+        "WakeEmissions": 595,
+        "TreadEmissions": 285,
+        "gentle": 0.434249431,
+        "fast": 1,
+        "pausePreservesEffects": true,
+        "offClearsEffects": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

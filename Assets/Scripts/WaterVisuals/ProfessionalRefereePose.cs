@@ -100,7 +100,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             transform.rotation = bodyHeading;
 
             var feet = new Vector3(transform.position.x, deck, transform.position.z);
-            float strideLength = DeckMotion.Stride * transform.lossyScale.y;
+            float strideLength = footPlacement.Stride;
             if (deckWalk != null && deckStand != null)
             {
                 float step = Mathf.Max(.001f, PoseStep);
@@ -115,7 +115,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 walkWeight = Mathf.MoveTowards(walkWeight, weight, PoseStep * (weight > walkWeight ? 6f : 5f));
                 SampleWalk(distance, strideLength, false, walkWeight);
                 Vector3 travel = Vector3.Lerp(Vector3.forward * travelDirection, transform.forward, turnWeight);
-                footPlacement.Apply(transform, feet, travel, stride, strideLength, walkWeight);
+                footPlacement.Apply(transform, feet, travel, stride, strideLength, walkWeight, true, turnWeight);
             }
             else if (deckWalk != null && Mathf.Abs(travelled) > .0002f)
                 SampleWalk(Mathf.Abs(travelled), strideLength);

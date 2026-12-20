@@ -1,0 +1,32 @@
+{
+  "success": false,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Temp/B12/DefensiveAthleteVerification.cs",
+      "entry": "DefensiveAthleteVerification.ExclusionReturn"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 571,
+      "executeMs": 9811,
+      "assemblyName": "PipelineRunScript_DefensiveAthleteVerification_aca1f256c9234190a1ddea3cf550aa12",
+      "success": false,
+      "error": "Runtime Error",
+      "errorDetails": "InvalidOperationException: Self toss accepted\n  at DefensiveAthleteVerification+<>c.<ExclusionReturn>b__6_0 (ToduStudios.WaterPolo.PrototypeMatch match, ToduStudios.WaterPolo.BallController ball, System.Collections.Generic.List`1[T] notes) [0x0037d] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Temp\\B12\\DefensiveAthleteVerification.cs:67 \r\n  at DefensiveAthleteVerification.QuickMatch (System.String suite, System.Func`4[T1,T2,T3,TResult] verify) [0x0058e] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Temp\\B12\\DefensiveAthleteVerification.cs:658 \r\n  at DefensiveAthleteVerification.QuickMatch (System.String suite, System.Func`4[T1,T2,T3,TResult] verify) [0x0075d] in C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars\\Temp\\B12\\DefensiveAthleteVerification.cs:674 \r\n  at Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand.RunEphemeral (System.String file, System.String entry, Newtonsoft.Json.Linq.JArray args, System.String[] references, System.String[] defines, System.Boolean pdb, System.Boolean dryRun, System.TimeSpan timeout, System.Diagnostics.Stopwatch total) [0x004c9] in .\\Library\\PackageCache\\com.unity.pipeline@363b8bb9e91d\\Editor\\Commands\\Scripts\\RunScriptCommand.cs:253 "
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "Runtime Error"
+    }
+  ],
+  "warnings": []
+}

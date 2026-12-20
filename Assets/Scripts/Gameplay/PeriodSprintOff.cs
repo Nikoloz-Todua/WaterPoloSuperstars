@@ -189,11 +189,40 @@ namespace ToduStudios.WaterPolo
                     float transitDepth = player.IsFieldPlayer ? 1.85f : 1.15f;
                     move += forward * Mathf.Max(0f, transitDepth + Vector3.Dot(gap, forward));
                 }
+                if (move.sqrMagnitude > 1f)
+                    move = PassOnRight(player, move);
                 Drive(player, Vector3.ClampMagnitude(move * 1.65f, 1f),
                     move.sqrMagnitude > .4f ? move : forward, false);
             }
             if (ready && !wasReady)
                 readyAt = Mathf.Max(readyAt, match.PresentationTime + (match.Clock.Quarter == 1 ? .72f : .38f));
+        }
+
+        // Mirrored routes after the change of ends can meet exactly nose to nose.
+        // Steer both swimmers to their own right until their tails have passed.
+        // Keep the ordinary contact solver, station tolerance and whistle gate.
+        private Vector3 PassOnRight(SwimmerIdentity player, Vector3 move)
+        {
+            Vector3 direction = move.normalized;
+            Vector3 right = Vector3.Cross(Vector3.up, direction);
+            Vector3 origin = player.Motor.Position;
+            float steer = 0f;
+            foreach (var other in stations)
+            {
+                if (other.Key.Team == player.Team || !other.Key.EligibleForPlay) continue;
+                Vector3 position = other.Key.Motor.Position;
+                Vector3 offset = position - origin;
+                if (offset.sqrMagnitude > 9f) continue;
+                float ahead = Vector3.Dot(direction, offset);
+                if (ahead < -1.45f || Vector3.Dot(other.Value - position, direction) > -.5f) continue;
+                float side = Vector3.Dot(right, offset);
+                if (Mathf.Abs(side) >= .82f) continue;
+                float pressure = Mathf.InverseLerp(2.9f, 1.25f, ahead) * Mathf.InverseLerp(-1.45f, -.6f, ahead);
+                // For an already offset approach continue passing on the free side.
+                float turn = Mathf.InverseLerp(.82f, .26f, Mathf.Abs(side)) * pressure;
+                if (turn > Mathf.Abs(steer)) steer = side > .18f ? -turn : turn;
+            }
+            return steer == 0f ? move : direction + right * (steer * .82f);
         }
 
         public void Begin()

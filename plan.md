@@ -1,5 +1,13 @@
 # Water Polo Superstars — Project Plan and Handoff
 
+## Milestone 33B.1.2 — Professional pool water and equipment candidate
+
+Developer rejected 33B.1.1 white wake trails, dotted circles, dark water and environment defects. The current candidate replaces production wake and ring quads with one shared, bounded, fixed-step damped height/velocity wave field with slope-driven reflection/refraction, actual final-pose sources, quality-dependent grid and short contact spray. The runtime material direction is brighter blue with scoped underwater attenuation, and both saved pool goals use one subdivided blue net and one support assembly with localized impact response in replay. The saved arena uses revised blue deck/ceramic/marking materials, retains recessed grating and colored access routes, removes raised exclusion landings and reads the side coping anchor for existing physical substitutions. Eleven athlete appearances, gait, rigging, animation, choreography, gameplay authorities, cinematic assets and existing incoming 33B.1.1 changes are preserved.
+
+Fresh Windows Editor verification includes physical 4/6 m/s wave response (0.121/0.155 m cap), 14 moving players, Practice, physical soft/power contacts, 14 entry contacts, keeper catch/deflection fixtures, substitution, water-based temporary return, both recorded goal views and Q1–Q4 possession with Q3 reversal. Latest physical goal measured net displacement 0.068 m live and 0.136 m replay. Strict runtime/editor compile and six Edit Mode tests passed, final console clean. Actual graphics Low/Medium/High median 11.80/13.00/23.31 ms, higher cost than rejected matched baseline; mobile performance unverified. The older race timing fixture failed its release assertion, while the focused four-start gate passed. Profile/backup checks passed in isolated fixtures, scene GUID retained, Boot normal Play entry, saved Edit Mode. Developer visual approval remains pending, including subtle close wake/splash/back coverage; no new athlete or other milestone. [Live handoff](docs/MILESTONE_33B12_LIVE_HANDOFF.md) · [Final report](docs/MILESTONE_33B12_FINAL_REPORT.md) · [Manual review](docs/MILESTONE_33B12_MANUAL_TEST_GUIDE.md) · [Evidence](docs/Evidence/Milestone33B12/README.md)
+
+
+
 ## Milestone 33A.7C.1.3 — Full-team ceremony restored
 
 Grand Opening now plays the moving team presentation and collective applause before the captain exchange. The saved arena restores FullSportsmanship, so the exchange leads into the existing opposing high-five procession and then pool entry. The rear tunnel and both formation presentations remain in the production sequence. [Live handoff](docs/MILESTONE_33A7C13_LIVE_HANDOFF.md)

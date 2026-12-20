@@ -178,14 +178,30 @@ namespace ToduStudios.WaterPolo
 
         internal void EmitCeremonyEntry(Vector3 point,Vector3 velocity,float strength)
         {
-            if(quality==WaterEffectsQuality.Off || !match.IsPreMatchPresentation) return;
+            if(quality==WaterEffectsQuality.Off || !(match.IsPreMatchPresentation || match.IsPractice)) return;
             if(contacts!=null) contacts.CeremonySurface(point,velocity,strength,false);
             else EmitAthleteSurface(point,strength,true);
         }
 
+        internal void SetCeremonyTime(float time) => contacts?.SetCeremonyTime(time);
+
+#if UNITY_EDITOR
+        internal void SamplePracticeEntry(PrematchCast.Athlete actor, float delta)
+        {
+            if (match.IsPractice && quality != WaterEffectsQuality.Off)
+                contacts?.SampleCastPose(actor, 0, delta);
+        }
+#endif
+
+        internal void SampleCeremony(PrematchCast cast, float delta)
+        {
+            if (contacts == null || quality == WaterEffectsQuality.Off || !match.IsPreMatchPresentation) return;
+            contacts.SampleCeremony(cast, delta);
+        }
+
         internal void EmitCeremonyBubbles(Vector3 point,Vector3 forward)
         {
-            if(quality<WaterEffectsQuality.Standard || !match.IsPreMatchPresentation) return;
+            if(quality<WaterEffectsQuality.Standard || !(match.IsPreMatchPresentation || match.IsPractice)) return;
             if(contacts!=null) contacts.CeremonySurface(point,forward,.45f,true);
             else EmitAthleteBubbles(point,1.5f);
         }

@@ -47,7 +47,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         private static readonly Vector3 Up = Vector3.up;
         private static readonly ProfilerMarker ArmCost = new(ProfilerCategory.Animation, "Water Polo Arm Contact");
         private static readonly ProfilerMarker FingerCost = new(ProfilerCategory.Animation, "Water Polo Calibrated Fingers");
-        private readonly Transform upper, forearm, wrist, chest, head;
+        private readonly Transform upper, forearm, wrist, chest, neck, head;
         private readonly Transform clavicle;
         private readonly AthletePoseCorrectives correctives;
         private readonly Transform leftUpper, leftForearm, leftWrist;
@@ -223,6 +223,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             wrist = rig.GetBoneTransform(HumanBodyBones.RightHand);
             chest = rig.GetBoneTransform(HumanBodyBones.Chest);
             head = rig.GetBoneTransform(HumanBodyBones.Head);
+            neck = rig.GetBoneTransform(HumanBodyBones.Neck);
             leftUpper = rig.GetBoneTransform(HumanBodyBones.LeftUpperArm);
             leftForearm = rig.GetBoneTransform(HumanBodyBones.LeftLowerArm);
             leftWrist = rig.GetBoneTransform(HumanBodyBones.LeftHand);
@@ -400,7 +401,14 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             float pitch = Mathf.Clamp(Mathf.Atan2(aim.y, flat.magnitude) * Mathf.Rad2Deg, -14f, 19f);
             Vector3 glance = Quaternion.AngleAxis(yaw, Up) * facing;
             Quaternion look = Quaternion.LookRotation(glance + Up * Mathf.Tan(pitch * Mathf.Deg2Rad), Up);
-            head.rotation = Quaternion.Slerp(head.rotation, look * Quaternion.Inverse(headFrame), blend);
+            var target = Quaternion.Slerp(head.rotation, look * Quaternion.Inverse(headFrame), blend);
+            // Carry part of the gaze through the neck without moving the throwing chain.
+            if (neck != null)
+            {
+                var delta = Quaternion.Slerp(Quaternion.identity, target * Quaternion.Inverse(head.rotation), .34f);
+                neck.rotation = Quaternion.RotateTowards(Quaternion.identity, delta, 12f) * neck.rotation;
+            }
+            head.rotation = target;
         }
 
         public void Apply(float radius, float surfaceHeight, Vector3 facing, Vector3 aim, float loadWeight, float gather,

@@ -52,7 +52,7 @@ namespace ToduStudios.WaterPolo
             readonly DeckFootPlacement footPlacement;
             readonly float characterPhase;
             Vector3 previousHeading;
-            float pivotWeight;
+            float pivotWeight, turnLean;
             bool contextualLand;
             internal float WalkWeight => walkWeight;
             PlayableGraph walkGraph;
@@ -136,8 +136,8 @@ namespace ToduStudios.WaterPolo
                     if (aquaticLegs == null) flutter = new ProneFlutterPose(deckAnimator,modelRoot);
                     if (fittedStroke != null) fittedHands = new AthleteSwimHands(deckAnimator, fittedStroke.AnatomicalWrist);
                     swimGirdle = fittedStroke?.CreateGirdle(deckAnimator);
-                    if (authored) footPlacement = new DeckFootPlacement(Joint, modelRoot, .065f, .016f);
-                    routeDistance = authored ? characterPhase * DeckMotion.Stride : 0f;
+                    if (authored) footPlacement = new DeckFootPlacement(Joint, modelRoot, .065f, .045f);
+                    routeDistance = authored ? characterPhase * footPlacement.Stride : 0f;
                 }
             }
 
@@ -162,7 +162,7 @@ namespace ToduStudios.WaterPolo
                     else flutter?.Apply(Root.forward, movement, phase);
                 }
                 deckHands?.ApplyDigits(AthleteHandPresentation.Pose.Stroke, blend);
-                swimGirdle?.Apply(Root.forward, blend, true);
+                swimGirdle?.Apply(Root.forward, blend, 0f);
                 fittedHands?.Apply(blend);
             }
 
@@ -230,7 +230,7 @@ namespace ToduStudios.WaterPolo
                 }
             }
 
-            Transform Joint(HumanBodyBones bone)=>joints[(int)bone];
+            internal Transform Joint(HumanBodyBones bone)=>joints[(int)bone];
             void Point(HumanBodyBones parent,HumanBodyBones child,Vector3 direction)
             {
                 var joint=Joint(parent);
@@ -253,6 +253,9 @@ namespace ToduStudios.WaterPolo
                 // At low translation a turn still needs alternating foot placements.
                 float turn=contextual && gait>.01f && elapsed>0f && elapsed<.15f && previousHeading.sqrMagnitude>.5f
                     ? Vector3.Angle(previousHeading,facing)*Mathf.Deg2Rad : 0f;
+                float lean = turn > 0f ? Mathf.Clamp(Vector3.SignedAngle(previousHeading, facing, Vector3.up) /
+                    Mathf.Max(.001f,elapsed) * -.014f, -3f, 3f) : 0f;
+                turnLean = elapsed <= 0f || elapsed > .25f ? 0f : Mathf.MoveTowards(turnLean, lean, elapsed * 14f);
                 previousHeading=facing;
                 float angularStep=turn*.37f;
                 float distance=travel.magnitude;
@@ -335,7 +338,7 @@ namespace ToduStudios.WaterPolo
                 }
 
                 // Match the in-place stride to distance along the existing deck route.
-                float cycleDistance = deckStand != null ? DeckMotion.Stride : 1.36f;
+                float cycleDistance = footPlacement?.Stride ?? 1.36f;
                 float phase = routeDistance / cycleDistance;
                 walkPlayable.SetTime(Mathf.Repeat(phase, 1f) * deckWalk.length);
                 if (deckStand != null)
@@ -364,11 +367,19 @@ namespace ToduStudios.WaterPolo
                         float breath = Mathf.Sin(time * (2.1f + characterPhase * .8f) + characterPhase * 21f);
                         float hold = Mathf.Sin(time * .77f + characterPhase * 15f);
                         float weight = Mathf.SmoothStep(-1f, 1f, Mathf.InverseLerp(-.7f,.7f,hold));
-                        float transfer=Mathf.Sin(phase*2f*Mathf.PI)*movement;
-                        Hips.position += Root.right*(transfer*.012f);
-                        Hips.rotation = Quaternion.AngleAxis(transfer*1.6f,Root.forward)*Hips.rotation;
+                        float beat=phase*2f*Mathf.PI;
+                        float transfer=-Mathf.Sin(beat)*movement;
+                        float swing=Mathf.Cos(beat)*movement;
+                        Hips.position += Root.right*(transfer*.021f) + Vector3.up*(.007f*movement*-Mathf.Cos(2f*beat));
+                        Hips.rotation = Quaternion.AngleAxis(transfer*1.7f,Root.forward)*Hips.rotation;
                         if(Chest!=null)
-                            Chest.rotation=Quaternion.AngleAxis(-transfer*(1.5f+characterPhase),Root.up)*Chest.rotation;
+                        {
+                            Chest.rotation=Quaternion.AngleAxis(turnLean-transfer*1.9f,Root.forward)*
+                                Quaternion.AngleAxis(-swing*(2.5f+characterPhase),Root.up)*Chest.rotation;
+                            var neck=Joint(HumanBodyBones.Neck);
+                            if (neck != null) neck.rotation=Quaternion.AngleAxis(transfer*.9f-turnLean*.5f,Root.forward)*
+                                Quaternion.AngleAxis(swing*1.9f,Root.up)*neck.rotation;
+                        }
                         Hips.position += (Root.right * (.025f * weight) - Vector3.up * (.012f + .009f * Mathf.Abs(weight))) * standing;
                         Hips.rotation = Quaternion.AngleAxis(weight * 2.2f * standing, Root.forward) * Hips.rotation;
                         if (Chest != null)
@@ -380,7 +391,7 @@ namespace ToduStudios.WaterPolo
                     footPlacement.Apply(Root, feet, travel, phase, cycleDistance, movement, contextualLand, pivotWeight);
                     if(contextualLand && movement>.12f)
                     {
-                        float curl=.20f+.08f*characterPhase;
+                        float curl=(.09f+.05f*characterPhase)*movement;
                         LeftPalm.Close(curl);
                         RightPalm.Close(curl);
                     }

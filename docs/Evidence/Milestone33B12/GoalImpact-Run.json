@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Tools/Verification/PoolSurfaceVerification.cs",
+      "entry": "PoolSurfaceVerification.GoalImpact"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 311,
+      "executeMs": 22724,
+      "assemblyName": "PipelineRunScript_PoolSurfaceVerification_49068843245f47e7833ee66d87038212",
+      "success": true,
+      "result": "Score blue=1, white=0; maximum live vertex displacement=0.068 m; replay=0.136 m; frames=497; active=False"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

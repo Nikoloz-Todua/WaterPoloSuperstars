@@ -64,6 +64,9 @@ namespace ToduStudios.WaterPolo
                 float braking=Mathf.SmoothStep(0f,1f,wet/.48f);
                 float glide=Mathf.SmoothStep(0f,1f,(wet-.62f)/.78f);
                 travel-=.53f*braking*(1f-glide);
+                // Carry the trailing feet under the rope before the flutter
+                // resumes. The tuck and the feet-first impact stay outside it.
+                travel+=.48f*Mathf.SmoothStep(0f,1f,(wet-.76f)/.93f);
             }
             if (!float.IsPositiveInfinity(maximumTravel))
             {

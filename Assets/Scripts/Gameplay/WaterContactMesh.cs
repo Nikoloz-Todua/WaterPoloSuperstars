@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -97,7 +97,7 @@ namespace ToduStudios.WaterPolo
             if (SurfaceCount >= surfaceBudget && ParticleCount >= particleBudget) return;
             bool low = quality == WaterEffectsQuality.Low;
             if (low && (stamp.Kind == WaterContactKind.Pull || stamp.Kind == WaterContactKind.Kick || stamp.Kind == WaterContactKind.Exit ||
-                        stamp.Kind == WaterContactKind.Release || (stamp.Kind == WaterContactKind.Wake && (seed & 1) != 0))) return;
+                        stamp.Kind == WaterContactKind.Release)) return;
             bool ballImpact = stamp.Kind == WaterContactKind.Impact || stamp.Kind == WaterContactKind.SkipImpact;
             bool impact = ballImpact || stamp.Kind == WaterContactKind.CeremonyImpact;
             bool wake = stamp.Kind == WaterContactKind.Wake || stamp.Kind == WaterContactKind.Bow ||
@@ -116,31 +116,32 @@ namespace ToduStudios.WaterPolo
             Vector3 axis = travel.sqrMagnitude > .03f ? travel.normalized : Vector3.forward;
             Vector3 across = Vector3.Cross(Vector3.up, axis);
             float progress = age / lifetime;
-            float fade = 1f - progress;
-            if (stamp.Kind != WaterContactKind.Release && stamp.Kind != WaterContactKind.Exit && SurfaceCount < surfaceBudget)
-            {
-                float size = stamp.Radius * (.42f + 1.32f * Mathf.Sqrt(progress)) * Mathf.Lerp(.88f, 1.11f, variation);
-                Vector3 center = stamp.Point;
-                center.y = line + SurfaceOffset;
-                if (wake && !impact) center -= axis * (.16f + age * .27f);
-                float opacity = Mathf.Clamp01((.15f + stamp.Strength * .63f) * fade * (.72f + .28f * fade));
-                float mode = wake ? 1f : impact ? 0f : 2f;
-                Quad(center, across * (wake ? size * .63f : size), axis * (wake ? size * 1.24f : size),
-                    Tint(wake ? new Color32(191, 236, 245, 255) : new Color32(202, 243, 253, 255), opacity), mode, progress, true);
-                SurfaceCount++;
-                if (ballImpact) ImpactSurfaceCount++;
-            }
 
-            if (ParticleCount >= particleBudget) return;
             bool bubble = stamp.Kind == WaterContactKind.Pull || stamp.Kind == WaterContactKind.Kick;
+            bool submerged = bubble && stamp.Point.y < line - .24f;
+            // Surface waves are rendered only by the shared height field.
+            // Keep a small impact-local foam patch for aerated water.
+            if (impact && age < .32f && SurfaceCount < surfaceBudget)
+            {
+                float size = stamp.Radius * (.25f + age * .8f);
+                var center = stamp.Point;
+                center.y = line + SurfaceOffset;
+                Quad(center, across * size, axis * size * .8f,
+                    Tint(new Color32(209, 241, 250, 255), stamp.Strength * (1f-age/.32f) * .30f),
+                    0f, progress, true);
+                SurfaceCount++;
+            }
+            if (ballImpact) ImpactSurfaceCount++;
+            if (ParticleCount >= particleBudget) return;
             bool wet = impact || stamp.Kind == WaterContactKind.Entry || stamp.Kind == WaterContactKind.Exit ||
                        stamp.Kind == WaterContactKind.Keeper || stamp.Kind == WaterContactKind.Gather || stamp.Kind == WaterContactKind.Release ||
                        stamp.Kind == WaterContactKind.Celebration;
             if ((!wet && !bubble) || (low && !impact && stamp.Kind != WaterContactKind.Entry && stamp.Kind != WaterContactKind.Keeper)) return;
+            if (!bubble && !impact && Mathf.Abs(stamp.Point.y-line) > .17f) return;
             if (age >= (bubble ? .54f : .55f) || distance > rangeSquared * .54f) return;
 
-            int density = quality == WaterEffectsQuality.High ? 8 : quality == WaterEffectsQuality.Standard ? 6 : 3;
-            int particles = bubble ? 2 : Mathf.RoundToInt(density * (.57f + stamp.Strength * .9f));
+            int density = quality == WaterEffectsQuality.High ? 12 : quality == WaterEffectsQuality.Standard ? 7 : 3;
+            int particles = bubble ? (submerged ? density : 3) : Mathf.RoundToInt(density * (.57f + stamp.Strength * .9f));
             if (impact || stamp.Kind == WaterContactKind.Keeper) particles += density;
             if (stamp.Kind == WaterContactKind.Exit || stamp.Kind == WaterContactKind.Release) particles = (particles + 1) / 2;
             for (int i = 0; i < particles && ParticleCount < particleBudget; i++)
@@ -153,18 +154,18 @@ namespace ToduStudios.WaterPolo
                 float emphasis = impact || stamp.Kind == WaterContactKind.Keeper || stamp.Kind == WaterContactKind.Entry ? 1.2f : 1f;
                 float height = (.83f + Random01(key + 9) * 2.15f) * (.52f + stamp.Strength * .85f) * emphasis;
                 if (stamp.Kind == WaterContactKind.Exit) height *= .63f;
-                Vector3 position = stamp.Point + direction * ((.24f + stamp.Strength * .95f) * t + .045f);
+                Vector3 position = stamp.Point + direction * ((.28f + stamp.Strength * 1.4f) * t + .025f);
                 if (bubble)
-                    position.y = line - .12f + t * .20f;
+                    position.y = Mathf.Min(line - .012f, stamp.Point.y + t * (.33f + .32f * Random01(key + 6)));
                 else
                 {
                     position.y += .033f + height * t - 5.8f * t * t;
                     if (position.y < line + (displacement?.Height(position) ?? 0f) + .016f) continue;
                 }
-                float size = (.012f + .033f * Random01(key + 18)) * (.82f + stamp.Strength * .83f) * emphasis;
-                float opacity = Mathf.Clamp01((1f - t / (bubble ? .50f : .54f)) * (bubble ? .33f : .94f));
+                float size = (.0035f + .012f * Random01(key + 18)) * (.82f + stamp.Strength * .83f) * emphasis;
+                float opacity = Mathf.Clamp01((1f - t / (bubble ? .50f : .54f)) * (bubble ? .38f : .90f));
                 Quad(position, right * size, up * size * (bubble ? 1f : 1.65f),
-                    Tint(new Color32(213, 246, 252, 255), opacity), 3f, 0f);
+                    Tint(new Color32(213, 246, 252, 255), opacity), bubble ? 4f : 3f, 0f);
                 ParticleCount++;
             }
         }
@@ -226,3 +227,7 @@ namespace ToduStudios.WaterPolo
         }
     }
 }
+
+
+
+

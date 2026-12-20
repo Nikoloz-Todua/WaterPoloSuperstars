@@ -1,0 +1,104 @@
+1487 PASS MainLobby
+1496 PASS production Quick Match
+1496 PASS 14 evaluated grips and valid Avatars
+1496 prototype-blue-1 cap 1 catalog wp_002 WPS_Athlete_007 7817 vertices
+1496 PASS cast mesh WPS_Athlete_007
+1496 prototype-blue-2 cap 2 catalog wp_003 WPS_Athlete_002 9660 vertices
+1496 PASS cast mesh WPS_Athlete_002
+1496 prototype-blue-3 cap 7 catalog wp_004 WPS_Athlete_003 8215 vertices
+1496 PASS cast mesh WPS_Athlete_003
+1496 prototype-blue-4 cap 3 catalog wp_005 WPS_Athlete_004 7719 vertices
+1496 PASS cast mesh WPS_Athlete_004
+1496 prototype-blue-5 cap 4 catalog wp_006 WPS_Athlete_006 7981 vertices
+1496 PASS cast mesh WPS_Athlete_006
+1496 prototype-blue-6 cap 5 catalog wp_007 WPS_Athlete_008 8417 vertices
+1496 PASS cast mesh WPS_Athlete_008
+1496 prototype-white-1 cap 3 catalog  WPS_Unique_Athlete_002 11244 vertices
+1496 PASS cast mesh WPS_Unique_Athlete_002
+1496 prototype-white-2 cap 4 catalog  WPS_Unique_Athlete_003 6912 vertices
+1496 PASS cast mesh WPS_Unique_Athlete_003
+1496 prototype-white-3 cap 7 catalog  WPS_Unique_Athlete_004 6805 vertices
+1496 PASS cast mesh WPS_Unique_Athlete_004
+1496 prototype-white-4 cap 1 catalog  WPS_Athlete_005 7996 vertices
+1496 PASS cast mesh WPS_Athlete_005
+1496 prototype-white-5 cap 2 catalog  WPS_Athlete_007 7817 vertices
+1496 PASS cast mesh WPS_Athlete_007
+1496 prototype-white-6 cap 5 catalog  WPS_Athlete_003 8215 vertices
+1496 PASS cast mesh WPS_Athlete_003
+1496 prototype-blue-goalkeeper cap 13 catalog wp_001 WPS_Athlete_005 7996 vertices
+1496 PASS cast mesh WPS_Athlete_005
+1496 prototype-white-goalkeeper cap 13 catalog  WPS_Unique_Athlete_001 9891 vertices
+1496 PASS cast mesh WPS_Unique_Athlete_001
+1496 PASS live slot WPS_Athlete_002
+1496 PASS live slot WPS_Athlete_003
+1496 PASS live slot WPS_Athlete_004
+1496 PASS live slot WPS_Athlete_005
+1496 PASS live slot WPS_Athlete_006
+1496 PASS live slot WPS_Athlete_007
+1496 PASS live slot WPS_Athlete_008
+1496 PASS live slot WPS_Unique_Athlete_001
+1496 PASS live slot WPS_Unique_Athlete_002
+1496 PASS live slot WPS_Unique_Athlete_003
+1496 PASS live slot WPS_Unique_Athlete_004
+1618 PASS sixteen reserves
+1618 PASS bench mesh count 11
+1967 PASS opening sprint to possession
+1971 PASS live quarter 1
+1971 PASS advanced to QuarterBreak
+2034 quarter 2 at 1s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+2034 elapsed 1.04s maxZ 12.09342 minZ -12.09667
+2148 quarter 2 at 3.040457s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+2148 elapsed 3.05s maxZ 12.74 minZ -12.74
+2204 quarter 2 at 5.055502s SprintRace opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+2204 elapsed 3.98s maxZ 12.74 minZ -12.74
+2328 quarter 2 at 5.980022s SprintRace opening True ball (0.00, 0.07, 0.00) owner  timeScale 1
+2328 elapsed 6.01s maxZ 11.36414 minZ -11.36414
+2348 PASS live quarter 2
+2348 PASS advanced to HalfTime
+2405 quarter 3 at 1s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+2405 elapsed 1.03s maxZ 9.14292 minZ -9.14292
+2515 quarter 3 at 3.030918s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+2515 elapsed 3.06s maxZ 4.872674 minZ -5.680387
+2625 quarter 3 at 5.065113s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+2625 elapsed 5.07s maxZ 12.39711 minZ -12.85841
+2735 quarter 3 at 7.074673s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+2735 elapsed 7.08s maxZ 12.74 minZ -12.74
+2847 quarter 3 at 9.083035s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+2847 elapsed 9.09s maxZ 12.74 minZ -12.74
+2959 quarter 3 at 11.09358s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+2959 elapsed 11.12s maxZ 12.74 minZ -12.74
+3067 quarter 3 at 13.11583s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+3067 elapsed 13.15s maxZ 12.74 minZ -12.74
+3179 quarter 3 at 15.15221s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+3179 elapsed 15.18s maxZ 12.74 minZ -12.74
+3291 quarter 3 at 17.18364s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+3291 elapsed 17.21s maxZ 12.74 minZ -12.74
+3399 quarter 3 at 19.21484s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+3399 elapsed 19.22s maxZ 12.74 minZ -12.74
+3511 quarter 3 at 21.21679s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+3511 elapsed 21.23s maxZ 12.74 minZ -12.74
+3619 quarter 3 at 23.22886s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+3619 elapsed 23.24s maxZ 12.74 minZ -12.74
+3725 quarter 3 at 25.24037s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+3725 elapsed 25.27s maxZ 12.74 minZ -12.74
+3833 quarter 3 at 27.27436s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+3833 elapsed 27.28s maxZ 12.74 minZ -12.74
+3941 quarter 3 at 29.28119s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+3941 elapsed 29.30s maxZ 12.74 minZ -12.74
+4049 quarter 3 at 31.30376s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+4049 elapsed 31.32s maxZ 12.74 minZ -12.74
+4161 quarter 3 at 33.31998s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+4161 elapsed 33.32s maxZ 12.74 minZ -12.74
+4263 quarter 3 at 35.32336s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+4263 elapsed 35.33s maxZ 12.74 minZ -12.74
+4361 quarter 3 at 37.32658s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+4361 elapsed 37.34s maxZ 12.74 minZ -12.74
+4457 quarter 3 at 39.33875s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+4457 elapsed 39.38s maxZ 12.74 minZ -12.74
+4555 quarter 3 at 41.38093s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+4555 elapsed 41.40s maxZ 12.74 minZ -12.74
+4645 quarter 3 at 43.40041s SprintSetup opening True ball (0.00, 0.52, 0.00) owner  timeScale 1
+4645 elapsed 43.43s maxZ 12.74 minZ -12.74
+4727 FAIL live quarter 3
+4727 PASS load complete
+4730 PASS lobby restored
