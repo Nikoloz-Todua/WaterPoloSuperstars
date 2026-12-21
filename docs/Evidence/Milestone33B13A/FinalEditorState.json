@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Temp/B13A/WaterFinalState.cs",
+      "entry": "WaterFinalState.Check"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 111,
+      "executeMs": 1,
+      "assemblyName": "PipelineRunScript_WaterFinalState_20d3cc6ea743479198d408fe5eb612f8",
+      "success": true,
+      "result": "Playing=False, scene=Assets/Scenes/OlympicMatchArena.unity, dirty=False, Boot=Assets/Scenes/Boot.unity, poolErrors=False, contactErrors=False, poolMessages=0, contactMessages=0"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

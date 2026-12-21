@@ -1,0 +1,1 @@
+Score blue=1, white=0; maximum live vertex displacement=0.060 m; replay=0.123 m; frames=641; active=False

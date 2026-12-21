@@ -1,0 +1,1 @@
+Close hero entry triggers=1; captured advancing frames=12

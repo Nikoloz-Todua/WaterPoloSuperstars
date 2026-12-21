@@ -1,0 +1,8 @@
+OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.
+Exchange Rising at (8.20, 0.00, -10.70) match Playing
+Exchange Walking at (6.12, 0.00, -10.80) match Playing
+Exchange WaterEntry at (0.05, 0.00, -11.10) match Playing
+Exchange Waiting at (0.05, 0.00, -11.10) match Playing
+Exchange Crossing at (9.59, 0.00, -13.17) match Playing
+Keeper #13 was replaced by #8 in the original goalkeeper slot and rig.
+Real profile and backup hashes unchanged.

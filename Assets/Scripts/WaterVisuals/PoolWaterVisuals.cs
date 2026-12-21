@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.InputSystem;
@@ -83,7 +83,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             }
             var data = viewCamera.GetUniversalAdditionalCameraData();
             data.requiresDepthOption = CameraOverrideOption.On;
-            data.requiresColorOption = runtimeMaterial.IsKeywordEnabled("_ENABLEREFRACTION") ? CameraOverrideOption.On : CameraOverrideOption.Off;
+            data.requiresColorOption = (interactiveWaterFinish || runtimeMaterial.IsKeywordEnabled("_ENABLEREFRACTION")) ? CameraOverrideOption.On : CameraOverrideOption.Off;
             if (reflectionVolume != null)
             {
                 reflectionVolume.renderScale = profile.reflectionScale;
@@ -100,6 +100,10 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             // Let the first few centimetres transmit the ball and skin clearly,
             // then build a cooler, denser tint toward the tiled floor.
             if (material.HasProperty("_PoolTransmission")) material.SetFloat("_PoolTransmission", 1f);
+            // All production tiers use scene transmission. The low tier
+            // keeps reduced texture/detail budgets but samples the same
+            // opaque image instead of masking the entire basin.
+            material.EnableKeyword("_ENABLEREFRACTION");
             if (material.HasProperty("_PoolCull")) material.SetFloat("_PoolCull", 0f);
             material.SetColor("_Color_Shallow", new Color(.025f, .46f, .74f, .35f));
             material.SetColor("_Color_Deep", new Color(.012f, .31f, .62f, .82f));
@@ -117,13 +121,13 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             // broadcast-distance shimmer while keeping near-surface ripples.
             material.SetFloat("_Normal_Scale", index == 2 ? 2.38f : 2.10f);
             material.SetFloat("_Normal_Pan", .065f);
-            material.SetFloat("_Normal_Strength", index == 0 ? .40f : .49f);
-            material.SetFloat("_Normal_DistanceStrength", .23f);
+            material.SetFloat("_Normal_Strength", index == 0 ? .27f : .36f);
+            material.SetFloat("_Normal_DistanceStrength", .19f);
             material.SetFloat("_Caustics_Strength", index == 2 ? 1.89f : 1.58f);
             material.SetFloat("_Caustics_Pan", .047f);
             material.SetFloat("_Caustics_Scale", 1.55f);
-            material.SetFloat("_Refraction_Strength", index == 2 ? .125f : .095f);
-            material.SetFloat("_Refraction_Distance_Strength", .060f);
+            material.SetFloat("_Refraction_Strength", index == 2 ? .085f : .068f);
+            material.SetFloat("_Refraction_Distance_Strength", .034f);
             material.SetFloat("_Refraction_Distance_Fade", 28f);
         }
 
@@ -142,7 +146,7 @@ namespace ToduStudios.WaterPolo.WaterVisuals
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Exponential;
             RenderSettings.fogColor = new Color(.11f,.47f,.58f);
-            RenderSettings.fogDensity = .19f;
+            RenderSettings.fogDensity = .045f;
         }
 
         private void EndPoolCamera(ScriptableRenderContext context, Camera camera)

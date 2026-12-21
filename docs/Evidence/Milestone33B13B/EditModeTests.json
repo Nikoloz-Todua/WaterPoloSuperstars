@@ -1,0 +1,76 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test run",
+    "parameters": {
+      "mode": "editor"
+    },
+    "result": {
+      "Summary": {
+        "Total": 6,
+        "Passed": 6,
+        "Failed": 0,
+        "Skipped": 0,
+        "Inconclusive": 0
+      },
+      "Results": [
+        {
+          "FullName": "ToduStudios.WaterPolo.Tests.AnatomicalRegressionTests.CandidateEvidenceAudit_RejectsTheIncomplete33A7ASubmission",
+          "Status": "Passed",
+          "Duration": 0.0162272,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "ToduStudios.WaterPolo.Tests.AnatomicalRegressionTests.HipAreaGate_AcceptsTheBaseline_AndRejectsThe33A7ACandidate",
+          "Status": "Passed",
+          "Duration": 0.0271738,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "ToduStudios.WaterPolo.Tests.AnatomicalRegressionTests.HipCompressionGate_AcceptsTheBaseline_AndRejectsThe33A7ACandidate",
+          "Status": "Passed",
+          "Duration": 0.0113863,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "ToduStudios.WaterPolo.Tests.AnatomicalRegressionTests.HipDisplacementGate_AcceptsTheBaseline_AndDetectsCandidateMotionIncrease",
+          "Status": "Passed",
+          "Duration": 0.0035877,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "ToduStudios.WaterPolo.Tests.AnatomicalRegressionTests.HistoricalPoseEvidence_IsCompleteAndInternallyConsistent",
+          "Status": "Passed",
+          "Duration": 0.0136298,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "ToduStudios.WaterPolo.Tests.AnatomicalRegressionTests.LiveProductionAthlete_MatchesRecordedBaselineAndKeepsValidHumanoidAvatar",
+          "Status": "Passed",
+          "Duration": 0.0143062,
+          "Message": null,
+          "StackTrace": null
+        }
+      ],
+      "Duration": 4.54,
+      "StatusPath": null,
+      "Mode": "EditMode",
+      "FilterApplied": null,
+      "success": true,
+      "result": null
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

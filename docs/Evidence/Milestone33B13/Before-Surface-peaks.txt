@@ -1,0 +1,6 @@
+Idle 0 peak=0.002157845
+Normal 3.999998 peak=0.124957
+Sprint 5.999997 peak=0.155
+Stop 0 peak=0.155
+Turn 3.999998 peak=0.1276864
+Underwater 3.999998 peak=0.1223111

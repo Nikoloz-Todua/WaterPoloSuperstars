@@ -1,0 +1,5 @@
+take,mode,recovery_samples,opposite_lower_pct,opposite_mean_depth_cm,head_bone_mean_m,mean_sampled_peak_wave_cm
+Before,0,769,22.2,4.11,0.0300,4.47
+Before,1,769,98.0,4.73,0.0318,7.58
+After,0,737,99.7,7.96,0.0288,4.25
+After,1,733,100.0,8.08,0.0301,7.52

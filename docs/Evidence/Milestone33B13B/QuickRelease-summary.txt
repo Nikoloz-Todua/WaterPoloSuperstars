@@ -1,0 +1,3 @@
+Normal speed=4.00 left=2 right=2 kicks=18 local entry L/R=2/2 near kicks=3 frames=18
+Sprint speed=6.00 left=3 right=2 kicks=19 local entry L/R=3/2 near kicks=6 frames=20
+Fake intensity=0.56, action splash records=2; charge/throw spray records=4, shot releases=1

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Unity.Profiling;
@@ -9,7 +9,7 @@ namespace ToduStudios.WaterPolo
     internal sealed class WaterSurfaceDisplacement
     {
         internal const float Step = 1f / 40f;
-        private const float MaximumRise = .155f;
+        private const float MaximumRise = .105f;
         private static readonly ProfilerMarker UpdateMarker = new("WPS.Water.DisplaceSurface");
         private readonly Transform surface;
         private readonly MeshFilter filter;
@@ -47,7 +47,7 @@ namespace ToduStudios.WaterPolo
             inverseX = 1f / (stepX * metresX);
             inverseZ = 1f / (stepZ * metresZ);
             // CFL bound for the smallest supported mesh spacing.
-            float speed = Mathf.Min(2.8f, .85f / (Step * Mathf.Sqrt(inverseX * inverseX + inverseZ * inverseZ)));
+            float speed = Mathf.Min(2.65f, .85f / (Step * Mathf.Sqrt(inverseX * inverseX + inverseZ * inverseZ)));
             waveSpeedSquared = speed * speed;
             var uv = new Vector2[count];
             var tangent = new Vector4[count];
@@ -94,14 +94,17 @@ namespace ToduStudios.WaterPolo
             bool impact = stamp.Kind is WaterContactKind.Impact or WaterContactKind.SkipImpact or WaterContactKind.CeremonyImpact;
             float depth = Mathf.Max(0f, surface.position.y - stamp.Point.y);
             float strength = stamp.Strength * Mathf.Exp(-depth * 4f);
-            float amplitude = strength * (impact ? 2.4f : wash ? 1.85f : wake ? 1.85f :
-                stamp.Kind == WaterContactKind.BodySurge ? 1.2f : stamp.Kind == WaterContactKind.Entry ? 1.9f : .48f);
+            float amplitude = strength * (stamp.Kind == WaterContactKind.CeremonyImpact ? 1.25f :
+                impact ? 1.28f : wash ? 1.36f : wake ? 1.32f :
+                stamp.Kind == WaterContactKind.BodySurge ? .94f :
+                stamp.Kind == WaterContactKind.Entry ? 1.32f :
+                stamp.Kind == WaterContactKind.Tread ? 1.12f : .82f);
             Vector3 direction = surface.InverseTransformDirection(stamp.Velocity);
             direction.y = 0f;
             direction = direction.sqrMagnitude > .001f ? direction.normalized : Vector3.forward;
             Vector3 centre = surface.InverseTransformPoint(stamp.Point);
-            float radius = Mathf.Max(1.2f / Mathf.Min(inverseX, inverseZ), stamp.Radius * (wash ? .90f : .72f));
-            float length = radius * (wake ? 1.4f : 1f);
+            float radius = Mathf.Max(1.2f / Mathf.Min(inverseX, inverseZ), stamp.Radius * (wash ? .83f : .76f));
+            float length = radius * (wake ? 1.65f : 1f);
             int x0 = Mathf.Max(1, Mathf.FloorToInt((centre.x - length * 2f / metresX - minX) / stepX));
             int x1 = Mathf.Min(stride - 2, Mathf.CeilToInt((centre.x + length * 2f / metresX - minX) / stepX));
             int z0 = Mathf.Max(1, Mathf.FloorToInt((centre.z - length * 2f / metresZ - minZ) / stepZ));
@@ -118,11 +121,11 @@ namespace ToduStudios.WaterPolo
                 if (r2 >= 4f) continue;
                 float falloff = Mathf.Exp(-r2 * 2f);
                 float pulse = (1f - 2f * r2) * falloff;
-                if (wake) pulse += .85f * along * falloff;
-                velocities[i] = Mathf.Clamp(velocities[i] + amplitude * pulse, -2f, 2f);
+                if (wake) pulse += .72f * along * falloff;
+                velocities[i] = Mathf.Clamp(velocities[i] + amplitude * pulse, -1.25f, 1.25f);
                 // A displaced bow/shoulder starts covering the body immediately.
                 if (wash || wake)
-                    heights[i] = Mathf.Clamp(heights[i] + .055f * strength * pulse, -MaximumRise, MaximumRise);
+                    heights[i] = Mathf.Clamp(heights[i] + .034f * strength * pulse, -MaximumRise, MaximumRise);
             }
             raised = true;
         }
@@ -133,7 +136,7 @@ namespace ToduStudios.WaterPolo
             using var marker = UpdateMarker.Auto();
             float cx = waveSpeedSquared * inverseX * inverseX * Step;
             float cz = waveSpeedSquared * inverseZ * inverseZ * Step;
-            const float damping = .978f;
+            const float damping = .993f;
             float peak = 0f;
             for (int z = 1; z < rows; z++)
             for (int x = 1; x < stride - 1; x++)

@@ -1,0 +1,2 @@
+Final entry: 14 contacts, 52 samples, Warmup reached, history=617, left=16, right=9. Live phase=Playing, roster=14, wakes=433, treads=328.
+Focused swimmer contact take: 11 hand entries, 18 near-surface foot events, 38 deeper kick events, 80 captured frames.

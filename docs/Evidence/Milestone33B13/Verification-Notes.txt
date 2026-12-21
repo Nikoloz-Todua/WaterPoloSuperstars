@@ -1,0 +1,14 @@
+﻿Milestone 33B.1.3 final Windows Editor verification
+
+Current accepted baseline d82c86a. No Git writes.
+Production final Compare: 78 frames per tier, actual 4/6 m/s, human-scale peak gates pass, 3 close hero hand entry triggers / 36 frames, gentle 0.434 / power 1, skip 2 contacts / 2 bounces, goal 1-0, actual replay natural exit, live/replay net 0.125/0.165 m.
+Shared probe: centre RMS 3.030, 2.948, 2.174, 1.261 mm at moving, stopped +0.3, +1.3, +3.3 s; tread grows 47 -> 320; wake remains 194 after stop. Unused far end RMS 0.102 -> 0.330 mm.
+Full graphics preset fixture: 4.72/5.28/10.81 ms median Low/Medium/High. Shader variants warm prior to matched capture.
+Entry: first frame-limited fixture stopped at 7 entry contacts and PoolEntry; real time retry completed 14 contacts / 203 frames / Warmup / history 720, left/right 19/15.
+Transitions: opening possession Q1, Q2 ends switched false starts=2, Q3 ends switched true starts=3, Q4 ends switched true starts=4.
+All 11 Practice appearances passed selector and return, both hands/feet sampled and 4/6 m/s reached.
+Practice input fixture passed ordinary keyboard/touch/joystick, camera, gather, fake, shoot, pass/receive, block and out-of-range steal attempt. Field defense feed timeout ended first fixture. Fresh fake/keeper follow-up confirmed 2 progressive fake holds, water history growth, shot feed sequence delta 1, release Shot. No keeper save attempt in this particular drill. Production keeper tests each caught one, deflected six, late miss; staged lenses.
+Substitution initial timeout; retry staged keeper near gate, passed WaterEntry/Waiting/Crossing and original slot #13->#8.
+Exclusion first retry legal pass rejected because staged receiver was behind taker; next fixture used forward receiver, waiting gate (9.63,0,13.18), 15.32 s remaining, authoritative TimeServed completion. Profile and backup hashes unchanged.
+Two transient SkinnedMeshRenderer error entries at 18:57:23 and 19:13:24 UTC: Rendering stopped because data for mesh AthleteBody did not match expected data size and vertex stride. No cause isolated and no rig changes. Final Console ground truth 1 historical error, zero warnings, no compilation failure. Strict runtime/Editor Roslyn exit 0 each and Unity strict recompile passed. 6/6 Edit Mode tests passed.
+Final Editor: OlympicMatchArena saved, Edit Mode, Boot entry, arena GUID unchanged. Setup repeated with identical scene hashes. Retained marker assets compacted to 56 KB. Temporary run-background override and generated fallback font atlas restored. Real profile and backup hashes match before and after final test set.

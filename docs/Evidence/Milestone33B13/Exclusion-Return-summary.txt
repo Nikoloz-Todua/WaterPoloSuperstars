@@ -1,0 +1,4 @@
+OlympicMatchArena with 14 starters and a 0.220 m, 0.450 kg ball.
+Gate (9.63, 0.00, 13.18), stage Waiting, remaining 15.32s.
+Return TimeServed, stage Complete.
+Real profile and backup hashes unchanged.

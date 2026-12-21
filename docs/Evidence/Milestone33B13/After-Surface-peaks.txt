@@ -1,0 +1,6 @@
+Idle 0 peak=0.004102612 postStop=0
+Normal 3.999998 peak=0.01779914 postStop=0
+Sprint 5.999997 peak=0.04500489 postStop=0
+Stop 0 peak=0.03446113 postStop=0.01195405
+Turn 3.999998 peak=0.02339378 postStop=0
+Underwater 3.999998 peak=0.02335895 postStop=0

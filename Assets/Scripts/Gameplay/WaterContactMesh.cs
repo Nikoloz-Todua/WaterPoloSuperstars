@@ -1,4 +1,4 @@
-﻿using System.Runtime.InteropServices;
+using System.Runtime.InteropServices;
 using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -96,8 +96,7 @@ namespace ToduStudios.WaterPolo
             if (stamp.Kind is WaterContactKind.ShoulderWash or WaterContactKind.BodySurge) return;
             if (SurfaceCount >= surfaceBudget && ParticleCount >= particleBudget) return;
             bool low = quality == WaterEffectsQuality.Low;
-            if (low && (stamp.Kind == WaterContactKind.Pull || stamp.Kind == WaterContactKind.Kick || stamp.Kind == WaterContactKind.Exit ||
-                        stamp.Kind == WaterContactKind.Release)) return;
+            if (low && stamp.Kind == WaterContactKind.Pull) return;
             bool ballImpact = stamp.Kind == WaterContactKind.Impact || stamp.Kind == WaterContactKind.SkipImpact;
             bool impact = ballImpact || stamp.Kind == WaterContactKind.CeremonyImpact;
             bool wake = stamp.Kind == WaterContactKind.Wake || stamp.Kind == WaterContactKind.Bow ||
@@ -117,31 +116,85 @@ namespace ToduStudios.WaterPolo
             Vector3 across = Vector3.Cross(Vector3.up, axis);
             float progress = age / lifetime;
 
-            bool bubble = stamp.Kind == WaterContactKind.Pull || stamp.Kind == WaterContactKind.Kick;
-            bool submerged = bubble && stamp.Point.y < line - .24f;
-            // Surface waves are rendered only by the shared height field.
-            // Keep a small impact-local foam patch for aerated water.
-            if (impact && age < .32f && SurfaceCount < surfaceBudget)
+            float localLine = line + (displacement?.Height(stamp.Point) ?? 0f);
+            bool kick = stamp.Kind == WaterContactKind.Kick;
+            bool nearKick = kick && stamp.Point.y > localLine - .16f && stamp.Point.y < localLine + .10f;
+            bool bubble = stamp.Kind == WaterContactKind.Pull || kick && !nearKick;
+            bool submerged = bubble && stamp.Point.y < localLine - .24f;
+            bool entry = stamp.Kind == WaterContactKind.Entry;
+            bool surge = stamp.Kind is WaterContactKind.Keeper or WaterContactKind.ActionSplash;
+            // One visible-area multiplier per splash component, leaving contact
+            // strength, footprints, flight timing and underwater bubbles intact.
+            float splashArea = entry ? 1.25f : nearKick ? 1.125f : stamp.Kind == WaterContactKind.ActionSplash ? 1.18f : 1f;
+            bool sheetContact = impact || entry || nearKick || surge;
+            float sheetLife = impact ? .48f : .40f;
+            if (sheetContact && age < sheetLife && SurfaceCount < surfaceBudget)
             {
-                float size = stamp.Radius * (.25f + age * .8f);
-                var center = stamp.Point;
+                // Adjacent segments share their base and raised lip, producing a
+                // connected crown for impacts or a directional fan for limbs.
+                int sheets = impact ? (low ? 6 : 9) : (low ? 3 : 5);
+                float arc = impact ? 2f * Mathf.PI : 2.5f;
+                float launch = (.95f + 1.85f * stamp.Strength) * (stamp.Kind == WaterContactKind.CeremonyImpact ? 1.35f : 1f);
+                if (entry) launch *= 1.10f;
+                if (nearKick) launch *= .83f;
+                float opacity = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(sheetLife*.40f, sheetLife, age));
+                for (int i = 0; i < sheets && SurfaceCount < surfaceBudget; i++)
+                {
+                    float angleA = arc * (i / (float)sheets - .5f);
+                    float angleB = arc * ((i + 1) / (float)sheets - .5f);
+                    int keyA = seed * 31 + i * 137;
+                    int keyB = seed * 31 + (impact ? (i + 1) % sheets : i + 1) * 137;
+                    Vector3 outwardA = Mathf.Cos(angleA) * axis + Mathf.Sin(angleA) * across;
+                    Vector3 outwardB = Mathf.Cos(angleB) * axis + Mathf.Sin(angleB) * across;
+                    float forceA = .50f + .65f * Random01(keyA);
+                    float forceB = .50f + .65f * Random01(keyB);
+                    if (impact && travel.sqrMagnitude > 1f)
+                    {
+                        forceA *= .80f + .32f * Mathf.Max(0f, Vector3.Dot(outwardA, axis));
+                        forceB *= .80f + .32f * Mathf.Max(0f, Vector3.Dot(outwardB, axis));
+                    }
+                    float heightA = Mathf.Max(0f, launch * forceA * age - 4.9f * age * age);
+                    float heightB = Mathf.Max(0f, launch * forceB * age - 4.9f * age * age);
+                    if (Mathf.Max(heightA, heightB) < .014f) continue;
+                    heightA *= splashArea;
+                    heightB *= splashArea;
+                    float radius = stamp.Radius * (impact ? .30f : .20f) + age * (.22f + .30f * stamp.Strength);
+                    Vector3 drift = axis * (impact && travel.sqrMagnitude > 1f ? age * .65f : age * .24f);
+                    Vector3 baseA = stamp.Point + drift + outwardA * radius;
+                    Vector3 baseB = stamp.Point + drift + outwardB * radius;
+                    baseA.y = line + (displacement?.Height(baseA) ?? 0f) + .018f;
+                    baseB.y = line + (displacement?.Height(baseB) ?? 0f) + .018f;
+                    float spread = .045f + age * (.38f + .38f * stamp.Strength);
+                    Vector3 tipA = baseA + outwardA * spread + Vector3.up * heightA;
+                    Vector3 tipB = baseB + outwardB * spread + Vector3.up * heightB;
+                    Sheet(baseA, baseB, tipA, tipB, Tint(new Color32(207,244,252,255), opacity), Random01(keyA+3));
+                    SurfaceCount++;
+                }
+            }
+            // Aerated water adheres to the moving surface immediately below
+            // the fan and spreads a little before fading into the pool.
+            if (sheetContact && age < .57f && SurfaceCount < surfaceBudget)
+            {
+                float size = stamp.Radius * (.49f + age * .80f);
+                var center = stamp.Point + axis * (age * .18f);
                 center.y = line + SurfaceOffset;
-                Quad(center, across * size, axis * size * .8f,
-                    Tint(new Color32(209, 241, 250, 255), stamp.Strength * (1f-age/.32f) * .30f),
+                Quad(center, across * size, axis * size * (impact ? 1f : 1.25f),
+                    Tint(new Color32(209,241,250,255), stamp.Strength * (1f-age/.57f) * (impact ? .95f : .84f)),
                     0f, progress, true);
                 SurfaceCount++;
             }
             if (ballImpact) ImpactSurfaceCount++;
             if (ParticleCount >= particleBudget) return;
-            bool wet = impact || stamp.Kind == WaterContactKind.Entry || stamp.Kind == WaterContactKind.Exit ||
-                       stamp.Kind == WaterContactKind.Keeper || stamp.Kind == WaterContactKind.Gather || stamp.Kind == WaterContactKind.Release ||
+            bool wet = nearKick || impact || stamp.Kind == WaterContactKind.Entry || stamp.Kind == WaterContactKind.Exit ||
+                       surge || stamp.Kind == WaterContactKind.Gather || stamp.Kind == WaterContactKind.Release ||
                        stamp.Kind == WaterContactKind.Celebration;
-            if ((!wet && !bubble) || (low && !impact && stamp.Kind != WaterContactKind.Entry && stamp.Kind != WaterContactKind.Keeper)) return;
-            if (!bubble && !impact && Mathf.Abs(stamp.Point.y-line) > .17f) return;
+            if (!wet && !bubble) return;
+            if (low && bubble && !kick) return;
+            if (!bubble && !impact && Mathf.Abs(stamp.Point.y-localLine) > .20f) return;
             if (age >= (bubble ? .54f : .55f) || distance > rangeSquared * .54f) return;
 
-            int density = quality == WaterEffectsQuality.High ? 12 : quality == WaterEffectsQuality.Standard ? 7 : 3;
-            int particles = bubble ? (submerged ? density : 3) : Mathf.RoundToInt(density * (.57f + stamp.Strength * .9f));
+            int density = quality == WaterEffectsQuality.High ? 16 : quality == WaterEffectsQuality.Standard ? 10 : 5;
+            int particles = bubble ? (submerged ? Mathf.Max(2,density/3) : 3) : Mathf.RoundToInt(density * (.57f + stamp.Strength * .9f));
             if (impact || stamp.Kind == WaterContactKind.Keeper) particles += density;
             if (stamp.Kind == WaterContactKind.Exit || stamp.Kind == WaterContactKind.Release) particles = (particles + 1) / 2;
             for (int i = 0; i < particles && ParticleCount < particleBudget; i++)
@@ -152,19 +205,21 @@ namespace ToduStudios.WaterPolo
                 var direction = across * (Random01(key + 1) * 2f - 1f) + axis * (Random01(key + 7) * 1.5f - .34f);
                 if (stamp.Kind == WaterContactKind.SkipImpact) direction += axis * .95f;
                 float emphasis = impact || stamp.Kind == WaterContactKind.Keeper || stamp.Kind == WaterContactKind.Entry ? 1.2f : 1f;
-                float height = (.83f + Random01(key + 9) * 2.15f) * (.52f + stamp.Strength * .85f) * emphasis;
+                float height = (.82f + Random01(key + 9) * 1.9f) * (.45f + stamp.Strength * .8f) * emphasis;
+                if (nearKick) height *= .82f;
                 if (stamp.Kind == WaterContactKind.Exit) height *= .63f;
                 Vector3 position = stamp.Point + direction * ((.28f + stamp.Strength * 1.4f) * t + .025f);
                 if (bubble)
                     position.y = Mathf.Min(line - .012f, stamp.Point.y + t * (.33f + .32f * Random01(key + 6)));
                 else
                 {
-                    position.y += .033f + height * t - 5.8f * t * t;
+                    position.y = Mathf.Max(localLine,stamp.Point.y) + .018f + height * t - 4.9f * t * t;
                     if (position.y < line + (displacement?.Height(position) ?? 0f) + .016f) continue;
                 }
-                float size = (.0035f + .012f * Random01(key + 18)) * (.82f + stamp.Strength * .83f) * emphasis;
-                float opacity = Mathf.Clamp01((1f - t / (bubble ? .50f : .54f)) * (bubble ? .38f : .90f));
-                Quad(position, right * size, up * size * (bubble ? 1f : 1.65f),
+                float size = (.009f + .024f * Random01(key + 18)) * (.82f + stamp.Strength * .83f) * emphasis;
+                if (!bubble) size *= Mathf.Sqrt(splashArea) * Mathf.Lerp(1f,1.32f,Mathf.InverseLerp(6f,30f,Mathf.Sqrt(distance)));
+                float opacity = Mathf.Clamp01((1f - t / (bubble ? .50f : .54f)) * (bubble ? .34f : .92f));
+                Quad(position, right * size, up * size * (bubble ? 1f : 1.18f),
                     Tint(new Color32(213, 246, 252, 255), opacity), bubble ? 4f : 3f, 0f);
                 ParticleCount++;
             }
@@ -172,7 +227,7 @@ namespace ToduStudios.WaterPolo
 
         private static Color32 Tint(Color32 color, float alpha)
         {
-            color.a = (byte)(alpha * 255f);
+            color.a = (byte)(Mathf.Clamp01(alpha) * 255f);
             return color;
         }
 
@@ -192,6 +247,16 @@ namespace ToduStudios.WaterPolo
             v.Position = SurfacePoint(center + x - y, followSurface); v.UV = new Vector2( 1f, -1f); vertices[at + 1] = v;
             v.Position = SurfacePoint(center + x + y, followSurface); v.UV = new Vector2( 1f,  1f); vertices[at + 2] = v;
             v.Position = SurfacePoint(center - x + y, followSurface); v.UV = new Vector2(-1f,  1f); vertices[at + 3] = v;
+        }
+
+        private void Sheet(Vector3 baseA, Vector3 baseB, Vector3 tipA, Vector3 tipB, Color32 color, float irregularity)
+        {
+            int at = count++ * 4;
+            var vertex = new Vertex { Color = color, Shape = new Vector2(5f, irregularity) };
+            vertex.Position = baseA; vertex.UV = new Vector2(-1f,-1f); vertices[at] = vertex;
+            vertex.Position = baseB; vertex.UV = new Vector2(1f,-1f); vertices[at+1] = vertex;
+            vertex.Position = tipB; vertex.UV = new Vector2(1f,1f); vertices[at+2] = vertex;
+            vertex.Position = tipA; vertex.UV = new Vector2(-1f,1f); vertices[at+3] = vertex;
         }
 
         private Vector3 SurfacePoint(Vector3 point, bool followSurface)

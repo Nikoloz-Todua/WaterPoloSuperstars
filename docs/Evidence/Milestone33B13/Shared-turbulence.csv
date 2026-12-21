@@ -1,0 +1,5 @@
+stage,centre_rms_m,centre_peak_m,unused_rms_m,unused_peak_m,tread_events,wake_events
+fourteen moving,0.003030,0.020686,0.000102,0.000548,47,194
+0.3 s after stopping,0.002948,0.017931,0.000126,0.000609,79,194
+1.3 s after stopping,0.002174,0.015655,0.000234,0.000952,165,194
+3.3 s after stopping,0.001261,0.005209,0.000330,0.001350,320,194

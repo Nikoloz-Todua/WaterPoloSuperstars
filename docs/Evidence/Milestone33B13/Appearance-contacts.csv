@@ -1,0 +1,12 @@
+appearance,height,left_entries,right_entries,kicks,tread,normal_speed,sprint_speed,returned
+WPS_Athlete_002,1.9,3,2,30,4,4.00,6.00,True
+WPS_Athlete_003,1.8,3,2,32,4,4.00,6.00,True
+WPS_Athlete_004,1.85,3,2,32,4,4.00,6.00,True
+WPS_Athlete_005,2,3,2,32,4,4.00,6.00,True
+WPS_Athlete_006,1.95,3,2,30,5,4.00,6.00,True
+WPS_Athlete_007,1.75,3,2,32,4,4.00,6.00,True
+WPS_Athlete_008,1.75,3,2,32,4,4.00,6.00,True
+WPS_Unique_Athlete_001,1.9,2,2,32,4,4.00,6.00,True
+WPS_Unique_Athlete_002,1.9,3,2,32,4,4.00,6.00,True
+WPS_Unique_Athlete_003,1.85,2,2,32,5,4.00,6.00,True
+WPS_Unique_Athlete_004,1.9,3,2,30,4,4.00,6.00,True

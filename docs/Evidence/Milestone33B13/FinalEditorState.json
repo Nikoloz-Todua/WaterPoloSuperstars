@@ -1,0 +1,26 @@
+﻿{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "Temp/B13/PoolCloseout.cs",
+      "entry": "PoolCloseout.Run"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 24,
+      "executeMs": 703,
+      "assemblyName": "PipelineRunScript_PoolCloseout_f493806c690e45159a54f2b92b8b0150",
+      "success": true,
+      "result": "Scene=Assets/Scenes/OlympicMatchArena.unity dirty=False playing=False playEntry=Boot arenaGuid=5c4d3741df6b7f54e8cfd34d391d78d1"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\todua\\UnityProjects\\WaterPoloSuperstars"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

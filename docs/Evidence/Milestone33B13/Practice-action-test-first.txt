@@ -1,0 +1,36 @@
+PASS 22024: Boot reached MainLobby
+PASS 22177: Studio opened Practice Pool
+PASS 22184: Dry render texture and preview camera released
+PASS 22184: Independent practice context
+PASS 22184: Cap continuity and production ball rig
+PASS 22184: Free Swim alone
+PASS 22184: Competition ball dimensions and mass
+PASS 22200: Keyboard swim
+PASS 22214: Keyboard sprint
+PASS 22252: Pointer orbit
+PASS 22264: Wheel zoom
+PASS 22264: Orbit preserves input direction
+PASS 22289: Simulated two-touch pinch
+PASS 22376: Simulated touch joystick
+PASS 22513: Wet pickup with gameplay input
+PASS 22560: Gather to evaluated hand
+PASS 22585: Keyboard progressive fake
+PASS 22731: Wet pickup with gameplay input
+PASS 22777: Gather to evaluated hand
+PASS 22868: Keyboard physical shot
+PASS 22937: Optional shooting goalkeeper enabled
+PASS 23041: Wet pickup with gameplay input
+PASS 23086: Gather to evaluated hand
+PASS 23174: Physical shot with goalkeeper
+PASS 23203: Reset Ball clears ownership and velocity
+PASS 23328: Wet pickup with gameplay input
+PASS 23372: Gather to evaluated hand
+PASS 23383: Physical outward pass
+PASS 23407: Partner received physical pass
+PASS 23501: Physical return pass
+PASS 23608: Player received return pass
+PASS 23625: Defense starts with opponent possession
+PASS 23633: Keyboard engaged live block presentation
+PASS 23659: Keyboard attempted physical steal
+Steal result OutOfRange
+FAIL 26093: Field defense live shot feed

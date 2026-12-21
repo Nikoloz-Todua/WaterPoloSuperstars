@@ -1,0 +1,4 @@
+case,screen,frames,median_ms,p95_ms,cpu_ms,gpu_ms,render_ms,anim_ms,sample_ms,mesh_ms,draws,triangles,allocated_MB,managed_MB,gc_bytes,patch_peak,sprite_peak,left,right,wakes
+crossing-0,1951x1052,78,4.88,7.65,5.0491,1.449,,0.5023,0.0381,0.1991,639.1,1852506,1301.0,115.4,9187,32,38,1,2,62
+crossing-1,1951x1052,78,5.34,7.18,5.3456,1.504,,0.5089,0.0399,0.3928,639.0,1867789,1301.9,120.3,9188,64,84,4,4,68
+crossing-2,1951x1052,78,10.67,13.00,10.8329,0.915,,0.5810,0.0467,1.2628,1388.0,3407573,1301.6,113.0,11780,96,144,16,23,124

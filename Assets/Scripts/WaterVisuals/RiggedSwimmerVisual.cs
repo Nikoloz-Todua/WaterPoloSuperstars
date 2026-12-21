@@ -123,6 +123,14 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         public int ReleaseAnimations { get; private set; }
         public int SaveAnimations { get; private set; }
         public float Locomotion { get; private set; }
+        internal bool TryReadWaveShoulders(out AthleteStrokePresentation.SwimWaveShoulders joints)
+        {
+            joints = default;
+            return fittedStroke != null && fittedStroke.TryReadWaveShoulders(out joints);
+        }
+        internal bool WaterThrowAction => identity != null && ball != null &&
+            (followMotion != ThrowMotion.None || ball.ControlsEvaluatedGrip(identity.Interaction) &&
+                (ball.HasPendingThrow || charge != null && charge.IsCharging || combat != null && combat.Pump.Load > .08f));
         public bool Preview=>identity==null;
         public float PreviewPlaybackSpeed { get; set; } = 1f;
         public string AppearanceId { get; private set; } = AthleteLibrary.Baseline;
@@ -407,6 +415,8 @@ namespace ToduStudios.WaterPolo.WaterVisuals
                 fittedStroke?.ApplySwimGirdle(forward, stroke, Mathf.Clamp01(animator.GetFloat(Move) - 1f));
                 if (stroke > .001f) digits?.ApplyDigits(AthleteHandPresentation.Pose.Stroke, stroke);
                 swimHands.Apply(stroke);
+                if (!Preview && water != null && water.UsesContactSampling)
+                    fittedStroke?.CoverSwimShoulders(forward, stroke, water);
             }
             if(water!=null && !water.UsesContactSampling && (identity==null||identity.EligibleForPlay))
             {

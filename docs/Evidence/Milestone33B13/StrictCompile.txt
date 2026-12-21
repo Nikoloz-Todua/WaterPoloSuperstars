@@ -1,0 +1,3 @@
+Assembly-CSharp: pinned Unity Roslyn warnings-as-errors, exit 0
+
+Assembly-CSharp-Editor: pinned Unity Roslyn warnings-as-errors, exit 0

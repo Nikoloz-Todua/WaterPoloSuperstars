@@ -1,0 +1,136 @@
+# Milestone 33B.1.3 production, verification and compact evidence. Human performs all Git writes.
+Assets/Arena/CompetitionVenue/Competition Polymer retained wall references.asset
+Assets/Arena/CompetitionVenue/Competition Polymer retained wall references.asset.meta
+Assets/Arena/CompetitionVenue/Competition Red retained wall references.asset
+Assets/Arena/CompetitionVenue/Competition Red retained wall references.asset.meta
+Assets/Arena/CompetitionVenue/Competition Yellow retained wall references.asset
+Assets/Arena/CompetitionVenue/Competition Yellow retained wall references.asset.meta
+Assets/Arena/CompetitionVenue/Professional Green float polymer.mat
+Assets/Arena/CompetitionVenue/Professional Green float polymer.mat.meta
+Assets/Arena/CompetitionVenue/Professional Green segmented floats.asset
+Assets/Arena/CompetitionVenue/Professional Green segmented floats.asset.meta
+Assets/Arena/CompetitionVenue/Professional Red float polymer.mat
+Assets/Arena/CompetitionVenue/Professional Red float polymer.mat.meta
+Assets/Arena/CompetitionVenue/Professional Red segmented floats.asset
+Assets/Arena/CompetitionVenue/Professional Red segmented floats.asset.meta
+Assets/Arena/CompetitionVenue/Professional White float polymer.mat
+Assets/Arena/CompetitionVenue/Professional White float polymer.mat.meta
+Assets/Arena/CompetitionVenue/Professional White segmented floats.asset
+Assets/Arena/CompetitionVenue/Professional White segmented floats.asset.meta
+Assets/Arena/CompetitionVenue/Professional Yellow float polymer.mat
+Assets/Arena/CompetitionVenue/Professional Yellow float polymer.mat.meta
+Assets/Arena/CompetitionVenue/Professional Yellow segmented floats.asset
+Assets/Arena/CompetitionVenue/Professional Yellow segmented floats.asset.meta
+Assets/Editor/PoolRefinementSetup.cs
+Assets/Editor/PoolRefinementSetup.cs.meta
+Assets/Scenes/OlympicMatchArena.unity
+Assets/Scenes/PracticePool.unity
+Assets/Scripts/Gameplay/FloatingPoolEquipment.cs
+Assets/Scripts/Gameplay/FloatingPoolEquipment.cs.meta
+Assets/Scripts/Gameplay/WaterContactMesh.cs
+Assets/Scripts/Gameplay/WaterContactPresentation.cs
+Assets/Scripts/Gameplay/WaterSurfaceDisplacement.cs
+Assets/Scripts/WaterVisuals/PoolWaterVisuals.cs
+Assets/Shaders/PoolContactWater.shader
+Assets/Shaders/Uber Stylized Water/Shader/UberStylizedWater.shader
+Tools/Verification/PoolAthleteContactsReview.cs
+Tools/Verification/PoolRefinementVerification.cs
+docs/Evidence/Milestone33B13/After-Ball-contacts.txt
+docs/Evidence/Milestone33B13/After-Broadcast.jpg
+docs/Evidence/Milestone33B13/After-Empty.jpg
+docs/Evidence/Milestone33B13/After-Gentle-impact.jpg
+docs/Evidence/Milestone33B13/After-Goal.jpg
+docs/Evidence/Milestone33B13/After-Hand-Foot.jpg
+docs/Evidence/Milestone33B13/After-Hand-contacts.txt
+docs/Evidence/Milestone33B13/After-High.jpg
+docs/Evidence/Milestone33B13/After-Idle.jpg
+docs/Evidence/Milestone33B13/After-Low.jpg
+docs/Evidence/Milestone33B13/After-Medium.jpg
+docs/Evidence/Milestone33B13/After-Net-impact.txt
+docs/Evidence/Milestone33B13/After-Normal.jpg
+docs/Evidence/Milestone33B13/After-Performance.csv
+docs/Evidence/Milestone33B13/After-Power-impact.jpg
+docs/Evidence/Milestone33B13/After-Practice.jpg
+docs/Evidence/Milestone33B13/After-Refraction-disabled.jpg
+docs/Evidence/Milestone33B13/After-Ropes.jpg
+docs/Evidence/Milestone33B13/After-Skip.jpg
+docs/Evidence/Milestone33B13/After-Sprint.jpg
+docs/Evidence/Milestone33B13/After-Stop.jpg
+docs/Evidence/Milestone33B13/After-Surface-peaks.txt
+docs/Evidence/Milestone33B13/After-Turn.jpg
+docs/Evidence/Milestone33B13/After-Underwater.jpg
+docs/Evidence/Milestone33B13/Appearance-006-sprint.jpg
+docs/Evidence/Milestone33B13/Appearance-U004-sprint.jpg
+docs/Evidence/Milestone33B13/Appearance-contacts.csv
+docs/Evidence/Milestone33B13/Ball-contacts-slow.mp4
+docs/Evidence/Milestone33B13/Before-Broadcast.jpg
+docs/Evidence/Milestone33B13/Before-Crossing.jpg
+docs/Evidence/Milestone33B13/Before-Empty.jpg
+docs/Evidence/Milestone33B13/Before-Goal.jpg
+docs/Evidence/Milestone33B13/Before-Idle.jpg
+docs/Evidence/Milestone33B13/Before-Net-impact.txt
+docs/Evidence/Milestone33B13/Before-Normal.jpg
+docs/Evidence/Milestone33B13/Before-Performance.csv
+docs/Evidence/Milestone33B13/Before-Practice.jpg
+docs/Evidence/Milestone33B13/Before-Sprint.jpg
+docs/Evidence/Milestone33B13/Before-Stop.jpg
+docs/Evidence/Milestone33B13/Before-Surface-peaks.txt
+docs/Evidence/Milestone33B13/Before-Underwater.jpg
+docs/Evidence/Milestone33B13/Blue-High-Left.jpg
+docs/Evidence/Milestone33B13/Defense-Substitution-summary.txt
+docs/Evidence/Milestone33B13/EditModeTests.json
+docs/Evidence/Milestone33B13/Exchange-WaterEntry.jpg
+docs/Evidence/Milestone33B13/Exclusion-Return-summary.txt
+docs/Evidence/Milestone33B13/Exclusion-Returned.jpg
+docs/Evidence/Milestone33B13/Exclusion-Waiting.jpg
+docs/Evidence/Milestone33B13/Final-Net-impact.txt
+docs/Evidence/Milestone33B13/Final-Performance.csv
+docs/Evidence/Milestone33B13/FinalConsole.json
+docs/Evidence/Milestone33B13/FinalEditorState.json
+docs/Evidence/Milestone33B13/FinalRelease-Net-impact.txt
+docs/Evidence/Milestone33B13/FinalRelease-Performance.csv
+docs/Evidence/Milestone33B13/FullQuality-Performance.csv
+docs/Evidence/Milestone33B13/Goal-net-replay.mp4
+docs/Evidence/Milestone33B13/Halftime.jpg
+docs/Evidence/Milestone33B13/Hand-and-foot-contact-slow.mp4
+docs/Evidence/Milestone33B13/Keeper-Blue-summary.txt
+docs/Evidence/Milestone33B13/Keeper-Substitution.jpg
+docs/Evidence/Milestone33B13/Keeper-White-summary.txt
+docs/Evidence/Milestone33B13/Polished-Net-impact.txt
+docs/Evidence/Milestone33B13/Polished-Performance.csv
+docs/Evidence/Milestone33B13/Pool-entry-blue.jpg
+docs/Evidence/Milestone33B13/Pool-entry-white.jpg
+docs/Evidence/Milestone33B13/Pool-entry.mp4
+docs/Evidence/Milestone33B13/Practice-Block.jpg
+docs/Evidence/Milestone33B13/Practice-Fake.jpg
+docs/Evidence/Milestone33B13/Practice-Pass-Flight.jpg
+docs/Evidence/Milestone33B13/Practice-Possession.jpg
+docs/Evidence/Milestone33B13/Practice-Receive.jpg
+docs/Evidence/Milestone33B13/Practice-Shot.jpg
+docs/Evidence/Milestone33B13/Practice-Steal.jpg
+docs/Evidence/Milestone33B13/Practice-action-test-first.txt
+docs/Evidence/Milestone33B13/Practice-feed-probe.txt
+docs/Evidence/Milestone33B13/Practice-followup.txt
+docs/Evidence/Milestone33B13/Practice-repeated-fake.mp4
+docs/Evidence/Milestone33B13/Profile-before-final-tests.sha256
+docs/Evidence/Milestone33B13/Profile-final.sha256
+docs/Evidence/Milestone33B13/README.md
+docs/Evidence/Milestone33B13/Release-Net-impact.txt
+docs/Evidence/Milestone33B13/Release-Performance.csv
+docs/Evidence/Milestone33B13/Review-20261220-184518-Net-impact.txt
+docs/Evidence/Milestone33B13/Review-20261220-184518-Performance.csv
+docs/Evidence/Milestone33B13/Review-Net-impact.txt
+docs/Evidence/Milestone33B13/Review-Performance.csv
+docs/Evidence/Milestone33B13/SceneHashesAfterRepeat.txt
+docs/Evidence/Milestone33B13/Shared-moving.jpg
+docs/Evidence/Milestone33B13/Shared-treading.jpg
+docs/Evidence/Milestone33B13/Shared-turbulence.csv
+docs/Evidence/Milestone33B13/StrictCompile.txt
+docs/Evidence/Milestone33B13/Swimming-sprint-stop-underwater.mp4
+docs/Evidence/Milestone33B13/Verification-Notes.txt
+docs/Evidence/Milestone33B13/White-Low-Right.jpg
+docs/MILESTONE_33B13_FILES.txt
+docs/MILESTONE_33B13_FINAL_REPORT.md
+docs/MILESTONE_33B13_LIVE_HANDOFF.md
+docs/MILESTONE_33B13_MANUAL_TEST_GUIDE.md
+plan.md

@@ -1,0 +1,3 @@
+Gentle 0.4341095
+Power 1
+Skip release=True contacts=2 bounces=2

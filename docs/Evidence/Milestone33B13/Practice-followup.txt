@@ -1,0 +1,4 @@
+Fake 1 peak 0.433, water history 8
+Fake 2 peak 0.426, water history 21
+Keeper drill attempts 0, catches 0, deflections 0, recorded contacts 92
+Return to same Studio appearance and teardown True

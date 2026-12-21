@@ -1,4 +1,4 @@
-﻿Shader "UberStylizedWater"
+Shader "UberStylizedWater"
 {
     Properties
     {
@@ -2811,52 +2811,126 @@
             #endif
             surface.BaseColor = _MixFog_ac3e2911ed9a4c8d8e9d47152e85d8bf_Out_1_Vector3;
             surface.Alpha = _EnableRefraction_b031462d93e24937987f6adeea2830e8_Out_0_Float;
-            // Reuse the graph's world-depth transmission. A short, soft
-            // transition at the waterline keeps caps and the floating ball clear.
-            half path = saturate(1.0h - _DepthFadeWorldPosition_5fcf0178624145ffa0dc20417c9a1c1a_WordSpace_1_Float);
-            half film = smoothstep(0.0h, 0.16h, path);
-            half slope = saturate(length(IN.WorldSpaceNormal.xz) * 2.8h);
-            half density = (0.34h * film + 0.10h * path + .25h * slope * film) * _PoolTransmission;
-            half3 tint = lerp(half3(.012h,.49h,.76h),half3(.010h,.34h,.66h),path);
-            // The displaced normal refracts the pool image and redirects a
-            // broad overhead light lobe. Fine normal waves break up the lobe.
-            half3 view = normalize(IN.WorldSpaceViewDirection);
-            half3 n = normalize(IN.WorldSpaceNormal + half3(waveSlope.x * .24h,0,waveSlope.y * .24h));
-            half3 reflected = reflect(-view,n);
-            half incidence = saturate(dot(n,view));
-            half fresnel = .02h + .98h * pow(1.0h-incidence,5.0h);
-            half light = pow(saturate(dot(reflected,normalize(half3(.30h,.89h,.35h)))),18.0h);
-            half glint = pow(saturate(dot(reflected,normalize(half3(-.62h,.75h,.22h)))),34.0h);
-            half3 transmission = lerp(surface.BaseColor, tint, density);
-            half facingLight = dot(n.xz,half2(-.58h,.81h));
-            transmission *= 1.0h + (.48h * facingLight - .14h * slope) * _PoolTransmission;
-            surface.BaseColor = lerp(transmission, half3(.36h,.66h,.79h), fresnel * .45h * _PoolTransmission);
-            surface.BaseColor += (light * .12h + glint * .25h) * half3(.75h,.92h,1.0h) * _PoolTransmission;
-            // Fine moving reflection facets are strongest along disturbed slopes.
-                        half2 fine = _var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545_Normal_2_Vector3.xy;
-            half waveEnergy = smoothstep(.025h,.27h,length(IN.WorldSpaceNormal.xz));
-            // Disturbed facets turn toward and away from overhead strips. This
-            // uses the propagated gradient, so the contrast travels with the
-            // actual wave and is continuous between intersecting wakes.
-            half3 facetNormal = normalize(n + half3(fine.x*.32h,0,fine.y*.32h));
-            half3 reflectedFacet = reflect(-view,facetNormal);
-            half panels = pow(saturate(dot(reflectedFacet,normalize(half3(.54h,.80h,.27h)))),9.0h);
-            panels += pow(saturate(dot(reflectedFacet,normalize(half3(-.49h,.84h,-.22h)))),12.0h);
-            half3 facetColor = lerp(half3(.025h,.20h,.32h),half3(.54h,.82h,.94h),saturate(panels));
-            surface.BaseColor = lerp(surface.BaseColor,facetColor, waveEnergy*.38h*_PoolTransmission);
-            half shimmer = smoothstep(.16h,.55h,abs(fine.x-fine.y));
-            surface.BaseColor += half3(.10h,.19h,.22h) * shimmer * waveEnergy * _PoolTransmission;
-            surface.BaseColor *= lerp(half3(1,1,1),half3(.92h,1.02h,1.04h),_PoolTransmission);
-            surface.Alpha = lerp(surface.Alpha, 1.0h, density);
-            if (_PoolTransmission > .5h && _WorldSpaceCameraPos.y < IN.WorldSpacePosition.y - .04h)
+            // Competition water composites one transmitted opaque image. Blending
+            // a displaced copy over the original opaque scene duplicates limbs.
+            if (_PoolTransmission > .5h)
             {
-                // Looking up from water: total internal reflection beyond the Snell window.
-                half snell = smoothstep(.63h,.70h,abs(dot(n,view)));
-                half facets = saturate(abs(_var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545_Normal_2_Vector3.x) * 1.8h + slope);
-                half3 internalReflection = lerp(half3(.018h,.17h,.26h),half3(.16h,.55h,.68h),facets*.62h);
-                surface.BaseColor = lerp(internalReflection,
-                    surface.BaseColor * half3(.65h,.91h,1.0h),snell);
-                surface.Alpha = lerp(.96h,.48h,snell);
+                float2 uv = IN.NDCPosition.xy;
+                float waterEye = -TransformWorldToView(IN.WorldSpacePosition).z;
+                float originalEye;
+                Unity_SceneDepth_Eye_float(float4(uv,0,1), originalEye);
+                float path = clamp(originalEye - waterEye, 0.0, 7.0);
+                half3 view = normalize(IN.WorldSpaceViewDirection);
+                // Intersecting, travelling wave slopes with different wavelengths.
+                // The coarse gradient comes from the shared height field; the
+                // shorter waves bend with it and supply continuous specular detail.
+                float t = _Time.y;
+                float2 warp = sin(float2(dot(poolXZ,float2(.83,1.15)),
+                    dot(poolXZ,float2(-1.13,.65))) + float2(t*.52,-t*.41));
+                float4 phase = float4(dot(poolXZ,float2(7.4,3.4)),
+                    dot(poolXZ,float2(-4.7,9.0)),dot(poolXZ,float2(13.6,-5.3)),
+                    dot(poolXZ,float2(3.1,16.0))) + float4(-3.3,4.2,-5.8,6.9)*t;
+                phase += float4(warp.x,warp.y,warp.y*.8,warp.x*.9);
+                float4 waves = cos(phase);
+                half2 ripple = waves.x*half2(.065h,.029h) + waves.y*half2(-.025h,.055h) +
+                    waves.z*half2(.039h,-.015h) + waves.w*half2(.009h,.041h);
+                half2 gradient = IN.WorldSpaceNormal.xz;
+                half activity = smoothstep(.004h,.095h,length(gradient));
+                half2 detail = _var2WayNormalBlend_1fcc4119162b41d1afe9dba60f626545_Normal_2_Vector3.xy;
+                half3 n = normalize(IN.WorldSpaceNormal + half3(
+                    ripple.x*(.75h+activity*.70h)+detail.x*.19h,0,
+                    ripple.y*(.75h+activity*.70h)+detail.y*.19h));
+                // Refraction is derived from these same slopes. Reject samples
+                // crossing opaque silhouettes, and retain a single transmitted image.
+                float2 opticalSlope = mul((float3x3)UNITY_MATRIX_V, n).xy -
+                    mul((float3x3)UNITY_MATRIX_V,float3(0,1,0)).xy;
+                float2 offset = opticalSlope * _Refraction_Strength * (.13 + activity*.25) *
+                    saturate(path * 1.8) * min(1.0, 8.0/max(waterEye,1.0));
+                offset = clamp(offset, -.0045, .0045);
+                float2 shifted = saturate(uv + offset);
+                float shiftedEye;
+                Unity_SceneDepth_Eye_float(float4(shifted,0,1), shiftedEye);
+                float continuity = 1.0 - smoothstep(.06, .32, abs(shiftedEye-originalEye));
+                continuity *= smoothstep(.015,.12,shiftedEye-waterEye);
+                float2 sampleUV = lerp(uv, shifted, continuity);
+                float3 sceneColor;
+                Unity_SceneColor_float(float4(sampleUV,0,1), sceneColor);
+                // Keep the approved blue transmission coefficients. A shallow
+                // contact film adds optical separation around submerged limbs.
+                half3 transmittance = exp(-half3(.43h,.10h,.034h) * min(path,4.5));
+                half3 transmission = sceneColor * transmittance +
+                    half3(.008h,.105h,.19h) * (1.0h-exp(-.19h*path));
+                // Project focused light onto the opaque point below the water,
+                // using actual optical depth. It stays on submerged geometry.
+                #if defined(_ENABLECAUSTICS)
+                float rayCos = max(.18, mul((float3x3)UNITY_MATRIX_V,view).z);
+                float3 submergedPoint = IN.WorldSpacePosition - view * path / rayCos;
+                float2 causticUV = submergedPoint.xz * .69 + n.xz * .13 + float2(t*.027,-t*.019);
+                half focus = SAMPLE_TEXTURE2D(_Caustics_Map, sampler_Caustics_Map, causticUV).r;
+                half projectedLight = smoothstep(.035h,.34h,focus) * smoothstep(.04h,.28h,path) *
+                    (1.0h-smoothstep(3.0h,7.0h,path));
+                transmission *= 1.0h + projectedLight * .28h;
+                transmission += half3(.07h,.16h,.19h) * projectedLight;
+                #endif
+                half shallowFilm = smoothstep(.015h,.18h,path) * (1.0h-smoothstep(.24h,1.25h,path));
+                transmission = lerp(transmission, transmission*half3(.63h,.87h,1.02h),
+                    shallowFilm*(.50h+activity*.32h));
+                half incidence = saturate(dot(n,view));
+                half fresnel = .02h + .98h * pow(1.0h-incidence,5.0h);
+                // Short capillary waves ride the real height-field slope and
+                // break up reflections in a crowded wake. Their normals do not
+                // add large screen-space refraction offsets.
+                float2 microPhase = float2(dot(poolXZ,float2(25.3,8.4)),
+                    dot(poolXZ,float2(-13.8,28.6))) + float2(-8.6,10.1)*t + float2(waves.y,waves.x)*1.7;
+                half2 micro = cos(microPhase.x)*half2(.036h,.012h) + cos(microPhase.y)*half2(-.018h,.037h);
+                half3 specNormal = normalize(n + half3(micro.x,0,micro.y)*(.65h+activity*1.6h));
+                half3 reflected = reflect(-view,specNormal);
+                // Reflect elongated overhead fixtures on the changing normal.
+                // Their apparent position bends with the surface and view angle.
+                // A broad, low-level environment term supplies the rest of the reflection.
+                float reflectedUp = abs(reflected.y);
+                float2 lightPoint = poolXZ + reflected.xz * (6.5 / max(.19, reflectedUp));
+                float lampU = lightPoint.x * .34;
+                float lampV = lightPoint.y * .085;
+                float lampDist = abs(frac(lampU)-.5);
+                float lampWidth = min(.10, max(.026, fwidth(lampU)*.75));
+                half longStrip = (1.0h-smoothstep(lampWidth,lampWidth+.045,lampDist)) *
+                    smoothstep(.08h,.23h,abs(frac(lampV)-.5));
+                float secondU = dot(lightPoint,float2(.16,.38)) + .15;
+                float secondDist = abs(frac(secondU)-.5);
+                float secondWidth = min(.10,max(.023,fwidth(secondU)*.6));
+                half shortStrip = (1.0h-smoothstep(secondWidth,secondWidth+.037,secondDist)) *
+                    smoothstep(.25h,.44h,abs(frac(lightPoint.x*.11+.33)-.5));
+                half strips = (longStrip+shortStrip*.28h)*smoothstep(.08h,.30h,reflectedUp);
+                half3 reflectedColor = half3(.085h,.35h,.50h);
+                reflectedColor = lerp(reflectedColor,saturate(_EnablePlanerReflection_e24657a41d8948a788c18f4c17df9fee_Out_0_Vector3)*half3(.72h,.87h,.97h),.12h);
+                surface.BaseColor = lerp(transmission, reflectedColor, saturate(fresnel*.88h+.065h+activity*.055h));
+                half slopeLight = clamp(dot(n.xz,half2(-.53h,.85h))*.65h + dot(gradient,half2(-.64h,.77h))*2.4h,-.30h,.30h);
+                surface.BaseColor *= 1.0h + slopeLight;
+                // The propagated slope redirects these reflections, and fine
+                // normal detail breaks the reflected fixtures into liquid facets.
+                // Reflection strength increases continuously with the local waves.
+                half sparkle = smoothstep(.60h,.92h,abs(waves.z*.62h+waves.w*.38h));
+                half glint = strips*(.075h+activity*.29h)*(.48h+.52h*sparkle)*saturate(_Reflection_Strength*2.5h);
+                half face = smoothstep(.018h,.12h, dot(gradient,half2(.64h,.77h)));
+                surface.BaseColor += half3(.72h,.91h,1.0h)*(glint+face*activity*.085h);
+                // The waterline remains readable from shallow and overhead views.
+                half contactFilm = smoothstep(.006h,.033h,path)*(1.0h-smoothstep(.045h,.17h,path));
+                surface.BaseColor += half3(.28h,.40h,.47h)*contactFilm*(.45h+activity*.55h);
+                surface.Alpha = 1.0h;
+                if (_WorldSpaceCameraPos.y < IN.WorldSpacePosition.y - .04h)
+                {
+                    // Underwater, nearby ripples alter the Snell window and
+                    // reflect the basin back down. The same moving normal drives
+                    // the liquid ceiling even where the transmitted sky is uniform.
+                    half snell = smoothstep(.59h,.71h,abs(dot(n,view)));
+                    half underLight = saturate(.47h+dot(specNormal.xz,half2(.65h,-.76h))*2.0h+activity*.30h);
+                    half3 internalReflection = lerp(half3(.024h,.25h,.37h),
+                        half3(.15h,.57h,.69h),underLight);
+                    half3 above = sceneColor*half3(.75h,.95h,1.0h)*(1.0h+slopeLight*.65h);
+                    surface.BaseColor = lerp(internalReflection,above,snell);
+                    surface.BaseColor += half3(.30h,.63h,.76h)*strips*(.16h+activity*.35h);
+                }
             }
             return surface;
         }

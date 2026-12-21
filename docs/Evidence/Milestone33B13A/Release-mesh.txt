@@ -1,0 +1,6 @@
+Idle Interactive competition water grid verts=28350 maxSlope=0.04791525
+Normal Interactive competition water grid verts=28350 maxSlope=0.1283399
+Sprint Interactive competition water grid verts=28350 maxSlope=0.2589408
+Stop Interactive competition water grid verts=28350 maxSlope=0.08730494
+Turn Interactive competition water grid verts=28350 maxSlope=0.11238
+Underwater Interactive competition water grid verts=28350 maxSlope=0.1788862
