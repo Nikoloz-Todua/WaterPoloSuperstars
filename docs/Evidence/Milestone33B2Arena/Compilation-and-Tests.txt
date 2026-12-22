@@ -1,0 +1,1 @@
+Unity strict recompilation: up_to_date, 0 errors, 0 warnings. Edit Mode: 6/6 passed. Current Console: 0 errors, 0 warnings. Unchanged Aquatic Series Graphics shader warning at line 69: use of potentially uninitialized variable (Push). Both protected water shaders: 0 messages.

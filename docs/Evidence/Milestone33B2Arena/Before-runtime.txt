@@ -1,0 +1,1 @@
+Before variant=0 stages=ArenaIntro,TeamWalkout shots=|Championship bowl|Across the competition pool|Behind the starters|Walkout toward the pool starter=14 pennants=0 captainGreeting=0 movingHighFives=0 entries=0 live=True wallMedianMs=24.05 resolution=1951x1052 physical replay both cameras, score=1

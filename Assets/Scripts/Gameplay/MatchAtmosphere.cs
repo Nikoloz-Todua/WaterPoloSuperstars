@@ -22,11 +22,20 @@ namespace ToduStudios.WaterPolo
         [SerializeField] private MatchNotificationBanner notifications;
         private AudioSource source, crowdSource;
         private float sfxLevel=1f, crowdLevel=1f;
+        private bool presentationCrowdPaused;
         public bool SupportsCrowdAudio => crowd != null;
         public float SfxVolume => sfxLevel;
         public float CrowdVolume => crowdLevel;
         public void SetVolumes(float effects, float atmosphere)
         { sfxLevel=Mathf.Clamp01(effects);crowdLevel=Mathf.Clamp01(atmosphere);if(source!=null)source.volume=sfxLevel;if(crowdSource!=null)crowdSource.volume=crowdLevel; }
+        internal void PresentCrowd(float gain,bool paused)
+        {
+            if(crowdSource==null)return;
+            crowdSource.volume=Mathf.Clamp01(crowdLevel*gain);
+            if(paused==presentationCrowdPaused)return;
+            presentationCrowdPaused=paused;
+            if(paused)crowdSource.Pause();else crowdSource.UnPause();
+        }
         private AudioClip whistleCue, goalCue, saveCue, impactCue;
         private AudioClip strongWhistleCue;
         private MatchPhase previousPhase;

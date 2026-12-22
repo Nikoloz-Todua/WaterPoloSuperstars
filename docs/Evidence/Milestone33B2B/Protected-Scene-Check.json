@@ -1,0 +1,120 @@
+{
+  "baseline": "33B.2 local scene copy in Temp/33B2B/Before",
+  "protectedComponents": {
+    "PoolBounds": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "PoolWaterVisuals": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "WaterInteractionEffects": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "GoalMouth": {
+      "count": 2,
+      "allByteIdentical": true
+    },
+    "GoalNetReaction": {
+      "count": 2,
+      "allByteIdentical": true
+    },
+    "BallController": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "SwimmerMotor": {
+      "count": 14,
+      "allByteIdentical": true
+    },
+    "RiggedSwimmerVisual": {
+      "count": 14,
+      "allByteIdentical": true
+    },
+    "PrototypeMatch": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "MatchRules": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "PrototypeSwimmerAI": {
+      "count": 12,
+      "allByteIdentical": true
+    },
+    "PrototypeGoalkeeper": {
+      "count": 2,
+      "allByteIdentical": true
+    },
+    "PlayerSelection": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "SwimmerIdentity": {
+      "count": 14,
+      "allByteIdentical": true
+    },
+    "PoolsideReferee": {
+      "count": 2,
+      "allByteIdentical": true
+    },
+    "VenueTeamFacility": {
+      "count": 2,
+      "allByteIdentical": true
+    },
+    "PoolsideReserveBenches": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "GameplayCamera": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "GoalReplayDirector": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "ArenaQualityController": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "PeriodSprintOff": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "SprintBallReleaseVisual": {
+      "count": 1,
+      "allByteIdentical": true
+    },
+    "Rigidbody": {
+      "count": 15,
+      "allByteIdentical": true,
+      "currentCount": 15
+    },
+    "BoxCollider": {
+      "count": 16,
+      "allByteIdentical": true,
+      "currentCount": 16
+    },
+    "CapsuleCollider": {
+      "count": 14,
+      "allByteIdentical": true,
+      "currentCount": 14
+    },
+    "SphereCollider": {
+      "count": 1,
+      "allByteIdentical": true,
+      "currentCount": 1
+    }
+  },
+  "trackedChangesInProtectedDirectories": [
+    "Assets/Scripts/WaterVisuals/VenueIntroductionAnchors.cs",
+    "Assets/Scripts/WaterVisuals/VenueSeatingSection.cs"
+  ],
+  "sceneGuid": "5c4d3741df6b7f54e8cfd34d391d78d1",
+  "practicePoolSha256": "d920a0e1bb1ae40dde8ee0ec1f474ae3ef5b7e7cfc9bed42e85467f430c41239",
+  "sceneCheckedAfterFinalCompactApply": true
+}

@@ -1,0 +1,152 @@
+{
+  "protectedSceneComponents": {
+    "PoolBounds": {
+      "baselineComponents": 1,
+      "allByteIdentical": true
+    },
+    "PoolWaterVisuals": {
+      "baselineComponents": 1,
+      "allByteIdentical": true
+    },
+    "WaterSurfaceDisplacement": {
+      "baselineComponents": 0,
+      "allByteIdentical": true
+    },
+    "WaterContactPresentation": {
+      "baselineComponents": 0,
+      "allByteIdentical": true
+    },
+    "WaterContactMesh": {
+      "baselineComponents": 0,
+      "allByteIdentical": true
+    },
+    "WaterInteractionEffects": {
+      "baselineComponents": 1,
+      "allByteIdentical": true
+    },
+    "GoalMouth": {
+      "baselineComponents": 2,
+      "allByteIdentical": true
+    },
+    "GoalNetReaction": {
+      "baselineComponents": 2,
+      "allByteIdentical": true
+    },
+    "BallController": {
+      "baselineComponents": 1,
+      "allByteIdentical": true
+    },
+    "SwimmerMotor": {
+      "baselineComponents": 14,
+      "allByteIdentical": true
+    },
+    "RiggedSwimmerVisual": {
+      "baselineComponents": 14,
+      "allByteIdentical": true
+    },
+    "PrototypeMatch": {
+      "baselineComponents": 1,
+      "allByteIdentical": true
+    },
+    "MatchRules": {
+      "baselineComponents": 1,
+      "allByteIdentical": true
+    },
+    "PrototypeSwimmerAI": {
+      "baselineComponents": 12,
+      "allByteIdentical": true
+    },
+    "PrototypeGoalkeeper": {
+      "baselineComponents": 2,
+      "allByteIdentical": true
+    },
+    "PlayerSelection": {
+      "baselineComponents": 1,
+      "allByteIdentical": true
+    },
+    "SwimmerIdentity": {
+      "baselineComponents": 14,
+      "allByteIdentical": true
+    },
+    "PoolsideReferee": {
+      "baselineComponents": 2,
+      "allByteIdentical": true
+    },
+    "VenueTeamFacility": {
+      "baselineComponents": 2,
+      "allByteIdentical": true
+    },
+    "PoolsideReserveBenches": {
+      "baselineComponents": 1,
+      "allByteIdentical": true
+    },
+    "GoalReplayDirector": {
+      "baselineComponents": 1,
+      "allByteIdentical": true
+    },
+    "GameplayCamera": {
+      "baselineComponents": 1,
+      "allByteIdentical": true
+    },
+    "ArenaQualityController": {
+      "baselineComponents": 1,
+      "allByteIdentical": true
+    }
+  },
+  "physicsComponents": {
+    "Rigidbody": {
+      "baseline": 15,
+      "final": 15,
+      "allByteIdentical": true
+    },
+    "MeshCollider": {
+      "baseline": 0,
+      "final": 0,
+      "allByteIdentical": true
+    },
+    "BoxCollider": {
+      "baseline": 16,
+      "final": 16,
+      "allByteIdentical": true
+    },
+    "SphereCollider": {
+      "baseline": 1,
+      "final": 1,
+      "allByteIdentical": true
+    },
+    "CapsuleCollider": {
+      "baseline": 14,
+      "final": 14,
+      "allByteIdentical": true
+    },
+    "CharacterController": {
+      "baseline": 0,
+      "final": 0,
+      "allByteIdentical": true
+    }
+  },
+  "fileFingerprints": [
+    {
+      "path": "Assets\\Scenes\\OlympicMatchArena.unity.meta",
+      "baselineSHA256": "38578911D79C3F8D773541768DC55DE885FC22DCA44E050A287264A4433653EF",
+      "finalSHA256": "38578911D79C3F8D773541768DC55DE885FC22DCA44E050A287264A4433653EF",
+      "equal": true
+    },
+    {
+      "path": "Assets\\Scenes\\PracticePool.unity",
+      "baselineSHA256": "D920A0E1BB1AE40DDE8EE0EC1F474AE3EF5B7E7CFC9BED42E85467F430C41239",
+      "finalSHA256": "D920A0E1BB1AE40DDE8EE0EC1F474AE3EF5B7E7CFC9BED42E85467F430C41239",
+      "equal": true
+    }
+  ],
+  "trackedAssetChangesInRelevantFolders": [
+    "Assets/Scenes/OlympicMatchArena.unity",
+    "Assets/Scripts/Gameplay/PreMatchPresentation.cs",
+    "Assets/Scripts/Gameplay/PrematchGallery.cs",
+    "Assets/Scripts/Gameplay/PrematchVariant.cs",
+    "Assets/Scripts/WaterVisuals/VenueIntroductionAnchors.cs",
+    "Assets/Scripts/WaterVisuals/VenueSeatingSection.cs"
+  ],
+  "sceneSerializedBlocksBaseline": 9467,
+  "sceneSerializedBlocksFinal": 7126
+}

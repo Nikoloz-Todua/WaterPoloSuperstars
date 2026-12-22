@@ -9,5 +9,6 @@ namespace ToduStudios.WaterPolo.WaterVisuals
         public Transform[] blueEntranceRoute=new Transform[0],whiteEntranceRoute=new Transform[0];
         public Transform introductionCamera;
         public VenueCrestDisplay crest;
+        public Transform championshipEntrance;
     }
 }

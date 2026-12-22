@@ -1,0 +1,10 @@
+﻿{
+  "comparisonBaselineUtc": "2026-12-22T08:30:37Z",
+  "verifiedIsolatedRunCompletedUtc": "2026-12-22T08:39:28Z",
+  "laterProfileWriteUtc": "2026-12-22T08:39:52Z",
+  "observedAfterIsolatedRun": "A separate Athletic Preparation production match was loaded and Play Mode subsequently stopped. The later profile and backup fingerprints differed. Source of the write was not attributed conclusively. The original verification fixtures used an in-memory repository and restored the real service. The current real files were preserved without rollback.",
+  "files": [
+    {"file": "profile-v1.json", "same": false},
+    {"file": "profile-v1.json.bak", "same": false}
+  ]
+}

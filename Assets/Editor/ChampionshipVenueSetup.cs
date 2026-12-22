@@ -111,6 +111,21 @@ namespace ToduStudios.WaterPolo.Editor
             BuildSpectators(sections, crowd.transform, material, new VenueAssets(), out _, out _);
         }
 
+        internal static void RebuildSpectatorsForArchitecture(VenueSeatingSection[] sections, string assetPath)
+        {
+            var crowd = Object.FindAnyObjectByType<ChampionshipCrowd>();
+            if (crowd == null) throw new InvalidOperationException("The production crowd is required.");
+            var state = new SerializedObject(crowd);
+            var material = (Material)state.FindProperty("audienceMaterial").objectReferenceValue;
+            var previousSectors = crowd.transform.Cast<Transform>().ToArray();
+            var root = Child(crowd.transform, "33B2 spectator sectors");
+            var renderers = BuildSpectators(sections, root, material, new VenueAssets(assetPath), out var population, out var lowDetail);
+            Assign(state.FindProperty("sectors"), renderers);
+            Assign(state.FindProperty("lowDetail"), lowDetail);
+            state.ApplyModifiedPropertiesWithoutUndo();
+            foreach (var previous in previousSectors) Object.DestroyImmediate(previous.gameObject);
+            Debug.Log($"33B.2 audience: {string.Join("/", population)} spectators in {renderers.Count} animated sectors.");
+        }
         static List<MeshRenderer> BuildSpectators(VenueSeatingSection[] sections, Transform root,
             Material material, VenueAssets assets, out int[] population, out Mesh[] lowDetail)
         {
@@ -136,7 +151,7 @@ namespace ToduStudios.WaterPolo.Editor
                 for (int row = 0; row < section.rows; row++)
                 {
                     bool detailed = section.tier == 0 && row < 5;
-                    for (int seat = 0; seat < section.seatsPerRow; seat++)
+                    for (int seat = 0; seat < section.SeatsInRow(row); seat++)
                     {
                         if (random.NextDouble() > density) continue;
                         mesh.Add(section.SeatFloor(row, seat), section.transform.rotation, section.tier, detailed, team, random, proxy);
@@ -378,22 +393,25 @@ namespace ToduStudios.WaterPolo.Editor
         {
             readonly Dictionary<string, Object> objects = new Dictionary<string, Object>();
 
-            public VenueAssets()
+            readonly string path;
+
+            public VenueAssets(string path = AssetPath)
             {
-                var geometry = AssetDatabase.LoadAssetAtPath<ChampionshipVenueGeometry>(AssetPath);
+                this.path = path;
+                var geometry = AssetDatabase.LoadAssetAtPath<ChampionshipVenueGeometry>(path);
                 if (geometry == null)
                 {
                     geometry = ScriptableObject.CreateInstance<ChampionshipVenueGeometry>();
                     geometry.name = "Venue Geometry";
-                    if (AssetDatabase.LoadMainAssetAtPath(AssetPath) == null) AssetDatabase.CreateAsset(geometry, AssetPath);
+                    if (AssetDatabase.LoadMainAssetAtPath(path) == null) AssetDatabase.CreateAsset(geometry, path);
                     else
                     {
-                        AssetDatabase.AddObjectToAsset(geometry, AssetPath);
+                        AssetDatabase.AddObjectToAsset(geometry, path);
                         AssetDatabase.SetMainObject(geometry, AssetPath);
                         EditorUtility.SetDirty(geometry);
                     }
                 }
-                foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(AssetPath).Where(a => a != null))
+                foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(path).Where(a => a != null))
                     objects[asset.name] = asset;
             }
 
@@ -407,7 +425,7 @@ namespace ToduStudios.WaterPolo.Editor
                     return (T)existing;
                 }
 
-                AssetDatabase.AddObjectToAsset(value, AssetPath);
+                AssetDatabase.AddObjectToAsset(value, path);
                 objects.Add(value.name, value);
                 return value;
             }
@@ -439,3 +457,4 @@ namespace ToduStudios.WaterPolo.Editor
         }
     }
 }
+

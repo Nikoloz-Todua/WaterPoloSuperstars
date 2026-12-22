@@ -56,6 +56,9 @@ namespace ToduStudios.WaterPolo
         readonly Vector3[] exchangeSpots=new Vector3[2];
         readonly bool[,] greeted;
         readonly CeremonyGreetingStyle style;
+        readonly bool broadcast;
+        PreMatchStage sampledStage=PreMatchStage.Complete;
+        float sampledProgress,sampledTime;
 
         static readonly AnimationClip exchange=DeckMotion.LoadClip("CeremonialMotion/WPS_Ceremony_Pennants");
         static readonly AnimationClip leftFive=DeckMotion.LoadClip("CeremonialMotion/WPS_Ceremony_HighFiveLeft");
@@ -67,28 +70,50 @@ namespace ToduStudios.WaterPolo
         public int Transfers => (pennants[0].Transferred?1:0)+(pennants[1].Transferred?1:0);
         public int Greetings => greetingCount+(captainGreeting?1:0);
 
-        public PrematchPairedInteractions(Athlete[][] teams,Transform[] props,Vector3 centralMark,CeremonyGreetingStyle style)
+        public PrematchPairedInteractions(Athlete[][] teams,Transform[] props,Vector3 centralMark,CeremonyGreetingStyle style,Vector3? lineupFacing=null)
         {
             this.teams=teams;
             greeted=new bool[teams[0].Length,teams[1].Length];
             attempted=new bool[teams[0].Length,teams[1].Length];
             this.style=style;
+            broadcast=lineupFacing.HasValue;
             captains=new[] {teams[0][teams[0].Length-1],teams[1][teams[1].Length-1]};
             axis=Vector3.ProjectOnPlane(captains[1].Mark-captains[0].Mark,Vector3.up).normalized;
             forward=Vector3.Cross(axis,Vector3.up);
             spacing=teams[0].Length>1 ? Vector3.Distance(teams[0][0].Mark,teams[0][1].Mark) : 1.08f;
-            centre=centralMark+forward*1.04f;
+            centre=centralMark+(lineupFacing??forward)*(broadcast?.10f:1.04f);
             float gap=Mathf.Clamp((captains[0].LeftPalm.Reach+captains[1].RightPalm.Reach)*.70f,.69f,.90f);
-            exchangeSpots[0]=centre-Vector3.right*(gap*.5f);
-            exchangeSpots[1]=centre+Vector3.right*(gap*.5f);
+            exchangeSpots[0]=centre-axis*(gap*.5f);
+            exchangeSpots[1]=centre+axis*(gap*.5f);
             pennants=new[]{new Pennant(props[0],captains[0],captains[1]),new Pennant(props[1],captains[1],captains[0])};
         }
 
         public void Sample(PreMatchStage stage,float progress,float time)
         {
-            bool exchangeStage=stage==PreMatchStage.CaptainExchange;
-            if (exchangeStage) SampleExchange(progress,time);
-            else if(stage==PreMatchStage.CaptainGreetings) SampleCrossover(progress,time);
+            void Evaluate(float p,float t)
+            {
+                if(stage==PreMatchStage.CaptainExchange)SampleExchange(p,t);
+                else if(stage==PreMatchStage.CaptainGreetings)SampleCrossover(p,t);
+            }
+            if(!broadcast){Evaluate(progress,time);return;}
+            // At 1.25x one rendered frame can span an entire grip/contact window.
+            // Evaluate the same physical palms and pose path at bounded local-time
+            // intervals, including the endpoint, even during a slow render frame.
+            float duration=stage==PreMatchStage.CaptainExchange?4.65f:7.45f;
+            if(sampledStage!=stage||progress<sampledProgress)
+            {
+                sampledStage=stage;sampledProgress=0f;sampledTime=time-progress*duration;
+                Evaluate(0,sampledTime);
+            }
+            int steps=Mathf.Clamp(Mathf.CeilToInt(Mathf.Max(time-sampledTime,(progress-sampledProgress)*duration)*40f),1,120);
+            for(int i=1;i<=steps;i++)
+            {
+                float f=(float)i/steps;
+                float sampleTime=Mathf.Lerp(sampledTime,time,f);
+                Evaluate(Mathf.Lerp(sampledProgress,progress,f),sampleTime);
+                PlaceProps(true,sampleTime);
+            }
+            sampledProgress=progress;sampledTime=time;
         }
 
         void SampleExchange(float p,float time)
@@ -98,12 +123,12 @@ namespace ToduStudios.WaterPolo
             for (int rank=1; rank<teams[side].Length; rank++)
             {
                 var actor=teams[side][teams[side].Length-1-rank];
-                float gather=Ease((p-.23f-rank*.025f)/.58f);
+                float gather=broadcast?1f:Ease((p-.23f-rank*.025f)/.58f);
                 Vector3 destination=Mark(side,rank,0f);
                 Vector3 step=(destination-actor.Mark).normalized;
                 Vector3 face=Vector3.Slerp(forward,step,Ease(gather*4f));
                 face=Vector3.Slerp(face,ProcessionDirection(side),Ease((gather-.55f)/.45f));
-                actor.Pose(Vector3.Lerp(actor.Mark,destination,gather),face,time,1,0,true,true);
+                actor.Pose(Vector3.Lerp(actor.Mark,destination,gather),face,time,broadcast?0f:1f,0,true,true);
             }
             float ceremony=p;
             float approach=Ease(ceremony/.25f);
@@ -118,7 +143,7 @@ namespace ToduStudios.WaterPolo
                 Vector3 feet=Vector3.Lerp(captain.Mark,exchangeSpots[side],approach);
                 if (HasCrossover)
                     feet+=forward*(side==0?-.35f:.35f)*Ease((p-.85f)/.15f);
-                Vector3 partnerFacing=side==0?Vector3.right:Vector3.left;
+                Vector3 partnerFacing=side==0?axis:-axis;
                 Vector3 travel=(exchangeSpots[side]-captain.Mark).normalized;
                 Vector3 facing=Vector3.Slerp(travel,partnerFacing,turn);
                 bool ownLeft=!pennants[side].Transferred;
@@ -137,9 +162,9 @@ namespace ToduStudios.WaterPolo
                     var prop=pennants[side];
                     float sign=side==0?1f:-1f;
                     float vertical=Mathf.Min(prop.Giver.Chest.position.y,prop.Receiver.Chest.position.y)-.19f;
-                    Vector3 grip=centre+Vector3.forward*(sign*.205f);
+                    Vector3 grip=centre+forward*(sign*.205f);
                     grip.y=vertical;
-                    Vector3 normal=Vector3.forward*sign;
+                    Vector3 normal=forward*sign;
                     Align(prop.Giver,prop.Giver.LeftPalm,grip-normal*.016f,normal,reach,false);
                     Align(prop.Receiver,prop.Receiver.RightPalm,grip+normal*.017f,-normal,reach,false);
                     if(pass>=.38f && pass<=.77f && reach>.86f) prop.TryTransfer(time);
@@ -153,7 +178,7 @@ namespace ToduStudios.WaterPolo
                 {
                     Vector3 point=centre;
                     point.y=Mathf.Min(captains[0].Chest.position.y,captains[1].Chest.position.y)+.14f;
-                    if (Contact(captains[0],a,captains[1],b,point,Vector3.right,greeting)) captainGreeting=true;
+                    if (Contact(captains[0],a,captains[1],b,point,axis,greeting)) captainGreeting=true;
                 }
             }
         }
@@ -272,6 +297,11 @@ namespace ToduStudios.WaterPolo
                 if(visible) prop.Place(time);
                 else prop.Prop.gameObject.SetActive(false);
             }
+        }
+
+        public void PrepareLineup()
+        {
+            foreach(var captain in captains)Hold(captain,true,.9f);
         }
 
         static float Ease(float t) => Mathf.SmoothStep(0f,1f,Mathf.Clamp01(t));

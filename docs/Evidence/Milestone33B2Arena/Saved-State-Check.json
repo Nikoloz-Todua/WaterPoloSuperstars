@@ -1,0 +1,34 @@
+{
+  "scene": "Assets/Scenes/OlympicMatchArena.unity",
+  "dirty": false,
+  "playing": false,
+  "boot": "Boot",
+  "repeatSafe": true,
+  "shaders": [
+    {
+      "name": "ToduStudios/Pool Contact Water",
+      "found": true,
+      "messages": 0
+    },
+    {
+      "name": "UberStylizedWater",
+      "found": true,
+      "messages": 0
+    },
+    {
+      "name": "Water Polo/Championship Spectators",
+      "found": true,
+      "messages": 0
+    },
+    {
+      "name": "Water Polo/Aquatic Series Graphics",
+      "found": true,
+      "messages": 1
+    },
+    {
+      "name": "Water Polo/Gallery inks",
+      "found": true,
+      "messages": 0
+    }
+  ]
+}

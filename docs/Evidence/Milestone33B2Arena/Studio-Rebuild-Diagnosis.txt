@@ -1,0 +1,3 @@
+New route and gallery, fixed frame time=24.967 stage=CaptainGreetings pennants=1 greetings=1 moving=1
+Old route and gallery, fixed frame time=24.967 stage=CaptainGreetings pennants=1 greetings=1 moving=1
+New route and gallery, fixed frame time=24.967 stage=CaptainGreetings pennants=1 greetings=1 moving=1

@@ -30,30 +30,13 @@ namespace ToduStudios.WaterPolo.Hub
                 app.PreviewSeed=System.Guid.NewGuid().GetHashCode() & int.MaxValue;
                 Render();
             },Card);
-            foreach(var film in PrematchVariantCatalog.All)
-            {
-                int id=(int)film.id;
-                var panel=Panel(content,film.key,.023f+(id%2)*.486f,.47f-(id/2)*.429f,.466f,.393f,Card);
-                var accent=Palette[id];
-                Panel(panel,"Index rim",0,.06f,.006f,.88f,accent);
-                Text(panel,"Index",$"0{id+1}     /     ~{new[]{64,54,66,67}[id]} SEC",.035f,.73f,.44f,.21f,22,Cyan);
-                Text(panel,"Title",film.displayName,.035f,.505f,.926f,.24f,32).fontStyle=FontStyles.Bold;
-                Text(panel,"Direction",film.direction,.035f,.10f,.635f,.35f,22,Muted);
-                Button(panel,"Preview"+id,"PLAY",.71f,.11f,.25f,.30f,()=>app.Preview(film.id),Palette[0]);
-#if UNITY_EDITOR
-                var still=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Editor/PresentationStills/"+film.key+".jpg");
-                if(still!=null)
-                {
-                    var art=Rect(panel,"Scene still",.50f,.735f,.46f,.25f).gameObject.AddComponent<UnityEngine.UI.RawImage>();
-                    art.texture=still;
-                    art.raycastTarget=false;
-                    var fit=art.gameObject.AddComponent<UnityEngine.UI.AspectRatioFitter>();
-                    fit.aspectMode=UnityEngine.UI.AspectRatioFitter.AspectMode.HeightControlsWidth;
-                    fit.aspectRatio=(float)still.width/still.height;
-                    art.rectTransform.pivot=new Vector2(1,.5f);
-                }
-#endif
-            }
+            var film=PrematchVariantCatalog.Get(PrematchVariantId.GrandOpening);
+            var panel=Panel(content,film.key,.023f,.12f,.954f,.69f,Card);
+            Panel(panel,"Championship accent",0,.06f,.006f,.88f,Palette[1]);
+            Text(panel,"Title",film.displayName,.035f,.68f,.9f,.23f,44).fontStyle=FontStyles.Bold;
+            Text(panel,"Direction","Championship pool overview, individual athlete arrivals, team lineup, sportsmanship and opening sprint.",.035f,.30f,.68f,.31f,28,Muted);
+            Button(panel,"Preview0","PLAY PRESENTATION",.69f,.12f,.28f,.24f,()=>app.Preview(film.id),Palette[0]);
+
         }
     }
 }

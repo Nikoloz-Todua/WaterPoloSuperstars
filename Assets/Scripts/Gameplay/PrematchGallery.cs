@@ -29,9 +29,12 @@ namespace ToduStudios.WaterPolo
             root=new GameObject("Championship entrance").transform;
             root.SetParent(parent,false);
             ink=new Material(Resources.Load<Shader>("WPSGallery"));
-            Bay(anchors.blueEntranceRoute[1].position,-1,blue);
-            Bay(anchors.whiteEntranceRoute[1].position,1,white);
-            Bake(root);
+            if (anchors.championshipEntrance == null)
+            {
+                Bay(anchors.blueEntranceRoute[1].position,-1,blue);
+                Bay(anchors.whiteEntranceRoute[1].position,1,white);
+                Bake(root);
+            }
             if(!premium) return;
             var visual=source.transform.Find("Visual");
             if(!visual || !visual.TryGetComponent<MeshFilter>(out var filter)) return;

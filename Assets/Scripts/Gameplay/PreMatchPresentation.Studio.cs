@@ -72,7 +72,7 @@ namespace ToduStudios.WaterPolo
                             break;
                         case PreMatchStage.PoolEntry:
                             Cue("entry","Pool entry");
-                            Cue("entry.deck","Deck approach",PrematchAquatic.TravelCut);
+                            if(!d.IsBroadcast)Cue("entry.deck","Deck approach",PrematchAquatic.TravelCut);
                             Cue("entry.water","Water contact",d.cast.Aquatic.PlannedTransit+2.9f);
                             break;
                         case PreMatchStage.Warmup:
@@ -105,9 +105,10 @@ namespace ToduStudios.WaterPolo
                 if(menu) menu.enabled=false;
                 foreach(var b in d.overlay.GetComponentsInChildren<UIButton>(true)) b.interactable=false;
                 foreach(var t in d.overlay.GetComponentsInChildren<RectTransform>(true))
-                    if(t.name is "AdvancePlate" or "AdvanceHint" or "IntroPause" or "SkipIntro") t.gameObject.SetActive(false);
+                    if(t.name is "AdvancePlate" or "AdvanceHint" or "IntroPause" or "SkipIntro" or "NextHint" or "ProgressTrack") t.gameObject.SetActive(false);
                 d.progress.gameObject.SetActive(false);
-                plate=d.overlay.GetComponent<CanvasGroup>() ?? d.overlay.AddComponent<CanvasGroup>();
+                plate=d.overlay.GetComponent<CanvasGroup>();
+                if(!plate)plate=d.overlay.AddComponent<CanvasGroup>();
                 plate.blocksRaycasts=false;
                 ui=Rect(d.overlay.transform.parent,"Presentation transport",0,0,1,1);
                 var dark=new Color(.012f,.041f,.092f,.96f);
@@ -225,9 +226,10 @@ namespace ToduStudios.WaterPolo
                 d.entryEffects?.EndCeremonyEffects();
                 d.warmup?.Dispose();d.warmup=null;
                 d.formation?.Dispose();d.formation=null;
+                d.broadcastSequence?.Dispose();d.broadcastSequence=null;
                 d.cast.Dispose();
                 d.CreateCast();
-                d.coaches?.BeginCeremony();
+                if(d.IsBroadcast)d.coaches?.PlacePoolside();else d.coaches?.BeginCeremony();
                 d.matchup?.ResetPlate();
                 frame=index=chapter=0;
                 d.lastPresented=d.started=0;
@@ -290,6 +292,7 @@ namespace ToduStudios.WaterPolo
                     }
                 }
                 if(frame==end) paused=true;
+                if(d.IsBroadcast)d.UpdateBroadcastAudio(paused||Seeking);
                 authored=d.gameplay.CaptureCameraPose();
                 if(inspect && !Seeking) Inspect();
                 veil.gameObject.SetActive(Seeking);

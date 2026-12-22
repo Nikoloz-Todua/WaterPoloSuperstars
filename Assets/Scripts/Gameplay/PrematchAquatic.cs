@@ -34,11 +34,12 @@ namespace ToduStudios.WaterPolo
         readonly int human;
         readonly float[] approachSeconds=new float[2];
         readonly float entryDeck, entryDepth;
+        readonly bool directEntry;
         public float EntryReadyAt { get; private set; } = 7.05f;
         const float DeckPace=1.62f;
         public const float TravelCut=.85f;
-        bool ComingFromProcession => procession?.ProcessionStarted==true;
-        public float PlannedTransit => TravelCut+Mathf.Max(approachSeconds[0],approachSeconds[1]);
+        bool ComingFromProcession => !directEntry && procession?.ProcessionStarted==true;
+        public float PlannedTransit => directEntry?0f:TravelCut+Mathf.Max(approachSeconds[0],approachSeconds[1]);
         public float TransitSeconds => Mathf.Max(EntryStart(0),EntryStart(1));
         public float EntryStart(int side) => ComingFromProcession ? TravelCut+approachSeconds[side] : 0f;
         public float EntryElapsed(float elapsed,int side) => elapsed-EntryStart(side);
@@ -114,10 +115,11 @@ namespace ToduStudios.WaterPolo
 
         public PrematchAquatic(Athlete[][] teams,PrototypeTeam human,PoolBounds pool,WaterInteractionEffects effects,
             AnimationClip freestyle,AnimationClip eggbeater,float deck,float depth,
-            PrematchFacilityRoute venue,PrematchPairedInteractions procession)
+            PrematchFacilityRoute venue,PrematchPairedInteractions procession,bool directEntry=false)
         {
             this.pool=pool; this.effects=effects; this.freestyle=freestyle; this.eggbeater=eggbeater;
             this.procession=procession;
+            this.directEntry=directEntry;
             entryDeck=deck;
             entryDepth=depth;
             this.human=(int)human;

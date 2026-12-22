@@ -1,0 +1,13 @@
+Variant=grand-opening; seed=4871; cast=14; Screen=1280x720
+Stage ArenaIntro at 0.000s clock=80.000
+Stage TeamWalkout at 10.128s clock=80.000
+Stage FormalLineup at 31.240s clock=80.000
+Stage CaptainExchange at 41.543s clock=80.000
+Stage CaptainGreetings at 45.280s clock=80.000
+Stage PoolEntry at 51.269s clock=80.000
+Stage Warmup at 58.678s clock=80.000
+Stage HumanFormation at 64.570s clock=80.000
+Stage OpponentFormation at 70.382s clock=80.000
+Stage MatchStartTransition at 76.135s clock=80.000
+Stage Complete at 77.338s clock=80.000
+Complete at 83.522s; pennantTransfers=2; captainGreeting=1; movingHighFives=49; poolEntries=14; warmupPasses=3; catches=3; shots=2; saves=1; reserves=16; live=True; authoritativeBalls=1; clocks=78.600; productionCastRemaining=False; frames=1058

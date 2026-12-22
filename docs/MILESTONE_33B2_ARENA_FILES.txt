@@ -1,0 +1,395 @@
+Assets/Arena/Championship33B2.meta
+Assets/Arena/Championship33B2/Audience.asset
+Assets/Arena/Championship33B2/Audience.asset.meta
+Assets/Arena/Championship33B2/Graphite stadium shell.mat
+Assets/Arena/Championship33B2/Graphite stadium shell.mat.meta
+Assets/Arena/Championship33B2/Meshes.meta
+Assets/Arena/Championship33B2/Meshes/Continuous upper gallery enclosure Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Continuous upper gallery enclosure Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Continuous upper gallery enclosure Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Continuous upper gallery enclosure Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Existing shell trim without former portal.asset
+Assets/Arena/Championship33B2/Meshes/Existing shell trim without former portal.asset.meta
+Assets/Arena/Championship33B2/Meshes/Main athlete entrance and backstage corridor Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Main athlete entrance and backstage corridor Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Main athlete entrance and backstage corridor Backstage archway print.asset
+Assets/Arena/Championship33B2/Meshes/Main athlete entrance and backstage corridor Backstage archway print.asset.meta
+Assets/Arena/Championship33B2/Meshes/Main athlete entrance and backstage corridor Frosted Architectural LEDs.asset
+Assets/Arena/Championship33B2/Meshes/Main athlete entrance and backstage corridor Frosted Architectural LEDs.asset.meta
+Assets/Arena/Championship33B2/Meshes/Main athlete entrance and backstage corridor Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Main athlete entrance and backstage corridor Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Main athlete entrance and backstage corridor Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Main athlete entrance and backstage corridor Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Team crest display Replaceable Club Crest Artwork.asset
+Assets/Arena/Championship33B2/Meshes/Team crest display Replaceable Club Crest Artwork.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Backstage archway print.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Backstage archway print.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Competition Polymer.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Competition Polymer.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Frosted Architectural LEDs.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Frosted Architectural LEDs.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 1 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 2 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Backstage archway print.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Backstage archway print.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Competition Polymer.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Competition Polymer.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Frosted Architectural LEDs.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Frosted Architectural LEDs.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 3 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 4 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Backstage archway print.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Backstage archway print.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Competition Polymer.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Competition Polymer.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Frosted Architectural LEDs.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Frosted Architectural LEDs.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 5 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 6 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 7 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 1 sector 8 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Backstage archway print.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Backstage archway print.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Competition Polymer.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Competition Polymer.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Frosted Architectural LEDs.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Frosted Architectural LEDs.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Lower ribbon segmented change.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Lower ribbon segmented change.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Upper ribbon soft renewal.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 1 Upper ribbon soft renewal.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Lower ribbon segmented change.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Lower ribbon segmented change.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Upper ribbon soft renewal.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 2 Upper ribbon soft renewal.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Backstage archway print.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Backstage archway print.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Competition Polymer.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Competition Polymer.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Frosted Architectural LEDs.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Frosted Architectural LEDs.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Lower ribbon segmented change.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Lower ribbon segmented change.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Upper ribbon soft renewal.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 3 Upper ribbon soft renewal.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Lower ribbon segmented change.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Lower ribbon segmented change.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Upper ribbon soft renewal.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 4 Upper ribbon soft renewal.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Backstage archway print.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Backstage archway print.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Competition Polymer.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Competition Polymer.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Frosted Architectural LEDs.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Frosted Architectural LEDs.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Lower ribbon segmented change.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Lower ribbon segmented change.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Upper ribbon soft renewal.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 5 Upper ribbon soft renewal.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Lower ribbon segmented change.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Lower ribbon segmented change.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Upper ribbon soft renewal.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 6 Upper ribbon soft renewal.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Backstage archway print.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Backstage archway print.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Competition Polymer.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Competition Polymer.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Frosted Architectural LEDs.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Frosted Architectural LEDs.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Lower ribbon segmented change.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Lower ribbon segmented change.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Upper ribbon soft renewal.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 7 Upper ribbon soft renewal.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Acoustic Midnight Panels.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Acoustic Midnight Panels.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Brushed Marine Alloy.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Brushed Marine Alloy.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Graphite stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Graphite stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Lower ribbon segmented change.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Lower ribbon segmented change.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Pale aggregate.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Pale aggregate.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Satin cobalt portal frames.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Satin cobalt portal frames.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Satin navy balcony fascia.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Satin navy balcony fascia.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Slate stadium shell.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Slate stadium shell.asset.meta
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Upper ribbon soft renewal.asset
+Assets/Arena/Championship33B2/Meshes/Tier 2 sector 8 Upper ribbon soft renewal.asset.meta
+Assets/Arena/Championship33B2/Slate stadium shell.mat
+Assets/Arena/Championship33B2/Slate stadium shell.mat.meta
+Assets/Editor/ChampionshipSpectatorReconstruction.cs
+Assets/Editor/ChampionshipSpectatorReconstruction.cs.meta
+Assets/Editor/ChampionshipVenueSetup.cs
+Assets/Scenes/OlympicMatchArena.unity
+Assets/Scripts/Gameplay/PrematchGallery.cs
+Assets/Scripts/Gameplay/PreMatchPresentation.cs
+Assets/Scripts/Gameplay/PrematchVariant.cs
+Assets/Scripts/WaterVisuals/VenueIntroductionAnchors.cs
+Assets/Scripts/WaterVisuals/VenueSeatingSection.cs
+docs/Evidence/Milestone33B2Arena/After-Entrance.jpg
+docs/Evidence/Milestone33B2Arena/After-Gameplay.jpg
+docs/Evidence/Milestone33B2Arena/After-Overview.jpg
+docs/Evidence/Milestone33B2Arena/After-Poolside.jpg
+docs/Evidence/Milestone33B2Arena/After-Rear.jpg
+docs/Evidence/Milestone33B2Arena/After-runtime.txt
+docs/Evidence/Milestone33B2Arena/After-Spectator.jpg
+docs/Evidence/Milestone33B2Arena/Before-Entrance.jpg
+docs/Evidence/Milestone33B2Arena/Before-Gameplay.jpg
+docs/Evidence/Milestone33B2Arena/Before-Overview.jpg
+docs/Evidence/Milestone33B2Arena/Before-Poolside.jpg
+docs/Evidence/Milestone33B2Arena/Before-Rear.jpg
+docs/Evidence/Milestone33B2Arena/Before-Replay-BehindGoal.jpg
+docs/Evidence/Milestone33B2Arena/Before-Replay-Broadcast.jpg
+docs/Evidence/Milestone33B2Arena/Before-runtime.txt
+docs/Evidence/Milestone33B2Arena/Before-Spectator.jpg
+docs/Evidence/Milestone33B2Arena/Before-V0-Gameplay.jpg
+docs/Evidence/Milestone33B2Arena/Before-V0-WalkoutA.jpg
+docs/Evidence/Milestone33B2Arena/Before-V0-WalkoutB.jpg
+docs/Evidence/Milestone33B2Arena/Before-V0-WalkoutC.jpg
+docs/Evidence/Milestone33B2Arena/Compilation-and-Tests.txt
+docs/Evidence/Milestone33B2Arena/Final-Elevated-Perimeter.jpg
+docs/Evidence/Milestone33B2Arena/Final-Entrance-Front.jpg
+docs/Evidence/Milestone33B2Arena/Final-Exclusion.txt
+docs/Evidence/Milestone33B2Arena/Final-Exclusion-Gate.jpg
+docs/Evidence/Milestone33B2Arena/Final-Exclusion-Official.jpg
+docs/Evidence/Milestone33B2Arena/Final-Exclusion-Return.jpg
+docs/Evidence/Milestone33B2Arena/Final-Exclusion-Setup.txt
+docs/Evidence/Milestone33B2Arena/Final-Full-Spectator.jpg
+docs/Evidence/Milestone33B2Arena/Final-High-Aerial.jpg
+docs/Evidence/Milestone33B2Arena/Final-Packed-Stands.jpg
+docs/Evidence/Milestone33B2Arena/Final-Poolside.jpg
+docs/Evidence/Milestone33B2Arena/Final-Referee-Route.jpg
+docs/Evidence/Milestone33B2Arena/Final-Referee-Route.txt
+docs/Evidence/Milestone33B2Arena/Final-Replay-BehindGoal.jpg
+docs/Evidence/Milestone33B2Arena/Final-Replay-Broadcast.jpg
+docs/Evidence/Milestone33B2Arena/Final-runtime.txt
+docs/Evidence/Milestone33B2Arena/Final-Skip.txt
+docs/Evidence/Milestone33B2Arena/Final-Spectator-Eye.jpg
+docs/Evidence/Milestone33B2Arena/Final-Substitution.txt
+docs/Evidence/Milestone33B2Arena/Final-Substitution-Contact.jpg
+docs/Evidence/Milestone33B2Arena/Final-Substitution-Interface.jpg
+docs/Evidence/Milestone33B2Arena/Final-V0-Gameplay.jpg
+docs/Evidence/Milestone33B2Arena/Final-V0-WalkoutA.jpg
+docs/Evidence/Milestone33B2Arena/Final-V0-WalkoutB.jpg
+docs/Evidence/Milestone33B2Arena/Final-V0-WalkoutC.jpg
+docs/Evidence/Milestone33B2Arena/Final-V1-WalkoutA.jpg
+docs/Evidence/Milestone33B2Arena/Final-V1-WalkoutC.jpg
+docs/Evidence/Milestone33B2Arena/Final-V2-WalkoutA.jpg
+docs/Evidence/Milestone33B2Arena/Final-V2-WalkoutC.jpg
+docs/Evidence/Milestone33B2Arena/Final-V3-WalkoutA.jpg
+docs/Evidence/Milestone33B2Arena/Final-V3-WalkoutC.jpg
+docs/Evidence/Milestone33B2Arena/Final-Walkout-Reveal.mp4
+docs/Evidence/Milestone33B2Arena/Geometry-Audit.json
+docs/Evidence/Milestone33B2Arena/Profile-Check.json
+docs/Evidence/Milestone33B2Arena/Protected-Scene-Check.json
+docs/Evidence/Milestone33B2Arena/README.md
+docs/Evidence/Milestone33B2Arena/Saved-State-Check.json
+docs/Evidence/Milestone33B2Arena/Studio.txt
+docs/Evidence/Milestone33B2Arena/Studio-Direct.txt
+docs/Evidence/Milestone33B2Arena/Studio-Rebuild-Diagnosis.txt
+docs/Evidence/Milestone33B2Arena/Studio-V0-Rear.jpg
+docs/Evidence/Milestone33B2Arena/Studio-V1-Rear.jpg
+docs/Evidence/Milestone33B2Arena/Studio-V2-Rear.jpg
+docs/Evidence/Milestone33B2Arena/Studio-V3-Rear.jpg
+docs/MILESTONE_33B2_ARENA_FILES.txt
+docs/MILESTONE_33B2_ARENA_FINAL_REPORT.md
+docs/MILESTONE_33B2_ARENA_LIVE_HANDOFF.md
+docs/MILESTONE_33B2_ARENA_MANUAL_TEST_GUIDE.md
+plan.md
+Tools/Verification/ChampionshipArena33B2GeometryAudit.cs
+Tools/Verification/ChampionshipArena33B2Verification.cs

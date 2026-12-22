@@ -10,9 +10,10 @@ namespace ToduStudios.WaterPolo
         [SerializeField] private Transform leftJaw,rightJaw,cable;
         [SerializeField,Range(.8f,1.5f)] private float retractionDuration=1.05f;
         private float releasedAt;
+        private PreMatchPresentation introduction;
         private Vector3 rest,leftRest,rightRest;
         public float RetractionDuration=>retractionDuration;
-        private void Awake(){rest=cradle.localPosition;if(leftJaw!=null)leftRest=leftJaw.localPosition;if(rightJaw!=null)rightRest=rightJaw.localPosition;}
+        private void Awake(){rest=cradle.localPosition;if(leftJaw!=null)leftRest=leftJaw.localPosition;if(rightJaw!=null)rightRest=rightJaw.localPosition;introduction=FindAnyObjectByType<PreMatchPresentation>();}
         private void OnEnable(){match.SprintStarted+=Released;match.Changed+=Prepared;}
         private void OnDisable(){if(match!=null){match.SprintStarted-=Released;match.Changed-=Prepared;}if(cradle!=null)cradle.gameObject.SetActive(false);if(blueCue!=null)blueCue.gameObject.SetActive(false);if(whiteCue!=null)whiteCue.gameObject.SetActive(false);}
         private void Prepared()
@@ -26,7 +27,7 @@ namespace ToduStudios.WaterPolo
         private void LateUpdate()
         {
             if(match.IsPaused)return;
-            bool setup=match.Phase==MatchPhase.SprintSetup;
+            bool setup=match.Phase==MatchPhase.SprintSetup||introduction!=null&&introduction.ShowBroadcastCradle;
             float elapsed=match.PresentationTime-releasedAt;
             bool visible=setup||match.IsSprintRace&&elapsed<retractionDuration;
             if(cradle.gameObject.activeSelf!=visible)cradle.gameObject.SetActive(visible);

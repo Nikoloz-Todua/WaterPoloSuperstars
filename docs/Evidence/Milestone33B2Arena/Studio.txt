@@ -1,0 +1,31 @@
+MainLobby loaded
+All four Play targets visible
+Championship Atmosphere · 14 actors, one camera, listener and official ball
+Playback paused at 0.9666667
+Reconstructed v4.official
+Official palm collected ball
+Right drag orbits
+Mouse wheel zooms
+Middle drag pans
+Restored original directed pose
+Step forward
+Step back reconstructed ball
+Next shot
+Previous shot resets ownership
+Selected 2x
+Measured 2.03x on presentation clock
+Selected 0.25x
+Measured 0.27x on presentation clock
+Selected 0.5x
+Measured 0.49x on presentation clock
+Selected 1x
+Measured 1.00x on presentation clock
+Restart resets cast
+Stopped match and unchanged global time
+Arena unloaded
+Competitive Focus · 14 actors, one camera, listener and official ball
+Playback paused at 0.9333334
+No invisible practice chapter
+Reconstructed v2.cross
+Both pennants transferred before high-fives
+Moving palm contacts

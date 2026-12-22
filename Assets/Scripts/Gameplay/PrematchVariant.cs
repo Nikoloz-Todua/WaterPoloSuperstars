@@ -26,7 +26,7 @@ namespace ToduStudios.WaterPolo
         public bool HasWarmup => warmupSeconds > 0f;
         public bool OfficialLeads => id == PrematchVariantId.ChampionshipAtmosphere;
         public float FormationSeconds => id == PrematchVariantId.CompetitiveFocus ? 5.2f : 5.8f;
-        public float LineupSeconds => id == PrematchVariantId.CompetitiveFocus ? 3.2f : 3.85f;
+        public float LineupSeconds => id == PrematchVariantId.GrandOpening ? 10.5f : id == PrematchVariantId.CompetitiveFocus ? 3.2f : 3.85f;
         public readonly int behaviorBias;
         public readonly bool opponentEmphasis;
         internal readonly WarmupFocus warmupFocus;
@@ -113,31 +113,30 @@ namespace ToduStudios.WaterPolo
         }
 
         static PrematchVariant GrandOpening() => new(PrematchVariantId.GrandOpening, "grand-opening", "Grand Opening",
-            "Prestige, scale and a clean passing showcase.",
+            "Championship pool orbit, individual arrivals, edited team presentation and sportsmanship.",
             new[]
             {
-                Shot("v1.arena.bowl", "Championship bowl", PreMatchStage.ArenaIntro, 0f, PrematchSubject.Venue,
-                    new Vector3(28f,20f,37f), new Vector3(24f,18f,35f), new Vector3(0f,1f,-2f), new Vector3(0f,1f,-4f), 57f),
-                Shot("v1.arena.poolside", "Across the competition pool", PreMatchStage.ArenaIntro, .50f, PrematchSubject.Venue,
-                    new Vector3(-9.1f,1.72f,-17.5f), new Vector3(-5.6f,1.32f,-17f), new Vector3(1.1f,.92f,4f), new Vector3(1.2f,1.25f,7f), 52f, matchup:true),
-                Shot("v1.walkout.rear", "Behind the starters", PreMatchStage.TeamWalkout, 0f, PrematchSubject.RearEntrance,
-                    new Vector3(.86f,2.19f,-4.55f), new Vector3(.81f,2.13f,-4.35f), new Vector3(-.15f,1.05f,1.15f), new Vector3(-.08f,1.14f,1.97f), 62f),
-                Shot("v1.walkout.diagonal", "Walkout toward the pool", PreMatchStage.TeamWalkout, .27f, PrematchSubject.HumanEntrance,
-                    new Vector3(1.4f,1.53f,3.7f), new Vector3(2.4f,1.65f,4.45f), new Vector3(0f,.94f,-.48f), new Vector3(0f,1.05f,-.8f), 52f),
-                Shot("v1.walkout.opposition", "Opposing arrival", PreMatchStage.TeamWalkout, .67f, PrematchSubject.OpponentEntrance,
-                    new Vector3(2.26f,1.52f,2.98f), new Vector3(1.96f,1.43f,2.67f), new Vector3(0f,1.14f,-.25f), new Vector3(0f,1.23f,-.2f), 44f),
-                Shot("v1.lineup.tracking", "Starting seven", PreMatchStage.FormalLineup, 0f, PrematchSubject.MovingLine,
-                    new Vector3(-4.25f,1.72f,5.2f), new Vector3(-.8f,1.65f,4.35f), new Vector3(-2.6f,1.02f,0f), new Vector3(-.35f,1.13f,0f), 48f),
-                Shot("v1.lineup.coach", "Coach acknowledgment", PreMatchStage.FormalLineup, .62f, PrematchSubject.HumanCoach,
-                    new Vector3(-1.1f,1.55f,2.3f), new Vector3(-.8f,1.5f,2.1f), new Vector3(.1f,1.3f,0f), new Vector3(.1f,1.32f,0f), 34f),
-                Shot("v1.exchange.approach", "Captains approach", PreMatchStage.CaptainExchange, 0f, PrematchSubject.CaptainPair,
-                    new Vector3(-.5f,1.33f,3.98f), new Vector3(-.27f,1.33f,3.64f), new Vector3(0f,1.08f,0f), new Vector3(0f,1.13f,0f), 41f),
-                Shot("v1.exchange.grip", "Pennants at the grip", PreMatchStage.CaptainExchange, .277f, PrematchSubject.CaptainPair,
-                    new Vector3(.11f,1.42f,2.35f), new Vector3(-.14f,1.46f,2.2f), new Vector3(0f,1.25f,0f), new Vector3(0f,1.21f,0f), 40f),
-                Shot("v1.applause.line", "Team applause", PreMatchStage.TeamApplause, 0f, PrematchSubject.Lineup,
-                    new Vector3(-1.65f,2.06f,8.7f), new Vector3(1.25f,1.87f,8.25f), new Vector3(-.45f,1.02f,0f), new Vector3(.55f,1.08f,0f), 50f)
-            }, 3.9f, 7.15f, 0, false, WarmupFocus.Passing | WarmupFocus.Receiving | WarmupFocus.Shooting | WarmupFocus.Keeper,
-            .70f, 1.55f, false, false, 1.0f, new Vector4(1f,0f,0f,0f), Vector2.zero);
+                Cue("v1.arena.orbit", "Continuous pool overview", PreMatchStage.ArenaIntro, 0, 10),
+                Cue("v1.walkout.entrance", "Compact championship entrance", PreMatchStage.TeamWalkout, 0, 21),
+                Cue("v1.walkout.captain", "Captain entrance", PreMatchStage.TeamWalkout, 3, 21),
+                Cue("v1.walkout.captain.gesture", "Captain acknowledgment", PreMatchStage.TeamWalkout, 4.3f, 21),
+                Cue("v1.walkout.second", "Second athlete", PreMatchStage.TeamWalkout, 7.3f, 21),
+                Cue("v1.walkout.tracking", "Final athlete tracking", PreMatchStage.TeamWalkout, 9, 21),
+                Cue("v1.walkout.rear", "Rear tracking, starting seven", PreMatchStage.TeamWalkout, 12.5f, 21),
+                Cue("v1.walkout.opposition", "Opponent captain", PreMatchStage.TeamWalkout, 15, 21),
+                Cue("v1.walkout.rival.second", "Opponent second athlete", PreMatchStage.TeamWalkout, 17.8f, 21),
+                Cue("v1.walkout.rival.rear", "Opponent rear walkout", PreMatchStage.TeamWalkout, 19.2f, 21),
+                Cue("v1.lineup.wide", "Completed teams and officials", PreMatchStage.FormalLineup, 0, 10.5f),
+                Cue("v1.lineup.home", "Our starting seven", PreMatchStage.FormalLineup, 2, 10.5f),
+                Cue("v1.lineup.rival", "Opponent starting seven", PreMatchStage.FormalLineup, 5.5f, 10.5f),
+                Cue("v1.lineup.captains", "Captains and officials", PreMatchStage.FormalLineup, 8, 10.5f),
+                Cue("v1.exchange.approach", "Captain exchange", PreMatchStage.CaptainExchange, 0, 1),
+                Cue("v1.exchange.grip", "Pennants at the grip", PreMatchStage.CaptainExchange, .28f, 1)
+            }, 10f, 5.9f, 0, false, WarmupFocus.Passing | WarmupFocus.Receiving | WarmupFocus.Shooting | WarmupFocus.Keeper,
+            .70f, 1.55f, false, false, .8f, new Vector4(1f,0f,0f,0f), Vector2.zero);
+
+        static PrematchShot Cue(string id,string name,PreMatchStage stage,float seconds,float duration) =>
+            Shot(id,name,stage,seconds/duration,PrematchSubject.Venue,Vector3.zero,Vector3.zero,Vector3.zero,Vector3.zero,45f);
 
         static PrematchVariant CompetitiveFocus() => new(PrematchVariantId.CompetitiveFocus, "competitive-focus", "Competitive Focus",
             "Rival captains and a direct cut from entry to the starting sevens.",
@@ -147,9 +146,11 @@ namespace ToduStudios.WaterPolo
                     new Vector3(-28f,20f,37f), new Vector3(-24f,18.5f,35f), new Vector3(0f,1f,-2f), new Vector3(0f,1f,-3.5f), 58f),
                 Shot("v2.arena.low", "Low along the water", PreMatchStage.ArenaIntro, .46f, PrematchSubject.Venue,
                     new Vector3(10.4f,1.58f,17.6f), new Vector3(8.2f,1.42f,19.4f), new Vector3(-1f,.95f,-4.2f), new Vector3(-.7f,1.12f,-6.8f), 49f, matchup:true),
-                Shot("v2.walkout.lateral", "Lateral front walkout", PreMatchStage.TeamWalkout, 0f, PrematchSubject.HumanEntrance,
+                Shot("v2.walkout.rear", "Behind the approaching starters", PreMatchStage.TeamWalkout, 0f, PrematchSubject.RearEntrance,
+                    new Vector3(.75f,2.10f,-4.25f), new Vector3(1.08f,1.84f,-2.0f), new Vector3(-.15f,1.10f,1.2f), new Vector3(-.14f,1.32f,2.8f), 61f),
+                Shot("v2.walkout.lateral", "Lateral front walkout", PreMatchStage.TeamWalkout, .40f, PrematchSubject.HumanEntrance,
                     new Vector3(1.45f,1.42f,3.5f), new Vector3(3.3f,1.55f,3.85f), new Vector3(-.05f,1f,-.25f), new Vector3(-.1f,1.1f,-.5f), 47f),
-                Shot("v2.walkout.opposition", "Focused opposition", PreMatchStage.TeamWalkout, .5f, PrematchSubject.OpponentEntrance,
+                Shot("v2.walkout.opposition", "Focused opposition", PreMatchStage.TeamWalkout, .65f, PrematchSubject.OpponentEntrance,
                     new Vector3(2.6f,1.62f,3.15f), new Vector3(2.25f,1.5f,2.8f), new Vector3(0f,1.12f,-.3f), new Vector3(0f,1.2f,-.25f), 46f),
                 Shot("v2.lineup.captain", "Human captain", PreMatchStage.FormalLineup, 0f, PrematchSubject.HumanCaptain,
                     new Vector3(.9f,1.7f,3.4f), new Vector3(.4f,1.62f,3.1f), new Vector3(0f,1.1f,0f), new Vector3(-.2f,1.14f,0f), 42f),
@@ -175,8 +176,8 @@ namespace ToduStudios.WaterPolo
                 Shot("v3.arena.end", "End line", PreMatchStage.ArenaIntro, .42f, PrematchSubject.Venue,
                     new Vector3(12,9,-19), new Vector3(9,7,-18), new Vector3(0,.8f,1), new Vector3(0,1,3), 54f,true),
                 Shot("v3.walkout.rear", "Rear tunnel, lower frame", PreMatchStage.TeamWalkout, 0f, PrematchSubject.RearEntrance,
-                    new Vector3(.72f,2.05f,-4.25f), new Vector3(.68f,1.99f,-4.05f), new Vector3(-.1f,1.02f,1.2f), new Vector3(-.05f,1.1f,1.95f), 65f),
-                Shot("v3.walkout.low", "Low front walkout", PreMatchStage.TeamWalkout, .29f, PrematchSubject.HumanEntrance,
+                    new Vector3(.72f,2.05f,-4.25f), new Vector3(1.10f,1.80f,-1.90f), new Vector3(-.1f,1.02f,1.2f), new Vector3(-.22f,1.36f,3.05f), 65f),
+                Shot("v3.walkout.low", "Low front walkout", PreMatchStage.TeamWalkout, .48f, PrematchSubject.HumanEntrance,
                     new Vector3(1.05f,1.32f,3.45f), new Vector3(1.65f,1.42f,3.95f), new Vector3(0f,.98f,-.55f), new Vector3(0f,1.06f,-.85f), 50f),
                 Shot("v3.walkout.opposition", "Opposing preparation", PreMatchStage.TeamWalkout, .67f, PrematchSubject.OpponentEntrance,
                     new Vector3(2.15f,1.48f,2.9f), new Vector3(1.9f,1.4f,2.62f), new Vector3(0f,1.15f,-.25f), new Vector3(0f,1.22f,-.2f), 45f),
@@ -204,8 +205,8 @@ namespace ToduStudios.WaterPolo
                 Shot("v4.official", "Match ball collection", PreMatchStage.ArenaIntro, .50f, PrematchSubject.Official,
                     new Vector3(1.22f,1.32f,2.18f), new Vector3(.83f,1.34f,1.84f), new Vector3(.20f,1.14f,0), new Vector3(.12f,1.23f,0), 43f),
                 Shot("v4.walkout.rear", "Rear tunnel with crowd light", PreMatchStage.TeamWalkout, 0f, PrematchSubject.RearEntrance,
-                    new Vector3(.95f,2.3f,-4.85f), new Vector3(.9f,2.22f,-4.6f), new Vector3(-.18f,1.06f,1.2f), new Vector3(-.1f,1.16f,2f), 60f),
-                Shot("v4.walkout.wide", "Walkout into the bowl", PreMatchStage.TeamWalkout, .28f, PrematchSubject.HumanEntrance,
+                    new Vector3(.95f,2.3f,-4.85f), new Vector3(1.2f,1.94f,-2.0f), new Vector3(-.18f,1.06f,1.2f), new Vector3(-.26f,1.40f,3.1f), 61f),
+                Shot("v4.walkout.wide", "Walkout into the bowl", PreMatchStage.TeamWalkout, .50f, PrematchSubject.HumanEntrance,
                     new Vector3(2.35f,1.75f,4.5f), new Vector3(2.75f,1.82f,5f), new Vector3(0f,1.05f,-.6f), new Vector3(0f,1.15f,-.9f), 58f),
                 Shot("v4.walkout.opposition", "Opposition arrival", PreMatchStage.TeamWalkout, .68f, PrematchSubject.OpponentEntrance,
                     new Vector3(2.5f,1.55f,3.05f), new Vector3(2.2f,1.46f,2.74f), new Vector3(0f,1.13f,-.25f), new Vector3(0f,1.2f,-.2f), 44f),

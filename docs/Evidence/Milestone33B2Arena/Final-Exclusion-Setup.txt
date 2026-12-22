@@ -1,0 +1,1 @@
+The keyboard hold did not award on the first sample; staged a valid nearby off-ball hold through the existing MatchRules contact API. The full physical departure, gate, timer and return then ran without bypassing route authority.

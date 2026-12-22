@@ -80,6 +80,13 @@ namespace ToduStudios.WaterPolo
         private BroadcastCameraSnapshot opening;
         private PrematchPresentationPlan plan;
         private PrematchVariant variant;
+        [SerializeField] private ChampionshipBroadcastSettings championshipBroadcast=new();
+        private ChampionshipBroadcastSequence broadcastSequence;
+        private ChampionshipBroadcastGraphics broadcastGraphics;
+        private MatchAtmosphere broadcastAtmosphere;
+        private float broadcastTimeOffset;
+        private bool IsBroadcast=>variant?.id==PrematchVariantId.GrandOpening && anchors.championshipEntrance!=null;
+        internal bool ShowBroadcastCradle=>IsBroadcast && Stage==PreMatchStage.ArenaIntro;
 
         public PreMatchStage Stage { get; private set; }=PreMatchStage.Complete;
         public bool Active => Stage!=PreMatchStage.Complete;
@@ -111,7 +118,7 @@ namespace ToduStudios.WaterPolo
         public int WarmupShots => warmup?.Shots ?? 0;
         public int WarmupSaves => warmup?.Saves ?? 0;
         public int WarmupFakes => warmup?.Fakes ?? 0;
-        public SwimmerIdentity FeaturedEntrancePlayer => humanEntrance?.Identity;
+        public SwimmerIdentity FeaturedEntrancePlayer => IsBroadcast&&Stage==PreMatchStage.TeamWalkout?broadcastSequence?.Featured(StageElapsed)?.Identity:humanEntrance?.Identity;
         public SwimmerIdentity FeaturedLineupPlayer => Stage==PreMatchStage.FormalLineup ? cast?.Captain(human).Identity : null;
         public SwimmerIdentity Captain(PrototypeTeam side) => cast?.Captain(side).Identity;
         public SwimmerIdentity Goalkeeper(PrototypeTeam side) => cast?.Goalkeeper(side).Identity;
@@ -141,7 +148,7 @@ namespace ToduStudios.WaterPolo
         private void CreateCast()
         {
             cast=new PrematchCast(roster,anchors,referees,bluePennant,whitePennant,useRefinedDeckWalking,castingSeed,human,
-                shotList!=null,physicalCeremony,greetingStyle);
+                shotList!=null,physicalCeremony,greetingStyle,IsBroadcast?championshipBroadcast:null);
             cast.OfficialLeads=variant.OfficialLeads;
             cast.Gallery=new PrematchGallery(cast.PresentationRoot,anchors,blueTeam,whiteTeam,title.font,
                 roster.Members[0].Interaction.Ball,(anchors.blueLineup[6].position+anchors.whiteLineup[6].position)*.5f,variant.OfficialLeads);
@@ -149,6 +156,9 @@ namespace ToduStudios.WaterPolo
                 entryDeck,entryDepth);
             humanEntrance = cast.Featured(human, castingSeed);
             opponentEntrance = cast.Featured(opponent, castingSeed ^ 1);
+            stageCentre=cast.Centre;
+            if(IsBroadcast)broadcastSequence=new ChampionshipBroadcastSequence(championshipBroadcast,cast,anchors,match,entryPool,lens,
+                human,opponent,Team(human),Team(opponent),roster.Members[0].Interaction.Ball,castingSeed,title.font);
         }
         internal bool CanBegin => overlay!=null && PrematchCast.Ready(roster,anchors);
 
@@ -191,7 +201,7 @@ namespace ToduStudios.WaterPolo
                 CreateCast();
                 if (deckContactMaterial != null) deckShadows = new PrematchDeckShadows(transform, deckContactMaterial);
                 matchup?.Bind(Team(human), Team(opponent), PrematchTeamIdentity.FixtureLabel());
-                stageCentre=(anchors.blueLineup[6].position+anchors.whiteLineup[6].position)*.5f;
+                stageCentre=cast.Centre;
                 blueLines.text=RosterText(cast.Blue);
                 whiteLines.text=RosterText(cast.White);
                 CacheHud();
@@ -201,7 +211,16 @@ namespace ToduStudios.WaterPolo
                 if(deckCaption!=null)
                 {
                     previousCaption=deckCaption.text;
-                    deckCaption.text="OPENING CEREMONY";
+                    if (anchors.championshipEntrance != null)
+                    {
+                        var identity = Team(human);
+                        anchors.crest.Present(human, identity.crest);
+                        string athleteName = humanEntrance.DisplayName;
+                        deckCaption.text = string.IsNullOrWhiteSpace(athleteName)
+                            ? identity.displayName + "  /  STARTING SEVEN"
+                            : identity.displayName + "  /  " + athleteName.ToUpperInvariant();
+                    }
+                    else deckCaption.text="OPENING CEREMONY";
                 }
                 gameplay.CinematicOverride=true;
                 originalNear=lens.nearClipPlane;
@@ -216,9 +235,22 @@ namespace ToduStudios.WaterPolo
                     matchup?.Bind(Team(human),Team(opponent),string.Empty);
                 }
 #endif
+                if(IsBroadcast)
+                {
+                    broadcastGraphics=new ChampionshipBroadcastGraphics((RectTransform)overlay.transform,title.font,Team(human),Team(opponent),
+                        Previewing?"FINAL":PrematchTeamIdentity.FixtureLabel(),Previewing);
+                    broadcastAtmosphere=FindAnyObjectByType<MatchAtmosphere>();
+                    foreach(var control in overlay.GetComponentsInChildren<RectTransform>(true))
+                    {
+                        if(control.name=="NextHint")
+                        {control.anchorMin=control.anchorMax=new Vector2(0,1);control.anchoredPosition=new Vector2(167,-56);}
+                        else if(control.name=="ProgressTrack")
+                        {control.anchorMin=control.anchorMax=new Vector2(0,1);control.anchoredPosition=new Vector2(190,-91);}
+                    }
+                }
                 started=DirectorTime;
                 lastPresented=started;
-                coaches?.BeginCeremony();
+                if(IsBroadcast)coaches?.PlacePoolside();else coaches?.BeginCeremony();
                 Enter(PreMatchStage.ArenaIntro);
 #if UNITY_EDITOR || DEBUG
                 studio?.Build();
@@ -255,6 +287,7 @@ namespace ToduStudios.WaterPolo
             if(Active&&overlay!=null)overlay.SetActive(!paused);
             formation?.SetVisible(!paused);
             huddles?.Pause(paused);
+            UpdateBroadcastAudio(paused);
         }
 
         private void CacheHud()
@@ -309,6 +342,8 @@ namespace ToduStudios.WaterPolo
             if (Active && entryEffects != null) entryEffects.EndCeremonyEffects();
             if (ceremonyLights != null) ceremonyLights.SetActive(false);
             matchup?.ResetPlate();
+            broadcastGraphics?.Dispose();broadcastGraphics=null;broadcastSequence?.Dispose();broadcastSequence=null;
+            broadcastAtmosphere?.PresentCrowd(1f,false);broadcastAtmosphere=null;
             currentShot=null;
             warmup?.Dispose();
             warmup=null;
@@ -365,6 +400,7 @@ namespace ToduStudios.WaterPolo
         private void EnterNext()
         {
             if(Stage==PreMatchStage.MatchStartTransition) Finish();
+            else if(Stage==PreMatchStage.FormalLineup && IsBroadcast) Enter(PreMatchStage.CaptainExchange);
             else if(Stage==PreMatchStage.FormalLineup && shotList?.Compact==true) Enter(PreMatchStage.TeamApplause);
             else if(Stage==PreMatchStage.TeamApplause) Enter(PreMatchStage.CaptainExchange);
             else if(Stage==PreMatchStage.CaptainExchange && physicalCeremony && greetingStyle==CeremonyGreetingStyle.FullSportsmanship)
@@ -377,7 +413,7 @@ namespace ToduStudios.WaterPolo
             else if(Stage==PreMatchStage.PoolEntry && cast?.Aquatic!=null)
                 Enter(variant.HasWarmup && StageElapsed>=cast.Aquatic.TransitSeconds+cast.Aquatic.EntryReadyAt ? PreMatchStage.Warmup : PreMatchStage.HumanFormation);
             else if(Stage==PreMatchStage.Warmup)
-                Enter(inWaterHuddles ? PreMatchStage.WaterHuddle : PreMatchStage.HumanFormation);
+                Enter(inWaterHuddles && !IsBroadcast ? PreMatchStage.WaterHuddle : PreMatchStage.HumanFormation);
             else if(Stage==PreMatchStage.WaterHuddle) Enter(PreMatchStage.HumanFormation);
             else if(Stage==PreMatchStage.HumanFormation) Enter(PreMatchStage.OpponentFormation);
             else if(Stage==PreMatchStage.OpponentFormation || Stage==PreMatchStage.VerticalThrust) Enter(PreMatchStage.MatchStartTransition);
@@ -389,6 +425,12 @@ namespace ToduStudios.WaterPolo
 
         private void Enter(PreMatchStage value)
         {
+            if(IsBroadcast)
+            {
+                if(value==PreMatchStage.ArenaIntro)broadcastTimeOffset=0;
+                else if(Stage is PreMatchStage.CaptainExchange or PreMatchStage.CaptainGreetings)
+                    broadcastTimeOffset+=Mathf.Min(StageElapsed,Duration)*(championshipBroadcast.ceremonySpeed-1f);
+            }
             if(Stage==PreMatchStage.Warmup)
             {
                 warmup?.Dispose();
@@ -429,6 +471,7 @@ namespace ToduStudios.WaterPolo
             lineups.SetActive(value==PreMatchStage.TeamRoster);
             if (shotList != null)
                 title.transform.parent.gameObject.SetActive(value == PreMatchStage.TeamRoster || value == PreMatchStage.CaptainExchange);
+            if(IsBroadcast)title.transform.parent.gameObject.SetActive(false);
             if (ceremonyLights != null) ceremonyLights.SetActive(value != PreMatchStage.MatchStartTransition);
             switch(value)
             {
@@ -486,6 +529,13 @@ namespace ToduStudios.WaterPolo
         private float Duration=>Seconds(Stage);
         internal float Seconds(PreMatchStage stage)=>stage switch
         {
+            PreMatchStage.ArenaIntro when IsBroadcast=>championshipBroadcast.overviewSeconds,
+            PreMatchStage.TeamWalkout when IsBroadcast=>championshipBroadcast.homeWalkoutSeconds+championshipBroadcast.awayWalkoutSeconds,
+            PreMatchStage.FormalLineup when IsBroadcast=>championshipBroadcast.lineupSeconds,
+            PreMatchStage.TeamApplause when IsBroadcast=>0f,
+            PreMatchStage.CaptainExchange when IsBroadcast=>Mathf.Min(exchangeSeconds,4.65f)/championshipBroadcast.ceremonySpeed,
+            PreMatchStage.CaptainGreetings when IsBroadcast=>Mathf.Min(greetingsSeconds,7.45f)/championshipBroadcast.ceremonySpeed,
+            PreMatchStage.Warmup when IsBroadcast=>championshipBroadcast.warmupSeconds,
             PreMatchStage.ArenaIntro=>variant!=null?variant.arenaSeconds:arenaSeconds,
             PreMatchStage.TeamWalkout=>Mathf.Min(9.35f,walkoutSeconds),
             PreMatchStage.FormalLineup=>variant?.LineupSeconds ?? lineupSeconds,
@@ -512,7 +562,13 @@ namespace ToduStudios.WaterPolo
 #endif
             if(skip.WasPressedThisFrame()){SkipAll();return;}
             if(next.WasPressedThisFrame() && match.PresentationTime>=acceptAfter)EnterNext();
-            else if(StageElapsed>=Duration)EnterNext();
+            else if(StageElapsed>=Duration)
+            {
+                float excess=StageElapsed-Duration;
+                if(IsBroadcast)SamplePresentation();
+                EnterNext();
+                if(IsBroadcast && Active)stageStarted-=excess;
+            }
             if (!Active) return;
             SamplePresentation();
         }
@@ -547,15 +603,20 @@ namespace ToduStudios.WaterPolo
             float time=DirectorTime;
             float delta=Mathf.Clamp(time-lastPresented,0f,.075f);
             entryEffects?.SetCeremonyTime(time);
-            cast.Show(Stage,t,time-started,shotList!=null,StageElapsed,delta,variant!=null?variant.behaviorBias:0);
+            float localScale=IsBroadcast && Stage is PreMatchStage.CaptainExchange or PreMatchStage.CaptainGreetings?championshipBroadcast.ceremonySpeed:1f;
+            float localElapsed=Mathf.Min(StageElapsed,Duration)*localScale;
+            float localTimeline=time-started+broadcastTimeOffset+(localScale-1f)*localElapsed/localScale;
+            if(broadcastSequence?.Sample(Stage,StageElapsed,time-started,delta)!=true)
+                cast.Show(Stage,t,localTimeline,shotList!=null,localElapsed,delta*localScale,variant!=null?variant.behaviorBias:0);
+            if(IsBroadcast && Stage==PreMatchStage.FormalLineup)broadcastSequence.SampleLineup(StageElapsed);
             if(Stage==PreMatchStage.Warmup)
             {
-                warmup.Sample(StageElapsed, time-started, delta);
+                warmup.Sample(StageElapsed, localTimeline, delta);
                 coaches?.PresentWarmup(StageElapsed,warmup.Observe(0),warmup.Observe(1));
             }
             else if(Stage==PreMatchStage.WaterHuddle)
             {
-                huddles.Sample(StageElapsed,time-started,delta);
+                huddles.Sample(StageElapsed,localTimeline,delta);
                 coaches?.PresentWarmup(0f,huddles.Center(0),huddles.Center(1));
                 string chant=huddles.CurrentChant;
                 title.transform.parent.gameObject.SetActive(chant!=null);
@@ -563,10 +624,10 @@ namespace ToduStudios.WaterPolo
             }
             else if(Stage==PreMatchStage.HumanFormation || Stage==PreMatchStage.OpponentFormation)
                 coaches?.PresentWarmup(0f,entryPool.transform.position,entryPool.transform.position);
-            else coaches?.Present(Stage,t,StageElapsed);
+            else if(!IsBroadcast)coaches?.Present(Stage,t,StageElapsed);
             if (delta > 0f && entryEffects != null && Stage is PreMatchStage.PoolEntry or PreMatchStage.Warmup or PreMatchStage.WaterHuddle)
                 entryEffects.SampleCeremony(cast, delta);
-            if (Stage==PreMatchStage.TeamWalkout && shotList?.Compact==true && castingSeed%3!=0)
+            if (!IsBroadcast && Stage==PreMatchStage.TeamWalkout && shotList?.Compact==true && castingSeed%3!=0)
             {
                 var line=cast.StartingLine(human);
                 coaches?.GreetStarter(human,line[1+(castingSeed%4)]);
@@ -585,12 +646,30 @@ namespace ToduStudios.WaterPolo
             }
             if (!FrameShot(t)) FrameCamera(t);
             if(draw) cast.EvaluateDeformation();
-            matchup?.Present(currentShot?.matchup == true, delta);
+            broadcastSequence?.PresentOutfits(Stage,draw);
+            matchup?.Present(!IsBroadcast && currentShot?.matchup == true, delta);
+            broadcastGraphics?.Present(Stage,StageElapsed,Team(human),Team(opponent));
+            if(IsBroadcast&&!Previewing)UpdateBroadcastAudio(false);
             lastPresented=time;
+        }
+
+        private void UpdateBroadcastAudio(bool paused)
+        {
+            if(broadcastAtmosphere==null)return;
+            float t=StageElapsed;
+            float Swell(float centre,float width)=>Mathf.Exp(-Mathf.Pow((t-centre)/width,2f));
+            float gain=Stage==PreMatchStage.ArenaIntro?.75f+.19f*Swell(4f,1.1f)+.25f*Swell(8f,1.4f):
+                Stage==PreMatchStage.FormalLineup?.77f+.19f*Swell(3.35f,.65f)+.14f*Swell(6.35f,.9f):.90f;
+            broadcastAtmosphere.PresentCrowd(gain,paused);
         }
 
         private bool FrameShot(float stageProgress)
         {
+            if(IsBroadcast && broadcastSequence!=null)
+            {
+                currentShot=variant.Select(Stage,stageProgress,out _);
+                if(broadcastSequence.Frame(Stage,StageElapsed,stageProgress))return true;
+            }
             if(Stage==PreMatchStage.WaterHuddle)
             {
                 FrameHuddle();

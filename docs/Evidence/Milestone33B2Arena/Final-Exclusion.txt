@@ -1,0 +1,1 @@
+Physical hold on Blue #3. 18s configured. Submerged, reached gate (9.63, 0.00, -13.18), returned by TimeServed. Stopped and paused clocks held, selection and ball eligibility passed. Current phase Playing, owner WhiteField5.
