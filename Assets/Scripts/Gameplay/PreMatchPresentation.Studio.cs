@@ -226,7 +226,7 @@ namespace ToduStudios.WaterPolo
                 d.entryEffects?.EndCeremonyEffects();
                 d.warmup?.Dispose();d.warmup=null;
                 d.formation?.Dispose();d.formation=null;
-                d.broadcastSequence?.Dispose();d.broadcastSequence=null;
+                d.broadcastSequence=null;
                 d.cast.Dispose();
                 d.CreateCast();
                 if(d.IsBroadcast)d.coaches?.PlacePoolside();else d.coaches?.BeginCeremony();

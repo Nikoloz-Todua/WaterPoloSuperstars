@@ -22,12 +22,12 @@ namespace ToduStudios.WaterPolo.Editor
         {
             EditorGUILayout.LabelField("Cinematic direction", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(
-                "Forced previews use the real production sequence and do not consume the randomized rotation. " +
-                "Restore randomized selection before recording ordinary matches.",
+                "Forced previews use the real production sequence and leave the rotation history untouched. " +
+                "Restore Grand Opening before recording ordinary matches.",
                 MessageType.Info);
 
             int forced = PrematchVariantOverride.RequestedVariant ?? -1;
-            if (GUILayout.Button((forced < 0 ? "> " : string.Empty) + "Randomized rotation (production)"))
+            if (GUILayout.Button((forced < 0 ? "> " : string.Empty) + "Grand Opening (production default)"))
             {
                 PrematchVariantOverride.Force(null);
                 Repaint();
@@ -54,7 +54,7 @@ namespace ToduStudios.WaterPolo.Editor
             }
             EditorGUILayout.HelpBox(
                 "A seed reproduces gestures, casting and warm-up choreography. Combined with a forced variant it " +
-                "replays the same presentation every match. Random rotation still advances its history.",
+                "replays the same presentation every match. The production default leaves rotation history untouched.",
                 MessageType.None);
 
             EditorGUILayout.Space();
@@ -65,7 +65,7 @@ namespace ToduStudios.WaterPolo.Editor
                 Debug.Log("Prematch variant rotation memory cleared.");
             }
             EditorGUILayout.LabelField(
-                "Current: " + (forced >= 0 ? PrematchVariantCatalog.Get(forced).displayName : "randomized") +
+                "Current: " + (forced >= 0 ? PrematchVariantCatalog.Get(forced).displayName : "Grand Opening (production default)") +
                 "   Seed: " + (PrematchVariantOverride.RequestedSeed >= 0
                     ? PrematchVariantOverride.RequestedSeed.ToString(CultureInfo.InvariantCulture)
                     : "none"),

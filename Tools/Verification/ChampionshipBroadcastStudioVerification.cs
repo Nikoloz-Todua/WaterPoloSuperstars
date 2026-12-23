@@ -53,17 +53,17 @@ public static class ChampionshipBroadcastStudioVerification
                 await Click("StudioShots");await Click("Cue."+key);await Wait(()=>!d.StudioSeeking&&d.StudioShot==key,"Direct cue "+key);
                 Check(d.StudioShot==key,"Direct cue: "+key);
             }
-            await Cue("v1.walkout.rear");Check(Garments()==7,"Seven visible fitted walkout outfits");await Shot("Studio-Rear");
+            await Cue("v1.walkout.rear");Check(Garments()==0,"Barefoot production swimwear during walkout");await Shot("Studio-Rear");
             var eye=Camera.main.transform;Vector3 position=eye.position;Quaternion rotation=eye.rotation;
             await Click("StudioStep");await Click("StudioBack");await Wait(()=>!d.StudioSeeking,"Reconstruct previous frame");
-            Check(Vector3.Distance(position,eye.position)<.005f&&Quaternion.Angle(rotation,eye.rotation)<.1f&&Garments()==7,"Single-frame rewind reconstructs directed camera and seven outfits");
+            Check(Vector3.Distance(position,eye.position)<.005f&&Quaternion.Angle(rotation,eye.rotation)<.1f&&Garments()==0,"Single-frame rewind reconstructs directed camera without outfits");
             await Click("StudioNext");await Wait(()=>!d.StudioSeeking&&d.StudioShot=="v1.walkout.opposition","Next shot");
             await Click("StudioPrevious");await Wait(()=>!d.StudioSeeking&&d.StudioShot=="v1.walkout.rear","Previous shot");
             Check(true,"Next and previous shots");
             await Click("StudioCamera");var centre=RectTransformUtility.WorldToScreenPoint(null,((RectTransform)B("StudioCamera").transform).position);await Move(centre-Vector2.one*100,2);await Move(centre+Vector2.right*80,2);await Move(centre,0);await Click("StudioCamera");
             Check(Vector3.Distance(position,eye.position)<.03f,"Inspection returns to directed camera");
             await Click("StudioGraphics");await Click("StudioGraphics");Check(true,"Graphics hide and restore controls");
-            await Cue("v1.lineup.home");Check(Garments()==14&&VisualBalls()>=14,"Completed lineup contains 14 outfits and foot balls");await Shot("Studio-Lineup");
+            await Cue("v1.lineup.home");Check(Garments()==0&&VisualBalls()>=14,"Completed lineup uses production swimwear and foot balls");await Shot("Studio-Lineup");
             await Cue("v1.exchange.grip");Check(VisualBalls()==0,"Lineup visual balls cleaned before exchange");
             await Cue("v1.entry");Check(Garments()==0&&VisualBalls()==0,"Pool entry cut removes outfits and broadcast balls");await Shot("Studio-PoolEdge");
             await Cue("v1.human.cards");Check(Garments()==0&&Object.FindObjectsByType<BallController>().Length==1,"Existing formation cards retain game ball separation");

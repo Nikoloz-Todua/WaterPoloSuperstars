@@ -1,5 +1,17 @@
 # Milestone 33B.2B live handoff
 
+## Final integration - 2026-12-23
+
+The developer approved the new cinematic with the immediate corrections below. This section supersedes earlier wardrobe, variant selection and pending verification notes.
+
+- Production selection: PrematchVariantSelection defaults to Grand Opening (seed 4871), with rotation disabled and stored history untouched. Explicit development overrides and the three legacy variant implementations remain. PrematchVariantMenu describes the active production default.
+- Appearance: ChampionshipBroadcastSequence no longer creates or updates ChampionshipWalkoutOutfits. PreMatchPresentation and its Studio partial no longer call the retired wardrobe lifecycle. The original athlete models, fitted swimwear, caps, bare feet, animations and cinematic ball handling are reused. Detached wardrobe assets remain unused. Saved OlympicMatchArena and its protected dependencies are unchanged.
+- Strict C# compilation passed. Focused normal Boot > Play > Quick Match test ran uninterrupted, selected Grand Opening automatically with no forced override, reached both formation stages and actual opening possession. Every sampled director stage had zero wardrobe renderers, one authoritative ball and one active camera. Formal lineup had 14 starters; live gameplay had 14 swimmer motors, one ball, one camera and no presentation cast. An additional brief normal launch passed Backspace skip/cleanup. Actual Game View lineup, both formation cards and live play were inspected.
+- Focused Studio pointer test passed library entry, pause, speed, direct rear/lineup/exchange/entry/formation/sprint cues and return/unload. The rear shot showed original swimwear, bare feet and the retained carried ball. The sprint cue left the match clock frozen in preview. Profile, backup and rotation fingerprints matched across the Studio check. The Quick Match fixtures used in-memory persistence and restored the original service.
+- Temporary focused fixtures, logs and captures are under Temp/33B2B (FinalIntegration.txt, Studio-runtime.txt, Final-*.png, Studio-Rear.png). The pre-existing Studio verification wardrobe expectations were updated. Historical evidence remains intact. The temporary match fixture had two obsolete API warnings; strict project compilation had none. The Editor console recorded no new errors during these checks.
+- Unity is in Edit Mode with Boot.unity restored as Play entry, no dirty active scene and development variant/seed overrides cleared. Legacy shuffle tests, extensive skip matrix and device checks are deferred. No further milestone is authorized. Git remains read-only.
+
+
 ## Authorization and priority
 The developer commissioned a compact, professionally edited Grand Opening in the existing production OlympicMatchArena. The latest direction prioritizes this one presentation in Presentation Studio. The other three underlying variant definitions are retained for compatibility and can be selected by the existing development override. Do not redesign the approved water, pool, athlete models, gameplay, 3D formation cards or opening sprint. Git writes remain human-only.
 

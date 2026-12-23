@@ -34,6 +34,8 @@ namespace ToduStudios.WaterPolo
     {
         public const string StorageKey = "ToduStudios.WaterPolo.Prematch.v1";
         const int RecentLimit = 6;
+        // Restore the shuffle only when alternative films are approved.
+        static readonly bool RotationEnabled = false;
         static PrematchPresentationPlan pending;
 
         [Serializable] sealed class State
@@ -49,7 +51,7 @@ namespace ToduStudios.WaterPolo
         public static bool HasPending => pending != null;
         public static PrematchPresentationPlan Pending => pending;
 
-        /// <summary>Called once when a match is created. Ordinary play advances the rotation.</summary>
+        /// <summary>Called once when a match is created. Ordinary play uses the approved production default.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetSession() => pending = null;
 
@@ -83,6 +85,10 @@ namespace ToduStudios.WaterPolo
                 return new PrematchPresentationPlan((PrematchVariantId)forced.Value,
                     seeded >= 0 ? seeded : 4871, true, false);
             }
+
+            if (!RotationEnabled)
+                return new PrematchPresentationPlan(PrematchVariantId.GrandOpening,
+                    seeded >= 0 ? seeded : 4871, false, false);
 
             var state = LoadState();
             int shuffle = NextSeed(state);
@@ -160,7 +166,7 @@ namespace ToduStudios.WaterPolo
             text.Append("Recent: ").Append(string.IsNullOrEmpty(state.recent) ? "(none)" : state.recent).AppendLine();
             text.Append("Seed counter: ").Append(state.seed).AppendLine();
             var forced = PrematchVariantOverride.RequestedVariant;
-            text.Append("Development override: ").Append(forced.HasValue ? VariantLabel(forced.Value) : "randomized").AppendLine();
+            text.Append("Development override: ").Append(forced.HasValue ? VariantLabel(forced.Value) : "Grand Opening (production default)").AppendLine();
             int seeded = PrematchVariantOverride.RequestedSeed;
             text.Append("Seed override: ").Append(seeded >= 0 ? seeded.ToString(CultureInfo.InvariantCulture) : "(none)").AppendLine();
             if (plan != null)

@@ -7,7 +7,7 @@ using Athlete=ToduStudios.WaterPolo.PrematchCast.Athlete;
 namespace ToduStudios.WaterPolo
 {
     /// <summary>Edited Grand Opening coverage using the existing cast, rig, ball mesh and match clock.</summary>
-    internal sealed class ChampionshipBroadcastSequence : IDisposable
+    internal sealed class ChampionshipBroadcastSequence
     {
         readonly ChampionshipBroadcastSettings config;
         readonly PrematchCast cast;
@@ -24,7 +24,6 @@ namespace ToduStudios.WaterPolo
         readonly float radius;
         readonly Vector3 ballPoint;
         readonly int seed;
-        readonly ChampionshipWalkoutOutfits outfits;
         Athlete shownName;
         PrototypeTeam shownTeam;
         bool hasName;
@@ -32,7 +31,7 @@ namespace ToduStudios.WaterPolo
 
         public ChampionshipBroadcastSequence(ChampionshipBroadcastSettings config,PrematchCast cast,VenueIntroductionAnchors anchors,
             PrototypeMatch match,PoolBounds pool,Camera lens,PrototypeTeam home,PrototypeTeam away,PrematchTeamIdentity homeTeam,
-            PrematchTeamIdentity awayTeam,BallController source,int seed,TMPro.TMP_FontAsset font)
+            PrematchTeamIdentity awayTeam,BallController source,int seed)
         {
             this.config=config;this.cast=cast;this.anchors=anchors;this.match=match;this.pool=pool;this.lens=lens;
             this.home=home;this.away=away;this.homeTeam=homeTeam;this.awayTeam=awayTeam;this.seed=seed;
@@ -40,7 +39,6 @@ namespace ToduStudios.WaterPolo
             int at=0;foreach(var actor in line)if(actor!=last)ahead[at++]=actor;
             rivalFirst=cast.Captain(away);rivalSecond=cast.StartingLine(away)[1+(seed+1)%5];
             radius=source.Radius;ballPoint=match.PeriodCenter+Vector3.up*.45f;
-            outfits=new ChampionshipWalkoutOutfits(cast,home,homeTeam,awayTeam,font);
             var visual=source.transform.Find("Visual");
             if(visual && visual.TryGetComponent<MeshFilter>(out var filter) && visual.TryGetComponent<MeshRenderer>(out var renderer))
             for(int i=0;i<balls.Length;i++)
@@ -53,9 +51,6 @@ namespace ToduStudios.WaterPolo
                 holder.gameObject.SetActive(false);balls[i]=holder;
             }
         }
-
-        public void PresentOutfits(PreMatchStage stage,bool draw)=>outfits.Present(stage,draw);
-        public void Dispose()=>outfits.Dispose();
 
         public Athlete Featured(float t)=>t<6.65f?captain:t<WalkCut?second:t<config.homeWalkoutSeconds?last:
             t<config.homeWalkoutSeconds+2.8f?rivalFirst:rivalSecond;
